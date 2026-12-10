@@ -7,7 +7,7 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 ## Cara main
 
 1. Buka `index.html` di browser (Chrome disarankan). Butuh internet karena three.js dimuat dari CDN.
-2. Pilih **tingkat kesulitan** (Mudah / Normal / Susah) dan **mode** (Solo atau Tim dengan 2 rekan AI).
+2. Pilih **tingkat kesulitan** (Mudah / Normal / Susah) dan **mode**: **SOLO** atau **REKAN AI** (pilih sampai 3 rekan dengan tombol tambah, lalu tekan **MULAI**).
 3. Bertahan hidup. Kamu mulai hanya dengan **Pisau** dan **Busur** (panah tak terbatas). Cari senjata lain di peta atau beli di toko dengan koin.
 
 ## Fitur
@@ -18,11 +18,28 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 - **Musuh:** zombi, robot, drone, elang, hewan buas, buaya, serta hantu (kuntilanak, pocong, gendruwo, bayangan putih, manusia serigala). Musuh siang dan malam berbeda. Bos muncul tiap 5 gelombang.
 - **Misi sampingan:** generator, jimat, tong meledak, buru hantu, dan buru mesin. Lokasinya ditandai di peta radar.
 - **Perlengkapan (4 jenis, level 1–3, tiap pungutan menaikkan 1 level):**
-  - Sepatu: kecepatan +10% / +25% / +50%.
+  - Shoes: kecepatan +10% / +25% / +50%.
   - Vest: damage musuh ke badan dan bencana -10% / -25% / -50%.
   - Helm: damage musuh ke kepala -10% / -25% / -50%, waktu reload -10% / -25% / -50%.
-  - Kacamata: bidikan dan goyangan -10% / -25% / -50%; level 2 sedikit auto aim, level 3 auto aim.
+  - Glasses: bidikan dan goyangan -10% / -25% / -50%; level 2 sedikit auto aim, level 3 auto aim.
   - Ikon dan levelnya tampil di kanan bawah, di bawah tombol isi ulang. Medkit memulihkan 50% nyawa.
+- **Rekan AI (maks 3, tiap tipe sekali):**
+
+| Tipe | Peran | Kelebihan | Kelemahan |
+|---|---|---|---|
+| MONSTER | Raksasa hijau bercelana pendek | Darah 300%, pukulan kuat | Tidak bisa melawan musuh jarak jauh |
+| KUDA | Hewan pembawa | Tambahan 5 slot senjata (total 10), tidak bisa diserang | Tidak menyerang |
+| HAYHA | Sniper berkain hijau, 50 Cow | Sangat akurat di jarak jauh | Reload lama, tidak bisa jarak dekat, darah 80% |
+| DISAR | Robot anti bencana | Perahu banjir, pagar anti tornado, shield badai, anti petir, parasut otomatis; damage bencana tinggal 10% | Tidak bisa melawan musuh, darah 120% |
+| RAMBO | Tentara, Remington 870 dan pentungan | Ahli jarak dekat sampai menengah, darah 150% | Lemah di jarak jauh, paling diincar musuh |
+| NINJA | Pendekar pedang | Tim menghilang 5 detik (cooldown 120 detik, berkurang oleh Helm) | Tidak bisa melawan musuh jarak jauh, darah 80% |
+| ROSA | Pegulat berkapak besar | Damage dan darah tim naik 130% | Serangan lambat, diincar setelah Rambo, darah 125% |
+
+  Musuh dan bencana menyerang rekan juga. Rekan yang gugur kembali setelah 30 detik. Peluru rekan tidak habis. Shoes, Vest, Helm, dan Glasses milikmu ikut menguat rekan (kecepatan, daya tahan, reload, akurasi).
+- **Musuh jarak menengah dan jauh:** Drone Laser Raksasa, Robot Laser, Penyihir, UFO, dan Alien.
+- **Slot senjata:** maksimal 5 senjata termasuk Pisau dan Busur (10 jika membawa KUDA). Busur permanen dan tidak bisa dijual. Pisau boleh dijual. Peluru tidak dibatasi.
+- **Toko:** membuka toko otomatis menjeda game. Semua senjata, peluru, granat dan Medkit dijual dari termurah ke termahal. Setiap barang punya tombol Beli dan Jual. Jual hanya aktif untuk barang yang kamu punya, dengan harga 50% dari harga beli.
+- **Granat:** dua tombol bulat kecil di kiri tombol isi ulang, dengan angka sisa granat. Granat ledak memberi damage area. Granat asap membuat musuh bingung dan tidak bisa melihat selama berada di dalam asap. Granat tersebar acak di peta. Tombol abu-abu jika kosong.
 - **Saat kalah:** pilih LANJUTKAN (tetap di tempat, nyawa penuh, tapi semua senjata api, peluru, dan perlengkapan hilang) atau MULAI DARI AWAL.
 - **Scope:** Assault Rifle 3x (satu tombol). Sniper 3x lalu 9x, tekan lagi untuk kembali normal. Damage semua senjata api sudah dinaikkan 150%.
 - **Efek:** getaran HP saat terluka dan terkena bencana, penglihatan berkurang di asap, kabut, dan badai, bercak darah saat sekarat, kilat terang saat petir dekat.
@@ -57,7 +74,7 @@ Peluru dibagi per kategori (Pistol, Assault Rifle, Sniper, Shotgun, Machine Gun)
 ## Kontrol
 
 ### Layar sentuh
-Tombol di layar: arah (▲ ◀ ▼ ▶), lompat, tembak, isi ulang, ganti senjata, scope, lari, senter, meditasi, Medkit, toko, jeda, dan mulai ulang. Geser layar untuk membidik. Ketuk teks senjata di kiri atas untuk mengganti mode tembak.
+Tombol di layar: joystick analog di kiri bawah (geser sedikit = jalan pelan, geser penuh = cepat), lompat, tembak, isi ulang, ganti senjata, scope, lari, senter, meditasi, Medkit, toko, jeda, dan mulai ulang. Geser layar untuk membidik. Ketuk teks senjata di kiri atas untuk mengganti mode tembak.
 
 ### Keyboard dan mouse
 
@@ -75,7 +92,8 @@ Tombol di layar: arah (▲ ◀ ▼ ▶), lompat, tembak, isi ulang, ganti senjat
 | X | Ganti mode tembak |
 | E | Scope |
 | F | Senter |
-| G | Granat |
+| G | Granat ledak |
+| Y | Granat asap |
 | H | Medkit |
 | T | Toko |
 | V | Ganti POV (mata / tubuh) |
@@ -86,7 +104,7 @@ Tombol di layar: arah (▲ ◀ ▼ ▶), lompat, tembak, isi ulang, ganti senjat
 | Klik kanan | Tembak |
 
 ### Kontroler (gamepad)
-Stik kiri jalan, stik kanan membidik, **RT** tembak, **LT** scope, **A** lompat, **B** meditasi (tahan), **L3** lari (tahan), **X** isi ulang, **Y** atau D-pad kanan ganti senjata, D-pad kiri senjata sebelumnya, D-pad atas Medkit, D-pad bawah senter, **LB** granat, **RB** mode tembak, **R3** ganti POV, **Back** toko, **Start** jeda. Menu bisa dinavigasi dengan D-pad dan A.
+Stik kiri jalan (LB lempar granat ledak, atau asap jika ledak habis), stik kanan membidik, **RT** tembak, **LT** scope, **A** lompat, **B** meditasi (tahan), **L3** lari (tahan), **X** isi ulang, **Y** atau D-pad kanan ganti senjata, D-pad kiri senjata sebelumnya, D-pad atas Medkit, D-pad bawah senter, **LB** granat, **RB** mode tembak, **R3** ganti POV, **Back** toko, **Start** jeda. Menu bisa dinavigasi dengan D-pad dan A.
 
 > Kontroler hanya terdeteksi jika game dibuka langsung di browser (bukan di dalam pratinjau yang melarang akses gamepad).
 

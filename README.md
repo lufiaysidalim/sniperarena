@@ -17,7 +17,14 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 - **Bencana:** tornado, kebakaran hutan, banjir bandang, dan badai. Ada peringatan 10 detik sebelumnya dan notifikasi saat akan berhenti. Berlindunglah di dalam bangunan.
 - **Musuh:** zombi, robot, drone, elang, hewan buas, buaya, serta hantu (kuntilanak, pocong, gendruwo, bayangan putih, manusia serigala). Musuh siang dan malam berbeda. Bos muncul tiap 5 gelombang.
 - **Misi sampingan:** generator, jimat, tong meledak, buru hantu, dan buru mesin. Lokasinya ditandai di peta radar.
-- **Perlengkapan:** helm (bidikan 30% lebih presisi), rompi (damage musuh -30%), sepatu (gerak +30%), Medkit (+50% nyawa).
+- **Perlengkapan (4 jenis, level 1–3, tiap pungutan menaikkan 1 level):**
+  - Sepatu: kecepatan +10% / +25% / +50%.
+  - Vest: damage musuh ke badan dan bencana -10% / -25% / -50%.
+  - Helm: damage musuh ke kepala -10% / -25% / -50%, waktu reload -10% / -25% / -50%.
+  - Kacamata: bidikan dan goyangan -10% / -25% / -50%; level 2 sedikit auto aim, level 3 auto aim.
+  - Ikon dan levelnya tampil di kanan bawah, di bawah tombol isi ulang. Medkit memulihkan 50% nyawa.
+- **Saat kalah:** pilih LANJUTKAN (tetap di tempat, nyawa penuh, tapi semua senjata api, peluru, dan perlengkapan hilang) atau MULAI DARI AWAL.
+- **Scope:** Assault Rifle 3x (satu tombol). Sniper 3x lalu 9x, tekan lagi untuk kembali normal. Damage semua senjata api sudah dinaikkan 150%.
 - **Efek:** getaran HP saat terluka dan terkena bencana, penglihatan berkurang di asap, kabut, dan badai, bercak darah saat sekarat, kilat terang saat petir dekat.
 - **Kontrol:** layar sentuh, keyboard dan mouse, serta kontroler (gamepad) USB atau Bluetooth.
 - **POV:** pandangan mata atau pandangan belakang avatar (tubuh terlihat).

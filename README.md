@@ -28,16 +28,19 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 | Tipe | Peran | Kelebihan | Kelemahan |
 |---|---|---|---|
 | MONSTER | Raksasa hijau bercelana pendek | Darah 300%, pukulan kuat | Tidak bisa melawan musuh jarak jauh |
+| ALAP | Elang emas | Pusaran angin 10 detik menahan musuh keluar dari radius 7 m (cooldown 120 detik, berkurang oleh Helm) | Darah 80%, hanya bisa diserang musuh jarak jauh dan terbang |
+| GEMINI | Kembaran pemain | Memanah (reload 3x lebih lama), mengerjakan misi: genset, jimat, tong | Bisa diserang, kena damage bencana, darah 100% |
+| NUN | Perawat berpisau | Saat kamu diam (tidak bergerak/menyerang/terkena serangan) menyembuhkan kamu dan tim 1% per detik | Hanya jarak dekat, diincar setelah Rambo dan Rosa, darah 60% |
 | KUDA | Hewan pembawa | Tambahan 5 slot senjata (total 10), tidak bisa diserang | Tidak menyerang |
-| HAYHA | Sniper berkain hijau, 50 Cow | Sangat akurat di jarak jauh | Reload lama, tidak bisa jarak dekat, darah 80% |
+| HAYHA | Sniper berpakaian hitam, 50 Cow, bersembunyi di semak saat musuh mendekat | Sangat akurat di jarak jauh | Reload lama, tidak bisa jarak dekat, darah 80% |
 | DISAR | Robot anti bencana | Perahu banjir, pagar anti tornado, shield badai, anti petir, parasut otomatis; damage bencana tinggal 10% | Tidak bisa melawan musuh, darah 120% |
 | RAMBO | Tentara, Remington 870 dan pentungan | Ahli jarak dekat sampai menengah, darah 150% | Lemah di jarak jauh, paling diincar musuh |
-| NINJA | Pendekar pedang | Tim menghilang 5 detik (cooldown 120 detik, berkurang oleh Helm) | Tidak bisa melawan musuh jarak jauh, darah 80% |
+| NINJA | Pendekar pedang berpakaian merah | Tim menghilang 5 detik (cooldown 120 detik, berkurang oleh Helm) | Tidak bisa melawan musuh jarak jauh, darah 80% |
 | ROSA | Pegulat berkapak besar | Damage dan darah tim naik 130% | Serangan lambat, diincar setelah Rambo, darah 125% |
 
   Musuh dan bencana menyerang rekan juga. Rekan yang gugur kembali setelah 30 detik. Peluru rekan tidak habis. Shoes, Vest, Helm, dan Glasses milikmu ikut menguat rekan (kecepatan, daya tahan, reload, akurasi).
 - **Musuh jarak menengah dan jauh:** Drone Laser Raksasa, Robot Laser, Penyihir, UFO, dan Alien.
-- **Slot senjata:** maksimal 5 senjata termasuk Pisau dan Busur (10 jika membawa KUDA). Busur permanen dan tidak bisa dijual. Pisau boleh dijual. Peluru tidak dibatasi.
+- **Slot senjata:** maksimal 5 senjata termasuk Pisau dan Busur (10 jika membawa KUDA). Busur permanen dan tidak bisa dijual. Pisau boleh dijual. Peluru dibatasi per jenis (Pistol 250, Rifle 240, Sniper 40, Shotgun 60, MG 400), naik 4x lipat jika membawa KUDA.
 - **Toko:** membuka toko otomatis menjeda game. Semua senjata, peluru, granat dan Medkit dijual dari termurah ke termahal. Setiap barang punya tombol Beli dan Jual. Jual hanya aktif untuk barang yang kamu punya, dengan harga 50% dari harga beli.
 - **Granat:** dua tombol bulat kecil di kiri tombol isi ulang, dengan angka sisa granat. Granat ledak memberi damage area. Granat asap membuat musuh bingung dan tidak bisa melihat selama berada di dalam asap. Granat tersebar acak di peta. Tombol abu-abu jika kosong.
 - **Saat kalah:** pilih LANJUTKAN (tetap di tempat, nyawa penuh, tapi semua senjata api, peluru, dan perlengkapan hilang) atau MULAI DARI AWAL.
@@ -135,3 +138,6 @@ python3 -m http.server 8000
 ## Lisensi
 
 Belum ditentukan. Tambahkan berkas `LICENSE` jika ingin membagikannya secara terbuka.
+
+
+**Semak:** hanya muat 1 orang (pemain atau 1 rekan AI). Jika HAYHA sudah bersembunyi di semak, pemain tidak bisa masuk semak itu. DISAR memakaikan mantol pelindung saat kebakaran hutan; damage kebakaran tetap ada tetapi tinggal 10%, sama seperti bencana lain.

@@ -145,3 +145,20 @@ Belum ditentukan. Tambahkan berkas `LICENSE` jika ingin membagikannya secara ter
 **Tombol informasi (i):** tombol bulat kecil di kanan atas peta. Isinya 15 slide bergambar (geser dengan ◀ ▶): kontrol, senjata, peluru & item, perlengkapan, tim AI, musuh, bos, simbol peta, misi, bencana, dan lainnya. Gambar senjata, musuh, dan rekan AI dirender dari model 3D game. Saat panel terbuka, game berhenti. Di menu pilih rekan hanya tampil nama; penjelasan lengkap ada di tombol (i).
 
 **Misi tambahan:** naik ke lantai tertinggi tower; bunuh 3 musuh dengan senjata tertentu; jual senjata tertentu ke toko; kumpulkan 3 perlengkapan (jadi level 3). Untuk senjata dan perlengkapan, GEMINI bisa mencari dan menyerahkannya kepadamu (perlengkapan langsung terpasang); membunuh dan menjual dilakukan pemain. GEMINI diincar musuh setelah Rambo, Rosa, dan Nun. Jarak antar bencana kini 2x lebih lama.
+
+**Batas jarak rekan AI dari pemain (meter):**
+
+| Rekan | Jarak maks |
+|---|---|
+| MONSTER | 16 |
+| KUDA | 8 (selalu mengikuti) |
+| HAYHA | 18 (hanya bersembunyi di semak dalam 20 m darinya dan dalam batas jaraknya; tanpa semak tidak bisa bersembunyi) |
+| DISAR | 8 |
+| RAMBO | 14 |
+| NINJA | 18 |
+| ROSA | 12 |
+| ALAP | 10 |
+| GEMINI | 26 (hanya mengerjakan misi yang targetnya dalam jarak ini dari pemain) |
+| NUN | 8 |
+
+Rekan tidak mengejar musuh melewati batas ini; jika terlalu jauh mereka kembali ke dekat pemain. Tombol tembak dipindah ke bawah tombol senter dan lari.

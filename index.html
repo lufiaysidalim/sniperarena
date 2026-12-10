@@ -79,7 +79,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .pn .gr{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pn .gr button{font-size:13px;padding:8px 4px}
 .pn button.on{background:#3b6a3a}
-#pad #r2{display:grid;grid-template-columns:repeat(2,58px);gap:8px;justify-items:end}#fw{align-items:flex-end}#pad #eqi{display:flex;pointer-events:none;position:fixed;left:calc(env(safe-area-inset-left,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 4px);z-index:2}#pad #dp{margin-bottom:36px}#lc{margin-bottom:-8px}#lc{display:grid;gap:6px;justify-items:start}#lc #gb{display:flex;gap:6px}#lc #rlb{justify-self:center}
+#pad #r2{display:grid;grid-template-columns:repeat(2,58px);gap:8px;justify-items:end}#fw{align-items:flex-start}#pad #eqi{display:flex;pointer-events:none;position:fixed;left:calc(env(safe-area-inset-left,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 4px);z-index:2}#pad #dp{margin-bottom:36px}#lc{margin-bottom:-8px}#lc{display:grid;gap:6px;justify-items:start}#lc #gb{display:flex;gap:6px}#lc #rlb{justify-self:center}
 #fi{width:92px;height:92px;border-radius:50%;border-color:var(--hot);font-size:34px}
 #go{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(280px,82vw);text-align:center;background:rgba(14,18,12,.92);border:3px solid var(--edge);border-radius:10px;padding:18px;z-index:5}
 #go[hidden]{display:none}
@@ -1480,8 +1480,8 @@ function newMission(){
   else if(k==='jimat'){m.items=[];for(let i=0;i<3;i++){const q=pickSpot(18,60),y=terrH(q[0],q[1]),o=new THREE.Mesh(orbG,new THREE.MeshBasicMaterial({color:0x7dffb0}));o.position.set(q[0],y+1.2,q[1]);root.add(o);const bm=mkBeam(0x7dffb0);bm.position.set(q[0],y+20,q[1]);root.add(bm);m.items.push({x:q[0],z:q[1],y,o,bm});m.pts.push(m.items[i])}}
   else if(k==='barrel'){m.goal=3}
   else if(k==='tower'){m.goal=1;m.x=.5;m.z=2;const bm=mkBeam(0xffffff);bm.position.set(.5,20,2);root.add(bm);m.pts.push({x:.5,z:2})}
-  else if(k==='wkill'||k==='wsell'){m.goal=k==='wkill'?3:1;m.s=wp[0];m.v=wp[1];m.items=[];mis=m;const q=pickSpot(20,60);misAddItem(q[0],q[1],{s:wp[0],v:wp[1]})}
-  else if(k==='equip'){m.goal=3;m.a=ea;m.items=[];mis=m;for(let i=0;i<3;i++){const q=pickSpot(18,62);misAddItem(q[0],q[1],{a:ea})}}
+  else if(k==='wkill'||k==='wsell'){m.goal=k==='wkill'?3:1;m.s=wp[0];m.v=wp[1];m.items=[];mis=m;const q=pickSpot(14,34);misAddItem(q[0],q[1],{s:wp[0],v:wp[1]})}
+  else if(k==='equip'){m.goal=3;m.a=ea;m.items=[];mis=m;for(let i=0;i<3;i++){const q=pickSpot(14,36);misAddItem(q[0],q[1],{a:ea})}}
   else{m.goal=3}
   mis=m;banner('Misi baru!');snd('chime');
 }
@@ -1706,16 +1706,16 @@ function updItems(dt){
 fillItems();
 /* ================= REKAN AI ================= */
 const TT={
- monster:{n:'MONSTER',col:'#7fe06a',hp:3,r:1.1,h:3.6,targ:1,spd:5.2,desc:'Raksasa hijau bercelana pendek, darah 300%. Memukul jarak dekat. Tidak bisa melawan musuh jarak jauh.'},
- kuda:{n:'KUDA',col:'#c88a50',hp:1,r:.8,h:2.2,targ:0,spd:6.8,desc:'Membawa 5 slot senjata tambahan (total 10). Tidak diserang musuh, tidak bisa mati.'},
- hayha:{n:'HAYHA',col:'#c8c8c8',hp:.8,r:.5,h:2,targ:1,spd:4.6,desc:'Sniper berpakaian hitam dengan 50 Cow. Sangat akurat di jarak jauh. Bersembunyi di semak saat musuh mendekat. Reload lama, tidak bisa jarak dekat. Darah 80%.'},
- disar:{n:'DISAR',col:'#ffd23a',hp:1.2,r:.8,h:2.2,targ:1,spd:5,desc:'Robot anti bencana: perahu banjir, pagar anti tornado, shield badai, anti petir, parasut otomatis. Mantol pelindung saat kebakaran hutan. Damage semua bencana (termasuk kebakaran) tinggal 10%. Tidak bisa melawan musuh. Darah 120%.'},
- rambo:{n:'RAMBO',col:'#9ab070',hp:1.5,r:.55,h:2.2,targ:1,spd:5,pri:30,desc:'Tentara dengan Remington 870 dan pentungan bisbol. Ahli jarak dekat sampai menengah, lemah di jarak jauh. Paling diincar musuh. Darah 150%.'},
- ninja:{n:'NINJA',col:'#ff5a5a',hp:.8,r:.5,h:2,targ:1,spd:7.4,desc:'Berpedang, berpakaian merah. Membuat tim menghilang 5 detik (cooldown 120 detik). Tidak bisa melawan musuh bersenjata jarak jauh. Darah 80%.'},
- rosa:{n:'ROSA',col:'#ff7a7a',hp:1.25,r:.6,h:2.4,targ:1,spd:4.4,pri:18,desc:'Pegulat berkapak besar. Damage dan darah tim naik 130%. Serangan lambat. Diincar musuh setelah Rambo. Darah 125%.'}
- ,alap:{n:'ALAP',col:'#ffc850',hp:.8,r:.5,h:1.2,targ:1,spd:8,desc:'Elang emas. Membuat pusaran angin 10 detik yang menahan musuh agar tidak bisa mendekat. Cooldown 120 detik (berkurang oleh Helm). Darah 80%.'},
- gemini:{n:'GEMINI',col:'#6ab8ff',hp:1,r:.5,h:1.8,targ:1,spd:5,pri:8,desc:'Kembaran kamu. Memanah jarak dekat-menengah (reload 3x lebih lama). Mengerjakan misi: berdiam di genset, ambil jimat, ledakkan tong, serta mencari senjata atau perlengkapan lalu menyerahkannya padamu. Diincar setelah Rambo, Rosa, dan Nun. Darah sama seperti pemain.'},
- nun:{n:'NUN',col:'#ffffff',hp:.6,r:.5,h:1.9,targ:1,spd:5,pri:12,desc:'Perawat berpisau, hanya jarak dekat. Saat kamu diam (tidak bergerak, tidak menyerang, tidak terkena serangan) menyembuhkan kamu dan tim 1% per detik. Diincar setelah Rambo dan Rosa. Darah 60%.'}
+ monster:{n:'MONSTER',lsh:16,col:'#7fe06a',hp:3,r:1.1,h:3.6,targ:1,spd:5.2,desc:'Raksasa hijau bercelana pendek, darah 300%. Memukul jarak dekat. Tidak bisa melawan musuh jarak jauh.'},
+ kuda:{n:'KUDA',lsh:8,col:'#c88a50',hp:1,r:.8,h:2.2,targ:0,spd:6.8,desc:'Membawa 5 slot senjata tambahan (total 10). Tidak diserang musuh, tidak bisa mati.'},
+ hayha:{n:'HAYHA',lsh:18,col:'#c8c8c8',hp:.8,r:.5,h:2,targ:1,spd:4.6,desc:'Sniper berpakaian hitam dengan 50 Cow. Sangat akurat di jarak jauh. Bersembunyi di semak saat musuh mendekat. Reload lama, tidak bisa jarak dekat. Darah 80%.'},
+ disar:{n:'DISAR',lsh:8,col:'#ffd23a',hp:1.2,r:.8,h:2.2,targ:1,spd:5,desc:'Robot anti bencana: perahu banjir, pagar anti tornado, shield badai, anti petir, parasut otomatis. Mantol pelindung saat kebakaran hutan. Damage semua bencana (termasuk kebakaran) tinggal 10%. Tidak bisa melawan musuh. Darah 120%.'},
+ rambo:{n:'RAMBO',lsh:14,col:'#9ab070',hp:1.5,r:.55,h:2.2,targ:1,spd:5,pri:30,desc:'Tentara dengan Remington 870 dan pentungan bisbol. Ahli jarak dekat sampai menengah, lemah di jarak jauh. Paling diincar musuh. Darah 150%.'},
+ ninja:{n:'NINJA',lsh:18,col:'#ff5a5a',hp:.8,r:.5,h:2,targ:1,spd:7.4,desc:'Berpedang, berpakaian merah. Membuat tim menghilang 5 detik (cooldown 120 detik). Tidak bisa melawan musuh bersenjata jarak jauh. Darah 80%.'},
+ rosa:{n:'ROSA',lsh:12,col:'#ff7a7a',hp:1.25,r:.6,h:2.4,targ:1,spd:4.4,pri:18,desc:'Pegulat berkapak besar. Damage dan darah tim naik 130%. Serangan lambat. Diincar musuh setelah Rambo. Darah 125%.'}
+ ,alap:{n:'ALAP',lsh:10,col:'#ffc850',hp:.8,r:.5,h:1.2,targ:1,spd:8,desc:'Elang emas. Membuat pusaran angin 10 detik yang menahan musuh agar tidak bisa mendekat. Cooldown 120 detik (berkurang oleh Helm). Darah 80%.'},
+ gemini:{n:'GEMINI',lsh:26,col:'#6ab8ff',hp:1,r:.5,h:1.8,targ:1,spd:5,pri:8,desc:'Kembaran kamu. Memanah jarak dekat-menengah (reload 3x lebih lama). Mengerjakan misi: berdiam di genset, ambil jimat, ledakkan tong, serta mencari senjata atau perlengkapan lalu menyerahkannya padamu. Diincar setelah Rambo, Rosa, dan Nun. Darah sama seperti pemain.'},
+ nun:{n:'NUN',lsh:8,col:'#ffffff',hp:.6,r:.5,h:1.9,targ:1,spd:5,pri:12,desc:'Perawat berpisau, hanya jarak dekat. Saat kamu diam (tidak bergerak, tidak menyerang, tidak terkena serangan) menyembuhkan kamu dan tim 1% per detik. Diincar setelah Rambo dan Rosa. Darah 60%.'}
 };
 let team=[],ninjaT=0,ninjaCD=0,lastInv=false,tmhT=0,whT=0,whCD=0,nunHeal=false,noHealT=0,hpPrev=100,lpx=0,lpz=0;const WR=7,BUSHR=b=>Math.min(b.r*.9,1.1);
 function relBush(a,c){if(a.hb)a.hb.occ=null;a.hb=null;a.hid=false;a.hbc=c||0}
@@ -1800,9 +1800,9 @@ function updAlly(a,dt){
     case 'hayha':{
       const thr=findE(a,45),cl2=findE(a,20);
       if(a.hbc>0)a.hbc-=dt;
-      if(!a.hb&&thr&&a.hbc<=0){let bb=null,bd=30;for(const b of bushes){if(b.occ||b.pl)continue;const d=Math.hypot(b.x-a.x,b.z-a.z);if(d<bd){bd=d;bb=b}}if(bb){a.hb=bb;bb.occ=a;a.hbT=0;a.hid=false;a.hq=0}}
+      if(!a.hb&&thr&&a.hbc<=0){let bb=null,bd=20;for(const b of bushes){if(b.occ||b.pl)continue;if(Math.hypot(b.x-p.x,b.z-p.z)>tt.lsh-2)continue;const d=Math.hypot(b.x-a.x,b.z-a.z);if(d<bd){bd=d;bb=b}}if(bb){a.hb=bb;bb.occ=a;a.hbT=0;a.hid=false;a.hq=0}}
       if(a.hb){const b=a.hb;a.hbT+=dt;
-        if(b.pl)relBush(a,5);
+        if(b.pl||pd>tt.lsh+4)relBush(a,4);
         else{if(Math.hypot(b.x-a.x,b.z-a.z)<BUSHR(b)*.6)a.hid=true;
           if(!a.hid&&a.hbT>10)relBush(a,6);
           else if(thr)a.hq=0;else{a.hq+=dt;if(a.hq>4)relBush(a,2)}}}
@@ -1821,14 +1821,14 @@ function updAlly(a,dt){
     case 'gemini':{
       let go=null,bt=null;
       if(mis&&!over){
-        const cr=a.carry&&a.carry.length;
+        const cr=a.carry&&a.carry.length,inL=(x,z)=>Math.hypot(x-p.x,z-p.z)<=tt.lsh;
         if(mis.k==='wkill'||mis.k==='wsell'||mis.k==='equip'){
           if(cr&&(!mis.items.length||a.carry.length>=3||mis.k!=='equip'))go={x:p.x,z:p.z,s:2.4,hand:1};
-          else if(mis.items.length){let bd=1e9;for(const q of mis.items){const d=Math.hypot(q.x-a.x,q.z-a.z);if(d<bd){bd=d;go={x:q.x,z:q.z,s:.4}}}}
+          else if(mis.items.length){let bd=1e9;for(const q of mis.items){if(!inL(q.x,q.z))continue;const d=Math.hypot(q.x-a.x,q.z-a.z);if(d<bd){bd=d;go={x:q.x,z:q.z,s:.4}}}}
         }else
-        if(mis.k==='gen')go={x:mis.x,z:mis.z,s:1.2};
-        else if(mis.k==='jimat'&&mis.items.length){let bd=1e9;for(const q of mis.items){const d=Math.hypot(q.x-a.x,q.z-a.z);if(d<bd){bd=d;go={x:q.x,z:q.z,s:.4}}}}
-        else if(mis.k==='barrel'&&barrels.length){let bd=1e9;for(const b of barrels){const d=Math.hypot(b.x-a.x,b.z-a.z);if(d<bd){bd=d;bt=b}}}
+        if(mis.k==='gen'){if(inL(mis.x,mis.z))go={x:mis.x,z:mis.z,s:1.2}}
+        else if(mis.k==='jimat'&&mis.items.length){let bd=1e9;for(const q of mis.items){if(!inL(q.x,q.z))continue;const d=Math.hypot(q.x-a.x,q.z-a.z);if(d<bd){bd=d;go={x:q.x,z:q.z,s:.4}}}}
+        else if(mis.k==='barrel'&&barrels.length){let bd=1e9;for(const b of barrels){if(!inL(b.x,b.z))continue;const d=Math.hypot(b.x-a.x,b.z-a.z);if(d<bd){bd=d;bt=b}}}
       }
       a.msn=!!(go||bt);if(!a.msn)a.hop=0;
       {const key=go?Math.round(go.x)+','+Math.round(go.z):'';if(key!==a.gk){a.gk=key;a.gt=0}else if(go)a.gt+=dt;if(go&&a.gt>12&&Math.hypot(go.x-a.x,go.z-a.z)>2.5){a.gt=0;a.x=go.x+(go.hand?rnd(-2,2):0);a.z=go.z+(go.hand?rnd(1,2.5):0);a.y=terrH(a.x,a.z)}}
@@ -1850,6 +1850,9 @@ function updAlly(a,dt){
     case 'disar':stop=2.8;break;
     case 'kuda':stop=2.6;gx=p.x+2.8;gz=p.z+1.5;break;
   }
+  if(a.type!=='kuda'){const Lm=tt.lsh,dx=gx-p.x,dz=gz-p.z,dl=Math.hypot(dx,dz);
+    if(dl>Lm){gx=p.x+dx/dl*Lm;gz=p.z+dz/dl*Lm}
+    if(pd>Lm+2&&!a.hid){gx=p.x+(a.x-p.x)/pd*(Lm-2);gz=p.z+(a.z-p.z)/pd*(Lm-2);stop=.8}}
   if(!eng&&a.type!=='kuda'&&!a.hb&&!a.msn){const n=nav(a);if(n){gx=n.x;gz=n.z;stop=.8}}
   const dd=Math.hypot(gx-a.x,gz-a.z);
   if(dd>stop){a.x+=(gx-a.x)/(dd||1)*sp*dt;a.z+=(gz-a.z)/(dd||1)*sp*dt;mv=1;faceTo(a,gx,gz,dt,8)}
@@ -2520,7 +2523,7 @@ const SLIDES=[
  {t:'Perlengkapan',f:()=>tx('Ditemukan tersebar di dunia (bercahaya oranye). Ambil lagi untuk menaikkan level 1 sampai 3. Efeknya juga berlaku untuk rekan AI. Hilang jika memilih LANJUTKAN setelah kalah.')+
   [['boots','👢'],['vest','🦺'],['helm','⛑'],['glass','🕶']].map(q=>rw('',q[1],EQN[q[0]],[1,2,3].map(l=>'Lv'+l+': '+EQD[q[0]][l]).join('<br>'))).join('')},
  {t:'Tim AI',f:()=>tx('Pilih "REKAN AI" di menu awal: maksimal 3 rekan, tiap tipe sekali. Rekan gugur akan kembali setelah 30 detik. Peluru rekan tidak terbatas. Musuh dan bencana juga menyerang rekan.')+
-  Object.keys(TT).map(t=>rw('a:'+t,'🙂',TT[t].n,TT[t].desc)).join('')},
+  Object.keys(TT).map(t=>rw('a:'+t,'🙂',TT[t].n,TT[t].desc+'<br><i>Jarak maksimal dari kamu: '+TT[t].lsh+' m</i>')).join('')},
  {t:'Musuh (1/3)',f:()=>['zombie','robot','mech','drone','beast','wolf','tiger'].map(erow).join('')},
  {t:'Musuh (2/3)',f:()=>['bear','eagle','croc','kunti','pocong','shade','were'].map(erow).join('')},
  {t:'Musuh (3/3)',f:()=>['alien','lrobot','ldrone','wizard','ufo'].map(erow).join('')},

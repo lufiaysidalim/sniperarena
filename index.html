@@ -100,12 +100,14 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #rd{width:104px;height:104px}
 #bc{max-width:max(200px,calc(100vw - 500px))}
 }
-.pc #ib,.pc #hud,.pc #wb,.pc #pb,.pc #rb,.pc .sbtn,.pc #bc,.pc #bb,.pc #dl{zoom:2}
+:root{--s:1}
+.pc #ib,.pc #hud,.pc #wb,.pc #pb,.pc #rb,.pc .sbtn,.pc #bc,.pc #bb,.pc #dl{zoom:calc(2*var(--s))}
+.pc #hint{zoom:var(--s)}
 .pc #rd{width:168px;height:168px}
 .pc #bc{max-width:none}
 .pc #bn{font-size:46px}.pc #ev{font-size:clamp(34px,4vw,58px)}.pc #hint{font-size:22px;top:auto;bottom:16%;max-width:1100px;margin:0 auto}
 @media (orientation:landscape){#mn{width:min(600px,94vw)}#mn #tp{grid-template-columns:1fr 1fr 1fr}}
-.pc .pn{zoom:1.7;max-height:calc(92vh/1.7)}
+.pc .pn{zoom:calc(1.7*var(--s));max-height:calc(92vh/(1.7*var(--s)))}
 .pc #mn{zoom:1;max-height:none;overflow:visible;width:620px;display:grid;grid-template-columns:250px 1fr;column-gap:14px;row-gap:6px;align-items:start}
 .pc #mn[hidden]{display:none}
 .pc #mn{grid-template-rows:auto 1fr auto auto auto auto auto 1fr}
@@ -117,7 +119,15 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #pad>div,#pad #dp,#r2,#fw,#lc,#gb{pointer-events:none}
 #pad button,#pad #js{pointer-events:auto}
 
-.pc #tmh{zoom:2;left:calc(env(safe-area-inset-left,0px) + 192px)}
+.pc #tmh{zoom:calc(2*var(--s));left:calc(env(safe-area-inset-left,0px) + 192px)}
+#pad #r2{position:fixed;right:calc(env(safe-area-inset-right,0px) + 14px);top:var(--r2t,120px)}
+#fi{width:101px;height:101px;font-size:37px}#fw{margin-bottom:10px}
+@media (orientation:landscape) and (max-height:520px){#fi{width:79px;height:79px;font-size:29px}}
+@media (orientation:landscape){
+html:not(.pc) #ib,html:not(.pc) #hud,html:not(.pc) #wb,html:not(.pc) #pb,html:not(.pc) #rb,html:not(.pc) .sbtn,html:not(.pc) #bc,html:not(.pc) #bb,html:not(.pc) #dl,html:not(.pc) #hint,html:not(.pc) #tmh{zoom:var(--s)}
+html:not(.pc) .pn{zoom:var(--s);width:min(300px,calc(86vw/var(--s)));max-height:calc(92vh/var(--s))}
+html:not(.pc) #mn{width:min(600px,calc(94vw/var(--s)))}
+}
 </style>
 </head>
 <body>
@@ -2296,7 +2306,7 @@ function syncMenu(){
   fitMenu();
 }
 function fitMenu(){const m=$('mn');if(!PC||m.hidden)return;m.style.zoom=1;const r=m.getBoundingClientRect();if(r.width<10)return;m.style.zoom=.7*Math.min(3.4,innerWidth*.95/r.width,innerHeight*.94/r.height)}
-addEventListener('resize',fitMenu);
+
 MDE.querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;syncMenu()});
 TAE.onclick=()=>{TPE.hidden=!TPE.hidden;syncMenu()};
 MSB.onclick=()=>{
@@ -2655,8 +2665,11 @@ const HEALR=.2;let fallPk=0,lowPrev=false,hbT=0,t0=performance.now();
   radar();R.render(S,cam);requestAnimationFrame(loop);
 })(t0);
 
-function fitPad(){if(!PC)return;const sb=document.querySelector('.sbtn');if(sb){const r=sb.getBoundingClientRect();if(r.width>0){$('tmh').style.left=(r.right+12)/2+'px';$('tmh').style.top=(r.top/2-2)+'px'}}$('pad').style.zoom=Math.max(1.44,Math.min(2.88,innerHeight*.72/270*.72))}
-fitPad();addEventListener('resize',fitPad);addEventListener('load',fitPad);setTimeout(fitPad,300);
+let PS=1;
+function setScale(){const ls=innerWidth>innerHeight;PS=PC?Math.max(.45,Math.min(2.5,Math.min(innerWidth/1912,innerHeight/957))):(ls?Math.max(.8,Math.min(1.6,Math.min(innerWidth/800,innerHeight/320))):1);document.documentElement.style.setProperty('--s',PS);fitPad();fitMenu()}
+function fitPad(){const pz=(PC?1.84:1)*PS,hz=(PC?2:1)*PS;$('pad').style.zoom=pz;const sb=document.querySelector('.sbtn');if(sb){const r=sb.getBoundingClientRect();if(r.width>0){$('tmh').style.left=(r.right+12*PS)/hz+'px';$('tmh').style.top=(r.top/hz-2)+'px'}}
+  const rd=$('rd').getBoundingClientRect();if(rd.height>0)$('pad').style.setProperty('--r2t',(rd.bottom+PS)/pz+'px')}
+setScale();addEventListener('resize',setScale);addEventListener('load',setScale);setTimeout(setScale,300);
 /* ================= INFO (tombol i) ================= */
 const IP=$('ip'),IPB=$('ipb'),IPT=$('ipt'),IPD=$('ipd');
 let ipI=0,thR=null,thS=null,thC=null;const thCache={};

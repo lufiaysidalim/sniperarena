@@ -28,7 +28,7 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 | Tipe | Peran | Kelebihan | Kelemahan |
 |---|---|---|---|
 | BUTO | Raksasa hijau bercelana pendek | Darah 250%, gerak, serangan, dan damage hanya 40%. Paling diincar setelah BUNGLO yang berubah (di atas Rambo) | Tidak bisa melawan musuh jarak jauh |
-| ALAP | Elang emas | Tombol kemampuan (bersama BUNGLO): pusaran angin 10 detik radius 13 m, musuh terdorong keluar dan yang mencoba masuk kehilangan 5% darah per detik. Cooldown 120 detik (berkurang Helm) | Darah 80%, hanya diserang musuh jarak jauh dan terbang |
+| ALAP | Elang emas | Tombol kemampuan (bersama BUNGLO): pusaran angin 10 detik radius 13 m, musuh terdorong keluar dan yang mencoba masuk kehilangan 5% dari darahnya yang tersisa per detik. Cooldown 120 detik (berkurang Helm) | Darah 80%, hanya diserang musuh jarak jauh dan terbang |
 | GEMINI | Kembaran pemain | Memanah (reload 3x lebih lama), mengerjakan misi: genset, jimat, tong | Bisa diserang, kena damage bencana, darah 100% |
 | NUN | Perawat berpisau | Saat kamu diam (tidak bergerak/menyerang/terkena serangan) menyembuhkan kamu dan tim 1% per detik | Hanya jarak dekat, diincar setelah Rambo dan Rosa, darah 60% |
 | KUDA | Hewan pembawa | Tambahan 5 slot senjata (total 10), tidak bisa diserang | Tidak menyerang |
@@ -157,7 +157,7 @@ Belum ditentukan. Tambahkan berkas `LICENSE` jika ingin membagikannya secara ter
 | RAMBO | 14 |
 | NINJA | 18 |
 | ROSA | 12 |
-| ALAP | Elang emas | Tombol kemampuan (bersama BUNGLO): pusaran angin 10 detik radius 13 m, musuh terdorong keluar dan yang mencoba masuk kehilangan 5% darah per detik. Cooldown 120 detik (berkurang Helm) | Darah 80%, hanya diserang musuh jarak jauh dan terbang |
+| ALAP | Elang emas | Tombol kemampuan (bersama BUNGLO): pusaran angin 10 detik radius 13 m, musuh terdorong keluar dan yang mencoba masuk kehilangan 5% dari darahnya yang tersisa per detik. Cooldown 120 detik (berkurang Helm) | Darah 80%, hanya diserang musuh jarak jauh dan terbang |
 | GEMINI | 26 (hanya mengerjakan misi yang targetnya dalam jarak ini dari pemain) |
 | NUN | 8 |
 
@@ -179,3 +179,24 @@ Jarak maks dari pemain: BUNGLO 10 m, MAFIA 16 m.
 **Kekuatan musuh:** darah dan damage musuh 2x lipat dari sebelumnya; damage musuh naik 4% tiap gelombang (maksimal +100%). Damage bencana tidak ikut berubah.
 
 **Slide Kontrol & Tampilan** pada tombol (i) kini berupa gambar mini layar bernomor dengan keterangan di bawahnya.
+
+## Daftar Agen AI (lengkap)
+
+Angka damage = nilai dasar sebelum dikali ROSA (x1,3). Jeda serang makin cepat jika Helm dipakai (Level 1: x0,9, 2: x0,75, 3: x0,5). Maksimal 3 rekan, rekan hewan (KUDA, ALAP, BUNGLO, TEMONGGO) hanya satu. Di peta semua rekan berupa segitiga kuning kecil.
+
+| Nama | Darah | Damage dan jeda | Bisa menyerang | Kemampuan | Kekurangan |
+|---|---|---|---|---|---|
+| RAMBO | 150% | Shotgun sampai 13 per tembakan (jeda 1,05 s, magasin 6, reload 2,4 s, jangkauan 19 m); pentungan 3,6 (jeda 0,65 s) | Semua musuh | Paling diincar musuh (prioritas 30) | Lemah di jarak jauh, reload lama |
+| ROSA | 125% | Kapak 9 (jeda 1,5 s), jarak dekat | Musuh darat | Damage rekan x1,3, damage yang diterima tim dibagi 1,3 | Lambat, tidak bisa melawan musuh terbang |
+| NINJA | 80% | Pedang 4,5 (jeda 0,65 s) | Musuh darat yang tidak menembak | Tim menghilang 5 detik, cooldown 120 s | Tidak bisa melawan penembak jarak jauh atau musuh terbang |
+| NUN | 60% | Pisau 3,2 (jeda 0,8 s) | Musuh darat | Menyembuhkan pemain dan tim 1% per detik saat pemain diam | Rapuh, hanya jarak dekat |
+| HAYHA | 80% | 50 Cow 18 (kepala x2,4), jeda 1,5 s, magasin 5, reload 7 s, jangkauan 150 m | Semua musuh | Bersembunyi di semak, sangat akurat | Reload lama, menghindar dari musuh dekat |
+| GEMINI | 100% | Busur 2,6 (kepala x2,2), jeda 0,75 s, jangkauan 34 m | Semua musuh | Mengerjakan misi dan mengantar barang misi | Tidak ada perlindungan khusus |
+| MAFIA | 100% | Pistol 1,17 (jeda 2 s, magasin 12, reload 1,96 s) | Semua musuh | Koin dan harga jual x1,5 | Damage kecil |
+| BUTO | 250% | Pukulan 2,8 (jeda 2,75 s) | Musuh darat | Prioritas diincar 45 (di atas Rambo) | Gerak lambat (40%), tidak bisa melawan musuh terbang |
+| DISAR | 120% | Tidak menyerang | Tidak ada | Perahu banjir, pagar anti tornado, shield badai, anti petir, parasut, bencana tinggal 10% | Tidak ikut bertarung |
+| KUDA | 100% (tidak bisa mati) | Tidak menyerang | Tidak ada | Slot senjata 10, batas peluru x4 | Tidak ikut bertarung |
+| ALAP | 80% | Cakar 2, jeda 1,5 s | Hanya binatang: Serigala, Harimau, Beruang, Elang, Buaya, Manusia Serigala | Tombol: pusaran angin 10 s radius 13 m, musuh terdorong keluar, yang menyentuh kehilangan 5% dari darah tersisa per detik. Cooldown 120 s | Hanya diserang musuh jarak jauh dan terbang |
+| BUNGLO | 60% | Lidah 2,4 (jeda 1,5 s) | Musuh darat | Tombol: berubah jadi kamu 20 s (120% damage, kecepatan, darah), cooldown 120 s | Lambat (70%), paling akhir diincar saat biasa |
+| NEON | 50%, hanya terluka serangan udara | Laser 0,6 (jeda 1,4 s, jangkauan 32 m) | Hanya musuh terbang | Lampu malam selalu menyala di atas pemain, hantu (Kuntilanak, Pocong, Bayangan Putih) dalam 18 m kehilangan 2% dari darah tersisa per detik | Siang hari tanpa lampu, tidak bisa menyerang musuh darat |
+| TEMONGGO | 70% | Tidak ada damage; jaring 3 detik tiap 4 detik | Musuh darat | Tombol: jaring radius 20 m, semua musuh darat terjerat 10 s, cooldown 120 s | Musuh terbang dan hantu tidak terjerat |

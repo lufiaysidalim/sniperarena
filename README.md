@@ -15,7 +15,12 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 - **Dunia:** pohon, semak, danau, genangan, dan bangunan yang bisa dimasuki (2–3 lantai, tangga, pintu, jendela, pagar bergerbang, serta menara 10 lantai).
 - **Cuaca dan waktu:** siang-malam, hujan, badai petir, salju, kabut, dan malam Jumat (bulan merah, kabut tebal).
 - **Bencana:** tornado, kebakaran hutan, banjir bandang, dan badai. Ada peringatan 10 detik sebelumnya dan notifikasi saat akan berhenti. Berlindunglah di dalam bangunan.
-- **Musuh:** zombi, robot, drone, elang, hewan buas, buaya, serta hantu (kuntilanak, pocong, gendruwo, bayangan putih, manusia serigala). Musuh siang dan malam berbeda. Bos muncul tiap 5 gelombang.
+- **Musuh:** dibedakan menurut waktu. Bos muncul tiap 5 gelombang.
+  - Siang: zombie, monster, elang, buaya, ular, singa, harimau, beruang. Bos: Raksasa Batu, Berserk Zombie, Berserk Monster.
+  - Malam: kuntilanak, pocong, bayangan putih, Banaspati (bola api terbang yang melempar api dan bisa membakar semak atau pohon di sekitar, kecil dan tidak menyebar), serigala, manusia serigala. Bos: Gendruwo dan Alfa Manusia Serigala.
+  - Siang dan malam: alien, robot, Mecha Robot, drone, Laser Robot. Bos: Mecha Drone, UFO, Penyihir, Titan Mecha Robot.
+  - Hantu = kuntilanak, pocong, bayangan putih, Banaspati, gendruwo. Makhluk malam = hantu + serigala + manusia serigala.
+  - Binatang = kelinci, elang, buaya, ular, singa, harimau, beruang, serigala, dan binatang jinak.
 - **Misi sampingan:** generator, jimat, tong meledak, buru hantu, dan buru mesin. Lokasinya ditandai di peta radar.
 - **Perlengkapan (4 jenis, level 1–3, tiap pungutan menaikkan 1 level):**
   - Shoes: kecepatan +10% / +25% / +50%.
@@ -39,7 +44,7 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 | ROSA | Pegulat berkapak besar | Damage dan darah tim naik 130% | Serangan lambat, diincar setelah Rambo, darah 125% |
 
   Musuh dan bencana menyerang rekan juga. Rekan yang gugur kembali setelah 30 detik. Peluru rekan tidak habis. Shoes, Vest, Helm, dan Glasses milikmu ikut menguat rekan (kecepatan, daya tahan, reload, akurasi).
-- **Musuh jarak menengah dan jauh:** Drone Laser Raksasa, Robot Laser, Penyihir, UFO, dan Alien.
+- **Musuh jarak menengah dan jauh:** Laser Robot dan Alien (siang-malam); Mecha Drone, UFO, dan Penyihir kini menjadi bos.
 - **Slot senjata:** maksimal 5 senjata termasuk Pisau dan Busur (10 jika membawa KUDA). Busur permanen dan tidak bisa dijual. Pisau boleh dijual. Peluru dibatasi per jenis (Pistol 250, Rifle 240, Sniper 40, Shotgun 60, MG 400), naik 4x lipat jika membawa KUDA.
 - **Toko:** membuka toko otomatis menjeda game. Semua senjata, peluru, granat dan Medkit dijual dari termurah ke termahal. Setiap barang punya tombol Beli dan Jual. Jual hanya aktif untuk barang yang kamu punya, dengan harga 50% dari harga beli.
 - **Granat:** dua tombol bulat kecil di kiri tombol isi ulang, dengan angka sisa granat. Granat ledak memberi damage area. Granat asap membuat musuh bingung dan tidak bisa melihat selama berada di dalam asap. Granat tersebar acak di peta. Tombol abu-abu jika kosong.
@@ -174,7 +179,7 @@ Rekan tidak mengejar musuh melewati batas ini; jika terlalu jauh mereka kembali 
 
 Jarak maks dari pemain: BUNGLO 10 m, MAFIA 16 m.
 
-**Rekan hewan** (KUDA, ALAP, BUNGLO, TEMONGGO, LANDAK) hanya boleh dipilih satu. ALAP dan BUNGLO memakai satu tombol kemampuan yang sama (kiri granat ledak, atau tombol B); KUDA pasif tanpa tombol.
+**Rekan hewan** (KUDA, ALAP, BUNGLO, TEMONGGO, PURCO, PARASIT) hanya boleh dipilih satu. ALAP dan BUNGLO memakai satu tombol kemampuan yang sama (kiri granat ledak, atau tombol B); KUDA pasif tanpa tombol.
 
 **Kekuatan musuh:** darah dan damage musuh 2x lipat dari sebelumnya; damage musuh naik 4% tiap gelombang (maksimal +100%). Damage bencana tidak ikut berubah.
 
@@ -182,7 +187,7 @@ Jarak maks dari pemain: BUNGLO 10 m, MAFIA 16 m.
 
 ## Daftar Agen AI (lengkap)
 
-Angka damage = nilai dasar sebelum dikali ROSA (x1,3). Jeda serang makin cepat jika Helm dipakai (Level 1: x0,9, 2: x0,75, 3: x0,5). Maksimal 3 rekan, rekan hewan (KUDA, ALAP, BUNGLO, TEMONGGO, LANDAK) hanya satu. Di peta semua rekan berupa segitiga kuning kecil.
+Angka damage = nilai dasar sebelum dikali ROSA (x1,3). Jeda serang makin cepat jika Helm dipakai (Level 1: x0,9, 2: x0,75, 3: x0,5). Maksimal 3 rekan, rekan hewan (KUDA, ALAP, BUNGLO, TEMONGGO, PURCO, PARASIT) hanya satu. Di peta semua rekan berupa segitiga kuning kecil.
 
 | Nama | Darah | Damage dan jeda | Bisa menyerang | Kemampuan | Kekurangan |
 |---|---|---|---|---|---|
@@ -200,6 +205,11 @@ Angka damage = nilai dasar sebelum dikali ROSA (x1,3). Jeda serang makin cepat j
 | BUNGLO | 60% | Lidah 2,4 (jeda 1,5 s) | Musuh darat | Tombol: berubah jadi kamu 20 s (120% damage, kecepatan, darah), cooldown 120 s | Lambat (70%), paling akhir diincar saat biasa |
 | NEON | 50%, hanya terluka serangan udara | Laser 0,6 (jeda 1,4 s, jangkauan 32 m) | Hanya musuh terbang | Lampu malam selalu menyala di atas pemain, hantu (Kuntilanak, Pocong, Bayangan Putih) dalam 18 m kehilangan 2% dari darah tersisa per detik | Siang hari tanpa lampu, tidak bisa menyerang musuh darat |
 | TEMONGGO | 70% | Tidak ada damage; jaring 3 detik tiap 4 detik | Musuh darat | Tombol: jaring radius 20 m, semua musuh darat terjerat 10 s, cooldown 120 s | Musuh terbang dan hantu tidak terjerat |
-| LANDAK | 120% | Otomatis: duri 1,6 (jeda 2 s, jangkauan 20 m). Duri Badai: 0,6 tiap 0,3 s selama 6 s | Semua musuh | Tombol: Duri Badai radius 14 m selama 6 s, cooldown 120 s | Hanya satu rekan hewan, lambat (4,5), damage duri kecil |
+| PURCO | 120% | Otomatis: duri 1,6 (jeda 2 s, jangkauan 20 m). Duri Badai: 0,6 tiap 0,3 s selama 6 s | Semua musuh | Tombol: Duri Badai radius 14 m selama 6 s, cooldown 120 s | Hanya satu rekan hewan, lambat (4,5), damage duri kecil |
+| MBAH | 100% | Sihir kecil 1,2 (jeda 1,2 s, jarak 20 m) | Hanya hantu (Kuntilanak, Pocong, Bayangan Putih, Banaspati, Gendruwo) | Pasif: tiap bencana 35% dibatalkan; jika tetap terjadi, damage bencana ke tim berkurang 35% | Tidak bisa melawan musuh lain |
+| MATENGGA | 150% | Damage 10 ke binatang (200% dari 5), 1 ke musuh lain (20%); jeda 3 s | Semua musuh darat | Pasif: damage binatang ke tim berkurang 30% | Lambat (70% kecepatan manusia), serangan jarang; diincar setara BUTO |
+| PARASIT | 60% (sesuai musuh yang dirasuki saat merasuk) | Wujud kelinci tidak bisa menyerang. Setelah merasuk memakai serangan musuh itu | Tergantung wujud | Tombol: merasuki musuh terkuat (bukan bos, bukan terbang/hantu) dalam 30 m; 10 s darah dan damage 5x, lalu normal dan tetap membantu; cooldown 120 s | Hanya satu rekan hewan; diincar setelah NUN; gugur = kembali jadi kelinci tanpa serangan |
 
 Menu awal di PC kini dua kolom tanpa scroll (tombol dua kali lebih besar). Petunjuk keyboard dan mouse dipindah ke tombol (i), slide Keyboard & Mouse.
+
+Tampilan (tombol, peta, popup, HUD) otomatis menyesuaikan resolusi layar. Acuan PC: jendela sekitar 1912x957 (layar 1920x1080). Acuan HP (landscape): 800x320. Layar lain diskalakan proporsional.

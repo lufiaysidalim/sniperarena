@@ -17,28 +17,28 @@ Damage rata-rata per detik (DPS) yang bisa dicapai tiap agen pada kondisi ideal:
 | NUUN | 4 (pisau) | Jarak dekat, rapuh | Lemah dalam tempur, kuat sebagai penyembuh |
 | BUTO | 1,0 | 350% darah | Tank murni |
 | MBAHMO | 1,7 (x3 ke Banaspati, x3 ke Great Banaspati) | Hanya hantu | Kuat vs bencana dan hantu |
-| PURCO | 0,8, skill 2,3 per musuh selama 6 s (total 14) | Semua musuh dalam 18 m | Lemah |
+| PURCO | 0,8, skill 5 sampai 2 per musuh (dekat ke tepi) selama 6 s (total 30 sampai 12) | Semua musuh dalam 20 m | Sedang |
 | MAFIA | 0,9 | +50% koin dan harga jual | Ekonomi kuat, tempur lemah |
 | ALAP | 2,7 ke binatang, skill 5% darah sisa per detik | Hanya binatang, skill 120 s | Kuat vs bos |
-| NEON | 1,07 | Hanya musuh terbang, malam | Lemah (kecuali anti hantu) |
-| BUNGLO | 8 sampai 88 tergantung senjata yang kamu punya (x1,44, peluru tidak habis) | 13 s tiap 60 sampai 120 s (Helm) | **Sangat kuat** jika punya senapan serbu atau mesin |
-| PARASIT | 25% damage musuh yang dirasuki (x4 dalam 8 s pertama) | Satu kali per 100 s, tidak bisa bos | Seimbang |
+| NEON | 1 siang, 2 malam | Hanya musuh terbang, malam | Lemah (kecuali anti hantu) |
+| BUNGLO | 8 sampai 88 tergantung senjata yang kamu punya (x1,44, memakai peluru milikmu) | 13 s tiap 60 sampai 120 s (Helm) | **Sangat kuat** jika punya senapan serbu atau mesin |
+| PARASIT | 25% damage musuh yang dirasuki (x4 dalam 11 s pertama) | Satu kali per 100 s, tidak bisa bos | Seimbang |
 | ROBOTO | 1,7 (serangan sendiri); armor 15 s: damage kamu +50%, tameng sekitar 150 (300 dengan Rompi 3) | Darah nyawa di bawah 20%, cooldown 100 s | Kuat, belum over power |
 | ROCKY | 0 (pantulan 50% dari serangan musuh) | 9 s per 90 s, tim tidak bisa menyerang, bencana 66,6% | Seimbang sampai kuat |
-| WILSON | 2,7 sampai 18,2 (stack 20, kritis 35%) | Hanya jarak dekat, darah 50%, tumpukan -10 saat gugur | Kuat, batas atas; rapuh |
+| WILSON | 2,2 sampai 14,5 (stack 20, kritis 35%) | Hanya jarak dekat, darah 50%, tumpukan -10 saat gugur | Kuat, batas atas; rapuh |
 | TEMONGGO | 0 | Jaring 8 s (bos 3 s) per 120 s | Kuat sebagai pengendali, lemah sendiri |
 | RANGGO | tidak menyerang | +10% gerak dan +10% serang untuk semua rekan, slot dan peluru x4 | Seimbang setelah dikurangi |
 | DISAR | 0 | Damage bencana tinggal 30% (peluang 25% tinggal 20%) | Sangat kuat situasional |
 
 **Yang cenderung terlalu kuat**
-0. **BUNGLO:** memilih otomatis senjata terbaik yang kamu punya, damage x1,2 dan jeda /1,2, peluru tidak habis. Dengan HMG M2 sekitar 88 DPS selama 13 detik (sekitar 1.140 damage), cukup untuk membunuh bos 220 darah dalam 3 detik. Dengan Helm level 3 cooldown tinggal 60 detik, aktif 33% waktu. Jauh melampaui agen lain, dan makin parah bila membawa RANGGO (10 slot). Analisis awal saya yang menyebutnya "seimbang" keliru karena mengira hanya meniru senjata yang sedang dipegang.
+0. **BUNGLO:** memilih otomatis senjata terbaik yang kamu punya, damage x1,2 dan jeda /1,2, memakai peluru milikmu (senjata yang pelurunya habis diganti). Dengan HMG M2 sekitar 88 DPS selama 13 detik (sekitar 1.140 damage), cukup untuk membunuh bos 220 darah dalam 3 detik. Dengan Helm level 3 cooldown tinggal 60 detik, aktif 33% waktu. Jauh melampaui agen lain, dan makin parah bila membawa RANGGO (10 slot). Analisis awal saya yang menyebutnya "seimbang" keliru karena mengira hanya meniru senjata yang sedang dipegang.
 1. **RUSHO:** satu agen menaikkan damage seluruh tim 30% sekaligus mengurangi damage diterima 23%, ditambah tubuh 125%. Efeknya melebihi agen mana pun karena bertumpuk dengan semua rekan lain. *Counter:* ia tetap hanya 125% darah dan paling sering diincar kedua (prioritas 18); jika gugur, bonus hilang selama 30 detik. Pertimbangkan: damage tim +20% atau pengurang damage hanya 15%.
 2. **DISAR + MBAHMO** bila dipakai bersamaan: damage bencana tinggal 13% dan 35% bencana dibatalkan, jadi bencana praktis tidak berbahaya. *Counter:* tidak ada di sisi musuh (hanya pilihan pemain). Pertimbangkan batas bawah 20% agar bencana tetap terasa.
 3. **RAMBO:** tank 150% dengan damage dekat paling tinggi (hingga 9,4). Masih wajar, tetapi dengan RUSHO dan RANGGO menjadi terlalu kuat.
 
 **Yang cenderung terlalu lemah**
-1. **PURCO:** DPS tertinggi hanya 1,2 per musuh, total skill 7 per musuh per 120 detik. Hampir tidak terasa pada musuh darah 12 ke atas. Usul: skill menjadi 0,6 per 0,3 s (total 12) atau radius 18 m.
-2. **NEON:** hanya menyerang musuh terbang dengan 0,43 DPS. Nilainya terutama saat malam, karena lampu melukai hantu 2% darah sisa per detik. Usul: laser 1,0.
+1. **PURCO:** sudah dinaikkan: skill 5 per detik (dekat) sampai 2 per detik (jarak 20 m), 30 sampai 12 per musuh per 120 detik.
+2. **NEON:** sudah dinaikkan: laser 1 DPS siang dan 2 DPS malam, lampu malam 4% darah sisa per detik.
 3. **MAFIA:** tempur 0,9 DPS, tetapi pendapatan koin +50% sangat berharga; pilihan strategis, bukan lemah mutlak.
 4. **GEMINI:** DPS rendah (1,8). Kekuatannya di bonus misi: +50% koin misi dan peluang 40% senjata mahal. Layak dipakai jika misi sering muncul.
 5. **BUTO:** hanya tank, DPS 1,0. Wajar untuk perannya.

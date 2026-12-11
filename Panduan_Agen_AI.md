@@ -16,7 +16,7 @@ Catatan umum:
 - **Counter:** Drone, Elang, Banaspati, Kelelawar. Tutup dengan NEON dan tameng.
 
 #### BUNGLO (bunglon, darah 60%)
-- **Kekuatan:** berubah menjadi kamu 13 detik. Otomatis memilih senjata terbaik dari semua senjata yang kamu punya (damage x1,2, jeda tembak /1,2, peluru tidak habis), darah 120. Dengan senapan serbu atau senapan mesin, DPS-nya sekitar 55 sampai 88, jauh di atas agen mana pun (RAMBO 9). Cooldown 120 s berkurang oleh Helm (terendah 60 s). Paling jarang diincar (prioritas −30). Termasuk agen terkuat jika kamu punya banyak senjata, terutama bersama RANGGO (10 slot).
+- **Kekuatan:** berubah menjadi kamu 13 detik. Otomatis memilih senjata terbaik dari semua senjata yang kamu punya (damage x1,2, jeda tembak /1,2, memakai peluru milikmu dan pindah senjata jika habis), darah 120. Dengan senapan serbu atau senapan mesin, DPS-nya sekitar 55 sampai 88, jauh di atas agen mana pun (RAMBO 9). Cooldown 120 s berkurang oleh Helm (terendah 60 s). Paling jarang diincar (prioritas −30). Termasuk agen terkuat jika kamu punya banyak senjata, terutama bersama RANGGO (10 slot).
 - **Combo:** BUNGLO + RUSHO + RAMBO. BUNGLO + BUTO (aman).
 - **Kelemahan:** aktif 11% sampai 22% waktu (13 detik per 120 sampai 60 detik), lambat dan rapuh sebagai bunglon, bencana mengincarnya saat berubah, setelah kembali darahnya dibagi dua. Kekuatannya bergantung pada senjata yang kamu punya: dengan pisau dan busur saja hanya sekitar 8 sampai 15 DPS.
 - **Counter:** bencana saat berubah, sniper musuh jarak jauh. Gunakan skill saat tidak ada bencana.
@@ -64,7 +64,7 @@ Catatan umum:
 - **Counter:** gelombang siang dan musuh non-hantu (zombie, harimau). Tutup dengan RAMBO dan RUSHO.
 
 #### NEON (robot lampu, darah 50%)
-- **Kekuatan:** lampu malam, hantu dalam 18 m kehilangan 4% darah tersisa per detik, laser 1,07 DPS ke musuh terbang.
+- **Kekuatan:** lampu malam, hantu dalam 18 m kehilangan 4% darah tersisa per detik, laser 1 DPS siang dan 2 DPS malam ke musuh terbang.
 - **Combo:** NEON + MBAHMO + RUSHO. NEON + RAMBO (RAMBO lemah vs terbang, NEON menutup).
 - **Kelemahan:** siang hari lampu mati, tidak menyerang darat, hanya terluka serangan udara.
 - **Counter:** siang hari dan musuh darat. Tutup dengan RAMBO atau RUSHO.
@@ -82,13 +82,13 @@ Catatan umum:
 - **Counter:** serangan area dan jarak jauh (Drone, UFO, bola api), bantingan Gendruwo. Lindungi dengan BUTO dan jangan biarkan menjadi sasaran.
 
 #### PARASIT (kelinci berjamur, darah 80%)
-- **Kekuatan:** merasuki musuh terkuat (bukan bos, bukan terbang, bukan hantu), 8 detik darah 400% dan damage x4, lalu menjadi sekutu permanen berdarah 80. Cooldown 100 detik.
+- **Kekuatan:** merasuki musuh terkuat (bukan bos, bukan terbang, bukan hantu), 11 detik darah 400% dan damage x4, lalu menjadi sekutu permanen berdarah 80. Cooldown 100 detik.
 - **Combo:** PARASIT + RUSHO + RAMBO (musuh sekutu memperkuat tim). PARASIT + BUTO.
 - **Kelemahan:** kelinci tidak bisa menyerang, skill gagal jika tidak ada musuh dalam 30 m.
 - **Counter:** gelombang bos dan musuh terbang. Pakai skill saat ada Beruang, Singa, atau Mecha Robot.
 
 #### PURCO (landak, darah 120%)
-- **Kekuatan:** duri 20 m yang mengenai semua jenis musuh, Duri Badai total 14 per musuh di radius 18 m (6 s, cooldown 120 s). Bagus melawan kerumunan musuh kecil.
+- **Kekuatan:** duri 20 m yang mengenai semua jenis musuh, Duri Badai 30 (dekat) sampai 12 (tepi) per musuh di radius 20 m (6 s, cooldown 120 s). Bagus melawan kerumunan musuh kecil.
 - **Combo:** PURCO + RUSHO + RAMBO (Duri Badai menambah damage saat musuh bergerombol).
 - **Kelemahan:** damage biasa 0,8 per detik, skill sekali per 2 menit.
 - **Counter:** musuh berdarah besar (Beruang 28, bos), musuh yang tidak perlu didekati. Tutup dengan damage besar dari RAMBO atau HAYHA.
@@ -130,7 +130,7 @@ Catatan umum:
 - **Counter:** gelombang terbang dan hantu (Drone, Elang, Kelelawar, Banaspati). Tutup dengan NEON atau MBAHMO.
 
 #### WILSON (bola hitam putih, darah 50%)
-- **Kekuatan:** damage naik sampai 13,5 per detik (18,2 dengan kritis) setelah 20 kill, menghindar 35%, gerak cepat.
+- **Kekuatan:** damage naik sampai 10,8 per detik (14,5 dengan kritis) setelah 20 kill, menghindar 35%, gerak cepat.
 - **Combo:** RUSHO (+15% damage tim), RAMBO yang menjaga garis depan.
 - **Kelemahan:** hanya jarak dekat, rapuh, tidak menghindari area dan bencana, tumpukan turun 10 saat gugur.
 - **Counter:** penembak jauh dan musuh terbang, bos dengan serangan area.

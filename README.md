@@ -42,8 +42,11 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 | RAMBO | Tentara, Remington 870 dan pentungan | Ahli jarak dekat sampai menengah, darah 150% | Lemah di jarak jauh, paling diincar musuh |
 | NINJA | Pendekar pedang berpakaian merah | Tim menghilang 5 detik (cooldown 120 detik, berkurang oleh Helm) | Tidak bisa melawan musuh jarak jauh, darah 80% |
 | RUSHO | Pegulat berkapak besar | Damage dan darah tim naik 130% | Serangan lambat, diincar setelah Rambo, darah 125% |
+| ROBOTO | Robot humanoid, darah 150% | Menyatu menjadi armor 15 detik saat nyawamu di bawah 20%: musuh melukai Roboto, kamu pulih 1 HP per detik dan damage +50% | Kecepatan 75%, tidak bisa lari, cooldown 100 detik |
+| ROCKY | Batu di atas kepala | Saat nyawamu di bawah 20%, tim dalam 12 m berlindung 9 detik dan serangan musuh dipantulkan 50% | Tim tidak bisa menyerang atau disembuhkan di dalam, cooldown 90 detik |
+| WILSON | Bola hitam putih, darah 50% | Damage naik 10% berlipat tiap kill (20 tumpukan), menghindar 35%, kritis 35% | Hanya jarak dekat, rapuh |
 
-  Musuh dan bencana menyerang rekan juga. Rekan yang gugur kembali setelah 30 detik. Peluru rekan tidak habis. Shoes, Vest, Helm, dan Glasses milikmu ikut menguat rekan (kecepatan, daya tahan, reload, akurasi).
+  Musuh dan bencana menyerang rekan juga. Rekan yang gugur kembali setelah 40 sampai 60 detik. Peluru rekan tidak habis. Shoes, Vest, Helm, dan Glasses milikmu ikut menguat rekan (kecepatan, daya tahan, reload, akurasi).
 - **Musuh jarak menengah dan jauh:** Laser Robot dan Alien (siang-malam); Mecha Drone, UFO, dan Penyihir kini menjadi bos.
 - **Slot senjata:** maksimal 5 senjata termasuk Pisau dan Busur (10 jika membawa RANGGO). Busur permanen dan tidak bisa dijual. Pisau boleh dijual. Peluru dibatasi per jenis (Pistol 250, Rifle 240, Sniper 40, Shotgun 60, MG 400), naik 4x lipat jika membawa RANGGO.
 - **Toko:** membuka toko otomatis menjeda game. Semua senjata, peluru, granat dan Medkit dijual dari termurah ke termahal. Setiap barang punya tombol Beli dan Jual. Jual hanya aktif untuk barang yang kamu punya, dengan harga 50% dari harga beli.
@@ -92,6 +95,7 @@ Tombol di layar: joystick analog di kiri bawah (geser sedikit = jalan pelan, ges
 | ← → | Menoleh |
 | Spasi | Tembak |
 | Shift | Lompat |
+| N | Peta penuh (ketuk lagi untuk kembali) |
 | Z (tahan) | Lari (1,5× lebih cepat, memakai stamina) |
 | C atau B (tahan) | Meditasi: memulihkan nyawa, tidak bisa bergerak atau menembak |
 | R | Isi ulang |
@@ -149,7 +153,7 @@ Belum ditentukan. Tambahkan berkas `LICENSE` jika ingin membagikannya secara ter
 
 **Tombol informasi (i):** tombol bulat kecil di kanan atas peta. Isinya 15 slide bergambar (geser dengan ◀ ▶): kontrol, senjata, peluru & item, perlengkapan, tim AI, musuh, bos, simbol peta, misi, bencana, dan lainnya. Gambar senjata, musuh, dan rekan AI dirender dari model 3D game. Saat panel terbuka, game berhenti. Di menu pilih rekan hanya tampil nama; penjelasan lengkap ada di tombol (i).
 
-**Misi tambahan:** naik ke lantai tertinggi tower; bunuh 3 musuh dengan senjata tertentu; jual senjata tertentu ke toko; kumpulkan 3 perlengkapan (jadi level 3). Untuk senjata dan perlengkapan, GEMINI bisa mencari dan menyerahkannya kepadamu (perlengkapan langsung terpasang); membunuh dan menjual dilakukan pemain. GEMINI diincar musuh setelah Rambo, Mroso, dan Nuun. Jarak antar bencana kini 2x lebih lama.
+**Misi tambahan:** naik ke atap tower terdekat (tower tengah atau bangunan beratap); bunuh 3 musuh dengan senjata tertentu; jual senjata tertentu ke toko; kumpulkan 3 perlengkapan (jadi level 3). Untuk senjata dan perlengkapan, GEMINI bisa mencari dan menyerahkannya kepadamu (perlengkapan langsung terpasang); membunuh dan menjual dilakukan pemain. GEMINI diincar musuh setelah Rambo, Mroso, dan Nuun. Jarak antar bencana kini 2x lebih lama.
 
 **Batas jarak rekan AI dari pemain (meter):**
 
@@ -165,6 +169,9 @@ Belum ditentukan. Tambahkan berkas `LICENSE` jika ingin membagikannya secara ter
 | ALAP | Elang emas | Tombol kemampuan (bersama BUNGLO): pusaran angin 10 detik radius 13 m, musuh terdorong keluar dan yang mencoba masuk kehilangan 5% dari darahnya yang tersisa per detik. Cooldown 120 detik (berkurang Helm) | Darah 80%, hanya diserang musuh jarak jauh dan terbang |
 | GEMINI | 26 (hanya mengerjakan misi yang targetnya dalam jarak ini dari pemain) |
 | NUUN | 8 |
+| ROBOTO | 12 |
+| ROCKY | 3 (di atas kepalamu) |
+| WILSON | 14 |
 
 Rekan tidak mengejar musuh melewati batas ini; jika terlalu jauh mereka kembali ke dekat pemain. Tombol tembak dipindah ke bawah tombol senter dan lari.
 
@@ -174,7 +181,7 @@ Rekan tidak mengejar musuh melewati batas ini; jika terlalu jauh mereka kembali 
 
 | Rekan | Darah | Kemampuan |
 |---|---|---|
-| BUNGLO | 60% | Bunglon, kecepatan 70% pemain, menyerang dengan lidah (damage pisau, jeda 1 detik), paling terakhir diincar musuh. Tombol bulat 🦎 di kiri granat ledak (muncul jika memilih BUNGLO, atau tekan B): berubah menjadi kamu 20 detik, memakai semua senjatamu dengan kecepatan, damage, jeda tembak, reload, dan darah 120%. Saat berubah dia paling diincar musuh (di atas Rambo), petir, dan tornado. Cooldown 120 detik. |
+| BUNGLO | 60% | Bunglon, kecepatan 70% pemain, menyerang dengan lidah (damage pisau, jeda 1 detik), paling terakhir diincar musuh. Tombol bulat 🦎 di kiri granat ledak (muncul jika memilih BUNGLO, atau tekan B): berubah menjadi kamu 13 detik, memakai semua senjatamu dengan kecepatan, damage, jeda tembak, reload, dan darah 120%. Saat berubah dia paling diincar musuh (di atas Rambo), petir, dan tornado. Cooldown 120 detik. |
 | MAFIA | 100% | Berjas hitam. Pendapatan koin (musuh dan misi) dan harga jual barang naik 50% selama hidup. Hanya pistol: damage 60%, jeda 0,55 detik, reload 40% lebih lama. Jarak maks 16 m. |
 
 Jarak maks dari pemain: BUNGLO 10 m, MAFIA 16 m.
@@ -188,13 +195,21 @@ Jarak maks dari pemain: BUNGLO 10 m, MAFIA 16 m.
 ## Peta Dunia
 Peta seluas 480 × 480 m. Bukit tinggi bertebing jurang di barat laut punya danau di puncaknya; air terjun mengalir ke danau di kaki bukit, lalu sungai panjang membawanya ke danau berpulau di tenggara. Jalur landai bukit ada di sisi seberang tebing. Vegetasi beragam (akasia, baobab, willow, cemara tinggi, bambu, maple, pakis, semak bunga, alang-alang, jamur) dan bangunan baru (zigurat, menara kayu, kincir angin, gereja, lumbung, benteng, lingkaran batu, obelisk, perkemahan, jembatan).
 
+**Toko:** ada 4 bangunan toko, masing-masing di tengah satu dari 4 persegi sama besar pembagi peta (tidak di pinggir). Tombol toko hanya aktif di dalamnya.
+
+**Benda di peta:** jumlah senjata, peluru, Medkit, granat, dan perlengkapan 3 kali lipat dan tersebar merata di seluruh peta. Benda yang tidak segera diambil menghilang (sekitar 70 sampai 150 detik) dan muncul tiba-tiba di tempat acak lain, seperti game FPS.
+
+**Peta penuh:** ketuk bagian tengah radar (atau tekan N di keyboard). Game dijeda dan tampil peta utuh: air (danau dan sungai, biru transparan), air terjun, bukit, bangunan, toko (rumah kuning), tower (T putih = tower tengah, T jingga = gedung 10 lantai), benda, musuh, rekan, dan posisimu. Ketuk lagi untuk kembali bermain.
+
+**Tombol lompat:** kini di kanan atas tombol isi ulang, ukuran 80% dari sebelumnya, berikon orang melompat.
+
 ## Daftar Agen AI (lengkap)
 
-Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RANGGO, ALAP, BUNGLO, GANESHO, TEMONGGO, PURCO, PARASIT) hanya boleh satu, dan tombol kemampuannya dipakai bersama (kiri granat ledak, atau tombol B).
+Ada 21 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RANGGO, ALAP, BUNGLO, GANESHO, TEMONGGO, PURCO, PARASIT) hanya boleh satu, dan tombol kemampuannya dipakai bersama (kiri granat ledak, atau tombol B).
 
 ### Aturan umum
 
-- **Darah:** 100% = 100 poin (nyawamu juga 100). Musuh dan bencana menyerang agen juga. Setelah terkena serangan, agen kebal 0,5 detik. Agen gugur kembali setelah 30 detik di dekatmu.
+- **Darah:** 100% = 100 poin (nyawamu juga 100). Musuh dan bencana menyerang agen juga. Setelah terkena serangan, agen kebal 0,5 detik. Agen gugur kembali setelah 40 sampai 60 detik di dekatmu.
 - **Kecepatan:** kecepatan jalanmu 4,5 m/s (100%). Sepatu (Shoes) level 1/2/3 menaikkan kecepatan agen x1,1 / x1,25 / x1,5.
 - **Jeda serang dan cooldown:** Helm level 1/2/3 mengalikan jeda serang dan cooldown skill dengan 0,9 / 0,75 / 0,5.
 - **Damage:** semua damage rekan dikali 1,15 jika RUSHO hidup. Satuan damage sama dengan senjatamu (zombie Normal berdarah 9, harimau 10, beruang 28).
@@ -207,7 +222,7 @@ Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 | Agen | Darah | Gerak (m/s dan %) | Skill | Aktif | Lama skill | Cooldown | Jarak ikut |
 |---|---|---|---|---|---|---|---|
 | ALAP | 80% | 8 (178%), terbang | Pusaran angin | Manual | 10 s | 120 s | 10 m |
-| BUNGLO | 60% | 3,15 (70%) | Berubah jadi kamu | Manual | 20 s | 120 s (berkurang Helm) | 10 m |
+| BUNGLO | 60% | 3,15 (70%) | Berubah jadi kamu | Manual | 13 s | 120 s (berkurang Helm) | 10 m |
 | BUTO | 350% | 2,08 (46%) | Tidak ada | - | - | - | 16 m |
 | DISAR | 120% | 5,0 (111%) | Anti bencana (damage tinggal 30%, peluang 25% tinggal 20%) | Otomatis | Selama bencana | - | 8 m |
 | GEMINI | 100% | 5,0 (111%) | Misi dan antar barang (hanya busur dan belati); tiap misi selesai: koin bonus +50% dan peluang 40% senjata mahal | Otomatis | - | - | 26 m |
@@ -217,13 +232,16 @@ Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 | GANESHO | 150% | 3,15 (70%) | Getaran Tanah; damage binatang ke tim jadi 25% | Manual + pasif | 8 s (pukulan 2x lebih cepat) | 90 s | 12 m |
 | MBAHMO | 100% | 4,4 (98%) | Batalkan bencana 25% | Otomatis | Tiap bencana | - | 14 m |
 | NEON | 50% | Mengikuti kamu | Lampu malam, lukai hantu | Otomatis | Malam | - | 3 m (di atasmu) |
-| NINJA | 80% | 7,4 (164%) | Tim menghilang | Otomatis | 5 s | 120 s | 18 m |
+| NINJA | 80% | 7,4 (164%) | Tim menghilang, seluruh tim +20% gerak | Otomatis | 5 s | 120 s | 18 m |
 | NUUN | 60% | 5,0 (111%) | Menyembuhkan 0,5% (bertarung) / 3% rekan, 1,5% kamu (diam) per detik | Otomatis | Selalu | - | 8 m |
 | PARASIT | 80% (kelinci dan wujud normal), 400% saat boost | 5,5 (122%) | Merasuki musuh | Manual | 8 s (boost), lalu permanen | 100 s | 12 m |
 | PURCO | 120% | 4,5 (100%) | Duri Badai | Manual | 6 s | 120 s | 9 m |
 | RAMBO | 150% | 5,0 (111%) | Tidak ada | - | - | - | 14 m |
+| ROBOTO | 150% | 4,6 (102%) | Armor Roboto: menyatu denganmu saat nyawamu di bawah 20% | Otomatis | 15 s | 100 s (sejak aktif; berkurang Helm) | 12 m |
+| ROCKY | tidak bisa mati | melayang di atas kepalamu | Berlindung dalam batu, serangan dipantulkan 50% | Otomatis | 9 s | 90 s (berkurang Helm) | 3 m |
 | RUSHO | 125% | 4,4 (98%) | Tim +15% | Pasif | Selalu | - | 12 m |
 | TEMONGGO | 70% | 6,0 (133%) | Jaring massal | Manual (+ otomatis) | 10 s | 120 s | 10 m |
+| WILSON | 50% | 6,6 (147%) | Tumpukan damage tiap kill, menghindar 35%, kritis 35% | Pasif | Selalu | - | 14 m |
 
 ### Detail per agen
 
@@ -236,7 +254,7 @@ Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 #### BUNGLO (bunglon hijau, hewan)
 - **Darah:** 60%. **Gerak:** 3,15 m/s (70%). Paling terakhir diincar (prioritas -30).
 - **Serangan otomatis:** lidah, damage 2,4 sekali serang (damage pisau), jeda 1,5 s (1,6 per detik), jarak 4,2 m. Musuh darat dalam 14 m.
-- **Skill manual:** berubah menjadi kamu selama 20 detik, cooldown 120 s (berkurang oleh Helm: 108 / 90 / 60 s). Bunglon memilih otomatis senjata terbaik dari **semua senjata yang kamu punya** sesuai jarak musuh (jarak dekat memakai senjata dekat), dengan damage x1,2 dan jeda tembak dibagi 1,2 (DPS x1,44). Peluru tidak habis (hanya isi ulang magasin). Contoh DPS wujud kamu: AK-47 sekitar 65, LMG M249 sekitar 55, HMG M2 sekitar 88, 50 Cow sekitar 30, AWP 13, pisau 7,7. Memakai semua senjatamu dengan damage, kecepatan, jeda tembak, reload, dan darah 120% (darah 120, gerak 5,4 m/s). Musuh terjauh 95 m. Saat berubah dia paling diincar (prioritas 60) dan bencana juga mengincarnya. Setelah kembali, darah dibagi dua.
+- **Skill manual:** berubah menjadi kamu selama 13 detik, cooldown 120 s (berkurang oleh Helm: 108 / 90 / 60 s). Bunglon memilih otomatis senjata terbaik dari **semua senjata yang kamu punya** sesuai jarak musuh (jarak dekat memakai senjata dekat), dengan damage x1,2 dan jeda tembak dibagi 1,2 (DPS x1,44). Peluru tidak habis (hanya isi ulang magasin). Contoh DPS wujud kamu: AK-47 sekitar 65, LMG M249 sekitar 55, HMG M2 sekitar 88, 50 Cow sekitar 30, AWP 13, pisau 7,7. Memakai semua senjatamu dengan damage, kecepatan, jeda tembak, reload, dan darah 120% (darah 120, gerak 5,4 m/s). Musuh terjauh 95 m. Saat berubah dia paling diincar (prioritas 60) dan bencana juga mengincarnya. Setelah kembali, darah dibagi dua.
 - **Kekurangan:** lambat, sangat rapuh dalam wujud bunglon.
 
 #### BUTO (raksasa hijau)
@@ -297,7 +315,7 @@ Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 #### NINJA (berpakaian merah)
 - **Darah:** 80%. **Gerak:** 7,4 m/s (tercepat).
 - **Serangan:** pedang, damage 4,5, jeda 0,65 s (6,9 per detik), jarak 1,9 m. Musuh darat yang tidak menembak (jarak jauh dilewati), dalam 26 m.
-- **Skill otomatis:** tim menghilang 5 detik (musuh kehilangan sasaran), aktif saat ada musuh waspada dalam 22 m (jarak jauh) atau 9 m (jarak dekat). Cooldown 120 s.
+- **Skill otomatis:** tim menghilang 5 detik (musuh kehilangan sasaran), aktif saat ada musuh waspada dalam 22 m (jarak jauh) atau 9 m (jarak dekat). Seluruh tim (termasuk kamu) bergerak 20% lebih cepat selama menghilang. Cooldown 120 s.
 - **Kekurangan:** tidak melawan penembak jauh atau musuh terbang. Rapuh.
 
 #### NUUN (perawat)
@@ -329,6 +347,19 @@ Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 - **Perilaku:** mundur jika musuh kurang dari 4 m, maju jika lebih dari 10 m.
 - **Kekurangan:** lemah di jarak jauh, reload lama.
 
+#### ROBOTO (robot humanoid)
+- **Darah:** 150%. **Gerak:** 4,6 m/s.
+- **Serangan:** jarak pendek, damage 5 tiap 3 detik, hanya musuh darat.
+- **Skill otomatis (armor):** saat nyawamu di bawah 20%, Roboto menyatu denganmu selama 15 detik. Serangan musuh melukai darah Roboto, bukan darahmu. Rompi, Helm, dan Sepatu tetap berlaku. Kamu pulih 1 HP per detik (hanya kamu, Roboto tidak ikut pulih), damage seranganmu +50%, kecepatan 75% dan tidak bisa lari. Cooldown 100 detik dihitung sejak armor aktif (berkurang Helm).
+- **Jika gugur di dalam armor:** armor lepas, Roboto kembali 40 sampai 60 detik kemudian, dan tidak bisa menjadi armor sampai cooldown selesai.
+- **Kekurangan:** serangannya lemah, tameng habis oleh bos, kamu tetap rawan setelah armor berakhir.
+
+#### ROCKY (batu)
+- **Darah:** tidak bisa mati, tidak diincar musuh. Melayang tepat di atas kepalamu.
+- **Skill otomatis:** saat nyawamu di bawah 20%, batu membesar dan kamu serta rekan dalam 12 m bersembunyi di dalamnya 9 detik. Semua serangan musuh tidak melukai dan dipantulkan 50% ke penyerangnya. Cooldown 90 detik (berkurang Helm).
+- **Batasan di dalam batu:** tidak bisa bergerak atau menyerang (kamu dan tim), tidak ada penyembuhan (meditasi, NUUN, Roboto) selain Medkit untukmu. Damage bencana tetap 66,6%. Rekan di luar 12 m tidak terlindungi.
+- **Kekurangan:** hanya berguna jika kamu punya Medkit atau penyembuh, pantulan kecil terhadap bos.
+
 #### RUSHO (pegulat)
 - **Darah:** 125%. **Gerak:** 4,4 m/s. Prioritas diincar 18.
 - **Serangan:** kapak, damage 9, jeda 1,5 s (6 per detik), jarak 2,2 m. Musuh darat dalam 28 m.
@@ -340,6 +371,13 @@ Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 - **Otomatis:** menembak jaring ke satu musuh darat dalam 24 m tiap 4 s, musuh terjerat dan diam 3 detik. Tidak ada damage. Menjaga jarak minimal 7 m.
 - **Skill manual:** jaring radius 20 m darimu, semua musuh darat terjerat **8 detik** (bos darat hanya **3 detik**), cooldown 120 s. Musuh terjerat tetap bisa dilukai oleh seranganmu.
 - **Kekurangan:** tidak berdamage, musuh terbang dan hantu tidak terjerat.
+
+#### WILSON (bola hitam putih)
+- **Darah:** 50%. **Gerak:** 6,6 m/s (sedikit di bawah Ninja).
+- **Serangan:** jarak dekat, damage awal 2 per detik. Tiap membunuh musuh (last hit milik Wilson sendiri) damage naik 10% berlipat, sampai 20 tumpukan (2 jadi sekitar 13,5; dengan kritis rata-rata 18,2 per detik).
+- **Pasif:** menghindar 35% (tidak berlaku untuk serangan area dan bencana), kritis 35% (menyerang 2 kali sekaligus).
+- **Jika gugur:** tumpukan berkurang 10, kembali 40 sampai 60 detik kemudian.
+- **Kekurangan:** darah kecil, jarak dekat, mudah mati oleh serangan area dan bos.
 
 ### Efek lain yang perlu diketahui
 
@@ -371,7 +409,7 @@ Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 
 ### Tabel serangan: darah, damage, jarak, rata-rata per detik, dan sasaran
 
-**Toko:** bangunan toko di tengah peta (tombol toko hanya aktif di dalamnya). Musuh jarak dekat, hantu penyerang jarak dekat, Kelelawar, Elang, dan Tuyul tidak bisa masuk. Penembak jarak jauh (Drone, Robot, Alien, Laser Robot, Mecha Robot, Penyihir, Banaspati, UFO, dan lainnya) tetap bisa menembak ke dalam.
+**Toko:** ada 4 bangunan toko, di tengah tiap seperempat peta (tombol toko hanya aktif di dalamnya). Musuh jarak dekat, hantu penyerang jarak dekat, Kelelawar, Elang, dan Tuyul tidak bisa masuk. Penembak jarak jauh (Drone, Robot, Alien, Laser Robot, Mecha Robot, Penyihir, Banaspati, UFO, dan lainnya) tetap bisa menembak ke dalam.
 
 **Tembakan kepala:** serangan musuh terbang (Drone, Kelelawar, Elang, Banaspati, Great Banaspati, Bayangan Putih) punya peluang 25% mengenai kepalamu. Kena kepala berarti damage 140% dan dikurangi oleh Helm, bukan Vest. Serangan area (Mecha Drone, UFO, lingkaran api) selalu dihitung badan. Musuh darat hanya mengenai kepala jika pelurunya tepat di atas 1,45 m dari tanah.
 
@@ -631,9 +669,9 @@ Catatan umum:
 - **Counter:** Drone, Elang, Banaspati, Kelelawar. Tutup dengan NEON dan tameng.
 
 #### BUNGLO (bunglon, darah 60%)
-- **Kekuatan:** berubah menjadi kamu 20 detik. Otomatis memilih senjata terbaik dari semua senjata yang kamu punya (damage x1,2, jeda tembak /1,2, peluru tidak habis), darah 120. Dengan senapan serbu atau senapan mesin, DPS-nya sekitar 55 sampai 88, jauh di atas agen mana pun (RAMBO 9). Cooldown 120 s berkurang oleh Helm (terendah 60 s). Paling jarang diincar (prioritas −30). Termasuk agen terkuat jika kamu punya banyak senjata, terutama bersama RANGGO (10 slot).
+- **Kekuatan:** berubah menjadi kamu 13 detik. Otomatis memilih senjata terbaik dari semua senjata yang kamu punya (damage x1,2, jeda tembak /1,2, peluru tidak habis), darah 120. Dengan senapan serbu atau senapan mesin, DPS-nya sekitar 55 sampai 88, jauh di atas agen mana pun (RAMBO 9). Cooldown 120 s berkurang oleh Helm (terendah 60 s). Paling jarang diincar (prioritas −30). Termasuk agen terkuat jika kamu punya banyak senjata, terutama bersama RANGGO (10 slot).
 - **Combo:** BUNGLO + RUSHO + RAMBO. BUNGLO + BUTO (aman).
-- **Kelemahan:** aktif 17% sampai 33% waktu (20 detik per 120 sampai 60 detik), lambat dan rapuh sebagai bunglon, bencana mengincarnya saat berubah, setelah kembali darahnya dibagi dua. Kekuatannya bergantung pada senjata yang kamu punya: dengan pisau dan busur saja hanya sekitar 8 sampai 15 DPS.
+- **Kelemahan:** aktif 11% sampai 22% waktu (13 detik per 120 sampai 60 detik), lambat dan rapuh sebagai bunglon, bencana mengincarnya saat berubah, setelah kembali darahnya dibagi dua. Kekuatannya bergantung pada senjata yang kamu punya: dengan pisau dan busur saja hanya sekitar 8 sampai 15 DPS.
 - **Counter:** bencana saat berubah, sniper musuh jarak jauh. Gunakan skill saat tidak ada bencana.
 
 #### BUTO (raksasa, darah 350%)
@@ -685,7 +723,7 @@ Catatan umum:
 - **Counter:** siang hari dan musuh darat. Tutup dengan RAMBO atau RUSHO.
 
 #### NINJA (pedang, darah 80%)
-- **Kekuatan:** gerak 7,4 m/s (tercepat), pedang 6,9 DPS, tim menghilang 5 detik (cooldown 120 s) yang membuat musuh kehilangan sasaran.
+- **Kekuatan:** gerak 7,4 m/s (tercepat), pedang 6,9 DPS, tim menghilang 5 detik (cooldown 120 s) yang membuat musuh kehilangan sasaran, dan seluruh tim +20% gerak selama itu.
 - **Combo:** RUSHO + RAMBO + NINJA. NINJA + HAYHA: tim menghilang saat HAYHA menembak.
 - **Kelemahan:** tidak menyerang penembak jauh dan musuh terbang, rapuh.
 - **Counter:** semua musuh jarak jauh dan terbang, serta bos mesin (Mecha Drone, UFO). Tutup dengan HAYHA, NEON, atau ALAP.
@@ -720,6 +758,18 @@ Catatan umum:
 - **Kelemahan:** tidak bertarung dan memakai satu slot hewan.
 - **Counter:** tidak ada yang melawannya langsung. Kelemahan: kalau tidak banyak rekan petarung, bonusnya kecil.
 
+#### ROBOTO (robot humanoid, darah 150%)
+- **Kekuatan:** armor otomatis 15 detik saat nyawamu di bawah 20%: serangan musuh melukai Roboto (Rompi tetap berlaku), kamu pulih 1 HP per detik dan damage +50%.
+- **Combo:** ROCKY (dua pertahanan berurutan), NUUN, medkit.
+- **Kelemahan:** kecepatan 75% dan tidak bisa lari selama armor, serangan sendiri hanya 1,7 per detik, cooldown 100 detik.
+- **Counter:** bos berdamage besar dan serangan beruntun yang menghabiskan tameng.
+
+#### ROCKY (batu di atas kepala, tidak bisa mati)
+- **Kekuatan:** 9 detik tim kebal di dalam batu dan memantulkan 50% serangan. Jendela aman untuk memakai Medkit.
+- **Combo:** Medkit, ROBOTO, NUUN (setelah batu pecah).
+- **Kelemahan:** tim tidak bisa menyerang atau bergerak di dalam, bencana tetap 66,6%, pantulan kecil pada bos.
+- **Counter:** bencana (petir, topan, banjir) dan kerumunan yang menunggu di luar.
+
 #### RUSHO (pegulat, darah 125%)
 - **Kekuatan:** damage seluruh tim +15%, damage diterima tim −10%, kapak 6 DPS.
 - **Combo:** dengan hampir semua agen. Terbaik dengan RAMBO + NINJA, RAMBO + RANGGO, dan HAYHA + TEMONGGO.
@@ -731,6 +781,12 @@ Catatan umum:
 - **Combo:** RUSHO + HAYHA + TEMONGGO, TEMONGGO + RAMBO + NINJA (musuh diam, tim menghabisi).
 - **Kelemahan:** tidak berdamage, tidak menjerat musuh terbang dan hantu.
 - **Counter:** gelombang terbang dan hantu (Drone, Elang, Kelelawar, Banaspati). Tutup dengan NEON atau MBAHMO.
+
+#### WILSON (bola hitam putih, darah 50%)
+- **Kekuatan:** damage naik sampai 13,5 per detik (18,2 dengan kritis) setelah 20 kill, menghindar 35%, gerak cepat.
+- **Combo:** RUSHO (+15% damage tim), RAMBO yang menjaga garis depan.
+- **Kelemahan:** hanya jarak dekat, rapuh, tidak menghindari area dan bencana, tumpukan turun 10 saat gugur.
+- **Counter:** penembak jauh dan musuh terbang, bos dengan serangan area.
 
 ### Ringkasan cepat
 

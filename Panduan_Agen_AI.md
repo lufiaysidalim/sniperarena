@@ -16,9 +16,9 @@ Catatan umum:
 - **Counter:** Drone, Elang, Banaspati, Kelelawar. Tutup dengan NEON dan tameng.
 
 #### BUNGLO (bunglon, darah 60%)
-- **Kekuatan:** berubah menjadi kamu 20 detik. Otomatis memilih senjata terbaik dari semua senjata yang kamu punya (damage x1,2, jeda tembak /1,2, peluru tidak habis), darah 120. Dengan senapan serbu atau senapan mesin, DPS-nya sekitar 55 sampai 88, jauh di atas agen mana pun (RAMBO 9). Cooldown 120 s berkurang oleh Helm (terendah 60 s). Paling jarang diincar (prioritas −30). Termasuk agen terkuat jika kamu punya banyak senjata, terutama bersama RANGGO (10 slot).
+- **Kekuatan:** berubah menjadi kamu 13 detik. Otomatis memilih senjata terbaik dari semua senjata yang kamu punya (damage x1,2, jeda tembak /1,2, peluru tidak habis), darah 120. Dengan senapan serbu atau senapan mesin, DPS-nya sekitar 55 sampai 88, jauh di atas agen mana pun (RAMBO 9). Cooldown 120 s berkurang oleh Helm (terendah 60 s). Paling jarang diincar (prioritas −30). Termasuk agen terkuat jika kamu punya banyak senjata, terutama bersama RANGGO (10 slot).
 - **Combo:** BUNGLO + RUSHO + RAMBO. BUNGLO + BUTO (aman).
-- **Kelemahan:** aktif 17% sampai 33% waktu (20 detik per 120 sampai 60 detik), lambat dan rapuh sebagai bunglon, bencana mengincarnya saat berubah, setelah kembali darahnya dibagi dua. Kekuatannya bergantung pada senjata yang kamu punya: dengan pisau dan busur saja hanya sekitar 8 sampai 15 DPS.
+- **Kelemahan:** aktif 11% sampai 22% waktu (13 detik per 120 sampai 60 detik), lambat dan rapuh sebagai bunglon, bencana mengincarnya saat berubah, setelah kembali darahnya dibagi dua. Kekuatannya bergantung pada senjata yang kamu punya: dengan pisau dan busur saja hanya sekitar 8 sampai 15 DPS.
 - **Counter:** bencana saat berubah, sniper musuh jarak jauh. Gunakan skill saat tidak ada bencana.
 
 #### BUTO (raksasa, darah 350%)
@@ -70,7 +70,7 @@ Catatan umum:
 - **Counter:** siang hari dan musuh darat. Tutup dengan RAMBO atau RUSHO.
 
 #### NINJA (pedang, darah 80%)
-- **Kekuatan:** gerak 7,4 m/s (tercepat), pedang 6,9 DPS, tim menghilang 5 detik (cooldown 120 s) yang membuat musuh kehilangan sasaran.
+- **Kekuatan:** gerak 7,4 m/s (tercepat), pedang 6,9 DPS, tim menghilang 5 detik (cooldown 120 s) yang membuat musuh kehilangan sasaran, dan seluruh tim +20% gerak selama itu.
 - **Combo:** RUSHO + RAMBO + NINJA. NINJA + HAYHA: tim menghilang saat HAYHA menembak.
 - **Kelemahan:** tidak menyerang penembak jauh dan musuh terbang, rapuh.
 - **Counter:** semua musuh jarak jauh dan terbang, serta bos mesin (Mecha Drone, UFO). Tutup dengan HAYHA, NEON, atau ALAP.
@@ -105,6 +105,18 @@ Catatan umum:
 - **Kelemahan:** tidak bertarung dan memakai satu slot hewan.
 - **Counter:** tidak ada yang melawannya langsung. Kelemahan: kalau tidak banyak rekan petarung, bonusnya kecil.
 
+#### ROBOTO (robot humanoid, darah 150%)
+- **Kekuatan:** armor otomatis 15 detik saat nyawamu di bawah 20%: serangan musuh melukai Roboto (Rompi tetap berlaku), kamu pulih 1 HP per detik dan damage +50%.
+- **Combo:** ROCKY (dua pertahanan berurutan), NUUN, medkit.
+- **Kelemahan:** kecepatan 75% dan tidak bisa lari selama armor, serangan sendiri hanya 1,7 per detik, cooldown 100 detik.
+- **Counter:** bos berdamage besar dan serangan beruntun yang menghabiskan tameng.
+
+#### ROCKY (batu di atas kepala, tidak bisa mati)
+- **Kekuatan:** 9 detik tim kebal di dalam batu dan memantulkan 50% serangan. Jendela aman untuk memakai Medkit.
+- **Combo:** Medkit, ROBOTO, NUUN (setelah batu pecah).
+- **Kelemahan:** tim tidak bisa menyerang atau bergerak di dalam, bencana tetap 66,6%, pantulan kecil pada bos.
+- **Counter:** bencana (petir, topan, banjir) dan kerumunan yang menunggu di luar.
+
 #### RUSHO (pegulat, darah 125%)
 - **Kekuatan:** damage seluruh tim +15%, damage diterima tim −10%, kapak 6 DPS.
 - **Combo:** dengan hampir semua agen. Terbaik dengan RAMBO + NINJA, RAMBO + RANGGO, dan HAYHA + TEMONGGO.
@@ -116,6 +128,12 @@ Catatan umum:
 - **Combo:** RUSHO + HAYHA + TEMONGGO, TEMONGGO + RAMBO + NINJA (musuh diam, tim menghabisi).
 - **Kelemahan:** tidak berdamage, tidak menjerat musuh terbang dan hantu.
 - **Counter:** gelombang terbang dan hantu (Drone, Elang, Kelelawar, Banaspati). Tutup dengan NEON atau MBAHMO.
+
+#### WILSON (bola hitam putih, darah 50%)
+- **Kekuatan:** damage naik sampai 13,5 per detik (18,2 dengan kritis) setelah 20 kill, menghindar 35%, gerak cepat.
+- **Combo:** RUSHO (+15% damage tim), RAMBO yang menjaga garis depan.
+- **Kelemahan:** hanya jarak dekat, rapuh, tidak menghindari area dan bencana, tumpukan turun 10 saat gugur.
+- **Counter:** penembak jauh dan musuh terbang, bos dengan serangan area.
 
 ### Ringkasan cepat
 

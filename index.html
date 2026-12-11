@@ -132,6 +132,19 @@ html:not(.pc) .pn{zoom:var(--s);width:min(300px,calc(86vw/var(--s)));max-height:
 html:not(.pc) #ip{width:min(620px,calc(96vw/var(--s)));height:calc(88vh/var(--s));max-height:none}
 html:not(.pc) #mn{width:min(600px,calc(94vw/var(--s)))}
 }
+/* menu mendatar di HP: sama seperti PC */
+@media (orientation:landscape){
+html.ls #mn{zoom:1;max-height:none;overflow:visible;width:620px;display:grid;grid-template-columns:250px 1fr;column-gap:14px;row-gap:6px;align-items:start}
+html.ls #mn[hidden]{display:none}
+html.ls #mn{grid-template-rows:auto 1fr auto auto auto auto auto 1fr}
+html.ls #mn>h2{grid-column:1/3;grid-row:1}html.ls #mn>p,html.ls #mn>#df,html.ls #mn>#md,html.ls #mn>#startbtn{grid-column:1}
+html.ls #mn>p:nth-of-type(1){grid-row:3}html.ls #mn>#df{grid-row:4}html.ls #mn>p:nth-of-type(2){grid-row:5}html.ls #mn>#md{grid-row:6}html.ls #mn>#startbtn{grid-row:7}
+html.ls #mn>#tm{grid-column:2;grid-row:2/9;align-self:stretch;align-content:start}
+html.ls #mn #df button{height:38px;padding:0 2px}html.ls #mn #tp button{height:29px;padding:0 1px;font-size:12px;line-height:1}html.ls #mn #tp{gap:4px}
+html.ls #mn #tp{grid-template-columns:1fr 1fr 1fr;max-height:none;overflow:visible}html.ls #mn #tl{display:none}html.ls #mn #tp button.sel{border-color:#6ec8ff;box-shadow:0 0 0 2px #6ec8ff inset;background:#1f3a52}html.ls #mn #ta{pointer-events:none;background:none;border:none;font-weight:700}
+html.ls #mn{width:620px;max-width:none}
+html:not(.pc) #pad #r2{grid-template-columns:repeat(2,38px);gap:4px}html:not(.pc) #r2 .b{width:38px;height:38px;font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -2535,19 +2548,20 @@ $('ct').onclick=()=>{
 };
 document.querySelectorAll('#df button').forEach(b=>b.onclick=()=>{diff=+b.dataset.d;document.querySelectorAll('#df button').forEach(x=>x.classList.toggle('on',x===b))});
 const MDE=$('md'),TMEL=$('tm'),TLE=$('tl'),TAE=$('ta'),TPE=$('tp'),MSB=$('startbtn');
+const MGM=()=>PC||innerWidth>innerHeight;let lastGM=null;
 function syncMenu(){
   MDE.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.m===mode));
-  TMEL.hidden=PC?false:mode!==1;if(PC)TMEL.style.visibility=mode===1?'visible':'hidden';
+  TMEL.hidden=MGM()?false:mode!==1;if(MGM())TMEL.style.visibility=mode===1?'visible':'hidden';
   TLE.innerHTML='';team.forEach((t,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<b style="color:'+TT[t].col+'">'+TT[t].n+'</b> ✕';b.onclick=()=>{team.splice(i,1);syncMenu()};TLE.appendChild(b)});
   TAE.disabled=team.length>=3;TAE.textContent=team.length>=3?'Tim penuh (maks 3)':'+ Tambah rekan AI ('+team.length+'/3)';
   if(team.length>=3)TPE.hidden=true;
-  if(PC){TPE.hidden=false;TLE.innerHTML='';TAE.textContent=team.length>=3?'Tim penuh (maks 3)':'Pilih rekan AI ('+team.length+'/3)'}
+  if(MGM()){TPE.hidden=false;TLE.innerHTML='';TAE.textContent=team.length>=3?'Tim penuh (maks 3)':'Pilih rekan AI ('+team.length+'/3)'}
   TPE.innerHTML='';
-  if(!TPE.hidden)for(const k of TTK){const b=document.createElement('button');b.dataset.t=k;const sel=team.includes(k);b.disabled=PC?(!sel&&(team.length>=3||!!(TT[k].an&&team.some(t=>TT[t].an)))):(sel||!!(TT[k].an&&team.some(t=>TT[t].an)));if(PC&&sel)b.classList.add('sel');b.title=b.disabled&&!sel&&team.length<3?'Hanya boleh satu rekan hewan':'';b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+'</b>';b.onclick=()=>{if(PC&&team.includes(k)){team.splice(team.indexOf(k),1);syncMenu();return}if(team.length<3&&!team.includes(k)&&!(TT[k].an&&team.some(t=>TT[t].an))){team.push(k);TPE.hidden=true;syncMenu()}};TPE.appendChild(b)}
+  if(!TPE.hidden)for(const k of TTK){const b=document.createElement('button');b.dataset.t=k;const sel=team.includes(k);b.disabled=MGM()?(!sel&&(team.length>=3||!!(TT[k].an&&team.some(t=>TT[t].an)))):(sel||!!(TT[k].an&&team.some(t=>TT[t].an)));if(MGM()&&sel)b.classList.add('sel');b.title=b.disabled&&!sel&&team.length<3?'Hanya boleh satu rekan hewan':'';b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+'</b>';b.onclick=()=>{if(MGM()&&team.includes(k)){team.splice(team.indexOf(k),1);syncMenu();return}if(team.length<3&&!team.includes(k)&&!(TT[k].an&&team.some(t=>TT[t].an))){team.push(k);TPE.hidden=true;syncMenu()}};TPE.appendChild(b)}
   MSB.disabled=mode===1&&!team.length;MSB.textContent=mode===1&&!team.length?'MULAI (pilih rekan dulu)':'MULAI';
   fitMenu();
 }
-function fitMenu(){const m=$('mn');if(!PC||m.hidden)return;m.style.zoom=1;const r=m.getBoundingClientRect();if(r.width<10)return;m.style.zoom=.7*Math.min(3.4,innerWidth*.95/r.width,innerHeight*.94/r.height)}
+function fitMenu(){const m=$('mn');if(m.hidden)return;if(!MGM()){m.style.zoom='';return}m.style.zoom=1;const r=m.getBoundingClientRect();if(r.width<10)return;m.style.zoom=PC?.7*Math.min(3.4,innerWidth*.95/r.width,innerHeight*.94/r.height):Math.min(1.6,innerWidth*.97/r.width,innerHeight*.95/r.height)}
 
 MDE.querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;syncMenu()});
 TAE.onclick=()=>{TPE.hidden=!TPE.hidden;syncMenu()};
@@ -2908,7 +2922,7 @@ const HEALR=.2;let fallPk=0,lowPrev=false,hbT=0,t0=performance.now();
 })(t0);
 
 let PS=1;
-function setScale(){const ls=innerWidth>innerHeight;PS=PC?Math.max(.45,Math.min(2.5,Math.min(innerWidth/1912,innerHeight/957))):(ls?Math.max(.8,Math.min(1.6,Math.min(innerWidth/800,innerHeight/320))):1);document.documentElement.style.setProperty('--s',PS);fitPad();fitMenu();document.documentElement.classList.add('rdy')}
+function setScale(){const ls=innerWidth>innerHeight;PS=PC?Math.max(.45,Math.min(2.5,Math.min(innerWidth/1912,innerHeight/957))):(ls?Math.max(.8,Math.min(1.6,Math.min(innerWidth/800,innerHeight/320))):1);document.documentElement.style.setProperty('--s',PS);document.documentElement.classList.toggle('ls',!PC&&ls);if(lastGM!==MGM()){lastGM=MGM();if(typeof syncMenu==='function'&&!$('mn').hidden)syncMenu()}fitPad();fitMenu();document.documentElement.classList.add('rdy')}
 function fitPad(){const pz=(PC?1.84:1)*PS,hz=(PC?2:1)*PS;$('pad').style.zoom=pz;const sb=document.querySelector('.sbtn');if(sb){const r=sb.getBoundingClientRect();if(r.width>0){$('tmh').style.left=(r.right+12*PS)/hz+'px';$('tmh').style.top=(r.top/hz-2)+'px'}}
   const rd=$('rd').getBoundingClientRect();if(rd.height>0)$('pad').style.setProperty('--r2t',(rd.bottom+PS)/pz+'px')}
 setScale();addEventListener('resize',setScale);addEventListener('load',setScale);setTimeout(setScale,300);

@@ -2654,7 +2654,7 @@ const HEALR=.2;let fallPk=0,lowPrev=false,hbT=0,t0=performance.now();
   radar();R.render(S,cam);requestAnimationFrame(loop);
 })(t0);
 
-function fitPad(){if(!PC)return;$('pad').style.zoom=Math.max(2,Math.min(4,innerHeight*.72/270))}
+function fitPad(){if(!PC)return;$('pad').style.zoom=Math.max(.9,Math.min(1.8,innerHeight*.72/270*.45))}
 fitPad();addEventListener('resize',fitPad);
 /* ================= INFO (tombol i) ================= */
 const IP=$('ip'),IPB=$('ipb'),IPT=$('ipt'),IPD=$('ipd');

@@ -108,8 +108,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .pc .pn{zoom:1.7;max-height:calc(92vh/1.7)}
 .pc #mn{zoom:1;max-height:none;overflow:visible;width:560px;display:grid;grid-template-columns:240px 1fr;column-gap:14px;row-gap:6px;align-items:start}
 .pc #mn>h2{grid-column:1/3}.pc #mn>p,.pc #mn>#df,.pc #mn>#md,.pc #mn>#startbtn{grid-column:1}.pc #mn>#tm{grid-column:2;grid-row:2/8}
-.pc #mn.solo{width:290px;grid-template-columns:1fr}.pc #mn.solo>h2{grid-column:1}
-.pc #mn #tp{grid-template-columns:1fr 1fr 1fr;max-height:none;overflow:visible}.pc #mn #ta{pointer-events:none;background:none;border:none;font-weight:700}
+.pc #mn #tp{grid-template-columns:1fr 1fr 1fr;max-height:none;overflow:visible}.pc #mn #tl{display:none}.pc #mn #tp button.sel{border-color:#6ec8ff;box-shadow:0 0 0 2px #6ec8ff inset;background:#1f3a52}.pc #mn #ta{pointer-events:none;background:none;border:none;font-weight:700}
 </style>
 </head>
 <body>
@@ -1790,6 +1789,7 @@ const TT={
  ,bunglo:{n:'BUNGLO',an:1,lsh:10,col:'#7ad04a',hp:.6,r:.45,h:.9,targ:1,spd:3.15,pri:-30,desc:'Bunglon hijau, gerak lambat (70% kecepatanmu), menyerang dengan lidah (damage pisau, jeda 1,5 detik). Paling terakhir diincar musuh. Tombol bulat di kiri granat ledak: berubah menjadi kamu 20 detik (cooldown 120 detik) dan memakai semua senjatamu dengan kecepatan, damage, jeda tembak, reload, dan darah 120%. Saat berubah, dia paling diincar musuh dan bencana. Darah 60%.'},
  mafia:{n:'MAFIA',lsh:16,col:'#e0c050',hp:1,r:.5,h:1.9,targ:1,spd:5,desc:'Berjas hitam. Selama dia hidup, pendapatan koin (musuh dan misi) dan harga jual barang naik 50%. Hanya membawa pistol: damage kecil, jeda tembak 2 detik, reload 40% lebih lama. Darah 100%.'}
 };
+const TTK=Object.keys(TT).sort((a,b)=>TT[a].n.localeCompare(TT[b].n));
 const AIRN=['Cakaran elang','Sentuhan Bayangan Putih'];for(const k in ET)if(ET[k].fly)AIRN.push('Tembakan '+EN[k]);
 let bgCD=0;const coinM=()=>(typeof allies!=='undefined'&&allies.some(a=>a.type==='mafia'&&a.alive))?1.5:1,bgTarget=()=>{for(const a of allies)if(a.type==='bunglo'&&a.alive&&a.tf>0)return a;return null};
 let team=[],ninjaT=0,ninjaCD=0,lastInv=false,tmhT=0,whT=0,whCD=0,nunHeal=false,noHealT=0,hpPrev=100,lpx=0,lpz=0;const WR=13,BUSHR=b=>Math.min(b.r*.9,1.1);
@@ -2276,15 +2276,15 @@ document.querySelectorAll('#df button').forEach(b=>b.onclick=()=>{diff=+b.datase
 const MDE=$('md'),TMEL=$('tm'),TLE=$('tl'),TAE=$('ta'),TPE=$('tp'),MSB=$('startbtn');
 function syncMenu(){
   MDE.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.m===mode));
-  TMEL.hidden=mode!==1;
+  TMEL.hidden=PC?false:mode!==1;if(PC)TMEL.style.visibility=mode===1?'visible':'hidden';
   TLE.innerHTML='';team.forEach((t,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<b style="color:'+TT[t].col+'">'+TT[t].n+'</b> ✕';b.onclick=()=>{team.splice(i,1);syncMenu()};TLE.appendChild(b)});
   TAE.disabled=team.length>=3;TAE.textContent=team.length>=3?'Tim penuh (maks 3)':'+ Tambah rekan AI ('+team.length+'/3)';
   if(team.length>=3)TPE.hidden=true;
-  if(PC){TPE.hidden=team.length>=3||mode!==1;TAE.textContent=team.length>=3?'Tim penuh (maks 3)':'Pilih rekan AI ('+team.length+'/3)'}
+  if(PC){TPE.hidden=false;TLE.innerHTML='';TAE.textContent=team.length>=3?'Tim penuh (maks 3)':'Pilih rekan AI ('+team.length+'/3)'}
   TPE.innerHTML='';
-  if(!TPE.hidden)for(const k in TT){const b=document.createElement('button');b.dataset.t=k;b.disabled=team.includes(k)||!!(TT[k].an&&team.some(t=>TT[t].an));b.title=b.disabled&&!team.includes(k)?'Hanya boleh satu rekan hewan':'';b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+'</b>';b.onclick=()=>{if(team.length<3&&!team.includes(k)&&!(TT[k].an&&team.some(t=>TT[t].an))){team.push(k);TPE.hidden=true;syncMenu()}};TPE.appendChild(b)}
+  if(!TPE.hidden)for(const k of TTK){const b=document.createElement('button');b.dataset.t=k;const sel=team.includes(k);b.disabled=PC?(!sel&&(team.length>=3||!!(TT[k].an&&team.some(t=>TT[t].an)))):(sel||!!(TT[k].an&&team.some(t=>TT[t].an)));if(PC&&sel)b.classList.add('sel');b.title=b.disabled&&!sel&&team.length<3?'Hanya boleh satu rekan hewan':'';b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+'</b>';b.onclick=()=>{if(PC&&team.includes(k)){team.splice(team.indexOf(k),1);syncMenu();return}if(team.length<3&&!team.includes(k)&&!(TT[k].an&&team.some(t=>TT[t].an))){team.push(k);TPE.hidden=true;syncMenu()}};TPE.appendChild(b)}
   MSB.disabled=mode===1&&!team.length;MSB.textContent=mode===1&&!team.length?'MULAI (pilih rekan dulu)':'MULAI';
-  $('mn').classList.toggle('solo',mode!==1);fitMenu();
+  fitMenu();
 }
 function fitMenu(){const m=$('mn');if(!PC||m.hidden)return;m.style.zoom=1;const r=m.getBoundingClientRect();if(r.width<10)return;m.style.zoom=Math.min(3.4,innerWidth*.95/r.width,innerHeight*.94/r.height)}
 addEventListener('resize',fitMenu);
@@ -2757,7 +2757,7 @@ const SLIDES=[
  {t:'Perlengkapan',f:()=>tx('Ditemukan tersebar di dunia (bercahaya oranye). Ambil lagi untuk menaikkan level 1 sampai 3. Efeknya juga berlaku untuk rekan AI. Hilang jika memilih LANJUTKAN setelah kalah.')+
   [['boots','👢'],['vest','🦺'],['helm','⛑'],['glass','🕶']].map(q=>rw('',q[1],EQN[q[0]],[1,2,3].map(l=>'Lv'+l+': '+EQD[q[0]][l]).join('<br>'))).join('')},
  {t:'Tim AI',f:()=>tx('Pilih "REKAN AI" di menu awal: maksimal 3 rekan, tiap tipe sekali. Rekan hewan (Kuda, Alap, Bunglo, Temonggo, Landak) hanya boleh satu; tombol kemampuannya dipakai bersama. Rekan gugur akan kembali setelah 30 detik. Peluru rekan tidak terbatas. Musuh dan bencana juga menyerang rekan.')+
-  Object.keys(TT).map(t=>rw('a:'+t,'🙂',TT[t].n,TT[t].desc+'<br><i>'+(TT[t].lsh>3?'Jarak maksimal dari kamu: '+TT[t].lsh+' m':'Selalu di atas kamu')+'</i>')).join('')},
+  TTK.map(t=>rw('a:'+t,'🙂',TT[t].n,TT[t].desc+'<br><i>'+(TT[t].lsh>3?'Jarak maksimal dari kamu: '+TT[t].lsh+' m':'Selalu di atas kamu')+'</i>')).join('')},
  {t:'Musuh (1/3)',f:()=>['zombie','robot','mech','drone','beast','wolf','tiger'].map(erow).join('')},
  {t:'Musuh (2/3)',f:()=>['bear','eagle','croc','kunti','pocong','shade','were'].map(erow).join('')},
  {t:'Musuh (3/3)',f:()=>['alien','lrobot','ldrone','wizard','ufo'].map(erow).join('')},

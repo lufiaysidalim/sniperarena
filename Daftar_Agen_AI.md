@@ -1,13 +1,13 @@
 ## Daftar Agen AI (lengkap)
 
-Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (KUDA, ALAP, BUNGLO, TEMONGGO, PURCO, PARASIT) hanya boleh satu, dan tombol kemampuannya dipakai bersama (kiri granat ledak, atau tombol B). MATENGGA hewan tetapi tidak memakai slot itu.
+Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RANGGO, ALAP, BUNGLO, GANESHO, TEMONGGO, PURCO, PARASIT) hanya boleh satu, dan tombol kemampuannya dipakai bersama (kiri granat ledak, atau tombol B).
 
 ### Aturan umum
 
 - **Darah:** 100% = 100 poin (nyawamu juga 100). Musuh dan bencana menyerang agen juga. Setelah terkena serangan, agen kebal 0,5 detik. Agen gugur kembali setelah 30 detik di dekatmu.
 - **Kecepatan:** kecepatan jalanmu 4,5 m/s (100%). Sepatu (Shoes) level 1/2/3 menaikkan kecepatan agen x1,1 / x1,25 / x1,5.
-- **Jeda serang dan cooldown:** Helm level 1/2/3 mengalikan jeda serang dan cooldown skill dengan 0,9 / 0,75 / 0,5. Pengecualian: cooldown BUNGLO tetap 120 detik.
-- **Damage:** semua damage rekan dikali 1,15 jika MROSO hidup. Satuan damage sama dengan senjatamu (zombie Normal berdarah 6, harimau 10, beruang 28).
+- **Jeda serang dan cooldown:** Helm level 1/2/3 mengalikan jeda serang dan cooldown skill dengan 0,9 / 0,75 / 0,5.
+- **Damage:** semua damage rekan dikali 1,15 jika RUSHO hidup. Satuan damage sama dengan senjatamu (zombie Normal berdarah 9, harimau 10, beruang 28).
 - **Prioritas diincar:** musuh memilih sasaran berdasarkan jarak dikurangi prioritas (dalam 48 m). Makin besar angkanya makin sering diincar. Kamu sendiri bernilai 3. Angka minus = paling terakhir diincar.
 - **Jarak maksimal dari kamu:** tiap agen tidak mau menjauh melebihi batas ini (kolom Jarak Ikut). Jika terlalu jauh (55 m), agen langsung diteleport ke dekatmu.
 - **Peluru:** semua agen berpeluru tidak habis.
@@ -17,22 +17,22 @@ Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (KUD
 | Agen | Darah | Gerak (m/s dan %) | Skill | Aktif | Lama skill | Cooldown | Jarak ikut |
 |---|---|---|---|---|---|---|---|
 | ALAP | 80% | 8 (178%), terbang | Pusaran angin | Manual | 10 s | 120 s | 10 m |
-| BUNGLO | 60% | 3,15 (70%) | Berubah jadi kamu | Manual | 20 s | 120 s (tetap) | 10 m |
+| BUNGLO | 60% | 3,15 (70%) | Berubah jadi kamu | Manual | 20 s | 120 s (berkurang Helm) | 10 m |
 | BUTO | 350% | 2,08 (46%) | Tidak ada | - | - | - | 16 m |
-| DISAR | 120% | 5,0 (111%) | Anti bencana | Otomatis | Selama bencana | - | 8 m |
+| DISAR | 120% | 5,0 (111%) | Anti bencana (damage tinggal 30%, peluang 25% tinggal 20%) | Otomatis | Selama bencana | - | 8 m |
 | GEMINI | 100% | 5,0 (111%) | Misi dan antar barang (hanya busur dan belati); tiap misi selesai: koin bonus +50% dan peluang 40% senjata mahal | Otomatis | - | - | 26 m |
 | HAYHA | 80% | 4,6 (102%) | Sembunyi di semak | Otomatis | maks 10 s | - | 18 m |
-| KUDA | 100% (tidak bisa mati) | 6,8 (151%) | Slot senjata +5, peluru x4, rekan +10% gerak dan +10% serang | Pasif | Selalu | - | 8 m |
+| RANGGO | 100% (tidak bisa mati) | 6,8 (151%) | Slot senjata +5, peluru x4, rekan +10% gerak dan +10% serang | Pasif | Selalu | - | 8 m |
 | MAFIA | 100% | 5,0 (111%) | Koin dan harga jual +50% | Pasif | Selalu | - | 16 m |
-| MATENGGA | 150% | 3,15 (70%) | Kurangi damage binatang 30% | Pasif | Selalu | - | 12 m |
-| MBAHMO | 100% | 4,4 (98%) | Batalkan bencana 35% | Otomatis | Tiap bencana | - | 14 m |
+| GANESHO | 150% | 3,15 (70%) | Getaran Tanah; damage binatang ke tim jadi 25% | Manual + pasif | 8 s (pukulan 2x lebih cepat) | 90 s | 12 m |
+| MBAHMO | 100% | 4,4 (98%) | Batalkan bencana 25% | Otomatis | Tiap bencana | - | 14 m |
 | NEON | 50% | Mengikuti kamu | Lampu malam, lukai hantu | Otomatis | Malam | - | 3 m (di atasmu) |
 | NINJA | 80% | 7,4 (164%) | Tim menghilang | Otomatis | 5 s | 120 s | 18 m |
 | NUUN | 60% | 5,0 (111%) | Menyembuhkan 0,5% (bertarung) / 3% rekan, 1,5% kamu (diam) per detik | Otomatis | Selalu | - | 8 m |
 | PARASIT | 80% (kelinci dan wujud normal), 400% saat boost | 5,5 (122%) | Merasuki musuh | Manual | 8 s (boost), lalu permanen | 100 s | 12 m |
 | PURCO | 120% | 4,5 (100%) | Duri Badai | Manual | 6 s | 120 s | 9 m |
 | RAMBO | 150% | 5,0 (111%) | Tidak ada | - | - | - | 14 m |
-| MROSO | 125% | 4,4 (98%) | Tim +15% | Pasif | Selalu | - | 12 m |
+| RUSHO | 125% | 4,4 (98%) | Tim +15% | Pasif | Selalu | - | 12 m |
 | TEMONGGO | 70% | 6,0 (133%) | Jaring massal | Manual (+ otomatis) | 10 s | 120 s | 10 m |
 
 ### Detail per agen
@@ -46,7 +46,7 @@ Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (KUD
 #### BUNGLO (bunglon hijau, hewan)
 - **Darah:** 60%. **Gerak:** 3,15 m/s (70%). Paling terakhir diincar (prioritas -30).
 - **Serangan otomatis:** lidah, damage 2,4 sekali serang (damage pisau), jeda 1,5 s (1,6 per detik), jarak 4,2 m. Musuh darat dalam 14 m.
-- **Skill manual:** berubah menjadi kamu selama 20 detik, cooldown 120 s (tetap). Memakai semua senjatamu dengan damage, kecepatan, jeda tembak, reload, dan darah 120% (darah 120, gerak 5,4 m/s). Musuh terjauh 95 m. Saat berubah dia paling diincar (prioritas 60) dan bencana juga mengincarnya. Setelah kembali, darah dibagi dua.
+- **Skill manual:** berubah menjadi kamu selama 20 detik, cooldown 120 s (berkurang oleh Helm: 108 / 90 / 60 s). Bunglon memilih otomatis senjata terbaik dari **semua senjata yang kamu punya** sesuai jarak musuh (jarak dekat memakai senjata dekat), dengan damage x1,2 dan jeda tembak dibagi 1,2 (DPS x1,44). Peluru tidak habis (hanya isi ulang magasin). Contoh DPS wujud kamu: AK-47 sekitar 65, LMG M249 sekitar 55, HMG M2 sekitar 88, 50 Cow sekitar 30, AWP 13, pisau 7,7. Memakai semua senjatamu dengan damage, kecepatan, jeda tembak, reload, dan darah 120% (darah 120, gerak 5,4 m/s). Musuh terjauh 95 m. Saat berubah dia paling diincar (prioritas 60) dan bencana juga mengincarnya. Setelah kembali, darah dibagi dua.
 - **Kekurangan:** lambat, sangat rapuh dalam wujud bunglon.
 
 #### BUTO (raksasa hijau)
@@ -56,7 +56,7 @@ Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (KUD
 
 #### DISAR (robot anti bencana)
 - **Darah:** 120%. **Gerak:** 5,0 m/s. Tidak menyerang.
-- **Skill otomatis:** perahu saat banjir, pagar anti tornado, shield badai (anti petir), parasut otomatis saat jatuh, mantol saat kebakaran hutan. **Damage semua bencana ke tim tinggal 20%** (tim termasuk kamu).
+- **Skill otomatis:** perahu saat banjir, pagar anti tornado, shield badai (anti petir), parasut otomatis saat jatuh, mantol saat kebakaran hutan. **Damage semua bencana ke tim tinggal 30%**, dan tiap bencana punya peluang **25%** tinggal **20%** (tim termasuk kamu).
 - **Kekurangan:** tidak ikut bertarung.
 
 #### GEMINI (kembaranmu)
@@ -72,9 +72,10 @@ Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (KUD
 - **Skill otomatis:** bersembunyi di semak saat ada musuh dalam 45 m. Mencari semak dalam 20 m darinya. Saat bersembunyi tidak terlihat dan menembak dari sana. Menyingkir jika musuh lebih dekat dari 20 m.
 - **Kekurangan:** reload sangat lama (10 detik), lemah jarak dekat, damage turun jika semak tidak ada.
 
-#### KUDA (hewan)
+#### RANGGO (hewan)
 - **Darah:** 100%, tidak bisa mati dan tidak diincar. **Gerak:** 6,8 m/s.
-- **Pasif:** slot senjata 10 (biasa 5), batas peluru x4. **Semua rekan AI lain bergerak 10% lebih cepat dan jeda serangnya 10% lebih singkat** (serangan 1,1x lebih sering) selama KUDA ada. Tidak menyerang dan tidak punya tombol.
+- **Pasif:** slot senjata 10 (biasa 5), batas peluru x4. **Semua rekan AI lain bergerak 10% lebih cepat dan jeda serangnya 10% lebih singkat** (serangan 1,1x lebih sering) selama RANGGO ada. Tidak menyerang dan tidak punya tombol.
+- **Saat kamu kalah:** RANGGO langsung kabur ke tempat paling aman di peta (titik terjauh dari semua musuh), tidak dikejar dan tidak diserang, baik saat biasa maupun saat kabur. Jika kamu memilih LANJUTKAN, kamu muncul di dekat RANGGO di tempat aman itu.
 - **Kekurangan:** tidak bertarung.
 
 #### MAFIA (berjas hitam)
@@ -83,16 +84,18 @@ Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (KUD
 - **Pasif:** selama hidup, koin dari musuh dan misi serta harga jual barang naik 50%.
 - **Kekurangan:** damage sangat kecil.
 
-#### MATENGGA (gajah)
-- **Darah:** 150%. **Gerak:** 3,15 m/s (70%). Prioritas diincar 45 (setara BUTO).
-- **Serangan:** belalai/tubrukan, jeda 3 s, jarak 2,9 m. **Ke binatang** (Serigala, Harimau, Beruang, Elang, Buaya, Ular, Singa, Kelelawar): damage 10 (200% dari damage normal 5), 3,3 per detik. **Ke musuh lain:** damage 0,8 (16%), 0,27 per detik. Musuh darat dan musuh terbang yang rendah (kurang dari 5 m di atasnya) dalam 26 m.
-- **Pasif:** damage dari binatang ke seluruh tim berkurang 30%.
-- **Kekurangan:** lambat, serangan jarang, tidak bisa memukul musuh terbang yang tinggi (5 m atau lebih).
+#### GANESHO (gajah, hewan)
+- **Darah:** 150%. **Gerak:** 3,15 m/s (70%). Prioritas diincar 45 (setara BUTO). Sekarang **agen hewan**: memakai slot hewan (hanya satu hewan) dan tombol kemampuan bersama.
+- **Serangan otomatis:** pukulan belalai/tubrukan, jeda 3 s, jarak 2,9 m. **Ke binatang** (Serigala, Harimau, Beruang, Elang, Buaya, Ular, Singa, Kelelawar): damage 7,5 per serangan (2,5 per detik). **Ke musuh lain:** damage 2,4 per serangan (0,8 per detik). Musuh darat dan musuh terbang yang rendah (kurang dari 5 m di atasnya) dalam 26 m.
+- **Skill manual (Getaran Tanah):** tombol bulat di kiri granat ledak. Radius 16 m dari GANESHO: **10 damage ke semua musuh darat** dan **5 (kejutan) ke musuh udara**. Setelah itu selama **8 detik** jeda pukulan menjadi **1,5 s** (2x lebih cepat: binatang 7,5 per 1,5 s = 5 per detik, lainnya 2,4 per 1,5 s = 1,6 per detik). **Cooldown 90 s** (berkurang oleh Helm).
+- **Pasif:** damage dari **musuh binatang** ke seluruh tim hanya **25%** (berkurang 75%), baik saat biasa maupun saat skill aktif.
+- **Pasif tornado:** saat ada tornado, semua rekan otomatis merapat ke kamu (termasuk GANESHO), dan kamu tidak bisa diterbangkan angin karena GANESHO terlalu berat, jadi tidak terlempar dan jatuh sampai mati. Tornado tetap melukai jika kamu berada tepat di pusatnya.
+- **Kekurangan:** lambat, pukulan jarang di luar skill, tidak bisa memukul musuh terbang yang tinggi (5 m atau lebih), memakai slot hewan.
 
 #### MBAHMO (orang tua berbaju batik)
 - **Darah:** 100%. **Gerak:** 4,4 m/s.
 - **Serangan otomatis:** air suci, damage 2 sekali serang, jeda 1,2 s (1,7 per detik), jarak optimal 6 sampai 14 m, jangkauan 20 m, menembus tembok. Bonus: bos hantu (Gendruwo) x1,5 = 3 (2,5 per detik); **Banaspati x3 = 6** (api padam oleh air suci, 5 per detik). Hanya **hantu**: Kuntilanak, Pocong, Bayangan Putih, Banaspati, Great Banaspati (bos, x2 x1,5 = 3 per tembakan), dan Gendruwo.
-- **Pasif bencana:** tiap bencana (tornado, kebakaran hutan, banjir, badai, badai salju abadi) punya peluang 35% dibatalkan tepat saat peringatan habis. Jika tetap terjadi, damage bencana ke tim berkurang 35% (bertumpuk dengan DISAR: tersisa 13%).
+- **Pasif bencana:** tiap bencana (tornado, kebakaran hutan, banjir, badai, badai salju abadi) punya peluang 25% dibatalkan tepat saat peringatan habis. Jika tetap terjadi, damage bencana ke tim berkurang 35% (bertumpuk dengan DISAR: tersisa sekitar 20%, atau 13% pada peluang 25% DISAR).
 - **Kekurangan:** tidak melawan musuh selain hantu.
 
 #### NEON (robot lampu)
@@ -136,10 +139,10 @@ Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (KUD
 - **Perilaku:** mundur jika musuh kurang dari 4 m, maju jika lebih dari 10 m.
 - **Kekurangan:** lemah di jarak jauh, reload lama.
 
-#### MROSO (pegulat)
+#### RUSHO (pegulat)
 - **Darah:** 125%. **Gerak:** 4,4 m/s. Prioritas diincar 18.
 - **Serangan:** kapak, damage 9, jeda 1,5 s (6 per detik), jarak 2,2 m. Musuh darat dalam 28 m.
-- **Pasif:** semua damage rekan x1,15 dan damage yang diterima tim dibagi 1,15 (berkurang sekitar 13%).
+- **Pasif:** semua damage rekan x1,15 dan damage yang diterima tim dikali 0,9 (berkurang 10%).
 - **Kekurangan:** serangan lambat, tidak bisa menyerang musuh terbang.
 
 #### TEMONGGO (laba-laba, hewan)
@@ -152,10 +155,10 @@ Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (KUD
 
 - **Badai salju abadi (3 menit):** gerak dan kecepatan serang kamu, semua agen, dan semua musuh turun 40% (cooldown skill agen tidak ikut melambat). DISAR tidak memberi perlindungan karena badai ini tidak memiliki damage.
 - **Tuyul:** ada di musuh malam dan boleh dijaring TEMONGGO. Prioritaskan membunuhnya agar koin tidak berkurang.
-- **Ular memanjat pohon:** MATENGGA dan ALAP dapat melukainya saat ia memanjat atau turun.
+- **Ular memanjat pohon:** GANESHO dan ALAP dapat melukainya saat ia memanjat atau turun.
 
 ### Catatan perbandingan cepat
 
-- **Penjaga tim:** BUTO, MATENGGA, RAMBO (diincar duluan). Agen yang paling aman: BUNGLO biasa, PARASIT kelinci, TEMONGGO.
-- **Tertinggi damage per detik:** NINJA 6,9, MROSO 6,0, RAMBO 5,5 sampai 9,4, HAYHA 5,1 sampai 12, tetapi tiap agen punya syarat musuh (lihat Bisa menyerang).
-- **Khusus hantu:** MBAHMO dan NEON. **Khusus binatang:** ALAP dan MATENGGA. **Khusus musuh terbang:** NEON.
+- **Penjaga tim:** BUTO, GANESHO, RAMBO (diincar duluan). Agen yang paling aman: BUNGLO biasa, PARASIT kelinci, TEMONGGO.
+- **Tertinggi damage per detik:** NINJA 6,9, RUSHO 6,0, RAMBO 5,5 sampai 9,4, HAYHA 5,1 sampai 12, tetapi tiap agen punya syarat musuh (lihat Bisa menyerang).
+- **Khusus hantu:** MBAHMO dan NEON. **Khusus binatang:** ALAP dan GANESHO. **Khusus musuh terbang:** NEON.

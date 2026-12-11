@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sniper Arena</title>
+<script>setTimeout(function(){document.documentElement.classList.add('rdy')},6000)</script>
 <style>
 :root{--ink:#eef2ea;--panel:rgba(14,18,12,.55);--edge:rgba(238,242,234,.4);--hot:#ff6a3c}
 html,body{height:100%;margin:0;background:#9fd3f0;overflow:hidden;touch-action:none;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
@@ -121,7 +122,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 
 .pc #tmh{zoom:calc(2*var(--s));left:calc(env(safe-area-inset-left,0px) + 192px)}
 #pad #r2{position:fixed;right:calc(env(safe-area-inset-right,0px) + 14px);top:var(--r2t,120px)}
-#fi{width:101px;height:101px;font-size:37px}#fw{margin-bottom:10px}
+#fi{width:101px;height:101px;font-size:37px}#fw{margin-bottom:10px;margin-right:12px}#lc{transform:translate(-8px,12px)}
+html:not(.rdy) body{visibility:hidden}
 @media (orientation:landscape) and (max-height:520px){#fi{width:79px;height:79px;font-size:29px}}
 @media (orientation:landscape){
 html:not(.pc) #ib,html:not(.pc) #hud,html:not(.pc) #wb,html:not(.pc) #pb,html:not(.pc) #rb,html:not(.pc) .sbtn,html:not(.pc) #bc,html:not(.pc) #bb,html:not(.pc) #dl,html:not(.pc) #hint,html:not(.pc) #tmh{zoom:var(--s)}
@@ -2832,7 +2834,7 @@ const HEALR=.2;let fallPk=0,lowPrev=false,hbT=0,t0=performance.now();
 })(t0);
 
 let PS=1;
-function setScale(){const ls=innerWidth>innerHeight;PS=PC?Math.max(.45,Math.min(2.5,Math.min(innerWidth/1912,innerHeight/957))):(ls?Math.max(.8,Math.min(1.6,Math.min(innerWidth/800,innerHeight/320))):1);document.documentElement.style.setProperty('--s',PS);fitPad();fitMenu()}
+function setScale(){const ls=innerWidth>innerHeight;PS=PC?Math.max(.45,Math.min(2.5,Math.min(innerWidth/1912,innerHeight/957))):(ls?Math.max(.8,Math.min(1.6,Math.min(innerWidth/800,innerHeight/320))):1);document.documentElement.style.setProperty('--s',PS);fitPad();fitMenu();document.documentElement.classList.add('rdy')}
 function fitPad(){const pz=(PC?1.84:1)*PS,hz=(PC?2:1)*PS;$('pad').style.zoom=pz;const sb=document.querySelector('.sbtn');if(sb){const r=sb.getBoundingClientRect();if(r.width>0){$('tmh').style.left=(r.right+12*PS)/hz+'px';$('tmh').style.top=(r.top/hz-2)+'px'}}
   const rd=$('rd').getBoundingClientRect();if(rd.height>0)$('pad').style.setProperty('--r2t',(rd.bottom+PS)/pz+'px')}
 setScale();addEventListener('resize',setScale);addEventListener('load',setScale);setTimeout(setScale,300);

@@ -185,6 +185,9 @@ Jarak maks dari pemain: BUNGLO 10 m, MAFIA 16 m.
 
 **Slide Kontrol & Tampilan** pada tombol (i) kini berupa gambar mini layar bernomor dengan keterangan di bawahnya.
 
+## Peta Dunia
+Peta seluas 480 × 480 m. Bukit tinggi bertebing jurang di barat laut punya danau di puncaknya; air terjun mengalir ke danau di kaki bukit, lalu sungai panjang membawanya ke danau berpulau di tenggara. Jalur landai bukit ada di sisi seberang tebing. Vegetasi beragam (akasia, baobab, willow, cemara tinggi, bambu, maple, pakis, semak bunga, alang-alang, jamur) dan bangunan baru (zigurat, menara kayu, kincir angin, gereja, lumbung, benteng, lingkaran batu, obelisk, perkemahan, jembatan).
+
 ## Daftar Agen AI (lengkap)
 
 Ada 18 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RANGGO, ALAP, BUNGLO, GANESHO, TEMONGGO, PURCO, PARASIT) hanya boleh satu, dan tombol kemampuannya dipakai bersama (kiri granat ledak, atau tombol B).

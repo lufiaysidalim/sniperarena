@@ -106,6 +106,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .pc #bn{font-size:46px}.pc #ev{font-size:clamp(34px,4vw,58px)}.pc #hint{font-size:22px;top:auto;bottom:16%;max-width:1100px;margin:0 auto}
 @media (orientation:landscape){#mn{width:min(600px,94vw)}#mn #tp{grid-template-columns:1fr 1fr 1fr}}
 .pc .pn{zoom:1.7;max-height:calc(92vh/1.7)}
+.pc #mn{zoom:1;max-height:none;overflow:visible;width:560px;display:grid;grid-template-columns:240px 1fr;column-gap:14px;row-gap:6px;align-items:start}
+.pc #mn>h2{grid-column:1/3}.pc #mn>p,.pc #mn>#df,.pc #mn>#md,.pc #mn>#startbtn{grid-column:1}.pc #mn>#tm{grid-column:2;grid-row:2/8}
+.pc #mn.solo{width:290px;grid-template-columns:1fr}.pc #mn.solo>h2{grid-column:1}
+.pc #mn #tp{grid-template-columns:1fr 1fr 1fr;max-height:none;overflow:visible}.pc #mn #ta{pointer-events:none;background:none;border:none;font-weight:700}
 </style>
 </head>
 <body>
@@ -121,7 +125,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 <div id="tmh"></div>
 <div id="ng">👻 TIM MENGHILANG</div>
 <div id="go" hidden><h2>Kamu kalah</h2><p id="gs"></p><button id="ct">LANJUTKAN</button><button id="rs">MULAI DARI AWAL</button><small>Lanjutkan: tetap di tempat ini dengan nyawa penuh, tapi semua senjata api, peluru, Vest, Helm, Shoes &amp; Glasses hilang (pisau &amp; busur tetap).</small></div>
-<div id="mn" class="pn"><h2>Sniper Arena</h2><p>Tingkat kesulitan</p><div class="gr" id="df" style="grid-template-columns:1fr 1fr 1fr"><button data-d="0">Mudah</button><button data-d="1" class="on">Normal</button><button data-d="2">Susah</button></div><p>Pilih mode</p><div class="gr" id="md" style="grid-template-columns:1fr 1fr"><button data-m="0" class="on">SOLO</button><button data-m="1">REKAN AI</button></div><div id="tm" hidden><div id="tl"></div><button id="ta">+ Tambah rekan AI (0/3)</button><div id="tp" hidden></div><small style="opacity:.75;font-size:11px">Kemampuan tiap rekan: lihat tombol ⓘ (kanan atas).</small></div><button id="startbtn">MULAI</button><div id="kbh"><b>Keyboard &amp; mouse</b><br>&uarr; &darr; maju / mundur &nbsp; &larr; &rarr; putar badan<br>A / D geser kiri-kanan &nbsp; W / S maju-mundur<br>Spasi tembak &nbsp; Shift lompat &nbsp; C / tombol 🧘 Meditasi: tahan untuk memulihkan nyawa (duduk bersila, diam) &nbsp; Z tahan = lari<br>R isi peluru &nbsp; V ganti POV (mata / tubuh) &nbsp; E scope &nbsp; Q ganti senjata &nbsp; 1-8 pilih jenis senjata (8 = Busur, tekan lagi = ganti varian) &nbsp; X ganti mode tembak (semi / otomatis / burst)<br>H pakai Medkit (+50% nyawa)<br>F senter &nbsp; T toko &nbsp; M suara &nbsp; tahan klik kiri &amp; geser mouse = membidik (arah jalan ikut berputar), klik kanan = tembak<br>Gulir mouse ke atas = maju, ke bawah = mundur</div></div>
+<div id="mn" class="pn"><h2>Sniper Arena</h2><p>Tingkat kesulitan</p><div class="gr" id="df" style="grid-template-columns:1fr 1fr 1fr"><button data-d="0">Mudah</button><button data-d="1" class="on">Normal</button><button data-d="2">Susah</button></div><p>Pilih mode</p><div class="gr" id="md" style="grid-template-columns:1fr 1fr"><button data-m="0" class="on">SOLO</button><button data-m="1">REKAN AI</button></div><div id="tm" hidden><div id="tl"></div><button id="ta">+ Tambah rekan AI (0/3)</button><div id="tp" hidden></div><small style="opacity:.75;font-size:11px">Kemampuan tiap rekan: lihat tombol ⓘ (kanan atas).</small></div><button id="startbtn">MULAI</button></div>
 <div id="sh" class="pn" hidden></div>
 <div id="wp" class="pn" hidden>
   <h2>Cuaca &amp; Waktu</h2>
@@ -989,6 +993,17 @@ function mkTemonggo(){
     add([cyg(.035,.03,.56,0x2a1e30,sx*.25,.125,0,0,0,-sx*1.1,6),cyg(.03,.02,.72,0x2a1e30,sx*.65,-.075,0,0,0,sx*.43,6)],lg);lg.sx=sx;lg.k=k;legs.push(lg)}
   return{g,inn,legs,mat,ph:Math.random()*6};
 }
+
+/* LANDAK: landak berduri */
+function mkLandak(){
+  const mat=new THREE.MeshLambertMaterial({vertexColors:true}),g=new THREE.Group(),inn=new THREE.Group();inn.scale.setScalar(1.3);g.add(inn);
+  const br=0x6a4a2a,dk=0x3a2814,lt=0xd8b888,add=(L,par)=>{const m=new THREE.Mesh(mg(L),mat);m.castShadow=true;(par||inn).add(m);return m};
+  const B=[spg(.34,br,0,.36,-.05,1,.85,1.3,12,9),spg(.17,lt,0,.3,.42,1,.9,1.2,10,8),spg(.045,0x111111,0,.32,.66,1,1,1,6,5),spg(.04,0x111111,-.1,.4,.52,1,1,1,6,5),spg(.04,0x111111,.1,.4,.52,1,1,1,6,5)];
+  for(let i=0;i<22;i++){const a=i*2.4,r=.18+(i%5)*.05;B.push(cng(.05,.42,i%3?dk:0xe8d8b0,Math.sin(a)*r*.9,.5+(i%4)*.07,-.2-((i*37)%10)/22,-.9-Math.cos(a)*.3,0,Math.sin(a)*.6,5))}
+  add(B);
+  const legs=[];for(const [x,z] of [[-.2,.2],[.2,.2],[-.2,-.25],[.2,-.25]]){const lg=new THREE.Group();lg.position.set(x,.2,z);inn.add(lg);add([cyg(.06,.05,.2,dk,0,-.1,0,0,0,0,6),bxg(.13,.04,.16,dk,0,-.2,.03)],lg);legs.push(lg)}
+  return{g,inn,legs,mat,ph:Math.random()*6};
+}
 /* ================= LOGIKA GAME ================= */
 const p={x:0,y:0,vy:0,z:6,yaw:0,pitch:-.05,gr:true},FOV=[72,24,8];
 let hurtCD=0,hp=100,score=0,wave=0,nextT=-1,over=false,cd=0,rl=0,zm=0,stm=1,dmg=0,bt=0,hmT=0,T=0,wi=2,gE=0,gS=0,TG=null,smk=[],swing=0,coins=0,rgn=0,started=false,mode=0,hidden=false,flMode=0,shake=0,wade=0,pb=null;
@@ -1771,6 +1786,7 @@ const TT={
  gemini:{n:'GEMINI',lsh:26,col:'#6ab8ff',hp:1,r:.5,h:1.8,targ:1,spd:5,pri:8,desc:'Kembaran kamu. Memanah jarak dekat-menengah (reload 3x lebih lama). Mengerjakan misi: berdiam di genset, ambil jimat, ledakkan tong, serta mencari senjata atau perlengkapan lalu menyerahkannya padamu. Diincar setelah Rambo, Rosa, dan Nun. Darah sama seperti pemain.'},
  nun:{n:'NUN',lsh:8,col:'#ffffff',hp:.6,r:.5,h:1.9,targ:1,spd:5,pri:12,desc:'Perawat berpisau, hanya jarak dekat. Saat kamu diam (tidak bergerak, tidak menyerang, tidak terkena serangan) menyembuhkan kamu dan tim 1% per detik. Diincar setelah Rambo dan Rosa. Darah 60%.'}
  ,temonggo:{n:'TEMONGGO',an:1,lsh:10,col:'#d8a0ff',hp:.7,r:.5,h:.8,targ:1,spd:6,pri:-10,desc:'Laba-laba (rekan hewan, hanya boleh satu). Menembakkan jaring ke satu musuh darat tiap 4 detik sehingga musuh itu terjerat dan berhenti 3 detik (tanpa damage). Tombol bulat di kiri granat ledak: menyebar jaring ke semua musuh darat dalam radius 20 m, terjerat 10 detik. Cooldown 120 detik (berkurang oleh Helm). Darah 70%.'}
+ ,landak:{n:'LANDAK',an:1,lsh:9,col:'#e0a86a',hp:1.2,r:.5,h:.7,targ:1,spd:4.5,pri:5,desc:'Landak berduri (rekan hewan, hanya boleh satu). Otomatis menembakkan duri ke musuh terdekat (darat maupun terbang) sejauh 20 m: damage 1,6, jeda 2 detik. Tombol bulat di kiri granat ledak: Duri Badai 6 detik, duri menyebar ke semua musuh dalam radius 14 m (0,6 damage tiap 0,3 detik), cooldown 120 detik (berkurang oleh Helm). Darah 120%.'}
  ,bunglo:{n:'BUNGLO',an:1,lsh:10,col:'#7ad04a',hp:.6,r:.45,h:.9,targ:1,spd:3.15,pri:-30,desc:'Bunglon hijau, gerak lambat (70% kecepatanmu), menyerang dengan lidah (damage pisau, jeda 1,5 detik). Paling terakhir diincar musuh. Tombol bulat di kiri granat ledak: berubah menjadi kamu 20 detik (cooldown 120 detik) dan memakai semua senjatamu dengan kecepatan, damage, jeda tembak, reload, dan darah 120%. Saat berubah, dia paling diincar musuh dan bencana. Darah 60%.'},
  mafia:{n:'MAFIA',lsh:16,col:'#e0c050',hp:1,r:.5,h:1.9,targ:1,spd:5,desc:'Berjas hitam. Selama dia hidup, pendapatan koin (musuh dan misi) dan harga jual barang naik 50%. Hanya membawa pistol: damage kecil, jeda tembak 2 detik, reload 40% lebih lama. Darah 100%.'}
 };
@@ -1809,7 +1825,7 @@ function pickT(e){
 }
 function mkAlly(type,i){
   const tt=TT[type];let o;
-  if(type==='kuda')o=mkHorse();else if(type==='disar')o=mkDisar();else if(type==='alap')o=mkAlap();else if(type==='neon')o=mkNeon();else if(type==='temonggo')o=mkTemonggo();else if(type==='bunglo'){const b=mkBunglo(),h=mkHuman('gemini'),G=new THREE.Group();G.add(b.g);h.g.visible=false;G.add(h.g);o=b;o.gC=b.g;o.gH=h.g;o.h=h;o.g=G;o.tf=0;o.bm={}}else{o=mkHuman(type);decorHuman(o,type)}
+  if(type==='kuda')o=mkHorse();else if(type==='disar')o=mkDisar();else if(type==='alap')o=mkAlap();else if(type==='neon')o=mkNeon();else if(type==='temonggo')o=mkTemonggo();else if(type==='landak')o=mkLandak();else if(type==='bunglo'){const b=mkBunglo(),h=mkHuman('gemini'),G=new THREE.Group();G.add(b.g);h.g.visible=false;G.add(h.g);o=b;o.gC=b.g;o.gH=h.g;o.h=h;o.g=G;o.tf=0;o.bm={}}else{o=mkHuman(type);decorHuman(o,type)}
   o.type=type;o.tt=tt;o.i=i;o.x=p.x+(i%2?3:-3);o.z=p.z+3+i;o.y=terrH(o.x,o.z);o.vy=0;o.gr=true;o.ni=0;o.R=null;o.alive=true;
   o.hpMax=100*tt.hp;o.hp=o.hpMax;o.carry=[];o.hb=null;o.hid=false;o.hbc=0;o.hbT=0;o.hq=0;o.msn=false;o.respT=0;o.hcd=0;o.cdA=.5;o.rlT=0;o.mag=type==='hayha'?5:type==='mafia'?12:6;o.fl=0;o.thr=0;o.dz=0;o.fz=0;
   o.g.position.set(o.x,o.y,o.z);S.add(o.g);allies.push(o);return o;
@@ -1946,6 +1962,13 @@ function updAlly(a,dt){
         if(f.d<7){gx=a.x-(e.x-a.x);gz=a.z-(e.z-a.z);stop=0;sp=sp0*.9}else stop=99;
         if(a.cdA<=0&&aLos(a,e)){a.cdA=4*LV[eq.helm];a.thr=.3;webE(e,3);tracer(V3(a.x,a.y+.6,a.z),V3(e.x,e.y+1,e.z),.3,0xf0f0ff);snd('pick')}}
       break}
+    case 'landak':{
+      if(lkT>0){a.sk=(a.sk||0)-dt;if(a.sk<=0){a.sk=.3;for(const e of enemies)if(!e.dead&&Math.hypot(e.x-a.x,e.z-a.z)<LKR)hitA(e,.6*tdm(),false,true)}}
+      const f=findE(a,20);
+      if(f){eng=f;const e=f.e;faceTo(a,e.x,e.z,dt,10);
+        if(f.d>14){gx=e.x;gz=e.z;stop=12}else if(f.d<5){gx=a.x-(e.x-a.x);gz=a.z-(e.z-a.z);stop=0;sp=sp0*.9}else stop=99;
+        if(a.cdA<=0&&aLos(a,e)){a.cdA=2*LV[eq.helm];const o=V3(a.x,a.y+.6,a.z),pt=V3(e.x,e.y+1,e.z);tracer(o,pt,.12,0xe8c890);sndAt('B',a.x,a.z);hitA(e,1.6*tdm(),false,true,pt,V3(0,0,1))}}
+      break}
     case 'disar':stop=2.8;break;
     case 'kuda':stop=2.6;gx=p.x+2.8;gz=p.z+1.5;break;
   }
@@ -1970,6 +1993,7 @@ function updAlly(a,dt){
     else{a.ph+=dt*8*mv;a.legs.forEach((l,k)=>l.rotation.x=Math.sin(a.ph+(k%2?0:Math.PI)+(k>1?Math.PI:0))*.6*mv);a.tail.rotation.y=Math.sin(T*2+a.ph)*.25;
       a.tng=Math.max(0,(a.tng||0)-dt);a.tongue.visible=a.tng>0;if(a.tng>0){const k=Math.sin((a.tng/.22)*Math.PI);a.tongue.scale.set(1,1,Math.max(.05,Math.min(5,a.tgd||3)*k))}}
   }
+  else if(a.type==='landak'){a.ph+=dt*9*mv;a.legs.forEach((l,k)=>l.rotation.x=Math.sin(a.ph+(k%2?0:Math.PI))*.6*mv)}
   else if(a.type==='temonggo'){a.ph+=dt*11*mv;a.legs.forEach(l=>l.rotation.z=Math.sin(a.ph+l.k*1.6+(l.sx>0?0:Math.PI))*.28*mv)}
   else animHum(a,dt,mv,T);
 }
@@ -1986,7 +2010,9 @@ function alapStart(){
   const a=allies.find(q=>q.type==='alap');if(!a||!a.alive||whT>0||whCD>0||over)return;
   whT=10;whCD=120*LV[eq.helm];banner('ALAP: pusaran angin 10 detik!');snd('pick');
 }
-function abStart(){const b=allies.find(q=>q.tt.an&&q.type!=='kuda');if(!b)return;if(b.type==='bunglo')bgStart();else if(b.type==='alap')alapStart();else tmStart()}
+function abStart(){const b=allies.find(q=>q.tt.an&&q.type!=='kuda');if(!b)return;if(b.type==='bunglo')bgStart();else if(b.type==='alap')alapStart();else if(b.type==='landak')lkStart();else tmStart()}
+const LKR=14;let lkT=0,lkCD=0;
+function lkStart(){const a=allies.find(q=>q.type==='landak');if(!a||!a.alive||lkT>0||lkCD>0||over)return;lkT=6;lkCD=120*LV[eq.helm];a.sk=0;banner('LANDAK: Duri Badai 6 detik!');snd('pick')}
 const TMR=20,WEBG=new THREE.IcosahedronGeometry(1,1),WEBM=new THREE.MeshBasicMaterial({color:0xeaf0ff,wireframe:true,transparent:true,opacity:.85});
 let tmT=0,tmCD=0,tmX=0,tmZ=0,tmY=0,nlight=null;
 function webE(e,t){const ty=ET[e.type];if(!ty||ty.fly||ty.ghost||e.dead)return false;e.web=Math.max(e.web||0,t);
@@ -2048,6 +2074,9 @@ function dfx(k,i){
   else if(k==='web'){const L=[];for(let j=0;j<12;j++){const an=j/12*6.283;L.push(bxg(TMR,.04,.07,0xffffff,Math.cos(an)*TMR/2,.1,Math.sin(an)*TMR/2,0,-an,0))}
     for(const r of [5,10,15,20])for(let j=0;j<32;j++){const an=j/32*6.283;L.push(bxg(r*6.283/32*1.08,.04,.06,0xffffff,Math.cos(an)*r,.1,Math.sin(an)*r,0,-an+Math.PI/2,0))}
     g.add(new THREE.Mesh(mg(L),new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.55,depthWrite:false})))}
+  else if(k==='quill'){const L=[];for(let j=0;j<16;j++){const an=j/16*6.283;L.push(bxg(LKR,.05,.14,0xc08848,Math.cos(an)*LKR/2,.5,Math.sin(an)*LKR/2,0,-an,0))}
+    for(let j=0;j<24;j++){const an=j/24*6.283;L.push(bxg(2.2,.05,.1,0xe8d8b0,Math.cos(an)*LKR*.95,.9,Math.sin(an)*LKR*.95,0,-an+Math.PI/2,0))}
+    g.add(new THREE.Mesh(mg(L),new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.6,depthWrite:false})))}
   else if(k==='wind'){const L=[];for(let r=0;r<4;r++){const h=.4+r*1.3,R=WR*(.88+.12*(r%2));for(let j=0;j<28;j++){const an=j/28*6.283+r*.4;L.push(bxg(3.2,.07,.22,0xe8f4ff,Math.cos(an)*R,h,Math.sin(an)*R,0,-an+Math.PI/2,0))}}
     g.add(new THREE.Mesh(mg(L),new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.6,depthWrite:false})));
     const cy=new THREE.Mesh(new THREE.CylinderGeometry(WR,WR*.7,5.5,24,1,true),new THREE.MeshBasicMaterial({color:0xcfe8ff,transparent:true,opacity:.14,depthWrite:false,side:THREE.DoubleSide}));cy.position.y=2.7;g.add(cy)}
@@ -2081,14 +2110,16 @@ let nunT=0;
 function updTeam(dt){
   bgCD=Math.max(0,bgCD-dt);
   tmT=Math.max(0,tmT-dt);tmCD=Math.max(0,tmCD-dt);
-  {const b=allies.find(q=>q.tt.an&&q.type!=='kuda'),el=$('bgb');el.style.display=b?'':'none';if(b){const bg=b.type==='bunglo',al=b.type==='alap',act=b.alive&&(bg?b.tf>0:al?whT>0:tmT>0),cd=bg?bgCD:al?whCD:tmCD,tm=bg?b.tf:al?whT:tmT;
-    el.firstChild.nodeValue=bg?'🦎':al?'🦅':'🕸';el.classList.toggle('off',!b.alive||(!act&&cd>0));el.classList.toggle('on',act);$('bgn').textContent=act?Math.ceil(tm):cd>0?Math.ceil(cd):''}}
+  lkT=Math.max(0,lkT-dt);lkCD=Math.max(0,lkCD-dt);
+  {const b=allies.find(q=>q.tt.an&&q.type!=='kuda'),el=$('bgb');el.style.display=b?'':'none';if(b){const S2={bunglo:[b.tf,bgCD,'🦎'],alap:[whT,whCD,'🦅'],temonggo:[tmT,tmCD,'🕸'],landak:[lkT,lkCD,'🦔']}[b.type],act=b.alive&&S2[0]>0,cd=S2[1];
+    el.firstChild.nodeValue=S2[2];el.classList.toggle('off',!b.alive||(!act&&cd>0));el.classList.toggle('on',act);$('bgn').textContent=act?Math.ceil(S2[0]):cd>0?Math.ceil(cd):''}}
   if(nlight&&!allies.some(q=>q.type==='neon'&&q.alive))nlight.intensity=0;
   if(ninjaT>0)ninjaT-=dt;
   const inv=ninjaT>0;if(inv!==lastInv){lastInv=inv;allies.forEach(a=>{if(a.mat){a.mat.transparent=inv;a.mat.opacity=inv?.3:1;a.mat.needsUpdate=true}});$('ng').style.opacity=inv?1:0}
   if(allies.length)updDisarFx(dt);
   {const wd=dfx('wind',0);wd.visible=whT>0&&!over;if(wd.visible){wd.position.set(p.x,p.y,p.z);wd.rotation.y+=dt*3}}
   {const wb=dfx('web',0);wb.visible=tmT>0&&!over;if(wb.visible){wb.position.set(tmX,tmY,tmZ);wb.children[0].material.opacity=.55*Math.min(1,tmT/2)}}
+  {const q=dfx('quill',0),b=allies.find(x=>x.type==='landak');q.visible=lkT>0&&!over&&!!b&&b.alive;if(q.visible){q.position.set(b.x,b.y,b.z);q.rotation.y+=dt*2.5}}
   updNun(dt);
   tmhT-=dt;if(tmhT>0)return;tmhT=.25;
   const el=$('tmh');if(!allies.length){if(el.innerHTML)el.innerHTML='';return}
@@ -2101,6 +2132,7 @@ function updTeam(dt){
     if(a.type==='hayha'&&a.alive&&a.hid)st+='<span>🌿</span>';
     if(a.type==='alap'&&a.alive)st+='<span>🌪'+(whT>0?Math.ceil(whT)+'s':whCD>0?Math.ceil(whCD)+'s':'siap')+'</span>';
     if(a.type==='neon'&&a.alive)st+='<span>💡'+(a.lv>.5?'ON':'off')+'</span>';
+    if(a.type==='landak'&&a.alive)st+='<span>🦔'+(lkT>0?Math.ceil(lkT)+'s':lkCD>0?Math.ceil(lkCD)+'s':'siap')+'</span>';
     if(a.type==='temonggo'&&a.alive)st+='<span>🕸'+(tmT>0?Math.ceil(tmT)+'s':tmCD>0?Math.ceil(tmCD)+'s':'siap')+'</span>';
     if(a.type==='nun'&&a.alive&&nunHeal)st+='<span>💚</span>';
     if(a.type==='bunglo'&&a.alive)st+='<span>🦎'+(a.tf>0?'→👤'+Math.ceil(a.tf):bgCD>0?Math.ceil(bgCD)+'s':'✓')+'</span>';
@@ -2233,7 +2265,7 @@ function toggleShop(){if(!started||over)return;shop.hidden=!shop.hidden;JS.reset
 function reset(){
   enemies.forEach(e=>S.remove(e.g));enemies.length=0;dying.forEach(d=>S.remove(d.e.g));dying.length=0;projs.forEach(q=>S.remove(q.m));projs.length=0;pickups.forEach(q=>S.remove(q.m));pickups.length=0;fires.forEach(f=>S.remove(f.m));fires.length=0;resetBarrels();resetEvents();
   hp=100;score=0;wave=0;nextT=-1;over=false;resetInv();clearItems();fillItems();gE=gS=0;smk.length=0;WMAX=5;ninjaT=0;ninjaCD=0;coins=0;started=false;p.x=0;p.z=6;p.y=0;p.vy=0;rgn=0;
-  allies.forEach(a=>S.remove(a.g));allies.length=0;bushes.forEach(b=>{b.occ=null;b.pl=false});whT=0;whCD=0;bgCD=0;tmT=0;tmCD=0;if(nlight)nlight.intensity=0;$('mn').hidden=false;syncMenu();$('sh').hidden=true;$('pm').hidden=true;gs.forEach(o=>S.remove(o.m));gs.length=0;rl=0;cd=0;stm=1;hurtCD=0;runLock=false;zm=0;$('go').hidden=true;
+  allies.forEach(a=>S.remove(a.g));allies.length=0;bushes.forEach(b=>{b.occ=null;b.pl=false});whT=0;whCD=0;bgCD=0;tmT=0;tmCD=0;lkT=0;lkCD=0;if(nlight)nlight.intensity=0;$('mn').hidden=false;syncMenu();$('sh').hidden=true;$('pm').hidden=true;gs.forEach(o=>S.remove(o.m));gs.length=0;rl=0;cd=0;stm=1;hurtCD=0;runLock=false;zm=0;$('go').hidden=true;
 }
 $('rs').onclick=reset;
 $('ct').onclick=()=>{
@@ -2248,10 +2280,14 @@ function syncMenu(){
   TLE.innerHTML='';team.forEach((t,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<b style="color:'+TT[t].col+'">'+TT[t].n+'</b> ✕';b.onclick=()=>{team.splice(i,1);syncMenu()};TLE.appendChild(b)});
   TAE.disabled=team.length>=3;TAE.textContent=team.length>=3?'Tim penuh (maks 3)':'+ Tambah rekan AI ('+team.length+'/3)';
   if(team.length>=3)TPE.hidden=true;
+  if(PC){TPE.hidden=team.length>=3||mode!==1;TAE.textContent=team.length>=3?'Tim penuh (maks 3)':'Pilih rekan AI ('+team.length+'/3)'}
   TPE.innerHTML='';
   if(!TPE.hidden)for(const k in TT){const b=document.createElement('button');b.dataset.t=k;b.disabled=team.includes(k)||!!(TT[k].an&&team.some(t=>TT[t].an));b.title=b.disabled&&!team.includes(k)?'Hanya boleh satu rekan hewan':'';b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+'</b>';b.onclick=()=>{if(team.length<3&&!team.includes(k)&&!(TT[k].an&&team.some(t=>TT[t].an))){team.push(k);TPE.hidden=true;syncMenu()}};TPE.appendChild(b)}
   MSB.disabled=mode===1&&!team.length;MSB.textContent=mode===1&&!team.length?'MULAI (pilih rekan dulu)':'MULAI';
+  $('mn').classList.toggle('solo',mode!==1);fitMenu();
 }
+function fitMenu(){const m=$('mn');if(!PC||m.hidden)return;m.style.zoom=1;const r=m.getBoundingClientRect();if(r.width<10)return;m.style.zoom=Math.min(3.4,innerWidth*.95/r.width,innerHeight*.94/r.height)}
+addEventListener('resize',fitMenu);
 MDE.querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;syncMenu()});
 TAE.onclick=()=>{TPE.hidden=!TPE.hidden;syncMenu()};
 MSB.onclick=()=>{
@@ -2627,7 +2663,7 @@ function thumb(key,make,side){
   return thCache[key]=url;
 }
 function mkAllyModel(t){
-  if(t==='bunglo')return mkBunglo().g;if(t==='kuda')return mkHorse().g;if(t==='disar')return mkDisar().g;if(t==='alap')return mkAlap().g;if(t==='neon')return mkNeon().g;if(t==='temonggo')return mkTemonggo().g;
+  if(t==='bunglo')return mkBunglo().g;if(t==='kuda')return mkHorse().g;if(t==='disar')return mkDisar().g;if(t==='alap')return mkAlap().g;if(t==='neon')return mkNeon().g;if(t==='landak')return mkLandak().g;if(t==='temonggo')return mkTemonggo().g;
   const o=mkHuman(t);decorHuman(o,t);return o.g;
 }
 function thMake(k){
@@ -2690,7 +2726,7 @@ function ctlSlide(){
    ['Tembak / serang. Senjata otomatis bisa ditahan.'],
    ['Perlengkapan yang kamu miliki: Shoes, Vest, Helm, Glasses. Berwarna dengan angka level 1 sampai 3.'],
    ['Status rekan AI: nama, bar darah, hitung mundur kembali, dan cooldown kemampuan.'],
-   ['Tombol kemampuan rekan hewan. Hanya muncul jika memilih BUNGLO (berubah jadi kamu 20 detik), ALAP (pusaran angin 10 detik), atau TEMONGGO (jaring 10 detik). Angka = sisa waktu atau cooldown. Keyboard: tombol B.']
+   ['Tombol kemampuan rekan hewan. Hanya muncul jika memilih BUNGLO (berubah jadi kamu 20 detik), ALAP (pusaran angin 10 detik), TEMONGGO (jaring 10 detik), atau LANDAK (duri badai 6 detik). Angka = sisa waktu atau cooldown. Keyboard: tombol B.']
   ];
   const e=(n,x,y,w,h)=>B(n,x,y,w,h,'');
   let m='<div class="mock"><div class="scr">';
@@ -2704,8 +2740,10 @@ function ctlSlide(){
   m+='</div></div>';
   return tx('Gambar di bawah menirukan tampilan layar. Cocokkan nomor pada gambar dengan keterangan di bawahnya.')+m+'<ol class="kl">'+K.map(k=>'<li>'+k[0]+'</li>').join('')+'</ol>';
 }
+const KBR=[['↑ ↓ / W S','Maju dan mundur. Gulir mouse ke atas = maju, ke bawah = mundur.'],['← → / A D','← → memutar badan. A dan D bergeser ke kiri dan kanan.'],['Spasi','Tembak / serang. Klik kanan mouse juga menembak.'],['Shift','Lompat.'],['Z (tahan)','Lari, memakai stamina.'],['C','Meditasi: tahan untuk memulihkan nyawa (duduk bersila dan diam).'],['R','Isi ulang peluru.'],['V','Ganti POV (mata / tubuh).'],['E','Scope (sniper dan rifle).'],['Q','Ganti senjata.'],['1 - 8','Pilih jenis senjata (8 = Busur). Tekan lagi = ganti varian.'],['X','Ganti mode tembak: semi, otomatis, burst.'],['H','Pakai Medkit (+50% nyawa).'],['F','Senter.'],['T','Buka toko.'],['B','Kemampuan rekan hewan (Bunglo, Alap, Temonggo, Landak).'],['M','Suara nyala / mati.'],['Klik kiri (tahan) + geser mouse','Membidik. Arah jalan ikut berputar.']];
 const SLIDES=[
  {t:'Kontrol & Tampilan',f:ctlSlide},
+ {t:'Keyboard & Mouse',f:()=>tx('Untuk komputer. Di HP semua dikendalikan lewat tombol layar.')+KBR.map(r=>rw('','<span style="font-size:13px;font-weight:700">'+r[0]+'</span>','',r[1])).join('')},
  {t:'Senjata: Sniper & Pistol',f:wsl([0,1],'Semua senjata api memakai damage ×1,5. Sniper punya scope 3x dan 9x.')},
  {t:'Senjata: Shotgun, Rifle & MG',f:wsl([4,5,6],'Assault Rifle punya scope 3x. Shotgun menembak banyak peluru sekaligus.')},
  {t:'Senjata Dekat & Busur',f:wsl([2,7],'Pisau dan Busur dibawa dari awal. Busur permanen dan tidak bisa dijual. Maksimal 5 senjata (10 jika membawa Kuda).')},
@@ -2718,7 +2756,7 @@ const SLIDES=[
   rw('','🪙','Koin','Didapat dari musuh dan misi. Dipakai di toko. Jual barang mengembalikan 50% harga.')},
  {t:'Perlengkapan',f:()=>tx('Ditemukan tersebar di dunia (bercahaya oranye). Ambil lagi untuk menaikkan level 1 sampai 3. Efeknya juga berlaku untuk rekan AI. Hilang jika memilih LANJUTKAN setelah kalah.')+
   [['boots','👢'],['vest','🦺'],['helm','⛑'],['glass','🕶']].map(q=>rw('',q[1],EQN[q[0]],[1,2,3].map(l=>'Lv'+l+': '+EQD[q[0]][l]).join('<br>'))).join('')},
- {t:'Tim AI',f:()=>tx('Pilih "REKAN AI" di menu awal: maksimal 3 rekan, tiap tipe sekali. Rekan hewan (Kuda, Alap, Bunglo, Temonggo) hanya boleh satu; tombol kemampuannya dipakai bersama. Rekan gugur akan kembali setelah 30 detik. Peluru rekan tidak terbatas. Musuh dan bencana juga menyerang rekan.')+
+ {t:'Tim AI',f:()=>tx('Pilih "REKAN AI" di menu awal: maksimal 3 rekan, tiap tipe sekali. Rekan hewan (Kuda, Alap, Bunglo, Temonggo, Landak) hanya boleh satu; tombol kemampuannya dipakai bersama. Rekan gugur akan kembali setelah 30 detik. Peluru rekan tidak terbatas. Musuh dan bencana juga menyerang rekan.')+
   Object.keys(TT).map(t=>rw('a:'+t,'🙂',TT[t].n,TT[t].desc+'<br><i>'+(TT[t].lsh>3?'Jarak maksimal dari kamu: '+TT[t].lsh+' m':'Selalu di atas kamu')+'</i>')).join('')},
  {t:'Musuh (1/3)',f:()=>['zombie','robot','mech','drone','beast','wolf','tiger'].map(erow).join('')},
  {t:'Musuh (2/3)',f:()=>['bear','eagle','croc','kunti','pocong','shade','were'].map(erow).join('')},

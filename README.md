@@ -174,7 +174,7 @@ Rekan tidak mengejar musuh melewati batas ini; jika terlalu jauh mereka kembali 
 
 Jarak maks dari pemain: BUNGLO 10 m, MAFIA 16 m.
 
-**Rekan hewan** (KUDA, ALAP, BUNGLO) hanya boleh dipilih satu. ALAP dan BUNGLO memakai satu tombol kemampuan yang sama (kiri granat ledak, atau tombol B); KUDA pasif tanpa tombol.
+**Rekan hewan** (KUDA, ALAP, BUNGLO, TEMONGGO, LANDAK) hanya boleh dipilih satu. ALAP dan BUNGLO memakai satu tombol kemampuan yang sama (kiri granat ledak, atau tombol B); KUDA pasif tanpa tombol.
 
 **Kekuatan musuh:** darah dan damage musuh 2x lipat dari sebelumnya; damage musuh naik 4% tiap gelombang (maksimal +100%). Damage bencana tidak ikut berubah.
 
@@ -182,7 +182,7 @@ Jarak maks dari pemain: BUNGLO 10 m, MAFIA 16 m.
 
 ## Daftar Agen AI (lengkap)
 
-Angka damage = nilai dasar sebelum dikali ROSA (x1,3). Jeda serang makin cepat jika Helm dipakai (Level 1: x0,9, 2: x0,75, 3: x0,5). Maksimal 3 rekan, rekan hewan (KUDA, ALAP, BUNGLO, TEMONGGO) hanya satu. Di peta semua rekan berupa segitiga kuning kecil.
+Angka damage = nilai dasar sebelum dikali ROSA (x1,3). Jeda serang makin cepat jika Helm dipakai (Level 1: x0,9, 2: x0,75, 3: x0,5). Maksimal 3 rekan, rekan hewan (KUDA, ALAP, BUNGLO, TEMONGGO, LANDAK) hanya satu. Di peta semua rekan berupa segitiga kuning kecil.
 
 | Nama | Darah | Damage dan jeda | Bisa menyerang | Kemampuan | Kekurangan |
 |---|---|---|---|---|---|
@@ -200,3 +200,6 @@ Angka damage = nilai dasar sebelum dikali ROSA (x1,3). Jeda serang makin cepat j
 | BUNGLO | 60% | Lidah 2,4 (jeda 1,5 s) | Musuh darat | Tombol: berubah jadi kamu 20 s (120% damage, kecepatan, darah), cooldown 120 s | Lambat (70%), paling akhir diincar saat biasa |
 | NEON | 50%, hanya terluka serangan udara | Laser 0,6 (jeda 1,4 s, jangkauan 32 m) | Hanya musuh terbang | Lampu malam selalu menyala di atas pemain, hantu (Kuntilanak, Pocong, Bayangan Putih) dalam 18 m kehilangan 2% dari darah tersisa per detik | Siang hari tanpa lampu, tidak bisa menyerang musuh darat |
 | TEMONGGO | 70% | Tidak ada damage; jaring 3 detik tiap 4 detik | Musuh darat | Tombol: jaring radius 20 m, semua musuh darat terjerat 10 s, cooldown 120 s | Musuh terbang dan hantu tidak terjerat |
+| LANDAK | 120% | Otomatis: duri 1,6 (jeda 2 s, jangkauan 20 m). Duri Badai: 0,6 tiap 0,3 s selama 6 s | Semua musuh | Tombol: Duri Badai radius 14 m selama 6 s, cooldown 120 s | Hanya satu rekan hewan, lambat (4,5), damage duri kecil |
+
+Menu awal di PC kini dua kolom tanpa scroll (tombol dua kali lebih besar). Petunjuk keyboard dan mouse dipindah ke tombol (i), slide Keyboard & Mouse.

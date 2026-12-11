@@ -27,8 +27,8 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 
 | Tipe | Peran | Kelebihan | Kelemahan |
 |---|---|---|---|
-| MONSTER | Raksasa hijau bercelana pendek | Darah 300%, pukulan kuat | Tidak bisa melawan musuh jarak jauh |
-| ALAP | Elang emas | Pusaran angin 10 detik menahan musuh keluar dari radius 7 m (cooldown 120 detik, berkurang oleh Helm) | Darah 80%, hanya bisa diserang musuh jarak jauh dan terbang |
+| BUTO | Raksasa hijau bercelana pendek | Darah 250%, gerak, serangan, dan damage hanya 40%. Paling diincar setelah BUNGLO yang berubah (di atas Rambo) | Tidak bisa melawan musuh jarak jauh |
+| ALAP | Elang emas | Tombol kemampuan (bersama BUNGLO): pusaran angin 10 detik radius 13 m, musuh terdorong keluar dan yang mencoba masuk kehilangan 5% darah per detik. Cooldown 120 detik (berkurang Helm) | Darah 80%, hanya diserang musuh jarak jauh dan terbang |
 | GEMINI | Kembaran pemain | Memanah (reload 3x lebih lama), mengerjakan misi: genset, jimat, tong | Bisa diserang, kena damage bencana, darah 100% |
 | NUN | Perawat berpisau | Saat kamu diam (tidak bergerak/menyerang/terkena serangan) menyembuhkan kamu dan tim 1% per detik | Hanya jarak dekat, diincar setelah Rambo dan Rosa, darah 60% |
 | KUDA | Hewan pembawa | Tambahan 5 slot senjata (total 10), tidak bisa diserang | Tidak menyerang |
@@ -150,15 +150,32 @@ Belum ditentukan. Tambahkan berkas `LICENSE` jika ingin membagikannya secara ter
 
 | Rekan | Jarak maks |
 |---|---|
-| MONSTER | 16 |
+| BUTO | 16 |
 | KUDA | 8 (selalu mengikuti) |
 | HAYHA | 18 (hanya bersembunyi di semak dalam 20 m darinya dan dalam batas jaraknya; tanpa semak tidak bisa bersembunyi) |
 | DISAR | 8 |
 | RAMBO | 14 |
 | NINJA | 18 |
 | ROSA | 12 |
-| ALAP | 10 |
+| ALAP | Elang emas | Tombol kemampuan (bersama BUNGLO): pusaran angin 10 detik radius 13 m, musuh terdorong keluar dan yang mencoba masuk kehilangan 5% darah per detik. Cooldown 120 detik (berkurang Helm) | Darah 80%, hanya diserang musuh jarak jauh dan terbang |
 | GEMINI | 26 (hanya mengerjakan misi yang targetnya dalam jarak ini dari pemain) |
 | NUN | 8 |
 
 Rekan tidak mengejar musuh melewati batas ini; jika terlalu jauh mereka kembali ke dekat pemain. Tombol tembak dipindah ke bawah tombol senter dan lari.
+
+**Musuh Monster** sekarang berbentuk humanoid bertanduk yang berdiri seperti manusia.
+
+**Rekan AI tambahan:**
+
+| Rekan | Darah | Kemampuan |
+|---|---|---|
+| BUNGLO | 60% | Bunglon, kecepatan 70% pemain, menyerang dengan lidah (damage pisau, jeda 1 detik), paling terakhir diincar musuh. Tombol bulat 🦎 di kiri granat ledak (muncul jika memilih BUNGLO, atau tekan B): berubah menjadi kamu 20 detik, memakai semua senjatamu dengan kecepatan, damage, jeda tembak, reload, dan darah 120%. Saat berubah dia paling diincar musuh (di atas Rambo), petir, dan tornado. Cooldown 120 detik. |
+| MAFIA | 100% | Berjas hitam. Pendapatan koin (musuh dan misi) dan harga jual barang naik 50% selama hidup. Hanya pistol: damage 60%, jeda 0,55 detik, reload 40% lebih lama. Jarak maks 16 m. |
+
+Jarak maks dari pemain: BUNGLO 10 m, MAFIA 16 m.
+
+**Rekan hewan** (KUDA, ALAP, BUNGLO) hanya boleh dipilih satu. ALAP dan BUNGLO memakai satu tombol kemampuan yang sama (kiri granat ledak, atau tombol B); KUDA pasif tanpa tombol.
+
+**Kekuatan musuh:** darah dan damage musuh 2x lipat dari sebelumnya; damage musuh naik 4% tiap gelombang (maksimal +100%). Damage bencana tidak ikut berubah.
+
+**Slide Kontrol & Tampilan** pada tombol (i) kini berupa gambar mini layar bernomor dengan keterangan di bawahnya.

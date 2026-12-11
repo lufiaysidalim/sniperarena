@@ -16,6 +16,8 @@
 
 ### Tabel serangan: darah, damage, jarak, rata-rata per detik, dan sasaran
 
+**Toko:** bangunan toko di tengah peta (tombol toko hanya aktif di dalamnya). Musuh jarak dekat, hantu penyerang jarak dekat, Kelelawar, Elang, dan Tuyul tidak bisa masuk. Penembak jarak jauh (Drone, Robot, Alien, Laser Robot, Mecha Robot, Penyihir, Banaspati, UFO, dan lainnya) tetap bisa menembak ke dalam.
+
 **Tembakan kepala:** serangan musuh terbang (Drone, Kelelawar, Elang, Banaspati, Great Banaspati, Bayangan Putih) punya peluang 25% mengenai kepalamu. Kena kepala berarti damage 140% dan dikurangi oleh Helm, bukan Vest. Serangan area (Mecha Drone, UFO, lingkaran api) selalu dihitung badan. Musuh darat hanya mengenai kepala jika pelurunya tepat di atas 1,45 m dari tanah.
 
 Semua angka **Normal**. "Dasar" adalah damage sebelum pengali, "Gel.1" adalah dikali 2 (gelombang 1), naik sampai dikali 3 di gelombang 26 ke atas. **Rata-rata per detik** = damage per serangan dibagi jeda rata-rata, tanpa memperhitungkan Vest dan tanpa batas kebal (kamu hanya bisa terluka 1 kali per detik, agen 1 kali per 0,5 detik). Terkam dan serangan khusus ditulis terpisah.

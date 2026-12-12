@@ -2207,7 +2207,7 @@ fillItems();
 const TT={
  neon:{n:'NEON',lsh:3,col:'#fff2a0',hp:.5,r:.5,h:1.5,targ:1,spd:0,desc:'Robot lampu yang selalu melayang tepat di atasmu. Saat malam lampunya selalu menyala (tanpa cooldown) dan menerangi area sekitar. Hantu (Kuntilanak, Pocong, Bayangan Putih) yang terkena cahayanya kehilangan 4% dari darah yang tersisa per detik. Menembak laser kecil ke musuh terbang saja (1 damage per detik di siang hari, 2 per detik saat malam), tidak bisa menyerang musuh darat. Hanya diincar musuh terbang dan hanya terluka oleh serangan udara (tembakan Drone, Laser Robot, UFO, cakaran Elang, sentuhan Bayangan Putih). Darah 50%.'},
  monster:{n:'BUTO',lsh:16,col:'#7fe06a',hp:3.5,r:1.1,h:3.6,targ:1,spd:2.08,pri:45,desc:'Raksasa hijau bercelana pendek. Gerak, serangan, dan damage hanya 40%, tetapi darah 350%. Memukul jarak dekat, tidak bisa melawan musuh jarak jauh. Paling diincar musuh setelah BUNGLO yang berubah, di atas Rambo.'},
- kuda:{n:'RANGGO',an:1,lsh:8,col:'#c88a50',hp:1,r:.8,h:2.2,targ:0,spd:6.8,desc:'Rekan hewan (hanya boleh satu). Membawa 5 slot senjata tambahan (total 10). Selama dia ada, semua rekan AI bergerak 10% lebih cepat dan jeda serangan rekan 10% lebih singkat. Tidak diserang musuh, tidak bisa mati. Saat kamu kalah, RANGGO langsung kabur ke tempat paling aman (jauh dari musuh, tidak dikejar dan tidak diserang). Jika kamu memilih LANJUTKAN, kamu muncul di dekat RANGGO di tempat aman itu.'},
+ kuda:{n:'RANGGO',an:1,lsh:8,col:'#c88a50',hp:1,r:.8,h:2.2,targ:0,spd:6.8,desc:'Rekan hewan (hanya boleh satu). Membawa 5 slot senjata tambahan (total 10). Selama dia ada, semua rekan AI bergerak 20% lebih cepat (hanya gerak) dan jeda antar serangan rekan 10% lebih singkat. Tidak diserang musuh, tidak bisa mati. Saat kamu kalah, RANGGO langsung kabur ke tempat paling aman (jauh dari musuh, tidak dikejar dan tidak diserang). Jika kamu memilih LANJUTKAN, kamu muncul di dekat RANGGO di tempat aman itu.'},
  hayha:{n:'HAYHA',lsh:18,col:'#c8c8c8',hp:.8,r:.5,h:2,targ:1,spd:4.6,desc:'Sniper berpakaian hitam dengan 50 Cow. Sangat akurat di jarak jauh (sampai 100 m). Bersembunyi di semak saat musuh mendekat. Reload sangat lama (10 detik), tidak bisa jarak dekat. Darah 80%.'},
  disar:{n:'DISAR',lsh:8,col:'#ffd23a',hp:1.2,r:.8,h:2.2,targ:1,spd:5,desc:'Robot anti bencana: perahu banjir, pagar anti tornado, shield badai, anti petir, parasut otomatis. Mantol pelindung saat kebakaran hutan. Damage semua bencana (termasuk kebakaran) tinggal 30% (peluang 25% tinggal 20%). Tidak bisa melawan musuh. Darah 120%.'},
  rambo:{n:'RAMBO',lsh:14,col:'#9ab070',hp:1.5,r:.55,h:2.2,targ:1,spd:5,pri:30,desc:'Tentara dengan Remington 870 dan pentungan bisbol. Ahli jarak dekat sampai menengah, lemah di jarak jauh. Paling diincar musuh. Darah 150%.'},
@@ -2225,7 +2225,7 @@ const TT={
  roboto:{n:'ROBOTO',lsh:12,col:'#6ad0ff',hp:1.5,r:.55,h:2.2,targ:1,spd:4.6,desc:'Robot humanoid, darah 150%. Menyerang jarak pendek 5 damage tiap 3 detik. Saat darahmu di bawah 20%, Roboto menyatu denganmu menjadi armor selama 15 detik: serangan musuh melukai Roboto, bukan kamu (Rompi, Helm, dan Sepatu tetap berlaku). Selama armor kamu pulih 1 HP per detik, damage seranganmu +50%, tetapi kecepatan hanya 75% dan tidak bisa lari. Jika Roboto gugur di dalam armor, armor lepas dan dia kembali 40 sampai 60 detik kemudian. Cooldown 100 detik sejak armor aktif.'},
  rocky:{n:'ROCKY',lsh:3,col:'#b8b8c0',hp:1,r:.5,h:1,targ:0,spd:0,desc:'Batu yang melayang tepat di atas kepalamu. Saat darahmu di bawah 20%, batu membesar dan kamu serta rekan dalam 12 m bersembunyi di dalamnya selama 9 detik: semua serangan musuh dikembalikan 50% ke penyerangnya. Di dalam batu tim tidak bisa bergerak, menyerang, atau disembuhkan (hanya kamu yang bisa memakai Medkit), dan bencana tetap melukai 66,6%. Rekan di luar 12 m tidak terlindungi. Cooldown 90 detik.'},
  wilson:{n:'WILSON',lsh:14,col:'#f0f0f0',hp:.5,r:.4,h:.8,targ:1,spd:6.6,desc:'Bola hitam putih yang menggelinding sendiri. Serangan jarak dekat awal 1,6 per detik, naik 10% berlipat tiap kali dia membunuh musuh (last hit), sampai 20 tumpukan. Peluang menghindar 35% (tidak berlaku untuk serangan area dan bencana) dan peluang kritis 35% (menyerang 2 kali sekaligus). Gerak sedikit di bawah Ninja, darah 50%. Saat gugur tumpukannya berkurang 10.'},
- mafia:{n:'MAFIA',lsh:16,col:'#e0c050',hp:1,r:.5,h:1.9,targ:1,spd:5,desc:'Berjas hitam. Selama dia hidup, pendapatan koin (musuh dan misi) dan harga jual barang naik 50%. Hanya membawa pistol: damage kecil-sedang, jeda tembak 2 detik, reload 40% lebih lama. Darah 100%.'}
+ mafia:{n:'MAFIA',lsh:16,col:'#e0c050',hp:1,r:.5,h:1.9,targ:1,spd:5,desc:'Berjas hitam. Selama dia hidup, kamu bisa jual beli di mana saja tanpa pergi ke toko (tombol toko 🛒 atau T), pendapatan koin (musuh dan misi) dan harga jual barang naik 50%. Hanya membawa pistol: damage kecil-sedang, jeda tembak 2 detik, reload 40% lebih lama. Darah 100%.'}
 };
 const TTK=Object.keys(TT).sort((a,b)=>TT[a].n.localeCompare(TT[b].n));
 const AIRN=['Cakaran elang','Gigitan Kelelawar','Sentuhan Bayangan Putih'];for(const k in ET)if(ET[k].fly)AIRN.push('Tembakan '+EN[k]);
@@ -2308,14 +2308,14 @@ function allyDisaster(a){
 function updAlly(a,dt){
   const tt=a.tt;a.hcd=Math.max(0,a.hcd-dt);a.thr=Math.max(0,a.thr-dt);a.fl=Math.max(0,a.fl-dt);
   if(!a.alive){a.respT-=dt;if(a.respT<=0)respawnAlly(a);return}
-  const kf=a.type!=='kuda'&&allies.some(q=>q.type==='kuda')?1.1:1;a.kf=kf;a.cdA-=dt*kf;a.rlT=Math.max(0,a.rlT-dt*kf);
+  const kf=a.type!=='kuda'&&allies.some(q=>q.type==='kuda')?1/.9:1;a.kf=kf;a.cdA-=dt*kf;a.rlT=Math.max(0,a.rlT-dt*kf);
   a.dz-=dt;if(a.dz<=0){a.dz=.6;if(tt.targ)allyDisaster(a)}
   if(a.type==='alap'){updAlap(a,dt);return}
   if(a.type==='neon'){updNeon(a,dt);return}
   if(a.type==='rocky'){updRocky(a,dt);return}
   if(a.type==='roboto'&&!a.arm&&!over&&hp<20&&hp>0&&arCD<=0&&arT<=0)arStart(a);
   if(a.rk||a.arm){a.x=p.x;a.z=p.z;a.y=p.y;a.g.position.set(a.x,a.y,a.z);return}
-  const sp0=(a.tf>0?5.4:tt.spd)*LVB[eq.boots]*(a.kf>1?1.1:1)*(ninjaT>0?1.2:1),pd=Math.hypot(p.x-a.x,p.z-a.z),fo=FORM[a.i%3];
+  const sp0=(a.tf>0?5.4:tt.spd)*LVB[eq.boots]*(a.kf>1?1.2:1)*(ninjaT>0?1.2:1),pd=Math.hypot(p.x-a.x,p.z-a.z),fo=FORM[a.i%3];
   let gx=p.x+fo[0],gz=p.z+fo[1],stop=2.2,sp=sp0,eng=null,mv=0;if(pb){gx=p.x;gz=p.z}
   if(a.type==='ninja'){
     ninjaCD=Math.max(0,ninjaCD-dt);
@@ -2587,7 +2587,7 @@ function updAlap(a,dt){
   else{let bd=99;for(const e of enemies.concat(crocs)){if(e.dead||ALT.indexOf(e.type)<0||Math.hypot(e.x-p.x,e.z-p.z)>14)continue;const d=Math.hypot(e.x-a.x,e.z-a.z);if(d<bd){bd=d;tg=e}}
     if(tg){tx=tg.x;tz=tg.z;faceTo(a,tx,tz,dt,10);if(a.cdA<=0&&Math.hypot(tx-a.x,tz-a.z)<2.6&&Math.abs(a.y-(tg.y+1))<2.6){a.cdA=1.5*LV[eq.helm];aStrike(a,tg,2*tdm(),false)}}
     else{const fo=FORM[a.i%3];tx=p.x+fo[0]*.7;tz=p.z+fo[1]*.7}}
-  const dd=Math.hypot(tx-a.x,tz-a.z);if(dd>(tg?1.4:.4)){const sp=Math.min(dd*3,a.tt.spd*LVB[eq.boots]*1.6*(a.kf>1?1.1:1)*(ninjaT>0?1.2:1));a.x+=(tx-a.x)/dd*sp*dt;a.z+=(tz-a.z)/dd*sp*dt;faceTo(a,tx,tz,dt,8)}
+  const dd=Math.hypot(tx-a.x,tz-a.z);if(dd>(tg?1.4:.4)){const sp=Math.min(dd*3,a.tt.spd*LVB[eq.boots]*1.6*(a.kf>1?1.2:1)*(ninjaT>0?1.2:1));a.x+=(tx-a.x)/dd*sp*dt;a.z+=(tz-a.z)/dd*sp*dt;faceTo(a,tx,tz,dt,8)}
   if(Math.hypot(p.x-a.x,p.z-a.z)>60){a.x=p.x+rnd(-3,3);a.z=p.z+rnd(2,5)}
   const ty=tg?Math.max(terrH(a.x,a.z)+.6,tg.y+1.2):Math.max(terrH(a.x,a.z),p.y)+(whT>0?3.2:3.9)+Math.sin(T*2+a.i)*.3;a.y+=(ty-a.y)*Math.min(1,dt*3);
   a.g.position.set(a.x,a.y,a.z);const f=Math.sin(T*10+a.ph)*.75;a.wl.rotation.z=f;a.wr.rotation.z=-f;a.inn.rotation.x=.1;
@@ -2777,7 +2777,7 @@ function shopPush(e){
 }
 let inShopNow=false;const shpBtn=document.querySelector('[data-k="shp"]');
 function updShopState(){
-  inShopNow=started&&!over&&inShop(p.x,p.z,.15)&&p.y<2.5;
+  inShopNow=started&&!over&&((inShop(p.x,p.z,.15)&&p.y<2.5)||coinM()>1);
   if(shpBtn)shpBtn.classList.toggle('off',!inShopNow);
   if(!inShopNow&&!shop.hidden&&started){shop.hidden=true;JS.reset();banner('Kamu keluar dari toko')}
 }
@@ -3368,7 +3368,7 @@ function ctlSlide(){
   const B=(n,x,y,w,h,em,st)=>P(n,x,y,w,h,em,'border-radius:'+(w>=40?'18%':'50%')+';'+(st||''));
   const K=[
    ['Bar nyawa (merah) dan bar stamina lari (biru). Nyawa tidak pulih sendiri; pulihkan dengan medkit atau meditasi (0,5 HP per detik).'],
-   ['Toko: ada 4 bangunan, di tengah tiap seperempat peta (ikon rumah kuning kecil di radar). Tombol 🛒 hanya aktif di dalam toko; beli dan jual senjata, peluru, granat, dan medkit dari penjual berjas putih. Musuh jarak dekat, hantu, kelelawar, dan elang tidak bisa masuk, tetapi penembak jarak jauh masih bisa menembak ke dalam. Game berhenti saat toko terbuka.'],
+   ['Toko: ada 4 bangunan, di tengah tiap seperempat peta (ikon rumah kuning kecil di radar). Tombol 🛒 hanya aktif di dalam toko (kecuali kamu membawa MAFIA: bisa jual beli di mana saja); beli dan jual senjata, peluru, granat, dan medkit dari penjual berjas putih. Musuh jarak dekat, hantu, kelelawar, dan elang tidak bisa masuk, tetapi penembak jarak jauh masih bisa menembak ke dalam. Game berhenti saat toko terbuka.'],
    ['Jeda. Menampilkan menu jeda.'],
    ['Cuaca dan waktu: mengatur cuaca dan jam.'],
    ['Mulai ulang dari awal.'],

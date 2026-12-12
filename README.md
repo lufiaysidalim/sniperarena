@@ -13,6 +13,7 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 ## Fitur
 
 - **Dunia:** pohon, semak, danau, genangan, dan bangunan yang bisa dimasuki (2–3 lantai, tangga, pintu, jendela, pagar bergerbang, serta menara 10 lantai).
+- **Model senjata 3D:** 23 senjata (sniper, pistol, shotgun, rifle, senjata mesin, jarak dekat, granat, busur) memakai bentuk dari paket `SniperArena_Weapon_3D_Pack`, sudah dikonversi ke dalam kode game (tanpa file tambahan).
 - **Cuaca dan waktu:** siang-malam, hujan, badai petir, salju, kabut, dan malam Jumat (bulan merah, kabut tebal).
 - **Bencana:** tornado, kebakaran hutan, banjir bandang, badai, dan badai salju abadi (paling banyak sekali per gelombang, berlangsung 15 sampai 25 detik; pada badai salju kecepatan gerak dan serangan semua turun 40%). Ada peringatan 10 detik sebelumnya dan notifikasi saat akan berhenti. Berlindunglah di dalam bangunan.
 - **Musuh:** dibedakan menurut waktu. Bos muncul tiap 5 gelombang.

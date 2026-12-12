@@ -20,7 +20,7 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
   - Malam: kuntilanak, pocong, bayangan putih, Banaspati (bola api terbang yang melempar api dan bisa membakar semak atau pohon di sekitar, kecil dan tidak menyebar), kelelawar (menukik menggigit), Tuyul (melempar batu; jika sangat dekat dan hidup, koin berkurang 2 per detik), serigala, manusia serigala. Bos: Gendruwo, Alfa Manusia Serigala, dan Great Banaspati (bola api raksasa yang bisa memicu kebakaran hutan).
   - Siang dan malam: alien, robot, Mecha Robot, drone, Laser Robot. Bos: Mecha Drone, UFO, Penyihir, Titan Mecha Robot.
   - Hantu = kuntilanak, pocong, bayangan putih, Banaspati, gendruwo. Makhluk malam = hantu + serigala + manusia serigala.
-  - Binatang = kelinci, elang, buaya, ular (panjang meliuk, bisa memanjat pohon lalu melompat menerkam), singa, harimau, beruang, serigala, dan binatang jinak.
+  - Hewan = kelinci, elang, buaya, ular (panjang meliuk, bisa memanjat pohon lalu melompat menerkam), singa, harimau, beruang, serigala, dan hewan jinak.
 - **Misi sampingan:** generator, jimat, tong meledak, buru hantu, dan buru mesin. Lokasinya ditandai di peta radar.
 - **Perlengkapan (4 jenis, level 1–3, tiap pungutan menaikkan 1 level):**
   - Shoes: kecepatan +10% / +25% / +50%.
@@ -41,7 +41,7 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 | DISAR | Robot anti bencana | Perahu banjir, pagar anti tornado, shield badai, anti petir, parasut otomatis; damage bencana tinggal 10% | Tidak bisa melawan musuh, darah 120% |
 | RAMBO | Tentara, Remington 870 dan pentungan | Ahli jarak dekat sampai menengah, darah 150% | Lemah di jarak jauh, paling diincar musuh |
 | NINJA | Pendekar pedang berpakaian merah | Tim menghilang 5 detik (cooldown 120 detik, berkurang oleh Helm) | Tidak bisa melawan musuh jarak jauh, darah 80% |
-| RUSHO | Pegulat berkapak besar | Damage dan darah tim naik 130% | Serangan lambat, diincar setelah Rambo, darah 125% |
+| RUSHO | Pegulat berkapak besar | Damage tim +10%, damage diterima tim −10% | Serangan lambat, diincar setelah Rambo, darah 125% |
 | ROBOTO | Robot humanoid, darah 150% | Menyatu menjadi armor 15 detik saat nyawamu di bawah 20%: musuh melukai Roboto, kamu pulih 1 HP per detik dan damage +50% | Kecepatan 75%, tidak bisa lari, cooldown 100 detik |
 | ROCKY | Batu di atas kepala | Saat nyawamu di bawah 20%, tim dalam 12 m berlindung 9 detik dan serangan musuh dipantulkan 50% | Tim tidak bisa menyerang atau disembuhkan di dalam, cooldown 90 detik |
 | WILSON | Bola hitam putih, darah 50% | Damage naik 10% berlipat tiap kill (20 tumpukan), menghindar 35%, kritis 35% | Hanya jarak dekat, rapuh |
@@ -212,7 +212,7 @@ Ada 21 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 - **Darah:** 100% = 100 poin (nyawamu juga 100). Musuh dan bencana menyerang agen juga. Setelah terkena serangan, agen kebal 0,5 detik. Agen gugur kembali setelah 40 sampai 60 detik di dekatmu.
 - **Kecepatan:** kecepatan jalanmu 4,5 m/s (100%). Sepatu (Shoes) level 1/2/3 menaikkan kecepatan agen x1,1 / x1,25 / x1,5.
 - **Jeda serang dan cooldown:** Helm level 1/2/3 mengalikan jeda serang dan cooldown skill dengan 0,9 / 0,75 / 0,5.
-- **Damage:** semua damage rekan dikali 1,15 jika RUSHO hidup. Satuan damage sama dengan senjatamu (zombie Normal berdarah 9, harimau 10, beruang 28).
+- **Damage:** semua damage rekan dikali 1,1 jika RUSHO hidup. Satuan damage sama dengan senjatamu (zombie Normal berdarah 9, harimau 10, beruang 28).
 - **Prioritas diincar:** musuh memilih sasaran berdasarkan jarak dikurangi prioritas (dalam 48 m). Makin besar angkanya makin sering diincar. Kamu sendiri bernilai 3. Angka minus = paling terakhir diincar.
 - **Jarak maksimal dari kamu:** tiap agen tidak mau menjauh melebihi batas ini (kolom Jarak Ikut). Jika terlalu jauh (55 m), agen langsung diteleport ke dekatmu.
 - **Peluru:** semua agen berpeluru tidak habis.
@@ -229,17 +229,17 @@ Ada 21 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 | HAYHA | 80% | 4,6 (102%) | Sembunyi di semak | Otomatis | maks 10 s | - | 18 m |
 | RANGGO | 100% (tidak bisa mati) | 6,8 (151%) | Slot senjata +5, peluru x4, rekan +10% gerak dan +10% serang | Pasif | Selalu | - | 8 m |
 | MAFIA | 100% | 5,0 (111%) | Koin dan harga jual +50% | Pasif | Selalu | - | 16 m |
-| GANESHO | 150% | 3,15 (70%) | Getaran Tanah; damage binatang ke tim jadi 25% | Manual + pasif | 8 s (pukulan 2x lebih cepat) | 90 s | 12 m |
+| GANESHO | 150% | 3,15 (70%) | Getaran Tanah; damage hewan ke tim jadi 25% | Manual + pasif | 8 s (pukulan 2x lebih cepat) | 90 s | 12 m |
 | MBAHMO | 100% | 4,4 (98%) | Batalkan bencana 25% | Otomatis | Tiap bencana | - | 14 m |
 | NEON | 50% | Mengikuti kamu | Lampu malam, lukai hantu | Otomatis | Malam | - | 3 m (di atasmu) |
 | NINJA | 80% | 7,4 (164%) | Tim menghilang, seluruh tim +20% gerak | Otomatis | 5 s | 120 s | 18 m |
 | NUUN | 60% | 5,0 (111%) | Menyembuhkan 0,5% (bertarung) / 3% rekan, 1,5% kamu (diam) per detik | Otomatis | Selalu | - | 8 m |
-| PARASIT | 80% (kelinci dan wujud normal), 400% saat boost | 5,5 (122%) | Merasuki musuh | Manual | 11 s (boost), lalu permanen | 100 s | 12 m |
+| PARASIT | 5 (kelinci), 100% musuh asal, 500% saat boost | 5,5 (122%) | Merasuki musuh | Manual | 11 s (boost), lalu permanen | 100 s | 12 m |
 | PURCO | 120% | 4,5 (100%) | Duri Badai | Manual | 6 s | 120 s | 9 m |
 | RAMBO | 150% | 5,0 (111%) | Tidak ada | - | - | - | 14 m |
 | ROBOTO | 150% | 4,6 (102%) | Armor Roboto: menyatu denganmu saat nyawamu di bawah 20% | Otomatis | 15 s | 100 s (sejak aktif; berkurang Helm) | 12 m |
 | ROCKY | tidak bisa mati | melayang di atas kepalamu | Berlindung dalam batu, serangan dipantulkan 50% | Otomatis | 9 s | 90 s (berkurang Helm) | 3 m |
-| RUSHO | 125% | 4,4 (98%) | Tim +15% | Pasif | Selalu | - | 12 m |
+| RUSHO | 125% | 4,4 (98%) | Tim +10% | Pasif | Selalu | - | 12 m |
 | TEMONGGO | 70% | 6,0 (133%) | Jaring massal | Manual (+ otomatis) | 10 s | 120 s | 10 m |
 | WILSON | 50% | 6,6 (147%) | Tumpukan damage tiap kill, menghindar 35%, kritis 35% | Pasif | Selalu | - | 14 m |
 
@@ -247,7 +247,7 @@ Ada 21 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 
 #### ALAP (elang emas, hewan)
 - **Darah:** 80%. **Gerak:** 8 m/s, terbang (1,6x saat mengejar). Diincar hanya oleh musuh jarak jauh dan terbang.
-- **Serangan otomatis:** cakar, damage 2 sekali serang, jeda 1,5 s (1,33 per detik), jarak 2,6 m. Hanya melawan **binatang**: Serigala, Harimau, Beruang, Elang, Buaya, Ular, Singa, Kelelawar, Manusia Serigala, dalam 14 m darimu.
+- **Serangan otomatis:** cakar, damage 2 sekali serang, jeda 1,5 s (1,33 per detik), jarak 2,6 m. Hanya melawan **hewan**: Serigala, Harimau, Beruang, Elang, Buaya, Ular, Singa, Kelelawar, Manusia Serigala, dalam 14 m darimu.
 - **Skill manual (tombol hewan / B):** Pusaran Angin, 10 detik, cooldown 120 s, radius 13 m. Musuh terdorong keluar (16 m/s). Musuh yang menyentuh pusaran kehilangan **5% dari darah tersisa per detik** (50 darah menjadi 47,5 dalam 1 detik). Kuat melawan musuh berdarah besar dan bos.
 - **Kekurangan:** tidak melawan hantu, robot, dan manusia. Rapuh.
 
@@ -272,6 +272,7 @@ Ada 21 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 - **Serangan:** hanya memakai **busur** dan **belati**. Kecepatan serangan 120% dari pemain (jeda pemain dibagi 1,2). Busur: damage 2,6 (kepala x2,2, peluang kepala 18%), jeda 1,46 s (1,8 per detik), jangkauan 34 m, jarak optimal 8 sampai 34 m (mundur jika musuh lebih dekat dari 8 m). Belati: damage 2,4, jeda 0,375 s (6,4 per detik), jarak 3 m, dipakai otomatis jika musuh darat sudah menempel. Akurasi busur dasar 80%.
 - **Skill otomatis:** mengerjakan misi (berdiam di genset, ambil jimat, tembak tong meledak, ambil dan antar barang senjata atau perlengkapan) dalam 26 m.
 - **Bonus misi:** setiap misi selesai selagi GEMINI hidup, hadiah koin misi bertambah **50%**, dan ada peluang **40%** mendapat **satu senjata mahal** (level tertinggi Sniper, Shotgun, Assault Rifle, atau Machine Gun yang belum kamu punya), asalkan slot senjata belum penuh.
+- **Misi tower:** jika kamu masuk ke dalam tower saat ada misi naik tower dan GEMINI hidup, dia ikut menyelesaikan misinya setelah 4 detik, tanpa kamu harus sampai ke atap.
 - **Kekurangan:** busur lebih lambat dari sebelumnya, belati hanya berguna saat musuh menempel.
 
 #### HAYHA (sniper hitam)
@@ -294,9 +295,9 @@ Ada 21 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 
 #### GANESHO (gajah, hewan)
 - **Darah:** 150%. **Gerak:** 3,15 m/s (70%). Prioritas diincar 45 (setara BUTO). Sekarang **agen hewan**: memakai slot hewan (hanya satu hewan) dan tombol kemampuan bersama.
-- **Serangan otomatis:** pukulan belalai/tubrukan, jeda 3 s, jarak 2,9 m. **Ke binatang** (Serigala, Harimau, Beruang, Elang, Buaya, Ular, Singa, Kelelawar): damage 7,5 per serangan (2,5 per detik). **Ke musuh lain:** damage 2,4 per serangan (0,8 per detik). Musuh darat dan musuh terbang yang rendah (kurang dari 5 m di atasnya) dalam 26 m.
-- **Skill manual (Getaran Tanah):** tombol bulat di kiri granat ledak. Radius 16 m dari GANESHO: **10 damage ke semua musuh darat** dan **5 (kejutan) ke musuh udara**. Setelah itu selama **8 detik** jeda pukulan menjadi **1,5 s** (2x lebih cepat: binatang 7,5 per 1,5 s = 5 per detik, lainnya 2,4 per 1,5 s = 1,6 per detik). **Cooldown 90 s** (berkurang oleh Helm).
-- **Pasif:** damage dari **musuh binatang** ke seluruh tim hanya **25%** (berkurang 75%), baik saat biasa maupun saat skill aktif.
+- **Serangan otomatis:** pukulan belalai/tubrukan, jeda 3 s, jarak 2,9 m. **Ke hewan** (Serigala, Harimau, Beruang, Elang, Buaya, Ular, Singa, Kelelawar): damage 7,5 per serangan (2,5 per detik). **Ke musuh lain:** damage 2,4 per serangan (0,8 per detik). Musuh darat dan musuh terbang yang rendah (kurang dari 5 m di atasnya) dalam 26 m.
+- **Skill manual (Getaran Tanah):** tombol bulat di kiri granat ledak. Radius 16 m dari GANESHO: **10 damage ke semua musuh darat** dan **5 (kejutan) ke musuh udara**. Setelah itu selama **8 detik** jeda pukulan menjadi **1,5 s** (2x lebih cepat: hewan 7,5 per 1,5 s = 5 per detik, lainnya 2,4 per 1,5 s = 1,6 per detik). **Cooldown 90 s** (berkurang oleh Helm).
+- **Pasif:** damage dari **musuh hewan** ke seluruh tim hanya **25%** (berkurang 75%), baik saat biasa maupun saat skill aktif.
 - **Pasif tornado:** saat ada tornado, semua rekan otomatis merapat ke kamu (termasuk GANESHO), dan kamu tidak bisa diterbangkan angin karena GANESHO terlalu berat, jadi tidak terlempar dan jatuh sampai mati. Tornado tetap melukai jika kamu berada tepat di pusatnya.
 - **Kekurangan:** lambat, pukulan jarang di luar skill, tidak bisa memukul musuh terbang yang tinggi (5 m atau lebih), memakai slot hewan.
 
@@ -325,15 +326,16 @@ Ada 21 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 - **Kekurangan:** rapuh, hanya jarak dekat.
 
 #### PARASIT (kelinci berjamur, hewan)
-- **Darah kelinci:** 80%. **Gerak:** 5,5 m/s. Prioritas -30 (paling akhir diincar). Wujud kelinci **tidak bisa menyerang**.
+- **Wujud kelinci:** darah 5 (satu serangan mati), gerak 5,5 m/s. **Tidak diincar musuh** dan **tidak bisa menyerang**.
 - **Skill manual:** merasuki musuh terkuat (darah tertinggi) yang bukan bos, bukan musuh terbang, dan bukan hantu, dalam 30 m darimu. Musuh itu hilang dari pihak musuh dan menjadi temanmu dengan jamur di kepala. Cooldown 100 s.
-  - **11 detik pertama:** darah 400% (400 poin, apa pun musuhnya) dan damage 4x.
-  - **Setelah itu:** darah kembali 80% (80 poin, sisa darah dihitung proporsional) dan tetap membela kamu sampai gugur.
-  - **Darah wujud:** tetap, tidak tergantung jenis musuh: 400% selama boost, 80% setelahnya.
-  - **Damage:** jarak dekat = damage gigit musuh x0,25 per serangan (jeda 1,1 s). Contoh zombie 2,5 (10 saat 4x), harimau 4 (16), beruang 5,5 (22). Jarak jauh = damage tembak musuh x0,25 dengan jeda aslinya.
-  - **Gerak:** kecepatan musuh itu, minimal 4,4 m/s. Prioritas diincar 10 (setelah NUUN).
-  - **Jika gugur:** 30 detik kemudian kembali menjadi kelinci tanpa serangan.
-- **Kekurangan:** hanya satu hewan, tidak bisa merasuki bos, tidak ada musuh dekat = skill gagal (cooldown tidak terpakai).
+  - **11 detik pertama (boost):** darah **500%** dan damage **250%** dari musuh yang dirasuki. Kecepatan gerak dan jeda serang tetap. Prioritas diincar 40 (salah satu sasaran utama musuh).
+  - **Setelah itu:** darah dan damage kembali **100%** musuh aslinya (sisa darah dihitung proporsional), lemah, prioritas diincar -30 (sasaran paling akhir).
+  - **Damage:** jarak dekat = damage gigit musuh per serangan (jeda 1,1 s). Contoh zombie 8 (20 saat boost), harimau 16 (40). Jarak jauh = damage tembak musuh dengan jeda aslinya.
+  - **Gerak:** kecepatan musuh itu, minimal 4,4 m/s.
+  - **Boost lagi:** jika cooldown selesai saat dia masih merasuki musuh (belum mati), tekan tombol: jika ada musuh lain yang lebih kuat dalam 30 m, dia pindah merasuki yang lebih kuat. Jika tidak ada yang lebih kuat atau tidak ada yang bisa dirasuki, wujud saat ini kembali ke boost 11 detik (darah penuh 500%).
+  - **Yang bisa dirasuki:** hanya musuh biasa. Raksasa dan Gendruwo hanya muncul sebagai bos, jadi tidak bisa. Yang terkuat: Beruang (28), Mecha Robot (24), Manusia Serigala (14), Singa (12), Harimau (10).
+  - **Jika gugur:** 40 sampai 60 detik kemudian kembali menjadi kelinci.
+- **Kekurangan:** hanya satu hewan, tidak bisa merasuki bos, tidak ada musuh dekat = skill gagal (cooldown tidak terpakai). Setelah boost darahnya kecil mengikuti musuh asalnya (zombie hanya 9).
 
 #### PURCO (landak)
 - **Darah:** 120%. **Gerak:** 4,5 m/s. Prioritas 5.
@@ -363,7 +365,7 @@ Ada 21 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 #### RUSHO (pegulat)
 - **Darah:** 125%. **Gerak:** 4,4 m/s. Prioritas diincar 18.
 - **Serangan:** kapak, damage 9, jeda 1,5 s (6 per detik), jarak 2,2 m. Musuh darat dalam 28 m.
-- **Pasif:** semua damage rekan x1,15 dan damage yang diterima tim dikali 0,9 (berkurang 10%).
+- **Pasif:** semua damage rekan x1,1 dan damage yang diterima tim dikali 0,9 (berkurang 10%).
 - **Kekurangan:** serangan lambat, tidak bisa menyerang musuh terbang.
 
 #### TEMONGGO (laba-laba, hewan)
@@ -389,7 +391,7 @@ Ada 21 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 
 - **Penjaga tim:** BUTO, GANESHO, RAMBO (diincar duluan). Agen yang paling aman: BUNGLO biasa, PARASIT kelinci, TEMONGGO.
 - **Tertinggi damage per detik:** NINJA 6,9, RUSHO 6,0, RAMBO 5,5 sampai 9,4, HAYHA 5,1 sampai 12, tetapi tiap agen punya syarat musuh (lihat Bisa menyerang).
-- **Khusus hantu:** MBAHMO dan NEON. **Khusus binatang:** ALAP dan GANESHO. **Khusus musuh terbang:** NEON.
+- **Khusus hantu:** MBAHMO dan NEON. **Khusus hewan:** ALAP dan GANESHO. **Khusus musuh terbang:** NEON.
 
 ## Daftar Musuh (lengkap, dari yang paling mudah sampai bos terkuat)
 
@@ -437,7 +439,7 @@ Semua angka **Normal**. "Dasar" adalah damage sebelum pengali, "Gel.1" adalah di
 | Banaspati | 8 | Bola api 6 (jeda 1 s), sentuh 12 (jeda 1,5 s) | 12 / 24 | bola api 3 sampai 24 m, sentuh 2,2 m | 6 (bola api) / 8 (sentuh) |
 | Harimau | 10 | Gigit 16, terkam 22 | 32 / 44 | gigit 1,9 m, terkam 3 sampai 9 m | 17,8 (gigit) |
 | Singa | 12 | Gigit 18, terkam 24 | 36 / 48 | gigit 1,9 m, terkam 3 sampai 9 m | 20 (gigit) |
-| Buaya | 16 | Gigit 20, jeda 1,8 s | 40 | 2,9 m, hanya dekat danau, hanya kamu | 11,1 |
+| Buaya | 16 | Gigit 10, jeda 1,8 s | 20 | 2,9 m, hanya dekat danau, hanya kamu | 5,6 |
 | Beruang | 28 | Hantam 22, jeda 1,3 s | 44 | 2,6 m | 16,9 |
 | Mecha Robot | 24 | 3 tembakan 7, jeda sekitar 2,9 s | 14 x3 | 30 m | 7,2 |
 | Raksasa Batu (bos) | 160 | Batu 28 (jeda 3,2 s), pukulan 25 (jeda 1,5 s) | 56 / 50 | batu 6 sampai 34 m, pukulan 5,5 m | 8,8 (batu) / 16,7 (pukul) |
@@ -473,7 +475,7 @@ Semua angka **Normal**. "Dasar" adalah damage sebelum pengali, "Gel.1" adalah di
 | 16 | Banaspati | Malam | 4 | 8 (4) | 3,6 | Bola api 6 → 12 (jeda 1 s), sentuh 12 → 24, api lokal | 25 / 50 |
 | 17 | Harimau | Siang | 4 | 10 (5) | 6 | Gigit 16, terkam 22 → 32 / 44 | 18 / 35 |
 | 18 | Singa | Siang | 4 | 12 (6) | 6,4 | Gigit 18, terkam 24 → 36 / 48 | 25 / 45 |
-| 19 | Buaya (penunggu danau) | Selalu, di air | - | 16 (8) | 2,4 | Gigit 20 → 40 | 20 / 30 |
+| 19 | Buaya (penunggu danau) | Selalu, di air | - | 16 (8) | 2,4 | Gigit 10 → 20 | 20 / 30 |
 | 20 | Beruang | Siang | 5 | 28 (14) | 3,6 | Hantam 22 → 44 | 30 / 50 |
 | 21 | Mecha Robot | Siang+malam | 4 (maks 2) | 24 (12) | 1,5 | 3 tembakan 7 → 14 ×3 | 25 / 40 |
 | B1 | Titan Mecha Robot | Bos | 5 | 220 (110) | 1,5 | 3 tembakan 7 → 14 ×3 | 25 / 40 |
@@ -514,7 +516,7 @@ Catatan: pada bos, darah dasar dikali pengali kesulitan lalu dikali **(1 + 0,5 p
 - **Serangan:** gigit jarak dekat damage dasar 5, jeda 1 s. **Terkam:** dari jarak 3 sampai 9 m melompat 0,5 detik berkecepatan 3x, damage dasar 15, jeda 3,2 s.
 - **Skill otomatis (memanjat pohon):** tiap sekitar 9 sampai 15 detik, jika sasaran 9 sampai 26 m, ular memanjat pohon terdekat (dalam 11 m, tinggi pohon 3 m ke atas) sampai tinggi hingga 3,8 m. Dari atas, jika sasaran dalam 13 m, ular **melompat menerkam** selama 0,65 detik, damage dasar 17. Turun lagi jika sasaran menjauh (lebih dari 30 m) atau setelah 16 detik.
 - **Kekurangan:** darah kecil, lambat saat memanjat, lompatan bisa dihindari dengan bergerak ke samping.
-- **Counter:** tembak saat memanjat (diam), ALAP dan GANESHO (damage ke binatang), hindari berdiri dekat pohon.
+- **Counter:** tembak saat memanjat (diam), ALAP dan GANESHO (damage ke hewan), hindari berdiri dekat pohon.
 
 #### 5. Robot (siang dan malam)
 - **Darah:** 9. **Gerak:** 2,8 m/s (mundur dan menyamping saat menembak).
@@ -575,14 +577,14 @@ Catatan: pada bos, darah dasar dikali pengali kesulitan lalu dikali **(1 + 0,5 p
 
 #### 17. Harimau (siang)
 - **Darah:** 10. **Gerak:** 6 m/s. Gigit 16, terkam 22 (damage dasar).
-- **Kekurangan:** kena ALAP dan GANESHO (damage binatang). **Counter:** shotgun, BUTO.
+- **Kekurangan:** kena ALAP dan GANESHO (damage hewan). **Counter:** shotgun, BUTO.
 
 #### 18. Singa (siang, baru)
 - **Darah:** 12. **Gerak:** 6,4 m/s. Gigit 18, terkam 24 (damage dasar), jeda terkam 3,2 s. Peluang terkam mulai jarak 9 m.
 - **Counter:** sama seperti harimau. Lebih berbahaya karena lebih cepat dan lebih kuat.
 
 #### 19. Buaya (selalu, di danau)
-- **Darah:** 16. **Gerak:** 2,4 m/s. Gigit damage dasar 20, jeda 1,8 s. Hanya menyerang kamu, hanya saat kamu di dekat danau.
+- **Darah:** 16. **Gerak:** 2,4 m/s. Gigit damage dasar 10, jeda 1,8 s. Hanya menyerang kamu, hanya saat kamu di dekat danau.
 - **Counter:** hindari tepian danau, tembak dari jauh.
 
 #### 20. Beruang (siang)
@@ -646,7 +648,7 @@ Semua bos: skala tubuh besar, memanggil 2 musuh biasa tiap 14 detik (9 detik saa
 ### Cara melawan tiap golongan (ringkas)
 
 - **Hantu (Kuntilanak, Pocong, Bayangan Putih, Banaspati, Great Banaspati):** senter (nyalakan, arahkan), NEON, MBAHMO. Tembus tembok.
-- **Binatang (Serigala, Harimau, Beruang, Elang, Buaya, Ular, Singa, Kelelawar):** ALAP, GANESHO (damage 7,5), GANESHO juga mengurangi damage mereka menjadi 25%.
+- **Hewan (Serigala, Harimau, Beruang, Elang, Buaya, Ular, Singa, Kelelawar):** ALAP, GANESHO (damage 7,5), GANESHO juga mengurangi damage mereka menjadi 25%.
 - **Penembak jauh (Robot, Alien, Laser Robot, Mecha Robot, Drone, Tuyul, bos mesin):** berlindung, mendekat saat jeda, sniper dan HAYHA.
 - **Terbang:** NEON, ALAP, PURCO, shotgun.
 - **Bos besar:** TEMONGGO (jaring 3 detik), ALAP (pusaran angin, 5% darah tersisa per detik), BUNGLO (meniru kamu), PARASIT tidak bisa merasuki bos.
@@ -656,7 +658,7 @@ Semua bos: skala tubuh besar, memanggil 2 musuh biasa tiap 14 detik (9 detik saa
 Berdasarkan angka terbaru. Aturan pilihan: maksimal 3 agen per permainan; hewan (RANGGO, ALAP, BUNGLO, GANESHO, TEMONGGO, PURCO, PARASIT) hanya boleh satu. "Counter" di sini berarti dua hal: musuh atau situasi yang paling mengalahkan agen itu, dan cara menutup kelemahannya.
 
 Catatan umum:
-- Musuh memilih sasaran berdasarkan jarak dikurangi prioritas. Prioritas tertinggi: BUTO dan GANESHO (45), RAMBO (30), RUSHO (18), NUUN (12), PARASIT bentuk musuh (10), GEMINI (8), PURCO (5), kamu (3), TEMONGGO (−10), BUNGLO dan kelinci PARASIT (−30).
+- Musuh memilih sasaran berdasarkan jarak dikurangi prioritas. Prioritas tertinggi: BUTO dan GANESHO (45), RAMBO (30), RUSHO (18), NUUN (12), PARASIT saat boost (40), GEMINI (8), PURCO (5), kamu (3), TEMONGGO (−10), BUNGLO dan PARASIT setelah boost (−30); kelinci PARASIT tidak diincar sama sekali.
 - Kamu hanya bisa terluka satu kali per detik. Tameng yang menarik serangan melindungi kamu.
 - Pengali damage musuh naik sampai x3 di gelombang 26, jadi agen berdarah kecil cepat gugur di gelombang tinggi.
 
@@ -665,7 +667,7 @@ Catatan umum:
 #### ALAP (elang emas, darah 80%)
 - **Kekuatan:** terbang 8 m/s, pusaran angin 10 detik (radius 13 m, cooldown 120 s) memangkas 5% darah tersisa per detik. Besar melawan bos.
 - **Combo:** RUSHO + RAMBO + ALAP (bos), ALAP + HAYHA + BUTO.
-- **Kelemahan:** hanya menyerang binatang (2 dmg), rapuh, hanya kena musuh jarak jauh dan terbang.
+- **Kelemahan:** hanya menyerang hewan (2 dmg), rapuh, hanya kena musuh jarak jauh dan terbang.
 - **Counter:** Drone, Elang, Banaspati, Kelelawar. Tutup dengan NEON dan tameng.
 
 #### BUNGLO (bunglon, darah 60%)
@@ -687,8 +689,8 @@ Catatan umum:
 - **Counter:** gelombang tanpa bencana; bos berat seperti Berserk Monster. Tutup dengan tameng dan damage tinggi.
 
 #### GANESHO (gajah, hewan, darah 150%)
-- **Kekuatan:** damage dari musuh binatang ke tim hanya 25%. Pukulan 7,5 ke binatang dan 2,4 ke lainnya tiap 3 detik. Skill Getaran Tanah (90 s): 10 damage ke musuh darat dan 5 ke musuh udara dalam 16 m, lalu 8 detik memukul 2x lebih cepat. Saat tornado, semua rekan merapat ke kamu dan kamu tidak bisa diterbangkan. Tank (prioritas 45).
-- **Combo:** GANESHO + RAMBO + RUSHO untuk gelombang siang yang penuh binatang. GANESHO + HAYHA + BUTO (aman, HAYHA menembak dari jauh). Memakai slot hewan, jadi tidak bisa bersama ALAP, TEMONGGO, RANGGO, PURCO, PARASIT, atau BUNGLO.
+- **Kekuatan:** damage dari musuh hewan ke tim hanya 25%. Pukulan 7,5 ke hewan dan 2,4 ke lainnya tiap 3 detik. Skill Getaran Tanah (90 s): 10 damage ke musuh darat dan 5 ke musuh udara dalam 16 m, lalu 8 detik memukul 2x lebih cepat. Saat tornado, semua rekan merapat ke kamu dan kamu tidak bisa diterbangkan. Tank (prioritas 45).
+- **Combo:** GANESHO + RAMBO + RUSHO untuk gelombang siang yang penuh hewan. GANESHO + HAYHA + BUTO (aman, HAYHA menembak dari jauh). Memakai slot hewan, jadi tidak bisa bersama ALAP, TEMONGGO, RANGGO, PURCO, PARASIT, atau BUNGLO.
 - **Kelemahan:** lambat, damage biasa kecil, tidak memukul musuh terbang tinggi, memakai slot hewan.
 - **Counter:** musuh jarak jauh dan terbang tinggi, hantu, malam hari. Tutup dengan NEON, MBAHMO, atau HAYHA.
 
@@ -734,11 +736,11 @@ Catatan umum:
 - **Kelemahan:** rapuh, hanya jarak dekat (pisau 4 DPS), efek besar hanya saat kamu diam.
 - **Counter:** serangan area dan jarak jauh (Drone, UFO, bola api), bantingan Gendruwo. Lindungi dengan BUTO dan jangan biarkan menjadi sasaran.
 
-#### PARASIT (kelinci berjamur, darah 80%)
-- **Kekuatan:** merasuki musuh terkuat (bukan bos, bukan terbang, bukan hantu), 11 detik darah 400% dan damage x4, lalu menjadi sekutu permanen berdarah 80. Cooldown 100 detik.
+#### PARASIT (kelinci berjamur)
+- **Kekuatan:** merasuki musuh terkuat (bukan bos, bukan terbang, bukan hantu), 11 detik darah 500% dan damage 250% dari musuh asal (jadi sasaran utama musuh), lalu menjadi sekutu permanen berdarah dan berdamage 100% musuh asal (lemah, sasaran paling akhir). Kelinci sangat rapuh tapi tidak diincar musuh. Cooldown 100 detik.
 - **Combo:** PARASIT + RUSHO + RAMBO (musuh sekutu memperkuat tim). PARASIT + BUTO.
 - **Kelemahan:** kelinci tidak bisa menyerang, skill gagal jika tidak ada musuh dalam 30 m.
-- **Counter:** gelombang bos dan musuh terbang. Pakai skill saat ada Beruang, Singa, atau Mecha Robot.
+- **Counter:** gelombang bos dan musuh terbang. Pakai skill saat ada Beruang, Mecha Robot, atau Singa. Raksasa dan Gendruwo hanya muncul sebagai bos, jadi tidak bisa dirasuki. Jika cooldown selesai dan tidak ada musuh yang lebih kuat dari yang sedang dirasuki, dia masuk mode boost lagi.
 
 #### PURCO (landak, darah 120%)
 - **Kekuatan:** duri 20 m yang mengenai semua jenis musuh, Duri Badai 30 (dekat) sampai 12 (tepi) per musuh di radius 20 m (6 s, cooldown 120 s). Bagus melawan kerumunan musuh kecil.
@@ -771,7 +773,7 @@ Catatan umum:
 - **Counter:** bencana (petir, topan, banjir) dan kerumunan yang menunggu di luar.
 
 #### RUSHO (pegulat, darah 125%)
-- **Kekuatan:** damage seluruh tim +15%, damage diterima tim −10%, kapak 6 DPS.
+- **Kekuatan:** damage seluruh tim +10%, damage diterima tim −10%, kapak 6 DPS.
 - **Combo:** dengan hampir semua agen. Terbaik dengan RAMBO + NINJA, RAMBO + RANGGO, dan HAYHA + TEMONGGO.
 - **Kelemahan:** serangan lambat, tidak bisa menyerang musuh terbang. Bila gugur, bonus hilang 30 detik.
 - **Counter:** bos berserk dan terkam besar (Berserk Monster, Gendruwo) menghabiskan darahnya. Lindungi dengan BUTO sebagai tameng atau jaring TEMONGGO.
@@ -784,7 +786,7 @@ Catatan umum:
 
 #### WILSON (bola hitam putih, darah 50%)
 - **Kekuatan:** damage naik sampai 10,8 per detik (14,5 dengan kritis) setelah 20 kill, menghindar 35%, gerak cepat.
-- **Combo:** RUSHO (+15% damage tim), RAMBO yang menjaga garis depan.
+- **Combo:** RUSHO (+10% damage tim), RAMBO yang menjaga garis depan.
 - **Kelemahan:** hanya jarak dekat, rapuh, tidak menghindari area dan bencana, tumpukan turun 10 saat gugur.
 - **Counter:** penembak jauh dan musuh terbang, bos dengan serangan area.
 

@@ -3,7 +3,7 @@
 Berdasarkan angka terbaru. Aturan pilihan: maksimal 3 agen per permainan; hewan (RANGGO, ALAP, BUNGLO, GANESHO, TEMONGGO, PURCO, PARASIT) hanya boleh satu. "Counter" di sini berarti dua hal: musuh atau situasi yang paling mengalahkan agen itu, dan cara menutup kelemahannya.
 
 Catatan umum:
-- Musuh memilih sasaran berdasarkan jarak dikurangi prioritas. Prioritas tertinggi: BUTO dan GANESHO (45), RAMBO (30), RUSHO (18), NUUN (12), PARASIT bentuk musuh (10), GEMINI (8), PURCO (5), kamu (3), TEMONGGO (−10), BUNGLO dan kelinci PARASIT (−30).
+- Musuh memilih sasaran berdasarkan jarak dikurangi prioritas. Prioritas tertinggi: BUTO dan GANESHO (45), RAMBO (30), RUSHO (18), NUUN (12), PARASIT saat boost (40), GEMINI (8), PURCO (5), kamu (3), TEMONGGO (−10), BUNGLO dan PARASIT setelah boost (−30); kelinci PARASIT tidak diincar sama sekali.
 - Kamu hanya bisa terluka satu kali per detik. Tameng yang menarik serangan melindungi kamu.
 - Pengali damage musuh naik sampai x3 di gelombang 26, jadi agen berdarah kecil cepat gugur di gelombang tinggi.
 
@@ -12,7 +12,7 @@ Catatan umum:
 #### ALAP (elang emas, darah 80%)
 - **Kekuatan:** terbang 8 m/s, pusaran angin 10 detik (radius 13 m, cooldown 120 s) memangkas 5% darah tersisa per detik. Besar melawan bos.
 - **Combo:** RUSHO + RAMBO + ALAP (bos), ALAP + HAYHA + BUTO.
-- **Kelemahan:** hanya menyerang binatang (2 dmg), rapuh, hanya kena musuh jarak jauh dan terbang.
+- **Kelemahan:** hanya menyerang hewan (2 dmg), rapuh, hanya kena musuh jarak jauh dan terbang.
 - **Counter:** Drone, Elang, Banaspati, Kelelawar. Tutup dengan NEON dan tameng.
 
 #### BUNGLO (bunglon, darah 60%)
@@ -34,8 +34,8 @@ Catatan umum:
 - **Counter:** gelombang tanpa bencana; bos berat seperti Berserk Monster. Tutup dengan tameng dan damage tinggi.
 
 #### GANESHO (gajah, hewan, darah 150%)
-- **Kekuatan:** damage dari musuh binatang ke tim hanya 25%. Pukulan 7,5 ke binatang dan 2,4 ke lainnya tiap 3 detik. Skill Getaran Tanah (90 s): 10 damage ke musuh darat dan 5 ke musuh udara dalam 16 m, lalu 8 detik memukul 2x lebih cepat. Saat tornado, semua rekan merapat ke kamu dan kamu tidak bisa diterbangkan. Tank (prioritas 45).
-- **Combo:** GANESHO + RAMBO + RUSHO untuk gelombang siang yang penuh binatang. GANESHO + HAYHA + BUTO (aman, HAYHA menembak dari jauh). Memakai slot hewan, jadi tidak bisa bersama ALAP, TEMONGGO, RANGGO, PURCO, PARASIT, atau BUNGLO.
+- **Kekuatan:** damage dari musuh hewan ke tim hanya 25%. Pukulan 7,5 ke hewan dan 2,4 ke lainnya tiap 3 detik. Skill Getaran Tanah (90 s): 10 damage ke musuh darat dan 5 ke musuh udara dalam 16 m, lalu 8 detik memukul 2x lebih cepat. Saat tornado, semua rekan merapat ke kamu dan kamu tidak bisa diterbangkan. Tank (prioritas 45).
+- **Combo:** GANESHO + RAMBO + RUSHO untuk gelombang siang yang penuh hewan. GANESHO + HAYHA + BUTO (aman, HAYHA menembak dari jauh). Memakai slot hewan, jadi tidak bisa bersama ALAP, TEMONGGO, RANGGO, PURCO, PARASIT, atau BUNGLO.
 - **Kelemahan:** lambat, damage biasa kecil, tidak memukul musuh terbang tinggi, memakai slot hewan.
 - **Counter:** musuh jarak jauh dan terbang tinggi, hantu, malam hari. Tutup dengan NEON, MBAHMO, atau HAYHA.
 
@@ -81,11 +81,11 @@ Catatan umum:
 - **Kelemahan:** rapuh, hanya jarak dekat (pisau 4 DPS), efek besar hanya saat kamu diam.
 - **Counter:** serangan area dan jarak jauh (Drone, UFO, bola api), bantingan Gendruwo. Lindungi dengan BUTO dan jangan biarkan menjadi sasaran.
 
-#### PARASIT (kelinci berjamur, darah 80%)
-- **Kekuatan:** merasuki musuh terkuat (bukan bos, bukan terbang, bukan hantu), 11 detik darah 400% dan damage x4, lalu menjadi sekutu permanen berdarah 80. Cooldown 100 detik.
+#### PARASIT (kelinci berjamur)
+- **Kekuatan:** merasuki musuh terkuat (bukan bos, bukan terbang, bukan hantu), 11 detik darah 500% dan damage 250% dari musuh asal (jadi sasaran utama musuh), lalu menjadi sekutu permanen berdarah dan berdamage 100% musuh asal (lemah, sasaran paling akhir). Kelinci sangat rapuh tapi tidak diincar musuh. Cooldown 100 detik.
 - **Combo:** PARASIT + RUSHO + RAMBO (musuh sekutu memperkuat tim). PARASIT + BUTO.
 - **Kelemahan:** kelinci tidak bisa menyerang, skill gagal jika tidak ada musuh dalam 30 m.
-- **Counter:** gelombang bos dan musuh terbang. Pakai skill saat ada Beruang, Singa, atau Mecha Robot.
+- **Counter:** gelombang bos dan musuh terbang. Pakai skill saat ada Beruang, Mecha Robot, atau Singa. Raksasa dan Gendruwo hanya muncul sebagai bos, jadi tidak bisa dirasuki. Jika cooldown selesai dan tidak ada musuh yang lebih kuat dari yang sedang dirasuki, dia masuk mode boost lagi.
 
 #### PURCO (landak, darah 120%)
 - **Kekuatan:** duri 20 m yang mengenai semua jenis musuh, Duri Badai 30 (dekat) sampai 12 (tepi) per musuh di radius 20 m (6 s, cooldown 120 s). Bagus melawan kerumunan musuh kecil.
@@ -118,7 +118,7 @@ Catatan umum:
 - **Counter:** bencana (petir, topan, banjir) dan kerumunan yang menunggu di luar.
 
 #### RUSHO (pegulat, darah 125%)
-- **Kekuatan:** damage seluruh tim +15%, damage diterima tim −10%, kapak 6 DPS.
+- **Kekuatan:** damage seluruh tim +10%, damage diterima tim −10%, kapak 6 DPS.
 - **Combo:** dengan hampir semua agen. Terbaik dengan RAMBO + NINJA, RAMBO + RANGGO, dan HAYHA + TEMONGGO.
 - **Kelemahan:** serangan lambat, tidak bisa menyerang musuh terbang. Bila gugur, bonus hilang 30 detik.
 - **Counter:** bos berserk dan terkam besar (Berserk Monster, Gendruwo) menghabiskan darahnya. Lindungi dengan BUTO sebagai tameng atau jaring TEMONGGO.
@@ -131,7 +131,7 @@ Catatan umum:
 
 #### WILSON (bola hitam putih, darah 50%)
 - **Kekuatan:** damage naik sampai 10,8 per detik (14,5 dengan kritis) setelah 20 kill, menghindar 35%, gerak cepat.
-- **Combo:** RUSHO (+15% damage tim), RAMBO yang menjaga garis depan.
+- **Combo:** RUSHO (+10% damage tim), RAMBO yang menjaga garis depan.
 - **Kelemahan:** hanya jarak dekat, rapuh, tidak menghindari area dan bencana, tumpukan turun 10 saat gugur.
 - **Counter:** penembak jauh dan musuh terbang, bos dengan serangan area.
 

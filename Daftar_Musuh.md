@@ -44,7 +44,7 @@ Semua angka **Normal**. "Dasar" adalah damage sebelum pengali, "Gel.1" adalah di
 | Banaspati | 8 | Bola api 6 (jeda 1 s), sentuh 12 (jeda 1,5 s) | 12 / 24 | bola api 3 sampai 24 m, sentuh 2,2 m | 6 (bola api) / 8 (sentuh) |
 | Harimau | 10 | Gigit 16, terkam 22 | 32 / 44 | gigit 1,9 m, terkam 3 sampai 9 m | 17,8 (gigit) |
 | Singa | 12 | Gigit 18, terkam 24 | 36 / 48 | gigit 1,9 m, terkam 3 sampai 9 m | 20 (gigit) |
-| Buaya | 16 | Gigit 20, jeda 1,8 s | 40 | 2,9 m, hanya dekat danau, hanya kamu | 11,1 |
+| Buaya | 16 | Gigit 10, jeda 1,8 s | 20 | 2,9 m, hanya dekat danau, hanya kamu | 5,6 |
 | Beruang | 28 | Hantam 22, jeda 1,3 s | 44 | 2,6 m | 16,9 |
 | Mecha Robot | 24 | 3 tembakan 7, jeda sekitar 2,9 s | 14 x3 | 30 m | 7,2 |
 | Raksasa Batu (bos) | 160 | Batu 28 (jeda 3,2 s), pukulan 25 (jeda 1,5 s) | 56 / 50 | batu 6 sampai 34 m, pukulan 5,5 m | 8,8 (batu) / 16,7 (pukul) |
@@ -80,7 +80,7 @@ Semua angka **Normal**. "Dasar" adalah damage sebelum pengali, "Gel.1" adalah di
 | 16 | Banaspati | Malam | 4 | 8 (4) | 3,6 | Bola api 6 → 12 (jeda 1 s), sentuh 12 → 24, api lokal | 25 / 50 |
 | 17 | Harimau | Siang | 4 | 10 (5) | 6 | Gigit 16, terkam 22 → 32 / 44 | 18 / 35 |
 | 18 | Singa | Siang | 4 | 12 (6) | 6,4 | Gigit 18, terkam 24 → 36 / 48 | 25 / 45 |
-| 19 | Buaya (penunggu danau) | Selalu, di air | - | 16 (8) | 2,4 | Gigit 20 → 40 | 20 / 30 |
+| 19 | Buaya (penunggu danau) | Selalu, di air | - | 16 (8) | 2,4 | Gigit 10 → 20 | 20 / 30 |
 | 20 | Beruang | Siang | 5 | 28 (14) | 3,6 | Hantam 22 → 44 | 30 / 50 |
 | 21 | Mecha Robot | Siang+malam | 4 (maks 2) | 24 (12) | 1,5 | 3 tembakan 7 → 14 ×3 | 25 / 40 |
 | B1 | Titan Mecha Robot | Bos | 5 | 220 (110) | 1,5 | 3 tembakan 7 → 14 ×3 | 25 / 40 |
@@ -121,7 +121,7 @@ Catatan: pada bos, darah dasar dikali pengali kesulitan lalu dikali **(1 + 0,5 p
 - **Serangan:** gigit jarak dekat damage dasar 5, jeda 1 s. **Terkam:** dari jarak 3 sampai 9 m melompat 0,5 detik berkecepatan 3x, damage dasar 15, jeda 3,2 s.
 - **Skill otomatis (memanjat pohon):** tiap sekitar 9 sampai 15 detik, jika sasaran 9 sampai 26 m, ular memanjat pohon terdekat (dalam 11 m, tinggi pohon 3 m ke atas) sampai tinggi hingga 3,8 m. Dari atas, jika sasaran dalam 13 m, ular **melompat menerkam** selama 0,65 detik, damage dasar 17. Turun lagi jika sasaran menjauh (lebih dari 30 m) atau setelah 16 detik.
 - **Kekurangan:** darah kecil, lambat saat memanjat, lompatan bisa dihindari dengan bergerak ke samping.
-- **Counter:** tembak saat memanjat (diam), ALAP dan GANESHO (damage ke binatang), hindari berdiri dekat pohon.
+- **Counter:** tembak saat memanjat (diam), ALAP dan GANESHO (damage ke hewan), hindari berdiri dekat pohon.
 
 #### 5. Robot (siang dan malam)
 - **Darah:** 9. **Gerak:** 2,8 m/s (mundur dan menyamping saat menembak).
@@ -182,14 +182,14 @@ Catatan: pada bos, darah dasar dikali pengali kesulitan lalu dikali **(1 + 0,5 p
 
 #### 17. Harimau (siang)
 - **Darah:** 10. **Gerak:** 6 m/s. Gigit 16, terkam 22 (damage dasar).
-- **Kekurangan:** kena ALAP dan GANESHO (damage binatang). **Counter:** shotgun, BUTO.
+- **Kekurangan:** kena ALAP dan GANESHO (damage hewan). **Counter:** shotgun, BUTO.
 
 #### 18. Singa (siang, baru)
 - **Darah:** 12. **Gerak:** 6,4 m/s. Gigit 18, terkam 24 (damage dasar), jeda terkam 3,2 s. Peluang terkam mulai jarak 9 m.
 - **Counter:** sama seperti harimau. Lebih berbahaya karena lebih cepat dan lebih kuat.
 
 #### 19. Buaya (selalu, di danau)
-- **Darah:** 16. **Gerak:** 2,4 m/s. Gigit damage dasar 20, jeda 1,8 s. Hanya menyerang kamu, hanya saat kamu di dekat danau.
+- **Darah:** 16. **Gerak:** 2,4 m/s. Gigit damage dasar 10, jeda 1,8 s. Hanya menyerang kamu, hanya saat kamu di dekat danau.
 - **Counter:** hindari tepian danau, tembak dari jauh.
 
 #### 20. Beruang (siang)
@@ -253,7 +253,7 @@ Semua bos: skala tubuh besar, memanggil 2 musuh biasa tiap 14 detik (9 detik saa
 ### Cara melawan tiap golongan (ringkas)
 
 - **Hantu (Kuntilanak, Pocong, Bayangan Putih, Banaspati, Great Banaspati):** senter (nyalakan, arahkan), NEON, MBAHMO. Tembus tembok.
-- **Binatang (Serigala, Harimau, Beruang, Elang, Buaya, Ular, Singa, Kelelawar):** ALAP, GANESHO (damage 7,5), GANESHO juga mengurangi damage mereka menjadi 25%.
+- **Hewan (Serigala, Harimau, Beruang, Elang, Buaya, Ular, Singa, Kelelawar):** ALAP, GANESHO (damage 7,5), GANESHO juga mengurangi damage mereka menjadi 25%.
 - **Penembak jauh (Robot, Alien, Laser Robot, Mecha Robot, Drone, Tuyul, bos mesin):** berlindung, mendekat saat jeda, sniper dan HAYHA.
 - **Terbang:** NEON, ALAP, PURCO, shotgun.
 - **Bos besar:** TEMONGGO (jaring 3 detik), ALAP (pusaran angin, 5% darah tersisa per detik), BUNGLO (meniru kamu), PARASIT tidak bisa merasuki bos.

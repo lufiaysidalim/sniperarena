@@ -10,19 +10,19 @@ Damage rata-rata per detik (DPS) yang bisa dicapai tiap agen pada kondisi ideal:
 |---|---|---|---|
 | NINJA | 6,9 | Hanya musuh darat yang tidak menembak | Kuat |
 | RAMBO | 5,5 sampai 9,4 | Shotgun jarak sampai 11 m, tank 150% | Kuat (dipertahankan) |
-| RUSHO | 6,0 sendiri, tim x1,15, tim terima damage x0,9 | Kapak jarak 2,2 m | **Terkuat** (pasif tim) |
+| RUSHO | 6,0 sendiri, tim x1,1, tim terima damage x0,9 | Kapak jarak 2,2 m | **Terkuat** (pasif tim) |
 | HAYHA | sekitar 5,1 (18 per tembakan) | Jangkauan 100 m, reload 10 s | Seimbang |
-| GANESHO | 2,5 ke binatang, 0,8 ke lainnya; skill 10/5 area dan serangan 2x cepat 8 s | Tank 150%, tim terima damage binatang x0,25, memakai slot hewan | Spesialis binatang, cukup berguna sebagai tank |
+| GANESHO | 2,5 ke hewan, 0,8 ke lainnya; skill 10/5 area dan serangan 2x cepat 8 s | Tank 150%, tim terima damage hewan x0,25, memakai slot hewan | Spesialis hewan, cukup berguna sebagai tank |
 | GEMINI | 1,8 busur, 6,4 belati | Bonus misi | Lemah dalam tempur, kuat dalam misi |
 | NUUN | 4 (pisau) | Jarak dekat, rapuh | Lemah dalam tempur, kuat sebagai penyembuh |
 | BUTO | 1,0 | 350% darah | Tank murni |
 | MBAHMO | 1,7 (x3 ke Banaspati, x3 ke Great Banaspati) | Hanya hantu | Kuat vs bencana dan hantu |
 | PURCO | 0,8, skill 5 sampai 2 per musuh (dekat ke tepi) selama 6 s (total 30 sampai 12) | Semua musuh dalam 20 m | Sedang |
 | MAFIA | 0,9 | +50% koin dan harga jual | Ekonomi kuat, tempur lemah |
-| ALAP | 2,7 ke binatang, skill 5% darah sisa per detik | Hanya binatang, skill 120 s | Kuat vs bos |
+| ALAP | 2,7 ke hewan, skill 5% darah sisa per detik | Hanya hewan, skill 120 s | Kuat vs bos |
 | NEON | 1 siang, 2 malam | Hanya musuh terbang, malam | Lemah (kecuali anti hantu) |
 | BUNGLO | 8 sampai 88 tergantung senjata yang kamu punya (x1,44, memakai peluru milikmu) | 13 s tiap 60 sampai 120 s (Helm) | **Sangat kuat** jika punya senapan serbu atau mesin |
-| PARASIT | 25% damage musuh yang dirasuki (x4 dalam 11 s pertama) | Satu kali per 100 s, tidak bisa bos | Seimbang |
+| PARASIT | 100% damage musuh yang dirasuki (250% dalam 11 s pertama), darah 500% saat boost | Satu kali per 100 s, tidak bisa bos | Seimbang |
 | ROBOTO | 1,7 (serangan sendiri); armor 15 s: damage kamu +50%, tameng sekitar 150 (300 dengan Rompi 3) | Darah nyawa di bawah 20%, cooldown 100 s | Kuat, belum over power |
 | ROCKY | 0 (pantulan 50% dari serangan musuh) | 9 s per 90 s, tim tidak bisa menyerang, bencana 66,6% | Seimbang sampai kuat |
 | WILSON | 2,2 sampai 14,5 (stack 20, kritis 35%) | Hanya jarak dekat, darah 50%, tumpukan -10 saat gugur | Kuat, batas atas; rapuh |
@@ -69,7 +69,7 @@ Pengali damage gelombang (x2 sampai x3 pada gelombang 26+) dan **kebal 1 detik**
 
 ### C. Perubahan yang sudah diterapkan dan usul tersisa
 
-Sudah diterapkan: DISAR damage bencana tinggal 20%; pengali damage gelombang dibatasi x3; Tuyul berhenti mencuri jika disorot senter atau koin 25 ke bawah; urutan bos mudah ke sulit; RUSHO tim +15% (dari 30%, pengurang damage sekitar 13%); PURCO skill total 14 per musuh dan radius 18 m (dari 7 dan 14 m); PARASIT cooldown 100 s (dari 120 s); GANESHO ke musuh non-binatang damage 0,8 (dari 1, sempat 0,5); NEON laser 1,5 dan melukai hantu 4% darah tersisa per detik (dari 2%), kini juga berlaku pada Great Banaspati; BUTO darah 350% (dari 250%); RANGGO +10% gerak dan +10% serang (dari 25% / 25% awalnya).
+Sudah diterapkan: DISAR damage bencana tinggal 20%; pengali damage gelombang dibatasi x3; Tuyul berhenti mencuri jika disorot senter atau koin 25 ke bawah; urutan bos mudah ke sulit; RUSHO tim +15% (dari 30%, pengurang damage sekitar 13%); PURCO skill total 14 per musuh dan radius 18 m (dari 7 dan 14 m); PARASIT cooldown 100 s (dari 120 s); GANESHO ke musuh non-hewan damage 0,8 (dari 1, sempat 0,5); NEON laser 1,5 dan melukai hantu 4% darah tersisa per detik (dari 2%), kini juga berlaku pada Great Banaspati; BUTO darah 350% (dari 250%); RANGGO +10% gerak dan +10% serang (dari 25% / 25% awalnya).
 
 Usul yang belum diterapkan:
 

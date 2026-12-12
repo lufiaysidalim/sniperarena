@@ -17,11 +17,11 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 - **Cuaca dan waktu:** siang-malam, hujan, badai petir, salju, kabut, dan malam Jumat (bulan merah, kabut tebal).
 - **Bencana:** tornado, kebakaran hutan, banjir bandang, badai, dan badai salju abadi (paling banyak sekali per gelombang, berlangsung 15 sampai 25 detik; pada badai salju kecepatan gerak dan serangan semua turun 40%). Ada peringatan 10 detik sebelumnya dan notifikasi saat akan berhenti. Berlindunglah di dalam bangunan.
 - **Musuh:** 5 babak, tiap babak 10 gelombang dengan tema sendiri. Bos muncul tiap 5 gelombang. Musuh tiap babak naik bertahap dari yang paling lemah sampai bos terkuat.
-  - Babak 1 Wabah Zombie: zombie, Zombie Tulang (melempar tulang), Kelinci/Rusa/Burung Zombie, Zombie Gajah, Robot Gigant Tank. Bos: Zombie Utama, Zombie Panglima.
-  - Babak 2 Hutan Mutasi: monster (cepat, penyergap, racun, Monster Gajah) dan hewan liar mutasi. Bos: Raksasa Batu, Berserk Monster.
+  - Babak 1 Wabah Zombie: zombie, Zombie Tulang (melempar tulang), Kelinci/Rusa/Burung Zombie, Zombie Gajah, Zombie Penjagal. Bos: Zombie Utama, Zombie Panglima.
+  - Babak 2 Hutan Mutasi: monster (cepat, penyergap, racun, Monster Gajah) dan hewan mutasi (musuh gelombang, bukan ekosistem). Bos: Raksasa Batu, Berserk Monster.
   - Babak 3 Invasi Mesin: robot, drone, alien, laser robot, mecha robot, Robot Anjing, Robot Tank. Bos: Titan Mecha Robot, UFO Raksasa.
-  - Babak 4 Kebangkitan Gaib: kuntilanak, pocong, bayangan putih, tuyul, Banaspati, Kuyang, Gundul Pringis, Wewe Gombel, Kuntilanak Merah. Bos: Great Banaspati, Gendruwo.
-  - Babak 5 Kiamat: campuran semua golongan. Bos: Penjaga Neraka (membakar area luas), Raja Kiamat.
+  - Babak 4 Kebangkitan Gaib: kuntilanak, pocong, bayangan putih, tuyul, Banaspati, Kuyang (kepala wanita berambut panjang terbang dengan organ menjuntai), Gundul Pringis (kepala botak yang menggelinding), Wewe Gombel, Kuntilanak Merah, Hantu Kabut (massa kabut lebar bertangan panjang). Bos: Great Banaspati, Gendruwo.
+  - Babak 5 Kiamat: campuran semua golongan. Musuh gelombang berlumur darah merah gelap yang pekat. Semua jenis musuh Babak 1 sampai 4 juga berkeliaran di peta sebagai makhluk berdarah (pasif, 25% menyerang duluan, menyerang jika diserang). Bos: Penjaga Neraka (membakar area luas), Raja Kiamat.
   - Daftar lengkap tiap babak ada di menu Informasi (tombol i) dan di bagian Daftar Musuh di bawah.
 - **Hewan (ekosistem):** hewan jinak (rusa, kelinci, bebek, burung, gagak) tidak menyerang. Hewan liar hidup di peta dan tampil di radar sebagai titik hijau. Mereka tidak menyerang kecuali diserang, tetapi 20% bersifat agresif dan menyerang duluan. Siang: harimau, singa, beruang, ular, elang. Malam (nokturnal): serigala, kelelawar. Buaya menjaga danau. Hewan mutasi di Babak 2 adalah musuh gelombang tersendiri.
 - **Misi sampingan:** generator, jimat, tong meledak, buru hantu, dan buru mesin. Lokasinya ditandai di peta radar.
@@ -115,7 +115,7 @@ Tombol di layar: joystick analog di kiri bawah (geser sedikit = jalan pelan, ges
 | M | Matikan / nyalakan suara |
 | Esc atau P | Jeda (hanya Lanjutkan dan Mulai awal, mulai awal meminta konfirmasi) |
 
-Kualitas **Grafis** (Tinggi, Sedang, Rendah) dipilih di menu awal. Tombol **Hemat baterai** (batas 30 FPS) dan **Suara** ada di sisi layar di bawah tombol Getar. Bayangan hanya digambar di sekitar pemain, dan asap kebakaran hutan hanya terasa dekat api.
+Kualitas **Grafis** (Tinggi, Sedang, Rendah) dipilih di menu awal. Di HP, game otomatis dibatasi 30 FPS dan resolusi render diturunkan sesuai grafis (Tinggi 100%, Sedang 85%, Rendah 70%; HUD tetap tajam). Saat jeda atau menu, render turun ke sekitar 9 FPS. Musuh jauh (>75 m) diperbarui lebih jarang. Tombol **Hemat baterai** (di HP: resolusi x0,9 dan bayangan mati) dan **Suara** ada di sisi layar di bawah tombol Getar. Bayangan hanya digambar di sekitar pemain, dan asap kebakaran hutan hanya terasa dekat api.
 
 | Roda mouse | Maju / mundur |
 | Klik kiri tahan + geser | Membidik |
@@ -445,9 +445,9 @@ Permainan terdiri dari 5 babak, tiap babak 10 gelombang. **Popup tema muncul seb
 | 6 | Zombie Pelempar | gel. 6 sampai 10, siang | 10,6 | 1,6 | Lempar batu 5, jeda 2,2 s | 8 | - |
 | 7 | Rusa Zombie | gel. 3 sampai 9, siang | 10 | 5,2 | Gigit 7, terkam 13 | 7 | - |
 | 8 | Zombie Pelindung | gel. 8 sampai 10, siang | 19,8 | 1,7 | Gigit 8, jeda 1 s | 5 | berpelindung |
-| 9 | Zombie Kuat | gel. 5 sampai 10, siang | 22,5 | 1,6 | Gigit 12, jeda 1 s | 5 | besar |
-| 10 | Zombie Gajah | gel. 10, siang | 28,8 | 1,3 | Gigit 12, jeda 1 s | 5 | abu, berbelalai dan bergading, ukuran x1,5 |
-| 11 | Robot Gigant Tank | gel. 10, siang | 28,8 | 1,4 | Meriam 18,2 (ledakan radius 3 m), jeda 2,8 s, jarak 30 m | 30 | abu baja, ukuran x1,5 |
+| 9 | Zombie Penjagal | gel. 10, siang | 23,4 | 1,4 | Gigit 10,2, jeda 1 s | 5 | zombie besar kemerahan, ukuran x1,45 |
+| 10 | Zombie Kuat | gel. 5 sampai 10, siang | 22,5 | 1,6 | Gigit 12, jeda 1 s | 5 | besar |
+| 11 | Zombie Gajah | gel. 10, siang | 28,8 | 1,3 | Gigit 12, jeda 1 s | 5 | abu, berbelalai dan bergading, ukuran x1,5 |
 | 12 | Zombie Rusa Tulang | gel. 9, siang atau malam | 24 | 5,2 | Gigit 11,2, terkam 20,8 | 7 | putih tulang, ukuran x1,25 |
 
 **Bos babak ini:**
@@ -461,13 +461,39 @@ Permainan terdiri dari 5 babak, tiap babak 10 gelombang. **Popup tema muncul seb
 
 | Urutan | Musuh | Muncul | Darah | Kecepatan | Serangan | Hadiah koin | Ciri |
 |---|---|---|---|---|---|---|---|
-| 1 | Monster Racun | gel. 17 sampai 20, siang dan malam | 8 | 2,5 | Lempar racun 6, jeda 2,4 s | 14 | penyembur racun |
-| 2 | Monster Cepat | gel. 12 sampai 20, siang dan malam | 5,9 | 7 | Gigit 8,1, terkam 13,5 | 10 | kurus |
-| 3 | Monster | gel. 11 sampai 20, siang dan malam | 9 | 5,4 | Gigit 9, terkam 15 | 10 | - |
-| 4 | Monster Penyergap | gel. 14 sampai 20, siang dan malam | 7,6 | 5,1 | Gigit 12,2, terkam 20,2 | 10 | penyergap |
-| 5 | Monster Gajah | gel. 13 sampai 20, siang dan malam | 19,8 | 3,2 | Gigit 15,3, terkam 25,5 | 10 | abu, berbelalai dan bergading, ukuran x1,35 |
+| 1 | Kelelawar Mutasi | gel. 17 sampai 18, malam | 7,5 | 7 | Serangan 0 | 10 | - |
+| 2 | Elang Mutasi | gel. 12 sampai 20, siang | 7,5 | 8 | Serangan 0 | 10 | - |
+| 3 | Monster Racun | gel. 17 sampai 20, siang dan malam | 8 | 2,5 | Lempar racun 6, jeda 2,4 s | 14 | penyembur racun |
+| 4 | Ular Mutasi | gel. 11 sampai 20, siang | 9 | 4,4 | Serangan 5 | 12 | - |
+| 5 | Monster Cepat | gel. 12 sampai 20, siang dan malam | 5,9 | 7 | Gigit 8,1, terkam 13,5 | 10 | kurus |
+| 6 | Serigala Mutasi | gel. 17 sampai 18, malam | 12 | 6,2 | Serangan 9 | 10 | - |
+| 7 | Monster | gel. 11 sampai 20, siang dan malam | 9 | 5,4 | Gigit 9, terkam 15 | 10 | - |
+| 8 | Monster Penyergap | gel. 14 sampai 20, siang dan malam | 7,6 | 5,1 | Gigit 12,2, terkam 20,2 | 10 | penyergap |
+| 9 | Harimau Mutasi | gel. 13 sampai 20, siang | 15 | 6 | Serangan 16 | 18 | - |
+| 10 | Singa Mutasi | gel. 15 sampai 20, siang | 18 | 6,4 | Serangan 18 | 25 | - |
+| 11 | Monster Gajah | gel. 13 sampai 20, siang dan malam | 19,8 | 3,2 | Gigit 15,3, terkam 25,5 | 10 | abu, berbelalai dan bergading, ukuran x1,35 |
+| 12 | Beruang Mutasi | gel. 19 sampai 20, siang | 42 | 3,6 | Serangan 22 | 30 | - |
 
-Hewan liar mutasi di babak ini (Ular Mutasi, Elang Mutasi, Harimau Mutasi, Singa Mutasi, Serigala Mutasi, Kelelawar Mutasi, Beruang Mutasi): lihat Daftar_Hewan.md.
+#### Hewan mutasi di Babak 2 (gelombang 11 sampai 20)
+
+**Aturan waktu:** serigala dan kelelawar (biasa maupun mutasi), serta manusia serigala, hanya keluar di gelombang malam (gelombang 17 dan 18). Harimau, singa, beruang, ular, dan elang hanya di gelombang siang.
+
+Hewan liar yang bermutasi: tubuh 15% lebih besar dan berwarna kehijauan (hewan terbang hanya lebih besar).
+- **Darah 150%** dari hewan acuan (tidak dikali pengali babak).
+- **Damage 100%** dari hewan acuan.
+- **Jeda serang 50%**: menyerang dua kali lebih cepat dari hewan biasa.
+
+| Hewan mutasi | Muncul di gelombang | Darah Normal | Damage | Jeda serang |
+|---|---|---|---|---|
+| Serigala Mutasi | 17, 18 | 12 | Terkam 9 | Terkam tiap 1,6 s (biasa 3,2 s), gigit tiap 0,45 s |
+| Harimau Mutasi | 13, 14, 15, 19, 20 | 15 | Terkam 16 | Terkam tiap 1,6 s, gigit tiap 0,45 s |
+| Singa Mutasi | 15, 16, 19, 20 | 18 | Terkam 18 | Terkam tiap 1,6 s, gigit tiap 0,45 s |
+| Beruang Mutasi | 19, 20 | 42 | Cakar 22 | 0,65 s (biasa 1,3 s) |
+| Ular Mutasi | 11, 15, 19, 20 | 9 | Gigit 5, terkam 15 | Gigit tiap 0,5 s (biasa 1 s) |
+| Elang Mutasi | 12, 16, 20 | 7,5 | Menukik 15 | 2 s (biasa 4 s) |
+| Kelelawar Mutasi | 17, 18 | 7,5 | Menukik 12 | 1,5 s (biasa 3 s) |
+
+Hadiah koin sama dengan hewan aslinya. Hewan mutasi bisa dirasuki MYKRO seperti musuh lain.
 
 **Bos babak ini:**
 
@@ -506,13 +532,13 @@ Hewan liar mutasi di babak ini (Ular Mutasi, Elang Mutasi, Harimau Mutasi, Singa
 |---|---|---|---|---|---|---|---|
 | 1 | Tuyul | gel. 33 sampai 40, malam | 6 | 4,6 | Lempar batu 5, curi koin 2 per detik | 20 | - |
 | 2 | Banaspati | gel. 34 sampai 40, malam | 8 | 3,6 | Bola api 8, sentuh 8 | 25 | - |
-| 3 | Kuyang | gel. 36 sampai 40, malam | 12 | 4,6 | Lempar batu 6,5, curi koin 2 per detik | 20 | merah muda, usus menjuntai |
+| 3 | Kuyang | gel. 36 sampai 40, malam | 12 | 4,6 | Lempar batu 6,5, curi koin 2 per detik | 20 | wanita berambut panjang, hanya kepala terbang, paru-paru dan usus menjuntai |
 | 4 | Bayangan Putih | gel. 31 sampai 40, malam | 10 | 3,4 | Sentuh 10, jeda 1,4 s | 25 | - |
 | 5 | Kuntilanak | gel. 31 sampai 40, malam | 12 | 2,3 | Jeritan 12, jeda 3 s | 20 | - |
-| 6 | Gundul Pringis | gel. 36 sampai 38, malam | 10,8 | 5,9 | Tubrukan 12, jeda 1,5 s | 20 | kulit gelap, botak |
+| 6 | Gundul Pringis | gel. 36 sampai 38, malam | 10,8 | 5,9 | Tubrukan 12, jeda 1,5 s | 20 | kepala botak menyeringai, menggelinding seperti bola |
 | 7 | Pocong | gel. 32 sampai 40, malam | 12 | 4,2 | Tubrukan 12, jeda 1,5 s | 20 | - |
 | 8 | Banaspati Biru | gel. 40, malam | 15,2 | 3,6 | Bola api 11,2, sentuh 11,2 | 25 | api biru |
-| 9 | Hantu Kabut | gel. 40, malam | 18 | 3,7 | Sentuh 13, jeda 1,4 s | 25 | biru pucat |
+| 9 | Hantu Kabut | gel. 40, malam | 18 | 3,7 | Sentuh 13, jeda 1,4 s | 25 | kabut lebar, ekor menjuntai, lengan panjang bercakar |
 | 10 | Wewe Gombel | gel. 37 sampai 40, malam | 20,4 | 2,8 | Jeritan 15, jeda 3 s | 20 | biru pucat |
 | 11 | Pocong Hitam | gel. 37 sampai 40, malam | 20,4 | 4,8 | Tubrukan 15,6, jeda 1,5 s | 20 | hitam |
 | 12 | Kuntilanak Merah | gel. 38 sampai 39, malam | 26,4 | 2,1 | Jeritan 18, jeda 3 s | 20 | merah darah |
@@ -537,9 +563,21 @@ Hewan liar mutasi di babak ini (Ular Mutasi, Elang Mutasi, Harimau Mutasi, Singa
 | 7 | Alien Gemuk | gel. 46 sampai 50, siang dan malam | 22 | 1,5 | Laser 4,8, jeda 0,5 s | 12 | hijau, tubuh lebar |
 | 8 | Pocong | gel. 45 sampai 50, siang dan malam | 12 | 4,2 | Tubrukan 12, jeda 1,5 s | 20 | - |
 | 9 | Mecha Robot | gel. 44 sampai 50, malam | 24 | 1,5 | 3 tembakan 8 | 25 | - |
-| 10 | Monster Gajah | gel. 46 sampai 50, siang | 19,8 | 3,2 | Gigit 15,3, terkam 25,5 | 10 | abu, berbelalai dan bergading, ukuran x1,35 |
-| 11 | Robot Gigant Tank | gel. 47 sampai 48, malam | 28,8 | 1,4 | Meriam 18,2 (ledakan radius 3 m), jeda 2,8 s, jarak 30 m | 30 | abu baja, ukuran x1,5 |
+| 10 | Zombie Penjagal | gel. 47 sampai 48, malam | 23,4 | 1,4 | Gigit 10,2, jeda 1 s | 5 | zombie besar kemerahan, ukuran x1,45 |
+| 11 | Monster Gajah | gel. 46 sampai 50, siang | 19,8 | 3,2 | Gigit 15,3, terkam 25,5 | 10 | abu, berbelalai dan bergading, ukuran x1,35 |
 | 12 | Kuntilanak Hitam | gel. 46, siang | 31,2 | 2,8 | Jeritan 21,6, jeda 3 s | 20 | serba hitam |
+
+#### Ekosistem Kiamat: makhluk berdarah di seluruh peta
+
+Selama gelombang 41 sampai 50, semua jenis musuh dari Babak 1 sampai 4 (zombie, monster dan hewan mutasi, robot, hantu) juga hidup di peta sebagai makhluk liar berlumur darah, sekitar 20 makhluk sekaligus (14 di HP). Perilakunya seperti hewan liar:
+
+- **Pasif:** tidak menyerang selama tidak diganggu. Jika ditembak, ditikam, atau terkena ledakan, ia langsung menyerang.
+- **25% agresif:** ditentukan saat lahir; menyerang duluan jika kamu mendekat dalam sekitar 26 m (30 m yang terbang).
+- **Tenang kembali:** berhenti mengejar jika kamu lebih dari 44 m, dan setelah 10 detik menjadi pasif lagi.
+- **Siang dan malam:** hantu hanya muncul di malam hari; golongan lain siang dan malam. Yang mati diganti pelan-pelan tiap 8 sampai 14 detik.
+- **Bukan musuh gelombang:** tidak dihitung dalam gelombang, tetapi memberi koin dan skor. Kekuatannya mengikuti gelombang saat itu.
+- **Noda darah:** makhluk ekosistem berlumur darah merah (7 noda). Musuh gelombang di babak ini berlumur darah merah gelap yang lebih pekat dan lebih banyak (15 noda).
+- Tampil di radar sebagai titik hijau muda (kuning saat menyerang).
 
 **Bos babak ini:**
 
@@ -741,7 +779,7 @@ Contoh: gelombang 1, 11, 21, 31, 41 masing-masing 2 varian; gelombang 2, 12, 22,
 
 ### Babak 1: Wabah Zombie (1-10)
 
-Varian babak ini (12): Zombie, Kelinci Zombie, Zombie Cepat, Rusa Zombie, Zombie Tulang, Zombie Kuat, Zombie Pelempar, Burung Zombie, Zombie Pelindung, Zombie Rusa Tulang, Robot Gigant Tank, Zombie Gajah.
+Varian babak ini (12): Zombie, Kelinci Zombie, Zombie Cepat, Rusa Zombie, Zombie Tulang, Zombie Kuat, Zombie Pelempar, Burung Zombie, Zombie Pelindung, Zombie Rusa Tulang, Zombie Penjagal, Zombie Gajah.
 
 | Gel. | Waktu | Jumlah varian | Jumlah musuh (Mudah / Normal / Susah) | Jenis musuh | Bos |
 |---|---|---|---|---|---|
@@ -754,7 +792,7 @@ Varian babak ini (12): Zombie, Kelinci Zombie, Zombie Cepat, Rusa Zombie, Zombie
 | 7 | Siang | 6 | 27 / 36 / 47 | Zombie, Zombie Kuat, Zombie Pelempar, Zombie Tulang, Rusa Zombie, Burung Zombie | - |
 | 8 | Siang | 7 | 30 / 40 / 52 | Zombie, Zombie Cepat, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Kelinci Zombie | - |
 | 9 | Bebas | 8 | 33 / 44 / 57 | Zombie, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Rusa Zombie, Kelinci Zombie, Zombie Rusa Tulang | - |
-| 10 | Siang | 10 | 36 / 48 / 62 | Zombie, Zombie Cepat, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Burung Zombie, Robot Gigant Tank, Zombie Gajah, Kelinci Zombie | ZOMBIE PANGLIMA (darah 300, Siang) |
+| 10 | Siang | 10 | 36 / 48 / 62 | Zombie, Zombie Cepat, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Burung Zombie, Zombie Penjagal, Zombie Gajah, Kelinci Zombie | ZOMBIE PANGLIMA (darah 300, Siang) |
 
 ### Babak 2: Hutan Mutasi (11-20)
 
@@ -809,7 +847,7 @@ Varian babak ini (12): Kuntilanak, Bayangan Putih, Pocong, Tuyul, Banaspati, Kuy
 
 ### Babak 5: Kiamat dan Penguasa Dunia (41-50)
 
-Varian babak ini (12): Zombie, Monster, Robot, Kuntilanak, Mecha Robot, Banaspati, Pocong, Kuntilanak Hitam, Alien Gemuk, Zombie Pelempar, Monster Gajah, Robot Gigant Tank.
+Varian babak ini (12): Zombie, Monster, Robot, Kuntilanak, Mecha Robot, Banaspati, Pocong, Kuntilanak Hitam, Alien Gemuk, Zombie Pelempar, Monster Gajah, Zombie Penjagal.
 
 | Gel. | Waktu | Jumlah varian | Jumlah musuh (Mudah / Normal / Susah) | Jenis musuh | Bos |
 |---|---|---|---|---|---|
@@ -819,8 +857,8 @@ Varian babak ini (12): Zombie, Monster, Robot, Kuntilanak, Mecha Robot, Banaspat
 | 44 | Malam | 4 | 63 / 84 / 109 | Robot, Mecha Robot, Banaspati, Monster | - |
 | 45 | Siang | 5 | 66 / 88 / 114 | Zombie, Monster, Robot, Kuntilanak, Pocong | PENJAGA NERAKA (darah 1200, Siang) |
 | 46 | Siang | 5 | 63 / 84 / 109 | Kuntilanak Hitam, Monster, Alien Gemuk, Zombie Pelempar, Monster Gajah | - |
-| 47 | Malam | 6 | 66 / 88 / 114 | Kuntilanak, Pocong, Banaspati, Zombie Pelempar, Alien Gemuk, Robot Gigant Tank | - |
-| 48 | Bebas | 7 | 69 / 92 / 120 | Zombie, Monster, Robot, Mecha Robot, Kuntilanak, Pocong, Robot Gigant Tank | - |
+| 47 | Malam | 6 | 66 / 88 / 114 | Kuntilanak, Pocong, Banaspati, Zombie Pelempar, Alien Gemuk, Zombie Penjagal | - |
+| 48 | Bebas | 7 | 69 / 92 / 120 | Zombie, Monster, Robot, Mecha Robot, Kuntilanak, Pocong, Zombie Penjagal | - |
 | 49 | Bebas | 8 | 72 / 96 / 125 | Zombie, Zombie Pelempar, Monster, Monster Gajah, Robot, Alien Gemuk, Kuntilanak, Pocong | - |
 | 50 | Bebas | 10 | 75 / 100 / 130 | Zombie, Zombie Pelempar, Monster, Monster Gajah, Robot, Alien Gemuk, Mecha Robot, Kuntilanak, Pocong, Banaspati | RAJA KIAMAT (darah 2500, Siang & malam) |
 
@@ -832,14 +870,14 @@ Musuh berikut punya nama, warna, dan ukuran sendiri, dan muncul di gelombang akh
 |---|---|---|---|---|---|---|
 | Zombie Gajah | Zombie | 28,8 | x2 dari dasar | x0,7 | x1,5 | abu, bergading dan berbelalai |
 | Zombie Rusa Tulang | Rusa Zombie | 24 | x1,6 dari dasar | x1 | x1,2 | putih tulang |
-| Robot Gigant Tank | Robot Tank | 28,8 | x1,3 dari dasar | x0,9 | x1,5 | abu baja |
+| Zombie Penjagal | Zombie | 23,4 | x1,7 dari dasar | x0,8 | x1,4 | abu baja |
 | Monster Gajah | Monster | 19,8 | x1,7 dari dasar | x0,6 | x1,4 | abu, bergading dan berbelalai |
 | Alien Gemuk | Alien | 22 | x1,2 dari dasar | x0,6 | x1,1 | hijau, tubuh lebar |
 | Robot Penghancur | Robot | 23,4 | x1,6 dari dasar | x1 | x1,3 | abu gelap |
 | Drone Pemburu | Drone | 14,5 | x1,7 dari dasar | x1,1 | x1,2 | merah |
 | Robot Anjing | Robot Anjing | 14,4 | x1,4 dari dasar | x1,1 | x1,2 | biru baja (berkaki empat) |
 | Robot Tank | Robot Tank | 18 | x1 dari dasar | x1 | x1 | abu jingga |
-| Gundul Pringis | Pocong | 10,8 | x1 dari dasar | x1,4 | x0,8 | kulit gelap, botak |
+| Gundul Pringis | Pocong | 10,8 | x1 dari dasar | x1,4 | x1 | kulit gelap, botak |
 | Kuntilanak Merah | Kuntilanak | 26,4 | x1,5 dari dasar | x0,9 | x1,1 | merah |
 | Wewe Gombel | Kuntilanak | 20,4 | x1,2 dari dasar | x1,2 | x1,1 | biru pucat |
 | Pocong Hitam | Pocong | 20,4 | x1,3 dari dasar | x1,1 | x1,1 | hitam |
@@ -852,9 +890,9 @@ Musuh berikut punya nama, warna, dan ukuran sendiri, dan muncul di gelombang akh
 
 Darah, kecepatan, serangan, dan urutan musuh dari terlemah ke terkuat tiap babak ada di **Daftar_Musuh.md**. Hewan jinak, hewan liar, dan hewan mutasi ada di **Daftar_Hewan.md**.
 
-## Daftar Hewan: Jinak, Liar, dan Mutasi
+## Daftar Hewan: Jinak dan Liar
 
-Hewan dipisah dari daftar musuh. Hewan jinak dan hewan liar adalah bagian ekosistem peta (tidak termasuk musuh gelombang). Hewan mutasi adalah musuh gelombang tersendiri, berbeda dari hewan ekosistem (rencananya akan diganti dengan musuh baru). Hewan yang berubah menjadi zombie (Rusa Zombie, Kelinci Zombie, Burung Zombie) dihitung musuh dan ada di Daftar_Musuh.md. Angka untuk kesulitan **Normal**. Waktu tiap gelombang ada di Daftar_Gelombang.md.
+Hewan dipisah dari daftar musuh. Hewan jinak dan hewan liar adalah bagian ekosistem peta (tidak termasuk musuh gelombang). Hewan mutasi adalah musuh gelombang Babak 2 dan ada di Daftar_Musuh.md (bagian Babak 2). Hewan yang berubah menjadi zombie (Rusa Zombie, Kelinci Zombie, Burung Zombie) dihitung musuh dan ada di Daftar_Musuh.md. Angka untuk kesulitan **Normal**. Waktu tiap gelombang ada di Daftar_Gelombang.md.
 
 ## Hewan jinak (tidak pernah menyerang)
 
@@ -901,27 +939,6 @@ Saat peralihan waktu, hewan yang salah waktu menghilang jika berada lebih dari 4
 | Kelelawar | Malam | 5 | 5 | 7 | Menukik gigit 12, jeda 3 s |
 
 Buaya tetap penunggu danau dan tidak mengikuti aturan pasif di atas. Manusia Serigala tidak muncul sebagai hewan ekosistem (hanya sebagai penampakan malam).
-
-## Hewan mutasi (musuh gelombang, Babak 2: Hutan Mutasi, gelombang 11 sampai 20)
-
-**Aturan waktu:** serigala dan kelelawar (biasa maupun mutasi), serta manusia serigala, hanya keluar di gelombang malam (gelombang 17 dan 18). Harimau, singa, beruang, ular, dan elang hanya di gelombang siang.
-
-Hewan liar yang bermutasi: tubuh 15% lebih besar dan berwarna kehijauan (hewan terbang hanya lebih besar).
-- **Darah 150%** dari hewan acuan (tidak dikali pengali babak).
-- **Damage 100%** dari hewan acuan.
-- **Jeda serang 50%**: menyerang dua kali lebih cepat dari hewan biasa.
-
-| Hewan mutasi | Muncul di gelombang | Darah Normal | Damage | Jeda serang |
-|---|---|---|---|---|
-| Serigala Mutasi | 17, 18 | 12 | Terkam 9 | Terkam tiap 1,6 s (biasa 3,2 s), gigit tiap 0,45 s |
-| Harimau Mutasi | 13, 14, 15, 19, 20 | 15 | Terkam 16 | Terkam tiap 1,6 s, gigit tiap 0,45 s |
-| Singa Mutasi | 15, 16, 19, 20 | 18 | Terkam 18 | Terkam tiap 1,6 s, gigit tiap 0,45 s |
-| Beruang Mutasi | 19, 20 | 42 | Cakar 22 | 0,65 s (biasa 1,3 s) |
-| Ular Mutasi | 11, 15, 19, 20 | 9 | Gigit 5, terkam 15 | Gigit tiap 0,5 s (biasa 1 s) |
-| Elang Mutasi | 12, 16, 20 | 7,5 | Menukik 15 | 2 s (biasa 4 s) |
-| Kelelawar Mutasi | 17, 18 | 7,5 | Menukik 12 | 1,5 s (biasa 3 s) |
-
-Hadiah koin sama dengan hewan aslinya. Hewan mutasi bisa dirasuki MYKRO seperti musuh lain.
 
 ## MYKRO (kelinci berjamur)
 

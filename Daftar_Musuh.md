@@ -16,9 +16,9 @@ Permainan terdiri dari 5 babak, tiap babak 10 gelombang. **Popup tema muncul seb
 | 6 | Zombie Pelempar | gel. 6 sampai 10, siang | 10,6 | 1,6 | Lempar batu 5, jeda 2,2 s | 8 | - |
 | 7 | Rusa Zombie | gel. 3 sampai 9, siang | 10 | 5,2 | Gigit 7, terkam 13 | 7 | - |
 | 8 | Zombie Pelindung | gel. 8 sampai 10, siang | 19,8 | 1,7 | Gigit 8, jeda 1 s | 5 | berpelindung |
-| 9 | Zombie Kuat | gel. 5 sampai 10, siang | 22,5 | 1,6 | Gigit 12, jeda 1 s | 5 | besar |
-| 10 | Zombie Gajah | gel. 10, siang | 28,8 | 1,3 | Gigit 12, jeda 1 s | 5 | abu, berbelalai dan bergading, ukuran x1,5 |
-| 11 | Robot Gigant Tank | gel. 10, siang | 28,8 | 1,4 | Meriam 18,2 (ledakan radius 3 m), jeda 2,8 s, jarak 30 m | 30 | abu baja, ukuran x1,5 |
+| 9 | Zombie Penjagal | gel. 10, siang | 23,4 | 1,4 | Gigit 10,2, jeda 1 s | 5 | zombie besar kemerahan, ukuran x1,45 |
+| 10 | Zombie Kuat | gel. 5 sampai 10, siang | 22,5 | 1,6 | Gigit 12, jeda 1 s | 5 | besar |
+| 11 | Zombie Gajah | gel. 10, siang | 28,8 | 1,3 | Gigit 12, jeda 1 s | 5 | abu, berbelalai dan bergading, ukuran x1,5 |
 | 12 | Zombie Rusa Tulang | gel. 9, siang atau malam | 24 | 5,2 | Gigit 11,2, terkam 20,8 | 7 | putih tulang, ukuran x1,25 |
 
 **Bos babak ini:**
@@ -32,13 +32,39 @@ Permainan terdiri dari 5 babak, tiap babak 10 gelombang. **Popup tema muncul seb
 
 | Urutan | Musuh | Muncul | Darah | Kecepatan | Serangan | Hadiah koin | Ciri |
 |---|---|---|---|---|---|---|---|
-| 1 | Monster Racun | gel. 17 sampai 20, siang dan malam | 8 | 2,5 | Lempar racun 6, jeda 2,4 s | 14 | penyembur racun |
-| 2 | Monster Cepat | gel. 12 sampai 20, siang dan malam | 5,9 | 7 | Gigit 8,1, terkam 13,5 | 10 | kurus |
-| 3 | Monster | gel. 11 sampai 20, siang dan malam | 9 | 5,4 | Gigit 9, terkam 15 | 10 | - |
-| 4 | Monster Penyergap | gel. 14 sampai 20, siang dan malam | 7,6 | 5,1 | Gigit 12,2, terkam 20,2 | 10 | penyergap |
-| 5 | Monster Gajah | gel. 13 sampai 20, siang dan malam | 19,8 | 3,2 | Gigit 15,3, terkam 25,5 | 10 | abu, berbelalai dan bergading, ukuran x1,35 |
+| 1 | Kelelawar Mutasi | gel. 17 sampai 18, malam | 7,5 | 7 | Serangan 0 | 10 | - |
+| 2 | Elang Mutasi | gel. 12 sampai 20, siang | 7,5 | 8 | Serangan 0 | 10 | - |
+| 3 | Monster Racun | gel. 17 sampai 20, siang dan malam | 8 | 2,5 | Lempar racun 6, jeda 2,4 s | 14 | penyembur racun |
+| 4 | Ular Mutasi | gel. 11 sampai 20, siang | 9 | 4,4 | Serangan 5 | 12 | - |
+| 5 | Monster Cepat | gel. 12 sampai 20, siang dan malam | 5,9 | 7 | Gigit 8,1, terkam 13,5 | 10 | kurus |
+| 6 | Serigala Mutasi | gel. 17 sampai 18, malam | 12 | 6,2 | Serangan 9 | 10 | - |
+| 7 | Monster | gel. 11 sampai 20, siang dan malam | 9 | 5,4 | Gigit 9, terkam 15 | 10 | - |
+| 8 | Monster Penyergap | gel. 14 sampai 20, siang dan malam | 7,6 | 5,1 | Gigit 12,2, terkam 20,2 | 10 | penyergap |
+| 9 | Harimau Mutasi | gel. 13 sampai 20, siang | 15 | 6 | Serangan 16 | 18 | - |
+| 10 | Singa Mutasi | gel. 15 sampai 20, siang | 18 | 6,4 | Serangan 18 | 25 | - |
+| 11 | Monster Gajah | gel. 13 sampai 20, siang dan malam | 19,8 | 3,2 | Gigit 15,3, terkam 25,5 | 10 | abu, berbelalai dan bergading, ukuran x1,35 |
+| 12 | Beruang Mutasi | gel. 19 sampai 20, siang | 42 | 3,6 | Serangan 22 | 30 | - |
 
-Hewan liar mutasi di babak ini (Ular Mutasi, Elang Mutasi, Harimau Mutasi, Singa Mutasi, Serigala Mutasi, Kelelawar Mutasi, Beruang Mutasi): lihat Daftar_Hewan.md.
+#### Hewan mutasi di Babak 2 (gelombang 11 sampai 20)
+
+**Aturan waktu:** serigala dan kelelawar (biasa maupun mutasi), serta manusia serigala, hanya keluar di gelombang malam (gelombang 17 dan 18). Harimau, singa, beruang, ular, dan elang hanya di gelombang siang.
+
+Hewan liar yang bermutasi: tubuh 15% lebih besar dan berwarna kehijauan (hewan terbang hanya lebih besar).
+- **Darah 150%** dari hewan acuan (tidak dikali pengali babak).
+- **Damage 100%** dari hewan acuan.
+- **Jeda serang 50%**: menyerang dua kali lebih cepat dari hewan biasa.
+
+| Hewan mutasi | Muncul di gelombang | Darah Normal | Damage | Jeda serang |
+|---|---|---|---|---|
+| Serigala Mutasi | 17, 18 | 12 | Terkam 9 | Terkam tiap 1,6 s (biasa 3,2 s), gigit tiap 0,45 s |
+| Harimau Mutasi | 13, 14, 15, 19, 20 | 15 | Terkam 16 | Terkam tiap 1,6 s, gigit tiap 0,45 s |
+| Singa Mutasi | 15, 16, 19, 20 | 18 | Terkam 18 | Terkam tiap 1,6 s, gigit tiap 0,45 s |
+| Beruang Mutasi | 19, 20 | 42 | Cakar 22 | 0,65 s (biasa 1,3 s) |
+| Ular Mutasi | 11, 15, 19, 20 | 9 | Gigit 5, terkam 15 | Gigit tiap 0,5 s (biasa 1 s) |
+| Elang Mutasi | 12, 16, 20 | 7,5 | Menukik 15 | 2 s (biasa 4 s) |
+| Kelelawar Mutasi | 17, 18 | 7,5 | Menukik 12 | 1,5 s (biasa 3 s) |
+
+Hadiah koin sama dengan hewan aslinya. Hewan mutasi bisa dirasuki MYKRO seperti musuh lain.
 
 **Bos babak ini:**
 
@@ -77,13 +103,13 @@ Hewan liar mutasi di babak ini (Ular Mutasi, Elang Mutasi, Harimau Mutasi, Singa
 |---|---|---|---|---|---|---|---|
 | 1 | Tuyul | gel. 33 sampai 40, malam | 6 | 4,6 | Lempar batu 5, curi koin 2 per detik | 20 | - |
 | 2 | Banaspati | gel. 34 sampai 40, malam | 8 | 3,6 | Bola api 8, sentuh 8 | 25 | - |
-| 3 | Kuyang | gel. 36 sampai 40, malam | 12 | 4,6 | Lempar batu 6,5, curi koin 2 per detik | 20 | merah muda, usus menjuntai |
+| 3 | Kuyang | gel. 36 sampai 40, malam | 12 | 4,6 | Lempar batu 6,5, curi koin 2 per detik | 20 | wanita berambut panjang, hanya kepala terbang, paru-paru dan usus menjuntai |
 | 4 | Bayangan Putih | gel. 31 sampai 40, malam | 10 | 3,4 | Sentuh 10, jeda 1,4 s | 25 | - |
 | 5 | Kuntilanak | gel. 31 sampai 40, malam | 12 | 2,3 | Jeritan 12, jeda 3 s | 20 | - |
-| 6 | Gundul Pringis | gel. 36 sampai 38, malam | 10,8 | 5,9 | Tubrukan 12, jeda 1,5 s | 20 | kulit gelap, botak |
+| 6 | Gundul Pringis | gel. 36 sampai 38, malam | 10,8 | 5,9 | Tubrukan 12, jeda 1,5 s | 20 | kepala botak menyeringai, menggelinding seperti bola |
 | 7 | Pocong | gel. 32 sampai 40, malam | 12 | 4,2 | Tubrukan 12, jeda 1,5 s | 20 | - |
 | 8 | Banaspati Biru | gel. 40, malam | 15,2 | 3,6 | Bola api 11,2, sentuh 11,2 | 25 | api biru |
-| 9 | Hantu Kabut | gel. 40, malam | 18 | 3,7 | Sentuh 13, jeda 1,4 s | 25 | biru pucat |
+| 9 | Hantu Kabut | gel. 40, malam | 18 | 3,7 | Sentuh 13, jeda 1,4 s | 25 | kabut lebar, ekor menjuntai, lengan panjang bercakar |
 | 10 | Wewe Gombel | gel. 37 sampai 40, malam | 20,4 | 2,8 | Jeritan 15, jeda 3 s | 20 | biru pucat |
 | 11 | Pocong Hitam | gel. 37 sampai 40, malam | 20,4 | 4,8 | Tubrukan 15,6, jeda 1,5 s | 20 | hitam |
 | 12 | Kuntilanak Merah | gel. 38 sampai 39, malam | 26,4 | 2,1 | Jeritan 18, jeda 3 s | 20 | merah darah |
@@ -108,9 +134,21 @@ Hewan liar mutasi di babak ini (Ular Mutasi, Elang Mutasi, Harimau Mutasi, Singa
 | 7 | Alien Gemuk | gel. 46 sampai 50, siang dan malam | 22 | 1,5 | Laser 4,8, jeda 0,5 s | 12 | hijau, tubuh lebar |
 | 8 | Pocong | gel. 45 sampai 50, siang dan malam | 12 | 4,2 | Tubrukan 12, jeda 1,5 s | 20 | - |
 | 9 | Mecha Robot | gel. 44 sampai 50, malam | 24 | 1,5 | 3 tembakan 8 | 25 | - |
-| 10 | Monster Gajah | gel. 46 sampai 50, siang | 19,8 | 3,2 | Gigit 15,3, terkam 25,5 | 10 | abu, berbelalai dan bergading, ukuran x1,35 |
-| 11 | Robot Gigant Tank | gel. 47 sampai 48, malam | 28,8 | 1,4 | Meriam 18,2 (ledakan radius 3 m), jeda 2,8 s, jarak 30 m | 30 | abu baja, ukuran x1,5 |
+| 10 | Zombie Penjagal | gel. 47 sampai 48, malam | 23,4 | 1,4 | Gigit 10,2, jeda 1 s | 5 | zombie besar kemerahan, ukuran x1,45 |
+| 11 | Monster Gajah | gel. 46 sampai 50, siang | 19,8 | 3,2 | Gigit 15,3, terkam 25,5 | 10 | abu, berbelalai dan bergading, ukuran x1,35 |
 | 12 | Kuntilanak Hitam | gel. 46, siang | 31,2 | 2,8 | Jeritan 21,6, jeda 3 s | 20 | serba hitam |
+
+#### Ekosistem Kiamat: makhluk berdarah di seluruh peta
+
+Selama gelombang 41 sampai 50, semua jenis musuh dari Babak 1 sampai 4 (zombie, monster dan hewan mutasi, robot, hantu) juga hidup di peta sebagai makhluk liar berlumur darah, sekitar 20 makhluk sekaligus (14 di HP). Perilakunya seperti hewan liar:
+
+- **Pasif:** tidak menyerang selama tidak diganggu. Jika ditembak, ditikam, atau terkena ledakan, ia langsung menyerang.
+- **25% agresif:** ditentukan saat lahir; menyerang duluan jika kamu mendekat dalam sekitar 26 m (30 m yang terbang).
+- **Tenang kembali:** berhenti mengejar jika kamu lebih dari 44 m, dan setelah 10 detik menjadi pasif lagi.
+- **Siang dan malam:** hantu hanya muncul di malam hari; golongan lain siang dan malam. Yang mati diganti pelan-pelan tiap 8 sampai 14 detik.
+- **Bukan musuh gelombang:** tidak dihitung dalam gelombang, tetapi memberi koin dan skor. Kekuatannya mengikuti gelombang saat itu.
+- **Noda darah:** makhluk ekosistem berlumur darah merah (7 noda). Musuh gelombang di babak ini berlumur darah merah gelap yang lebih pekat dan lebih banyak (15 noda).
+- Tampil di radar sebagai titik hijau muda (kuning saat menyerang).
 
 **Bos babak ini:**
 

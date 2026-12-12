@@ -25,7 +25,7 @@ Contoh: gelombang 1, 11, 21, 31, 41 masing-masing 2 varian; gelombang 2, 12, 22,
 
 ### Babak 1: Wabah Zombie (1-10)
 
-Varian babak ini (12): Zombie, Kelinci Zombie, Zombie Cepat, Rusa Zombie, Zombie Tulang, Zombie Kuat, Zombie Pelempar, Burung Zombie, Zombie Pelindung, Zombie Rusa Tulang, Robot Gigant Tank, Zombie Gajah.
+Varian babak ini (12): Zombie, Kelinci Zombie, Zombie Cepat, Rusa Zombie, Zombie Tulang, Zombie Kuat, Zombie Pelempar, Burung Zombie, Zombie Pelindung, Zombie Rusa Tulang, Zombie Penjagal, Zombie Gajah.
 
 | Gel. | Waktu | Jumlah varian | Jumlah musuh (Mudah / Normal / Susah) | Jenis musuh | Bos |
 |---|---|---|---|---|---|
@@ -38,7 +38,7 @@ Varian babak ini (12): Zombie, Kelinci Zombie, Zombie Cepat, Rusa Zombie, Zombie
 | 7 | Siang | 6 | 27 / 36 / 47 | Zombie, Zombie Kuat, Zombie Pelempar, Zombie Tulang, Rusa Zombie, Burung Zombie | - |
 | 8 | Siang | 7 | 30 / 40 / 52 | Zombie, Zombie Cepat, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Kelinci Zombie | - |
 | 9 | Bebas | 8 | 33 / 44 / 57 | Zombie, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Rusa Zombie, Kelinci Zombie, Zombie Rusa Tulang | - |
-| 10 | Siang | 10 | 36 / 48 / 62 | Zombie, Zombie Cepat, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Burung Zombie, Robot Gigant Tank, Zombie Gajah, Kelinci Zombie | ZOMBIE PANGLIMA (darah 300, Siang) |
+| 10 | Siang | 10 | 36 / 48 / 62 | Zombie, Zombie Cepat, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Burung Zombie, Zombie Penjagal, Zombie Gajah, Kelinci Zombie | ZOMBIE PANGLIMA (darah 300, Siang) |
 
 ### Babak 2: Hutan Mutasi (11-20)
 
@@ -93,7 +93,7 @@ Varian babak ini (12): Kuntilanak, Bayangan Putih, Pocong, Tuyul, Banaspati, Kuy
 
 ### Babak 5: Kiamat dan Penguasa Dunia (41-50)
 
-Varian babak ini (12): Zombie, Monster, Robot, Kuntilanak, Mecha Robot, Banaspati, Pocong, Kuntilanak Hitam, Alien Gemuk, Zombie Pelempar, Monster Gajah, Robot Gigant Tank.
+Varian babak ini (12): Zombie, Monster, Robot, Kuntilanak, Mecha Robot, Banaspati, Pocong, Kuntilanak Hitam, Alien Gemuk, Zombie Pelempar, Monster Gajah, Zombie Penjagal.
 
 | Gel. | Waktu | Jumlah varian | Jumlah musuh (Mudah / Normal / Susah) | Jenis musuh | Bos |
 |---|---|---|---|---|---|
@@ -103,8 +103,8 @@ Varian babak ini (12): Zombie, Monster, Robot, Kuntilanak, Mecha Robot, Banaspat
 | 44 | Malam | 4 | 63 / 84 / 109 | Robot, Mecha Robot, Banaspati, Monster | - |
 | 45 | Siang | 5 | 66 / 88 / 114 | Zombie, Monster, Robot, Kuntilanak, Pocong | PENJAGA NERAKA (darah 1200, Siang) |
 | 46 | Siang | 5 | 63 / 84 / 109 | Kuntilanak Hitam, Monster, Alien Gemuk, Zombie Pelempar, Monster Gajah | - |
-| 47 | Malam | 6 | 66 / 88 / 114 | Kuntilanak, Pocong, Banaspati, Zombie Pelempar, Alien Gemuk, Robot Gigant Tank | - |
-| 48 | Bebas | 7 | 69 / 92 / 120 | Zombie, Monster, Robot, Mecha Robot, Kuntilanak, Pocong, Robot Gigant Tank | - |
+| 47 | Malam | 6 | 66 / 88 / 114 | Kuntilanak, Pocong, Banaspati, Zombie Pelempar, Alien Gemuk, Zombie Penjagal | - |
+| 48 | Bebas | 7 | 69 / 92 / 120 | Zombie, Monster, Robot, Mecha Robot, Kuntilanak, Pocong, Zombie Penjagal | - |
 | 49 | Bebas | 8 | 72 / 96 / 125 | Zombie, Zombie Pelempar, Monster, Monster Gajah, Robot, Alien Gemuk, Kuntilanak, Pocong | - |
 | 50 | Bebas | 10 | 75 / 100 / 130 | Zombie, Zombie Pelempar, Monster, Monster Gajah, Robot, Alien Gemuk, Mecha Robot, Kuntilanak, Pocong, Banaspati | RAJA KIAMAT (darah 2500, Siang & malam) |
 
@@ -116,14 +116,14 @@ Musuh berikut punya nama, warna, dan ukuran sendiri, dan muncul di gelombang akh
 |---|---|---|---|---|---|---|
 | Zombie Gajah | Zombie | 28,8 | x2 dari dasar | x0,7 | x1,5 | abu, bergading dan berbelalai |
 | Zombie Rusa Tulang | Rusa Zombie | 24 | x1,6 dari dasar | x1 | x1,2 | putih tulang |
-| Robot Gigant Tank | Robot Tank | 28,8 | x1,3 dari dasar | x0,9 | x1,5 | abu baja |
+| Zombie Penjagal | Zombie | 23,4 | x1,7 dari dasar | x0,8 | x1,4 | abu baja |
 | Monster Gajah | Monster | 19,8 | x1,7 dari dasar | x0,6 | x1,4 | abu, bergading dan berbelalai |
 | Alien Gemuk | Alien | 22 | x1,2 dari dasar | x0,6 | x1,1 | hijau, tubuh lebar |
 | Robot Penghancur | Robot | 23,4 | x1,6 dari dasar | x1 | x1,3 | abu gelap |
 | Drone Pemburu | Drone | 14,5 | x1,7 dari dasar | x1,1 | x1,2 | merah |
 | Robot Anjing | Robot Anjing | 14,4 | x1,4 dari dasar | x1,1 | x1,2 | biru baja (berkaki empat) |
 | Robot Tank | Robot Tank | 18 | x1 dari dasar | x1 | x1 | abu jingga |
-| Gundul Pringis | Pocong | 10,8 | x1 dari dasar | x1,4 | x0,8 | kulit gelap, botak |
+| Gundul Pringis | Pocong | 10,8 | x1 dari dasar | x1,4 | x1 | kulit gelap, botak |
 | Kuntilanak Merah | Kuntilanak | 26,4 | x1,5 dari dasar | x0,9 | x1,1 | merah |
 | Wewe Gombel | Kuntilanak | 20,4 | x1,2 dari dasar | x1,2 | x1,1 | biru pucat |
 | Pocong Hitam | Pocong | 20,4 | x1,3 dari dasar | x1,1 | x1,1 | hitam |

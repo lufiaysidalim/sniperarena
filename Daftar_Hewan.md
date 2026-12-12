@@ -1,6 +1,6 @@
-# Daftar Hewan: Jinak, Liar, dan Mutasi
+# Daftar Hewan: Jinak dan Liar
 
-Hewan dipisah dari daftar musuh. Hewan jinak dan hewan liar adalah bagian ekosistem peta (tidak termasuk musuh gelombang). Hewan mutasi adalah musuh gelombang tersendiri, berbeda dari hewan ekosistem (rencananya akan diganti dengan musuh baru). Hewan yang berubah menjadi zombie (Rusa Zombie, Kelinci Zombie, Burung Zombie) dihitung musuh dan ada di Daftar_Musuh.md. Angka untuk kesulitan **Normal**. Waktu tiap gelombang ada di Daftar_Gelombang.md.
+Hewan dipisah dari daftar musuh. Hewan jinak dan hewan liar adalah bagian ekosistem peta (tidak termasuk musuh gelombang). Hewan mutasi adalah musuh gelombang Babak 2 dan ada di Daftar_Musuh.md (bagian Babak 2). Hewan yang berubah menjadi zombie (Rusa Zombie, Kelinci Zombie, Burung Zombie) dihitung musuh dan ada di Daftar_Musuh.md. Angka untuk kesulitan **Normal**. Waktu tiap gelombang ada di Daftar_Gelombang.md.
 
 ## Hewan jinak (tidak pernah menyerang)
 
@@ -47,27 +47,6 @@ Saat peralihan waktu, hewan yang salah waktu menghilang jika berada lebih dari 4
 | Kelelawar | Malam | 5 | 5 | 7 | Menukik gigit 12, jeda 3 s |
 
 Buaya tetap penunggu danau dan tidak mengikuti aturan pasif di atas. Manusia Serigala tidak muncul sebagai hewan ekosistem (hanya sebagai penampakan malam).
-
-## Hewan mutasi (musuh gelombang, Babak 2: Hutan Mutasi, gelombang 11 sampai 20)
-
-**Aturan waktu:** serigala dan kelelawar (biasa maupun mutasi), serta manusia serigala, hanya keluar di gelombang malam (gelombang 17 dan 18). Harimau, singa, beruang, ular, dan elang hanya di gelombang siang.
-
-Hewan liar yang bermutasi: tubuh 15% lebih besar dan berwarna kehijauan (hewan terbang hanya lebih besar).
-- **Darah 150%** dari hewan acuan (tidak dikali pengali babak).
-- **Damage 100%** dari hewan acuan.
-- **Jeda serang 50%**: menyerang dua kali lebih cepat dari hewan biasa.
-
-| Hewan mutasi | Muncul di gelombang | Darah Normal | Damage | Jeda serang |
-|---|---|---|---|---|
-| Serigala Mutasi | 17, 18 | 12 | Terkam 9 | Terkam tiap 1,6 s (biasa 3,2 s), gigit tiap 0,45 s |
-| Harimau Mutasi | 13, 14, 15, 19, 20 | 15 | Terkam 16 | Terkam tiap 1,6 s, gigit tiap 0,45 s |
-| Singa Mutasi | 15, 16, 19, 20 | 18 | Terkam 18 | Terkam tiap 1,6 s, gigit tiap 0,45 s |
-| Beruang Mutasi | 19, 20 | 42 | Cakar 22 | 0,65 s (biasa 1,3 s) |
-| Ular Mutasi | 11, 15, 19, 20 | 9 | Gigit 5, terkam 15 | Gigit tiap 0,5 s (biasa 1 s) |
-| Elang Mutasi | 12, 16, 20 | 7,5 | Menukik 15 | 2 s (biasa 4 s) |
-| Kelelawar Mutasi | 17, 18 | 7,5 | Menukik 12 | 1,5 s (biasa 3 s) |
-
-Hadiah koin sama dengan hewan aslinya. Hewan mutasi bisa dirasuki MYKRO seperti musuh lain.
 
 ## MYKRO (kelinci berjamur)
 

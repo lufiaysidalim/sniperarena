@@ -195,7 +195,7 @@ const MOB=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
 const PC=!MOB&&matchMedia('(pointer:fine)').matches&&innerWidth>=900;if(PC)document.documentElement.classList.add('pc');
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lp=(a,b,t)=>a+(b-a)*t,rnd=(a,b)=>a+Math.random()*(b-a),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},pick=a=>a[Math.random()*a.length|0];
 const R=new THREE.WebGLRenderer({antialias:!MOB});
-R.setPixelRatio(Math.min(devicePixelRatio||1,MOB?1.25:PC?2:1.5));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.shadowMap.enabled=true;R.shadowMap.type=PC?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
+R.setPixelRatio(Math.min(devicePixelRatio||1,MOB?1:PC?2:1.5));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.type=PC?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
 document.body.prepend(R.domElement);
 const S=new THREE.Scene();S.background=new THREE.Color(0xbdd9eb);S.fog=new THREE.Fog(0xbdd9eb,60,200);
 const cam=new THREE.PerspectiveCamera(72,1,.1,300);S.add(cam);
@@ -732,7 +732,8 @@ function plantAll(geo,n,opt){
   for(const [key,a] of bk){const im=inst(geo,a.length,opt.cast);im.userData.cast=opt.cast!==false;a.forEach((q,i)=>{im.setMatrixAt(i,q[0]);im.setColorAt(i,q[1])});im.count=a.length;im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;
     const bx=Math.floor(key/64)*CH-MH,bz=(key%64)*CH-MH;im.userData.b=[bx,bx+CH,bz,bz+CH];im.userData.far=opt.far||(opt.small?95:205);vegCh.push(im)}
 }
-function updVeg(){for(const im of vegCh){const b=im.userData.b,dx=Math.max(b[0]-p.x,0,p.x-b[1]),dz=Math.max(b[2]-p.z,0,p.z-b[3]),d=Math.hypot(dx,dz);im.visible=d<im.userData.far;im.castShadow=im.userData.cast&&d<100}}
+let vegShOff=false;
+function updVeg(){for(const im of vegCh){const b=im.userData.b,dx=Math.max(b[0]-p.x,0,p.x-b[1]),dz=Math.max(b[2]-p.z,0,p.z-b[3]),d=Math.hypot(dx,dz);im.visible=d<im.userData.far;im.castShadow=!vegShOff&&im.userData.cast&&d<100}}
 const DN=MOB?1.6:2.4;
 plantAll(gPine(),80,{m:2,s0:.85,s1:1.45,tr:.28,th:5});plantAll(gPine(),36,{m:2,s0:1.5,s1:1.9,tr:.3,th:5,rmin:25});
 plantAll(gOak(),55,{m:2.2,s0:.9,s1:1.4,tr:.4,th:4,hue:1});plantAll(gBirch(),45,{m:1.6,s0:.9,s1:1.3,tr:.2,th:5});
@@ -1555,6 +1556,7 @@ function stepE(e,gx,gz,sp,dt){
 function updE(e,dt){
   const ty=ET[e.type],TGT=pickT(e),tg=TGT||p;TG=tg;const dx=tg.x-e.x,dz=tg.z-e.z,pd=Math.hypot(dx,dz);
   if(ty.ghost){if(TGT)updGhost(e,ty,dt,pd,dx,dz);e.g.position.set(e.x,e.y,e.z);return}
+  if(!e.boss&&!ty.fly&&!(e.aw>0)){if(pd>140){e.g.visible=false}else e.g.visible=true;if(pd>110){e.thr2=(e.thr2||0)+dt;if(e.thr2<.2)return;dt=e.thr2;e.thr2=0}}else e.g.visible=true
   if(e.web>0){e.web-=dt;if(e.web<=0){if(e.wm)e.wm.visible=false}else{e.fl=Math.max(0,e.fl-dt);if(e.mat)e.mat.emissive.setRGB(e.fl*5,e.fl*1.4,e.fl*.8);solveBody(e,ty.r,ty.h,.5,dt);e.g.position.set(e.x,e.y,e.z);if(e.wm)e.wm.rotation.y+=dt*.5;return}}
   if(pd<detectR()||pd<3.5)e.aw=Math.max(e.aw,6);else e.aw-=dt;
   e.fl=Math.max(0,e.fl-dt);if(e.mat)e.mat.emissive.setRGB(e.fl*5,e.fl*1.4,e.fl*.8);
@@ -2198,7 +2200,7 @@ function collect(q){
   return true;
 }
 function updItems(dt){
-  for(let i=items.length-1;i>=0;i--){const q=items[i];q.m.rotation.y+=dt*1.5;q.m.position.y=Math.sin(T*2.4+q.ph)*.12;
+  for(let i=items.length-1;i>=0;i--){const q=items[i];q.g.visible=Math.abs(q.x-p.x)<140&&Math.abs(q.z-p.z)<140;q.m.rotation.y+=dt*1.5;q.m.position.y=Math.sin(T*2.4+q.ph)*.12;
     q.age+=dt;{const rem=q.life-q.age;let sc=Math.min(1,q.age/.6);if(rem<2.5)sc=Math.min(sc,Math.max(.001,rem/2.5));q.g.scale.setScalar(Math.max(.001,sc));
       if(rem<=0){if(Math.hypot(p.x-q.x,p.z-q.z)<18)q.life+=12;else{const sp=itemSpot();q.x=sp.x;q.z=sp.z;q.y=sp.y;q.g.position.set(sp.x,sp.y+.3,sp.z);q.age=0;q.life=rnd(70,150);q.g.scale.setScalar(.001)}}}
     if(!over&&Math.hypot(p.x-q.x,p.z-q.z)<1.7&&Math.abs(p.y-q.y)<1.9){if(collect(q)){S.remove(q.g);items.splice(i,1)}}}
@@ -3198,7 +3200,16 @@ function radar(){
 
 /* ================= LOOP UTAMA ================= */
 const HEALR=.5;let fallPk=0,lowPrev=false,hbT=0,t0=performance.now();
+let lastRT=0,fcnt=0,fsum=0,qLv=0,shEvery=1,shN=0;const FRMIN=13;
+function setQ(l){
+  if(l>=1){R.setPixelRatio(Math.min(devicePixelRatio||1,1));rs();shEvery=2}
+  if(l>=2){shEvery=3;vegShOff=true}
+  if(l>=3){sun.castShadow=false;R.setPixelRatio(.85);rs()}
+  banner('Grafis diturunkan otomatis (tingkat '+l+') agar tidak berat dan HP tidak panas')}
 (function loop(t){
+  t=t||performance.now();if(t-lastRT<FRMIN){requestAnimationFrame(loop);return}
+  const rdt=t-lastRT;lastRT=t;
+  if(started&&T>8&&!isPaused()&&rdt<250){fsum+=rdt;fcnt++;if(fcnt>=120){const av=fsum/fcnt;fsum=fcnt=0;if(av>28&&qLv<3){qLv++;setQ(qLv)}}}
   const paused=isPaused(),dt=!paused&&started?Math.min((t-t0)/1000,.05):0;t0=t;T+=dt;
   pollPad(dt);
   if(started)ctx();shK=lp(shK,pb&&pb.sh?1:0,Math.min(1,dt*3));
@@ -3294,7 +3305,7 @@ const HEALR=.5;let fallPk=0,lowPrev=false,hbT=0,t0=performance.now();
   }else cam.position.set(p.x+sx,p.y+(hidden?1.25:1.7)-.7*sitK+sy2,p.z);
   sky.position.copy(cam.position);
   cam.rotation.set(p.pitch+kick+Math.cos(T*1.1)*amp,p.yaw+(Math.sin(T*1.3)+Math.sin(T*2.9)*.5)*amp,0);
-  radar();R.render(S,cam);requestAnimationFrame(loop);
+  radar();R.shadowMap.needsUpdate=(++shN%shEvery===0);R.render(S,cam);requestAnimationFrame(loop);
 })(t0);
 
 let PS=1;

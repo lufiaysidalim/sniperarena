@@ -853,7 +853,7 @@ function animHum(o,dt,mv,t){
   else if(cf.zom){o.armR.rotation.set(cf.arm+Math.sin(t*2+o.seed)*.12,0,.07);o.armL.rotation.set(cf.arm+Math.cos(t*2.3+o.seed)*.12,0,-.07);o.inn.rotation.x=.14;o.head.rotation.z=Math.sin(t*1.4+o.seed)*.14;o.inn.position.y=Math.abs(Math.sin(ph))*.03*k}
   else{o.armR.rotation.set(-Math.sin(ph)*.5*k+(o.thr>0?-2.7:cf.arm),0,0);o.armL.rotation.set(Math.sin(ph)*.5*k,0,0);o.inn.position.y=Math.abs(Math.sin(ph))*.08*k}
 }
-/* ---------- binatang & monster berkaki empat ---------- */
+/* ---------- hewan & monster berkaki empat ---------- */
 function buildQuad(k){
   const G={},B=[],H=[],HG=[],Lg=[],Tl=[];
   if(k==='beast'){
@@ -1428,7 +1428,7 @@ const ET={
  tiger:{hp:5,spd:6.0,coin:18,sc:35,r:.6,h:1.4,lunge:1,md:16,quad:1},
  bear:{hp:14,spd:3.6,coin:30,sc:50,r:.9,h:2.2,md:22,quad:1},
  eagle:{hp:2.5,spd:8,coin:10,sc:25,r:.5,h:.8,fly:1},
- croc:{hp:8,spd:2.4,coin:20,sc:30,r:.7,h:.7,md:20,quad:1},
+ croc:{hp:8,spd:2.4,coin:20,sc:30,r:.7,h:.7,md:10,quad:1},
  kunti:{hp:6,spd:2.3,coin:20,sc:40,r:.4,h:2,ghost:1,light:1},
  pocong:{hp:6,spd:4.2,coin:20,sc:40,r:.4,h:2,ghost:1,light:1},
  gendruwo:{hp:45,spd:2.4,coin:100,sc:150,r:1.3,h:5.5,md:30},
@@ -1920,7 +1920,7 @@ function updCroc(e,dt){
   if(!over&&pd<15&&(inL||pd<5)){
     const dx=p.x-e.x,dz=p.z-e.z,s=pd<7?4.2:2.4;if(pd>2){e.x+=dx/pd*s*dt;e.z+=dz/pd*s*dt;mv=1;if(Math.random()<dt*4)ripple(e.x,WL+.01,e.z,.8)}
     faceTo(e,p.x,p.z,dt,6);
-    if(pd<2.9&&Math.abs(p.y-e.y)<2.2){e.atk-=dt;if(e.atk<=0){e.atk=1.8;hurt(20,0,'Gigitan Buaya');shake=.6;spray(V3(e.x,0,e.z),6,'dust',4,.15,12,.6)}}
+    if(pd<2.9&&Math.abs(p.y-e.y)<2.2){e.atk-=dt;if(e.atk<=0){e.atk=1.8;hurt(10,0,'Gigitan Buaya');shake=.6;spray(V3(e.x,0,e.z),6,'dust',4,.15,12,.6)}}
   }
   const ex=e.x-e.L.x,ez=e.z-e.L.z,ed=Math.hypot(ex,ez),mx=e.L.r*.8;if(ed>mx){e.x=e.L.x+ex/ed*mx;e.z=e.L.z+ez/ed*mx}
   e.y=WL-.12;e.g.position.set(e.x,e.y,e.z);animQuad(e,dt,mv,T,false);
@@ -1992,7 +1992,7 @@ function updMission(dt){
   const m=mis;m.t-=dt;
   if(m.k==='gen'){const ag=msAg();let near2=false;for(const q of ag)if(Math.hypot(q.x-m.x,q.z-m.z)<3.4&&Math.abs(q.y-m.y)<3)near2=true;if(near2)m.prog+=dt;else m.prog=Math.max(0,m.prog-dt*.5);m.lamp.rotation.y+=dt*(m.prog>0?3:0)}
   else if(m.k==='jimat'){for(let i=m.items.length-1;i>=0;i--){const q=m.items[i];q.o.rotation.y+=dt*2;q.o.position.y=q.y+1.2+Math.sin(T*3+i)*.15;if(msAg().some(g=>Math.hypot(g.x-q.x,g.z-q.z)<1.8&&Math.abs(g.y-q.y)<3)){m.root.remove(q.o);m.root.remove(q.bm);m.items.splice(i,1);m.pts.splice(m.pts.indexOf(q),1);m.prog++;snd('pick')}}}
-  else if(m.k==='tower'){const R=m.R,ry=R.tower?7.2:R.fl*R.fh;if(Math.abs(p.x-R.cx)<R.ex&&Math.abs(p.z-R.cz)<R.ez&&p.y>ry-.8)m.prog=1}
+  else if(m.k==='tower'){const R=m.R,ry=R.tower?7.2:R.fl*R.fh;if(Math.abs(p.x-R.cx)<R.ex&&Math.abs(p.z-R.cz)<R.ez){if(p.y>ry-.8)m.prog=1;else if(allies.some(g=>g.type==='gemini'&&g.alive)){m.gm=(m.gm||0)+dt;if(m.gm>=4){m.prog=1;banner('GEMINI menyelesaikan misi tower')}}}else m.gm=0}
   else if(m.k==='wkill'||m.k==='wsell'||m.k==='equip'){
     for(let i=m.items.length-1;i>=0;i--){const q=m.items[i];q.o.rotation.y+=dt*2;q.o.position.y=q.y+1.2+Math.sin(T*3+i)*.15;let took=false;
       if(Math.hypot(p.x-q.x,p.z-q.z)<1.8&&Math.abs(p.y-q.y)<3){if(misDeliver(q.pay))took=true}
@@ -2212,15 +2212,15 @@ const TT={
  disar:{n:'DISAR',lsh:8,col:'#ffd23a',hp:1.2,r:.8,h:2.2,targ:1,spd:5,desc:'Robot anti bencana: perahu banjir, pagar anti tornado, shield badai, anti petir, parasut otomatis. Mantol pelindung saat kebakaran hutan. Damage semua bencana (termasuk kebakaran) tinggal 30% (peluang 25% tinggal 20%). Tidak bisa melawan musuh. Darah 120%.'},
  rambo:{n:'RAMBO',lsh:14,col:'#9ab070',hp:1.5,r:.55,h:2.2,targ:1,spd:5,pri:30,desc:'Tentara dengan Remington 870 dan pentungan bisbol. Ahli jarak dekat sampai menengah, lemah di jarak jauh. Paling diincar musuh. Darah 150%.'},
  ninja:{n:'NINJA',lsh:18,col:'#ff5a5a',hp:.8,r:.5,h:2,targ:1,spd:7.4,desc:'Berpedang, berpakaian merah. Membuat tim menghilang 5 detik dan seluruh tim bergerak 20% lebih cepat selama itu (cooldown 120 detik). Tidak bisa melawan musuh bersenjata jarak jauh. Darah 80%.'},
- rosa:{n:'RUSHO',lsh:12,col:'#ff7a7a',hp:1.25,r:.6,h:2.4,targ:1,spd:4.4,pri:18,desc:'Pegulat berkapak besar. Damage tim naik 15% dan damage yang diterima tim berkurang 10%. Serangan lambat. Diincar musuh setelah Rambo. Darah 125%.'}
- ,alap:{n:'ALAP',an:1,lsh:10,col:'#ffc850',hp:.8,r:.5,h:1.2,targ:1,spd:8,desc:'Elang emas (rekan hewan, hanya boleh satu). Tombol bulat di kiri granat ledak mengaktifkan pusaran angin 10 detik berjari-jari 13 m: musuh terdorong keluar, dan musuh yang mencoba masuk kehilangan 5% dari darahnya yang tersisa per detik. Cooldown 120 detik (berkurang oleh Helm). Menyerang otomatis dengan cakar ke binatang saja (Serigala, Harimau, Beruang, Elang, Buaya, Manusia Serigala): damage 2, jeda 1,5 detik. Darah 80%.'},
- gemini:{n:'GEMINI',lsh:26,col:'#6ab8ff',hp:1,r:.5,h:1.8,targ:1,spd:5,pri:8,desc:'Kembaran kamu. Hanya memakai busur (jarak dekat-menengah, damage 2,6) dan belati (damage 2,4, jarak dekat). Kecepatan serangannya 120% dari kecepatan serangan pemain: busur 1,46 detik per tembakan, belati 0,375 detik per tusukan. Tiap misi selesai selagi dia hidup: bonus koin +50% dari hadiah misi dan peluang 40% mendapat senjata mahal (Sniper, Shotgun, Assault Rifle, Machine Gun level tertinggi) jika slot senjata masih ada. Mengerjakan misi: berdiam di genset, ambil jimat, ledakkan tong, serta mencari senjata atau perlengkapan lalu menyerahkannya padamu. Diincar setelah Rambo, Mroso, dan Nuun. Darah sama seperti pemain.'},
+ rosa:{n:'RUSHO',lsh:12,col:'#ff7a7a',hp:1.25,r:.6,h:2.4,targ:1,spd:4.4,pri:18,desc:'Pegulat berkapak besar. Damage tim naik 10% dan damage yang diterima tim berkurang 10%. Serangan lambat. Diincar musuh setelah Rambo. Darah 125%.'}
+ ,alap:{n:'ALAP',an:1,lsh:10,col:'#ffc850',hp:.8,r:.5,h:1.2,targ:1,spd:8,desc:'Elang emas (rekan hewan, hanya boleh satu). Tombol bulat di kiri granat ledak mengaktifkan pusaran angin 10 detik berjari-jari 13 m: musuh terdorong keluar, dan musuh yang mencoba masuk kehilangan 5% dari darahnya yang tersisa per detik. Cooldown 120 detik (berkurang oleh Helm). Menyerang otomatis dengan cakar ke hewan saja (Serigala, Harimau, Beruang, Elang, Buaya, Manusia Serigala): damage 2, jeda 1,5 detik. Darah 80%.'},
+ gemini:{n:'GEMINI',lsh:26,col:'#6ab8ff',hp:1,r:.5,h:1.8,targ:1,spd:5,pri:8,desc:'Kembaran kamu. Hanya memakai busur (jarak dekat-menengah, damage 2,6) dan belati (damage 2,4, jarak dekat). Kecepatan serangannya 120% dari kecepatan serangan pemain: busur 1,46 detik per tembakan, belati 0,375 detik per tusukan. Jika kamu masuk ke dalam tower saat misi naik tower, dia ikut menyelesaikan misinya. Tiap misi selesai selagi dia hidup: bonus koin +50% dari hadiah misi dan peluang 40% mendapat senjata mahal (Sniper, Shotgun, Assault Rifle, Machine Gun level tertinggi) jika slot senjata masih ada. Mengerjakan misi: berdiam di genset, ambil jimat, ledakkan tong, serta mencari senjata atau perlengkapan lalu menyerahkannya padamu. Diincar setelah Rambo, Mroso, dan Nuun. Darah sama seperti pemain.'},
  nun:{n:'NUUN',lsh:8,col:'#ffffff',hp:.6,r:.5,h:1.9,targ:1,spd:5,pri:12,desc:'Perawat berpisau, hanya jarak dekat. Menyembuhkan kamu dan tim 0,5% per detik saat bertarung. Saat kamu diam, rekan sembuh 3% per detik dan kamu 1,5% per detik (tidak bergerak, tidak menyerang, tidak terkena serangan). Diincar setelah Rambo dan Mroso. Darah 60%.'}
  ,temonggo:{n:'TEMONGGO',an:1,lsh:10,col:'#d8a0ff',hp:.7,r:.5,h:.8,targ:1,spd:6,pri:-10,desc:'Laba-laba (rekan hewan, hanya boleh satu). Menembakkan jaring ke satu musuh darat tiap 4 detik sehingga musuh itu terjerat dan berhenti 3 detik (tanpa damage). Tombol bulat di kiri granat ledak: menyebar jaring ke semua musuh darat dalam radius 20 m, terjerat 8 detik (bos hanya 3 detik). Cooldown 120 detik (berkurang oleh Helm). Darah 70%.'}
  ,landak:{n:'PURCO',an:1,lsh:9,col:'#e0a86a',hp:1.2,r:.5,h:.7,targ:1,spd:4.5,pri:5,desc:'Purco berduri (rekan hewan, hanya boleh satu). Otomatis menembakkan duri ke musuh terdekat (darat maupun terbang) sejauh 20 m: damage 1,6, jeda 2 detik. Tombol bulat di kiri granat ledak: Duri Badai 6 detik, duri menyebar ke semua musuh dalam radius 20 m (damage per detik makin tinggi jika makin dekat: 5 di dekatnya sampai 2 di jarak 20 m, atau 30 sampai 12 per musuh dalam 6 detik), cooldown 120 detik (berkurang oleh Helm). Darah 120%.'}
  ,mbah:{n:'MBAHMO',lsh:14,col:'#d8a868',hp:1,r:.5,h:1.9,targ:1,spd:4.4,desc:'Orang tua berbaju batik cokelat muda, celana batik cokelat tua, dan caping kerucut. Selama dia hidup, setiap bencana punya peluang 25% dibatalkan; jika tetap terjadi, damage bencana ke seluruh tim berkurang 35%. Menyerang hantu (Kuntilanak, Pocong, Bayangan Putih, Banaspati, Gendruwo) dengan air suci dari jauh (damage 2, bos hantu 3, Banaspati 6 karena api padam oleh air, jeda 1,2 detik, jarak 20 m). Tidak bisa melawan musuh lain. Darah 100%.'}
- ,matengga:{n:'GANESHO',an:1,lsh:12,col:'#a9aeb8',hp:1.5,r:1.2,h:2.9,targ:1,spd:3.15,pri:45,desc:'Gajah raksasa (rekan hewan, hanya boleh satu). Memukul tiap 3 detik: ke binatang (Serigala, Harimau, Beruang, Elang, Buaya, Ular, Singa, Kelelawar) damage 7,5, ke musuh lain 2,4. Tombol bulat di kiri granat ledak: Getaran Tanah, radius 16 m, 10 damage ke musuh darat dan 5 kejutan ke musuh udara, lalu 8 detik berikutnya memukul tiap 1,5 detik (cooldown 90 detik, berkurang oleh Helm). Selama dia hidup, damage dari musuh binatang ke seluruh tim hanya 25%. Saat ada tornado, semua rekan otomatis merapat ke kamu, dan kamu tidak bisa diterbangkan angin (GANESHO terlalu berat). Bisa memukul musuh terbang yang rendah (kurang dari 5 m). Lambat: gerak 70% kecepatan manusia. Darah 150%. Diincar musuh setara BUTO.'}
- ,parasit:{n:'PARASIT',an:1,lsh:12,col:'#b8bcc8',hp:.8,r:.3,h:.5,targ:1,spd:5.5,pri:-30,desc:'Kelinci dengan jamur abu-abu di kepala (rekan hewan, hanya boleh satu). Dalam wujud kelinci tidak bisa menyerang dan paling terakhir diincar musuh. Tombol bulat di kiri granat ledak: merasuki musuh terkuat (bukan bos, bukan musuh terbang atau hantu) dalam jarak 30 m. Musuh itu menjadi temanmu dan bertumbuh jamur di kepala. Selama 11 detik darahnya 400% dan damage-nya 4x, setelah itu darah kembali 80% dan dia tetap membela kamu dengan serangan musuh itu. Dia diincar setelah NUUN. Jika gugur, 30 detik kemudian kembali sebagai kelinci tanpa serangan. Cooldown 100 detik (berkurang oleh Helm).'}
+ ,matengga:{n:'GANESHO',an:1,lsh:12,col:'#a9aeb8',hp:1.5,r:1.2,h:2.9,targ:1,spd:3.15,pri:45,desc:'Gajah raksasa (rekan hewan, hanya boleh satu). Memukul tiap 3 detik: ke hewan (Serigala, Harimau, Beruang, Elang, Buaya, Ular, Singa, Kelelawar) damage 7,5, ke musuh lain 2,4. Tombol bulat di kiri granat ledak: Getaran Tanah, radius 16 m, 10 damage ke musuh darat dan 5 kejutan ke musuh udara, lalu 8 detik berikutnya memukul tiap 1,5 detik (cooldown 90 detik, berkurang oleh Helm). Selama dia hidup, damage dari musuh hewan ke seluruh tim hanya 25%. Saat ada tornado, semua rekan otomatis merapat ke kamu, dan kamu tidak bisa diterbangkan angin (GANESHO terlalu berat). Bisa memukul musuh terbang yang rendah (kurang dari 5 m). Lambat: gerak 70% kecepatan manusia. Darah 150%. Diincar musuh setara BUTO.'}
+ ,parasit:{n:'PARASIT',an:1,lsh:12,col:'#b8bcc8',hp:.05,r:.3,h:.5,targ:1,spd:5.5,pri:-30,desc:'Kelinci dengan jamur abu-abu di kepala. Dalam wujud kelinci sangat rapuh (satu serangan mati) tetapi tidak diincar musuh dan tidak bisa menyerang. Tombol bulat di kiri granat ledak: merasuki musuh terkuat (bukan bos, bukan musuh terbang atau hantu) dalam jarak 30 m. Jika cooldown selesai saat dia masih merasuki musuh dan tidak ada yang lebih kuat, wujudnya kembali ke mode boost 11 detik. Musuh itu menjadi temanmu dan bertumbuh jamur di kepala. Selama 11 detik darahnya 500% dan damage-nya 250% dari musuh aslinya (kecepatan gerak dan serang tetap), dan dia salah satu yang paling diincar musuh. Setelah itu darah dan damage-nya 100% musuh aslinya, dia lemah, dan menjadi sasaran paling terakhir. Jika gugur, 40 sampai 60 detik kemudian kembali sebagai kelinci. Cooldown 100 detik (berkurang oleh Helm).'}
  ,bunglo:{n:'BUNGLO',an:1,lsh:10,col:'#7ad04a',hp:.6,r:.45,h:.9,targ:1,spd:3.15,pri:-30,desc:'Bunglon hijau, gerak lambat (70% kecepatanmu), menyerang dengan lidah (damage pisau, jeda 1,5 detik). Paling terakhir diincar musuh. Tombol bulat di kiri granat ledak: berubah menjadi kamu 13 detik (cooldown 120 detik, berkurang oleh Helm) dan memakai semua senjatamu dengan kecepatan, damage, jeda tembak, reload, dan darah 120%. Dia memakai pelurumu: tiap tembakan mengurangi cadangan pelurumu, dan jika pelurunya habis dia pindah ke senjata lain. Saat berubah, dia paling diincar musuh dan bencana. Darah 60%.'},
  roboto:{n:'ROBOTO',lsh:12,col:'#6ad0ff',hp:1.5,r:.55,h:2.2,targ:1,spd:4.6,desc:'Robot humanoid, darah 150%. Menyerang jarak pendek 5 damage tiap 3 detik. Saat darahmu di bawah 20%, Roboto menyatu denganmu menjadi armor selama 15 detik: serangan musuh melukai Roboto, bukan kamu (Rompi, Helm, dan Sepatu tetap berlaku). Selama armor kamu pulih 1 HP per detik, damage seranganmu +50%, tetapi kecepatan hanya 75% dan tidak bisa lari. Jika Roboto gugur di dalam armor, armor lepas dan dia kembali 40 sampai 60 detik kemudian. Cooldown 100 detik sejak armor aktif.'},
  rocky:{n:'ROCKY',lsh:3,col:'#b8b8c0',hp:1,r:.5,h:1,targ:0,spd:0,desc:'Batu yang melayang tepat di atas kepalamu. Saat darahmu di bawah 20%, batu membesar dan kamu serta rekan dalam 12 m bersembunyi di dalamnya selama 9 detik: semua serangan musuh dikembalikan 50% ke penyerangnya. Di dalam batu tim tidak bisa bergerak, menyerang, atau disembuhkan (hanya kamu yang bisa memakai Medkit), dan bencana tetap melukai 66,6%. Rekan di luar 12 m tidak terlindungi. Cooldown 90 detik.'},
@@ -2233,7 +2233,7 @@ let arT=0,arCD=0,rcT=0,rcCD=0,wlS=0,areaHit=false,curE=null;let bgCD=0;const coi
 let team=[],ninjaT=0,ninjaCD=0,lastInv=false,tmhT=0,whT=0,whCD=0,nunHeal=false,noHealT=0,hpPrev=100,lpx=0,lpz=0;const WR=13,BUSHR=b=>Math.min(b.r*.9,1.1);
 function relBush(a,c){if(a.hb)a.hb.occ=null;a.hb=null;a.hid=false;a.hbc=c||0}
 const DISS=['Terbakar api hutan','Panas kebakaran hutan','Tenggelam di banjir','Terhantam angin topan','Sambaran petir'];
-const rosaOn=()=>allies.some(a=>a.type==='rosa'&&a.alive),disarOn=()=>allies.some(a=>a.type==='disar'&&a.alive),tdm=()=>rosaOn()?1.15:1;
+const rosaOn=()=>allies.some(a=>a.type==='rosa'&&a.alive),disarOn=()=>allies.some(a=>a.type==='disar'&&a.alive),tdm=()=>rosaOn()?1.1:1;
 const mbahOn=()=>allies.some(a=>a.type==='mbah'&&a.alive),mtgOn=()=>allies.some(a=>a.type==='matengga'&&a.alive),ANRX=/\b(serigala|harimau|beruang|elang|buaya|ular|singa|kelelawar)\b/,isAnimSrc=s=>typeof s==='string'&&s.toLowerCase().indexOf('manusia')<0&&ANRX.test(s.toLowerCase());
 function dmMod(src){return(rosaOn()?.9:1)*(disarOn()&&DISS.indexOf(src)>=0?(dsLow?.2:.3):1)*(mbahOn()&&DISS.indexOf(src)>=0?.65:1)*(mtgOn()&&isAnimSrc(src)?.25:1)}
 const RKDIS=/Terbakar|Panas|Tenggelam|Terhantam|Sambaran/,ARSRC=/Ledakan|Lingkaran api|Bantingan|Terbakar|Panas|Tenggelam|Terhantam|Sambaran/;
@@ -2284,7 +2284,7 @@ function pickT(e){
   let b=null,bs=1e9;
   const sc=(c,pr)=>{const d=Math.hypot(c.x-e.x,c.z-e.z);if(c.hid&&d>8)return;let s=d;if(pr&&d<48)s-=pr;if(s<bs){bs=s;b=c}};
   if(!over)sc(p,-3);
-  const et=ET[e.type];for(const a of allies)if(a.alive&&a.tt.targ&&!a.arm&&!(a.type==='alap'&&!et.rng&&!et.fly)&&!(a.type==='neon'&&!et.fly))sc(a,a.pri!==undefined?a.pri:(a.tt.pri||0));
+  const et=ET[e.type];for(const a of allies)if(a.alive&&a.tt.targ&&!a.arm&&!(a.type==='parasit'&&!a.pf)&&!(a.type==='alap'&&!et.rng&&!et.fly)&&!(a.type==='neon'&&!et.fly))sc(a,a.pri!==undefined?a.pri:(a.tt.pri||0));
   e.tgt=b;e.tgN=T+.6;return b;
 }
 function mkAlly(type,i){
@@ -2469,9 +2469,9 @@ function updAlly(a,dt){
       const ty=ET[a.pf],rg=ty.rng,f=findE(a,rg?Math.min(rg+8,40):30,e=>rg||!ET[e.type].fly);
       if(f){eng=f;const e=f.e,d=f.d;faceTo(a,e.x,e.z,dt,10);
         if(rg){if(d>rg*.8){gx=e.x;gz=e.z;stop=rg*.6}else stop=99;
-          if(a.cdA<=0&&d<rg&&aLos(a,e)){a.cdA=ty.cd*LV[eq.helm];a.thr=.3;const o=V3(a.x,a.y+1.4,a.z),pt=V3(e.x,e.y+1.1,e.z);tracer(o,pt,.08,ty.col||0xffe080);sndAt('B',a.x,a.z);hitA(e,ty.dmg*.25*a.dm*tdm(),false,true,pt,V3(0,0,1))}}
+          if(a.cdA<=0&&d<rg&&aLos(a,e)){a.cdA=ty.cd*LV[eq.helm];a.thr=.3;const o=V3(a.x,a.y+1.4,a.z),pt=V3(e.x,e.y+1.1,e.z);tracer(o,pt,.08,ty.col||0xffe080);sndAt('B',a.x,a.z);hitA(e,ty.dmg*a.dm*tdm(),false,true,pt,V3(0,0,1))}}
         else{const reach=(ty.reach||1.9)+ET[e.type].r;if(d>reach){gx=e.x;gz=e.z;stop=reach*.8}else{stop=99;
-          if(a.cdA<=0){a.cdA=1.1*LV[eq.helm];a.thr=.35;aStrike(a,e,(ty.md||10)*.25*a.dm*tdm(),false)}}}}
+          if(a.cdA<=0){a.cdA=1.1*LV[eq.helm];a.thr=.35;aStrike(a,e,(ty.md||10)*a.dm*tdm(),false)}}}}
       break}
     case 'disar':stop=2.8;break;
     case 'kuda':stop=2.6;gx=p.x+2.8;gz=p.z+1.5;break;
@@ -2527,17 +2527,18 @@ function abStart(){const b=allies.find(q=>q.tt.an&&q.type!=='kuda');if(!b)return
 /* PARASIT: merasuki musuh terkuat */
 let psCD=0;
 function psStart(){
-  const a=allies.find(q=>q.type==='parasit');if(!a||!a.alive||a.pf||psCD>0||over)return;
+  const a=allies.find(q=>q.type==='parasit');if(!a||!a.alive||a.pt>0||psCD>0||over)return;
   let best=null;for(const e of enemies){const t=ET[e.type];if(e.dead||e.boss||t.fly||t.ghost||Math.hypot(e.x-p.x,e.z-p.z)>30)continue;if(!best||e.hp>best.hp)best=e}
+  if(a.pf){if(!best||Math.round(best.hpMax||best.hp)<=a.hp0){a.hpMax=a.hp0*5;a.hp=a.hpMax;a.pt=11;a.dm=2.5;a.pri=40;a.cdA=.3;psCD=100*LV[eq.helm];burst(V3(a.x,a.y+1,a.z),0xb8bcc8,1.1);banner('PARASIT: tidak ada yang lebih kuat, kekuatan 500% aktif lagi 11 detik');snd('pick');return}psReset(a)}
   if(!best){banner('PARASIT: tidak ada musuh yang bisa dirasuki di dekatmu');return}
-  const ty=ET[best.type],hp0=80;
+  const ty=ET[best.type],hp0=Math.max(1,Math.round(best.hpMax||best.hp));
   S.remove(best.g);let i=enemies.indexOf(best);if(i>=0)enemies.splice(i,1);
   const fm=mkEnemy(best.type);fm.g.position.set(0,0,0);fm.g.userData={};const mu=mkMush();mu.position.set(0,.36,0);fm.head.add(mu);
   a.g.add(fm.g);a.rb.visible=false;a.fm=fm;a.pf=best.type;a.hp0=hp0;a.tt=Object.assign({},TT.parasit,{r:ty.r,h:ty.h,spd:Math.max(ty.spd,4.4)});
-  a.hpMax=400;a.hp=400;a.pt=11;a.dm=4;a.pri=10;a.cdA=.3;psCD=100*LV[eq.helm];
-  burst(V3(a.x,a.y+1,a.z),0xb8bcc8,1.1);banner('PARASIT merasuki '+EN[best.type]+'! Kekuatan 4x selama 11 detik');snd('pick');
+  a.hpMax=hp0*5;a.hp=hp0*5;a.pt=11;a.dm=2.5;a.pri=40;a.cdA=.3;psCD=100*LV[eq.helm];
+  burst(V3(a.x,a.y+1,a.z),0xb8bcc8,1.1);banner('PARASIT merasuki '+EN[best.type]+'! Darah 500%, damage 250% selama 11 detik');snd('pick');
 }
-function psEnd(a){a.pt=0;a.dm=1;a.hpMax=a.hp0;a.hp=Math.max(a.alive?1:0,a.hp*a.hp0/400);if(a.alive){burst(V3(a.x,a.y+1,a.z),0xb8bcc8,.6);banner('PARASIT: kekuatan kembali normal')}}
+function psEnd(a){a.pt=0;a.dm=1;a.pri=-30;a.hpMax=a.hp0;a.hp=Math.max(a.alive?1:0,a.hp/5);if(a.alive){burst(V3(a.x,a.y+1,a.z),0xb8bcc8,.6);banner('PARASIT: kekuatan kembali normal')}}
 function psReset(a){if(a.fm){a.g.remove(a.fm.g);a.fm=null}a.pf='';a.pt=0;a.dm=1;a.tt=TT.parasit;a.hpMax=100*TT.parasit.hp;a.pri=undefined;a.rb.visible=true}
 const LKR=20,MGR=16;let lkT=0,lkCD=0,mgT=0,mgCD=0;
 function mgStart(){const a=allies.find(q=>q.type==='matengga');if(!a||!a.alive||mgT>0||mgCD>0||over)return;mgT=8;mgCD=90*LV[eq.helm];a.cdA=0;
@@ -2645,7 +2646,7 @@ function updTeam(dt){
   {const v1=$('arv'),v2=$('rcv');if(v1)v1.style.opacity=arT>0?1:0;if(v2)v2.style.opacity=rcT>0?1:0}
   tmT=Math.max(0,tmT-dt);tmCD=Math.max(0,tmCD-dt);
   lkT=Math.max(0,lkT-dt);lkCD=Math.max(0,lkCD-dt);mgT=Math.max(0,mgT-dt);mgCD=Math.max(0,mgCD-dt);psCD=Math.max(0,psCD-dt);
-  {const b=allies.find(q=>q.tt.an&&q.type!=='kuda'),el=$('bgb');el.style.display=b?'':'none';if(b){const S2={bunglo:[b.tf,bgCD,'🦎'],alap:[whT,whCD,'🦅'],temonggo:[tmT,tmCD,'🕸'],landak:[lkT,lkCD,'🦔'],matengga:[mgT,mgCD,'🐘'],parasit:[b.pt,b.pf&&psCD<=0?.001:psCD,'🍄']}[b.type],act=b.alive&&S2[0]>0,cd=S2[1];
+  {const b=allies.find(q=>q.tt.an&&q.type!=='kuda'),el=$('bgb');el.style.display=b?'':'none';if(b){const S2={bunglo:[b.tf,bgCD,'🦎'],alap:[whT,whCD,'🦅'],temonggo:[tmT,tmCD,'🕸'],landak:[lkT,lkCD,'🦔'],matengga:[mgT,mgCD,'🐘'],parasit:[b.pt,psCD,'🍄']}[b.type],act=b.alive&&S2[0]>0,cd=S2[1];
     el.firstChild.nodeValue=S2[2];el.classList.toggle('off',!b.alive||(!act&&cd>0));el.classList.toggle('on',act);$('bgn').textContent=act?Math.ceil(S2[0]):cd>=.5?Math.ceil(cd):''}}
   if(nlight&&!allies.some(q=>q.type==='neon'&&q.alive))nlight.intensity=0;
   if(ninjaT>0)ninjaT-=dt;
@@ -3390,7 +3391,7 @@ function ctlSlide(){
    ['Tembak / serang. Senjata otomatis bisa ditahan.'],
    ['Perlengkapan yang kamu miliki: Shoes, Vest, Helm, Glasses. Berwarna dengan angka level 1 sampai 3.'],
    ['Status rekan AI: nama, bar darah, hitung mundur kembali, dan cooldown kemampuan.'],
-   ['Tombol kemampuan rekan hewan. Hanya muncul jika memilih BUNGLO (berubah jadi kamu 13 detik), ALAP (pusaran angin 10 detik), TEMONGGO (jaring 10 detik), atau PURCO (duri badai 6 detik). Angka = sisa waktu atau cooldown.']
+   ['Tombol mengaktifkan kemampuan rekan hewan.']
   ];
   const e=(n,x,y,w,h)=>B(n,x,y,w,h,'');
   let m='<div class="mock"><div class="scr">';
@@ -3421,8 +3422,8 @@ const SLIDES=[
   rw('','🪙','Koin','Didapat dari musuh dan misi. Dipakai di toko. Jual barang mengembalikan 50% harga.')},
  {t:'Perlengkapan',f:()=>tx('Ditemukan tersebar di dunia (bercahaya oranye). Ambil lagi untuk menaikkan level 1 sampai 3. Efeknya juga berlaku untuk rekan AI. Hilang jika memilih LANJUTKAN setelah kalah.')+
   [['boots','👢'],['vest','🦺'],['helm','⛑'],['glass','🕶']].map(q=>rw('',q[1],EQN[q[0]],[1,2,3].map(l=>'Lv'+l+': '+EQD[q[0]][l]).join('<br>'))).join('')},
- {t:'Tim AI',f:()=>tx('Pilih "REKAN AI" di menu awal: maksimal 3 rekan, tiap tipe sekali. Rekan hewan (Ranggo, Alap, Bunglo, Temonggo, Purco) hanya boleh satu; tombol kemampuannya dipakai bersama. Rekan gugur akan kembali setelah 30 detik. Peluru rekan tidak terbatas. Musuh dan bencana juga menyerang rekan.')+
-  TTK.map(t=>rw('a:'+t,'🙂',TT[t].n,TT[t].desc+'<br><i>'+(TT[t].lsh>3?'Jarak maksimal dari kamu: '+TT[t].lsh+' m':'Selalu di atas kamu')+'</i>')).join('')},
+ {t:'Tim AI',f:()=>tx('Pilih "REKAN AI" di menu awal: maksimal 3 rekan, tiap tipe sekali. Rekan gugur kembali setelah 40 sampai 60 detik. Musuh dan bencana juga menyerang rekan.')+
+  TTK.map(t=>rw('a:'+t,'🙂',TT[t].n+(TT[t].an?' 🐾':''),TT[t].desc.replace(/\s*\(rekan hewan[^)]*\)/,'')+'<br><i>'+(TT[t].lsh>3?'Jarak maksimal dari kamu: '+TT[t].lsh+' m':'Selalu di atas kamu')+'</i>')).join('')+tx('🐾 = rekan hewan. Hanya boleh memilih salah satu.')},
  {t:'Musuh Siang',f:()=>tx('Musuh yang muncul pada siang hari.')+['zombie','beast','snake','lion','tiger','bear','eagle','croc'].map(erow).join('')},
  {t:'Musuh Malam',f:()=>tx('Musuh yang muncul pada malam hari. Hantu = Kuntilanak, Pocong, Bayangan Putih, Banaspati, dan Gendruwo (bos).')+['kunti','pocong','shade','banaspati','tuyul','bat','wolf','were'].map(erow).join('')},
  {t:'Musuh Siang & Malam',f:()=>tx('Musuh yang bisa muncul pada siang maupun malam.')+['alien','robot','mech','drone','lrobot'].map(erow).join('')},

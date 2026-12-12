@@ -182,7 +182,7 @@ Rekan tidak mengejar musuh melewati batas ini; jika terlalu jauh mereka kembali 
 | Rekan | Darah | Kemampuan |
 |---|---|---|
 | BUNGLO | 60% | Bunglon, kecepatan 70% pemain, menyerang dengan lidah (damage pisau, jeda 1 detik), paling terakhir diincar musuh. Tombol bulat 🦎 di kiri granat ledak (muncul jika memilih BUNGLO, atau tekan B): berubah menjadi kamu 13 detik, memakai semua senjatamu dengan kecepatan, damage, jeda tembak, reload, dan darah 120%, memakai pelurumu (pindah senjata jika habis). Saat berubah dia paling diincar musuh (di atas Rambo), petir, dan tornado. Cooldown 120 detik. |
-| MAFIA | 100% | Berjas hitam. Pendapatan koin (musuh dan misi) dan harga jual barang naik 50% selama hidup. Hanya pistol: damage 60%, jeda 0,55 detik, reload 40% lebih lama. Jarak maks 16 m. |
+| MAFIA | 100% | Berjas hitam. Pendapatan koin (musuh dan misi) dan harga jual barang naik 50% selama hidup, bisa jual beli di mana saja. Hanya pistol: damage 60%, jeda 0,55 detik, reload 40% lebih lama. Jarak maks 16 m. |
 
 Jarak maks dari pemain: BUNGLO 10 m, MAFIA 16 m.
 
@@ -227,8 +227,8 @@ Ada 21 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 | DISAR | 120% | 5,0 (111%) | Anti bencana (damage tinggal 30%, peluang 25% tinggal 20%) | Otomatis | Selama bencana | - | 8 m |
 | GEMINI | 100% | 5,0 (111%) | Misi dan antar barang (hanya busur dan belati); tiap misi selesai: koin bonus +50% dan peluang 40% senjata mahal | Otomatis | - | - | 26 m |
 | HAYHA | 80% | 4,6 (102%) | Sembunyi di semak | Otomatis | maks 10 s | - | 18 m |
-| RANGGO | 100% (tidak bisa mati) | 6,8 (151%) | Slot senjata +5, peluru x4, rekan +10% gerak dan +10% serang | Pasif | Selalu | - | 8 m |
-| MAFIA | 100% | 5,0 (111%) | Koin dan harga jual +50% | Pasif | Selalu | - | 16 m |
+| RANGGO | 100% (tidak bisa mati) | 6,8 (151%) | Slot senjata +5, peluru x4, rekan +20% gerak dan jeda serang −10% | Pasif | Selalu | - | 8 m |
+| MAFIA | 100% | 5,0 (111%) | Koin dan harga jual +50%, jual beli di mana saja | Pasif | Selalu | - | 16 m |
 | GANESHO | 150% | 3,15 (70%) | Getaran Tanah; damage hewan ke tim jadi 25% | Manual + pasif | 8 s (pukulan 2x lebih cepat) | 90 s | 12 m |
 | MBAHMO | 100% | 4,4 (98%) | Batalkan bencana 25% | Otomatis | Tiap bencana | - | 14 m |
 | NEON | 50% | Mengikuti kamu | Lampu malam, lukai hantu | Otomatis | Malam | - | 3 m (di atasmu) |
@@ -283,14 +283,14 @@ Ada 21 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 
 #### RANGGO (hewan)
 - **Darah:** 100%, tidak bisa mati dan tidak diincar. **Gerak:** 6,8 m/s.
-- **Pasif:** slot senjata 10 (biasa 5), batas peluru x4. **Semua rekan AI lain bergerak 10% lebih cepat dan jeda serangnya 10% lebih singkat** (serangan 1,1x lebih sering) selama RANGGO ada. Tidak menyerang dan tidak punya tombol.
+- **Pasif:** slot senjata 10 (biasa 5), batas peluru x4. **Semua rekan AI lain bergerak 20% lebih cepat (hanya gerak) dan jeda antar serangannya 10% lebih singkat** (serangan sekitar 1,11x lebih sering) selama RANGGO ada. Tidak menyerang dan tidak punya tombol.
 - **Saat kamu kalah:** RANGGO langsung kabur ke tempat paling aman di peta (titik terjauh dari semua musuh), tidak dikejar dan tidak diserang, baik saat biasa maupun saat kabur. Jika kamu memilih LANJUTKAN, kamu muncul di dekat RANGGO di tempat aman itu.
 - **Kekurangan:** tidak bertarung.
 
 #### MAFIA (berjas hitam)
 - **Darah:** 100%. **Gerak:** 5,0 m/s.
 - **Serangan:** pistol, damage 1,76 (kepala x2, peluang 12%), jeda 2 s (0,59 per detik), magasin 12, reload 1,96 s. Jarak optimal 7 sampai 16 m, jangkauan 34 m. Akurasi dasar 78%.
-- **Pasif:** selama hidup, koin dari musuh dan misi serta harga jual barang naik 50%.
+- **Pasif:** selama hidup, koin dari musuh dan misi serta harga jual barang naik 50%. **Bisa jual beli di mana saja** (tombol 🛒 atau T) tanpa pergi ke toko.
 - **Kekurangan:** damage sangat kecil.
 
 #### GANESHO (gajah, hewan)
@@ -707,7 +707,7 @@ Catatan umum:
 - **Counter:** musuh cepat dan terkam (Berserk Monster, Singa, Harimau), serta musuh terbang. Tutup dengan tameng dan TEMONGGO.
 
 #### MAFIA (berjas hitam, darah 100%)
-- **Kekuatan:** koin dari musuh dan misi serta harga jual +50% selama hidup. Mempercepat membeli Vest, Helm, dan senjata.
+- **Kekuatan:** koin dari musuh dan misi serta harga jual +50% selama hidup, dan bisa jual beli di mana saja tanpa ke toko. Mempercepat membeli Vest, Helm, dan senjata.
 - **Combo:** MAFIA + GEMINI + RUSHO. MAFIA + RANGGO (peluang tembak lebih banyak, slot besar).
 - **Kelemahan:** pistol hanya 0,9 DPS, tidak melindungi.
 - **Counter:** musuh yang menyerang dari mana saja; Tuyul mencuri koin dan menghapus keuntungan. Jaga dengan tameng dan bunuh Tuyul lebih awal.
@@ -755,7 +755,7 @@ Catatan umum:
 - **Counter:** Drone, Elang, UFO, Mecha Drone (terbang), penembak jauh (Mecha Robot, Laser Robot, Alien). Tutup dengan HAYHA atau NEON dan pilih lokasi dengan banyak penghalang.
 
 #### RANGGO (kuda, tidak bisa mati)
-- **Kekuatan:** +10% gerak dan +10% serang untuk semua rekan, slot senjata 10, peluru x4, tidak diserang. Saat kamu kalah, RANGGO kabur ke tempat paling aman dan kamu muncul di dekatnya jika memilih LANJUTKAN.
+- **Kekuatan:** +20% gerak dan jeda serang −10% untuk semua rekan, slot senjata 10, peluru x4, tidak diserang. Saat kamu kalah, RANGGO kabur ke tempat paling aman dan kamu muncul di dekatnya jika memilih LANJUTKAN.
 - **Combo:** RUSHO + RAMBO + RANGGO, RANGGO + HAYHA + NINJA.
 - **Kelemahan:** tidak bertarung dan memakai satu slot hewan.
 - **Counter:** tidak ada yang melawannya langsung. Kelemahan: kalau tidak banyak rekan petarung, bonusnya kecil.

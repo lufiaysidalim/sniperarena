@@ -22,8 +22,8 @@ Ada 21 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 | DISAR | 120% | 5,0 (111%) | Anti bencana (damage tinggal 30%, peluang 25% tinggal 20%) | Otomatis | Selama bencana | - | 8 m |
 | GEMINI | 100% | 5,0 (111%) | Misi dan antar barang (hanya busur dan belati); tiap misi selesai: koin bonus +50% dan peluang 40% senjata mahal | Otomatis | - | - | 26 m |
 | HAYHA | 80% | 4,6 (102%) | Sembunyi di semak | Otomatis | maks 10 s | - | 18 m |
-| RANGGO | 100% (tidak bisa mati) | 6,8 (151%) | Slot senjata +5, peluru x4, rekan +10% gerak dan +10% serang | Pasif | Selalu | - | 8 m |
-| MAFIA | 100% | 5,0 (111%) | Koin dan harga jual +50% | Pasif | Selalu | - | 16 m |
+| RANGGO | 100% (tidak bisa mati) | 6,8 (151%) | Slot senjata +5, peluru x4, rekan +20% gerak dan jeda serang −10% | Pasif | Selalu | - | 8 m |
+| MAFIA | 100% | 5,0 (111%) | Koin dan harga jual +50%, jual beli di mana saja | Pasif | Selalu | - | 16 m |
 | GANESHO | 150% | 3,15 (70%) | Getaran Tanah; damage hewan ke tim jadi 25% | Manual + pasif | 8 s (pukulan 2x lebih cepat) | 90 s | 12 m |
 | MBAHMO | 100% | 4,4 (98%) | Batalkan bencana 25% | Otomatis | Tiap bencana | - | 14 m |
 | NEON | 50% | Mengikuti kamu | Lampu malam, lukai hantu | Otomatis | Malam | - | 3 m (di atasmu) |
@@ -78,14 +78,14 @@ Ada 21 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (RAN
 
 #### RANGGO (hewan)
 - **Darah:** 100%, tidak bisa mati dan tidak diincar. **Gerak:** 6,8 m/s.
-- **Pasif:** slot senjata 10 (biasa 5), batas peluru x4. **Semua rekan AI lain bergerak 10% lebih cepat dan jeda serangnya 10% lebih singkat** (serangan 1,1x lebih sering) selama RANGGO ada. Tidak menyerang dan tidak punya tombol.
+- **Pasif:** slot senjata 10 (biasa 5), batas peluru x4. **Semua rekan AI lain bergerak 20% lebih cepat (hanya gerak) dan jeda antar serangannya 10% lebih singkat** (serangan sekitar 1,11x lebih sering) selama RANGGO ada. Tidak menyerang dan tidak punya tombol.
 - **Saat kamu kalah:** RANGGO langsung kabur ke tempat paling aman di peta (titik terjauh dari semua musuh), tidak dikejar dan tidak diserang, baik saat biasa maupun saat kabur. Jika kamu memilih LANJUTKAN, kamu muncul di dekat RANGGO di tempat aman itu.
 - **Kekurangan:** tidak bertarung.
 
 #### MAFIA (berjas hitam)
 - **Darah:** 100%. **Gerak:** 5,0 m/s.
 - **Serangan:** pistol, damage 1,76 (kepala x2, peluang 12%), jeda 2 s (0,59 per detik), magasin 12, reload 1,96 s. Jarak optimal 7 sampai 16 m, jangkauan 34 m. Akurasi dasar 78%.
-- **Pasif:** selama hidup, koin dari musuh dan misi serta harga jual barang naik 50%.
+- **Pasif:** selama hidup, koin dari musuh dan misi serta harga jual barang naik 50%. **Bisa jual beli di mana saja** (tombol 🛒 atau T) tanpa pergi ke toko.
 - **Kekurangan:** damage sangat kecil.
 
 #### GANESHO (gajah, hewan)

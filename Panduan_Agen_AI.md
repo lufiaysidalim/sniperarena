@@ -52,7 +52,7 @@ Catatan umum:
 - **Counter:** musuh cepat dan terkam (Berserk Monster, Singa, Harimau), serta musuh terbang. Tutup dengan tameng dan TEMONGGO.
 
 #### MAFIA (berjas hitam, darah 100%)
-- **Kekuatan:** koin dari musuh dan misi serta harga jual +50% selama hidup. Mempercepat membeli Vest, Helm, dan senjata.
+- **Kekuatan:** koin dari musuh dan misi serta harga jual +50% selama hidup, dan bisa jual beli di mana saja tanpa ke toko. Mempercepat membeli Vest, Helm, dan senjata.
 - **Combo:** MAFIA + GEMINI + RUSHO. MAFIA + RANGGO (peluang tembak lebih banyak, slot besar).
 - **Kelemahan:** pistol hanya 0,9 DPS, tidak melindungi.
 - **Counter:** musuh yang menyerang dari mana saja; Tuyul mencuri koin dan menghapus keuntungan. Jaga dengan tameng dan bunuh Tuyul lebih awal.
@@ -100,7 +100,7 @@ Catatan umum:
 - **Counter:** Drone, Elang, UFO, Mecha Drone (terbang), penembak jauh (Mecha Robot, Laser Robot, Alien). Tutup dengan HAYHA atau NEON dan pilih lokasi dengan banyak penghalang.
 
 #### RANGGO (kuda, tidak bisa mati)
-- **Kekuatan:** +10% gerak dan +10% serang untuk semua rekan, slot senjata 10, peluru x4, tidak diserang. Saat kamu kalah, RANGGO kabur ke tempat paling aman dan kamu muncul di dekatnya jika memilih LANJUTKAN.
+- **Kekuatan:** +20% gerak dan jeda serang −10% untuk semua rekan, slot senjata 10, peluru x4, tidak diserang. Saat kamu kalah, RANGGO kabur ke tempat paling aman dan kamu muncul di dekatnya jika memilih LANJUTKAN.
 - **Combo:** RUSHO + RAMBO + RANGGO, RANGGO + HAYHA + NINJA.
 - **Kelemahan:** tidak bertarung dan memakai satu slot hewan.
 - **Counter:** tidak ada yang melawannya langsung. Kelemahan: kalau tidak banyak rekan petarung, bonusnya kecil.

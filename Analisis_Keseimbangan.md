@@ -27,7 +27,7 @@ Damage rata-rata per detik (DPS) yang bisa dicapai tiap agen pada kondisi ideal:
 | ROCKY | 0 (pantulan 50% dari serangan musuh) | 9 s per 90 s, tim tidak bisa menyerang, bencana 66,6% | Seimbang sampai kuat |
 | WILSON | 2,2 sampai 14,5 (stack 20, kritis 35%) | Hanya jarak dekat, darah 50%, tumpukan -10 saat gugur | Kuat, batas atas; rapuh |
 | TEMONGGO | 0 | Jaring 8 s (bos 3 s) per 120 s | Kuat sebagai pengendali, lemah sendiri |
-| RANGGO | tidak menyerang | +10% gerak dan +10% serang untuk semua rekan, slot dan peluru x4 | Seimbang setelah dikurangi |
+| RANGGO | tidak menyerang | +20% gerak dan jeda serang −10% untuk semua rekan, slot dan peluru x4 | Seimbang setelah dikurangi |
 | DISAR | 0 | Damage bencana tinggal 30% (peluang 25% tinggal 20%) | Sangat kuat situasional |
 
 **Yang cenderung terlalu kuat**

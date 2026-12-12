@@ -2,42 +2,124 @@
 
 ## Sistem Babak dan Gelombang (terbaru)
 
-Permainan terdiri dari 5 babak, tiap babak 10 gelombang. **Popup tema muncul sebelum gelombang 1, 11, 21, 31, dan 41** (game dijeda sampai kamu menekan MULAI).
+Permainan terdiri dari 5 babak, tiap babak 10 gelombang. **Popup tema muncul sebelum gelombang 1, 11, 21, 31, dan 41** (game dijeda sampai kamu menekan MULAI). Tiap babak punya 12 varian musuh. Di bawah ini musuh tiap babak diurutkan **dari yang terlemah ke yang terkuat**, lalu bos babak itu. Hewan jinak dan hewan liar (termasuk hewan mutasi Babak 2) ada di file terpisah **Daftar_Hewan.md**. Darah = darah dasar x2 (Normal), sebelum pengali gelombang (x1 sampai x2) dan pengali kesulitan. Damage sebelum pengali kesulitan (Mudah x0,7 · Normal x1 · Susah x1,3).
 
-| Babak | Gelombang | Siang / malam | Musuh |
+### Babak 1: Wabah Zombie (gelombang 1 sampai 10, siang 80% / malam 20%)
+
+| Urutan | Musuh | Muncul | Darah | Kecepatan | Serangan | Hadiah koin | Ciri |
+|---|---|---|---|---|---|---|---|
+| 1 | Zombie Cepat | gel. 2 sampai 10, siang | 6 | 4,2 | Gigit 5, jeda 1 s | 5 | kurus |
+| 2 | Kelinci Zombie | gel. 1 sampai 10, siang | 4 | 6 | Gigit 4, terkam 10 | 5 | - |
+| 3 | Burung Zombie | gel. 6 sampai 10, siang | 5 | 6,5 | Menukik mematuk 8, jeda 3 s (terbang) | 8 | - |
+| 4 | Zombie Tulang | gel. 4 sampai 10, siang | 8,4 | 2 | Lempar tulang 6, jeda 2 s, jarak 22 m | 8 | - |
+| 5 | Zombie | gel. 1 sampai 10, siang | 9 | 1,9 | Gigit 6, jeda 1 s | 5 | - |
+| 6 | Zombie Pelempar | gel. 6 sampai 10, siang | 10,6 | 1,6 | Lempar batu 5, jeda 2,2 s | 8 | - |
+| 7 | Rusa Zombie | gel. 3 sampai 9, siang | 10 | 5,2 | Gigit 7, terkam 13 | 7 | - |
+| 8 | Zombie Pelindung | gel. 8 sampai 10, siang | 19,8 | 1,7 | Gigit 8, jeda 1 s | 5 | berpelindung |
+| 9 | Zombie Kuat | gel. 5 sampai 10, siang | 22,5 | 1,6 | Gigit 12, jeda 1 s | 5 | besar |
+| 10 | Zombie Gajah | gel. 10, siang | 28,8 | 1,3 | Gigit 12, jeda 1 s | 5 | abu, berbelalai dan bergading, ukuran x1,5 |
+| 11 | Robot Gigant Tank | gel. 10, siang | 28,8 | 1,4 | Meriam 18,2 (ledakan radius 3 m), jeda 2,8 s, jarak 30 m | 30 | abu baja, ukuran x1,5 |
+| 12 | Zombie Rusa Tulang | gel. 9, siang atau malam | 24 | 5,2 | Gigit 11,2, terkam 20,8 | 7 | putih tulang, ukuran x1,25 |
+
+**Bos babak ini:**
+
+| Gel. | Bos | Waktu | Darah (Normal) |
 |---|---|---|---|
-| 1. Wabah Zombie | 1 sampai 10 | 80% / 20% | 12 varian: zombie biasa, cepat (3), kuat (5), pelempar (6), pelindung (8), Zombie Tulang (4), Kelinci Zombie (1), Rusa Zombie (3), Burung Zombie (6), Zombie Rusa Tulang (9), Robot Gigant Tank (10), Zombie Gajah (10) |
-| 2. Hutan Mutasi | 11 sampai 20 | 65% / 35% | 12 varian: monster biasa, cepat, Monster Gajah, penyergap, racun, dan 7 hewan mutasi (siang: harimau, singa, beruang, ular, elang; malam gel. 17-18: serigala, kelelawar) |
-| 3. Invasi Mesin | 21 sampai 30 | 60% / 40% | 12 varian: robot, robot cepat, Alien Gemuk, Robot Penghancur, drone, drone berat, Drone Pemburu, laser robot, Robot Anjing, alien, Robot Tank, mecha robot |
-| 4. Kebangkitan Gaib | 31 sampai 40 | 35% / 65% | 12 varian: Kuntilanak, Bayangan Putih, Pocong, Tuyul, Banaspati, Gundul Pringis, Kuntilanak Merah, Wewe Gombel, Pocong Hitam, Kuyang, Hantu Kabut, Banaspati Biru |
-| 5. Kiamat dan Penguasa Dunia | 41 sampai 50 | 50% / 50% | 12 varian campuran: zombie, zombie pelempar, Kuntilanak Hitam, Robot Gigant Tank, monster, Monster Gajah, robot, Alien Gemuk, mecha robot, Kuntilanak, Pocong, Banaspati |
+| 5 | ZOMBIE UTAMA | Siang | 180 |
+| 10 | ZOMBIE PANGLIMA | Siang | 300 |
 
-**Varian musuh** (angka relatif terhadap musuh dasar):
+### Babak 2: Hutan Mutasi (gelombang 11 sampai 20, siang 65% / malam 35%)
 
-| Varian | Darah | Damage | Kecepatan |
+| Urutan | Musuh | Muncul | Darah | Kecepatan | Serangan | Hadiah koin | Ciri |
+|---|---|---|---|---|---|---|---|
+| 1 | Monster Racun | gel. 17 sampai 20, siang dan malam | 8 | 2,5 | Lempar racun 6, jeda 2,4 s | 14 | penyembur racun |
+| 2 | Monster Cepat | gel. 12 sampai 20, siang dan malam | 5,9 | 7 | Gigit 8,1, terkam 13,5 | 10 | kurus |
+| 3 | Monster | gel. 11 sampai 20, siang dan malam | 9 | 5,4 | Gigit 9, terkam 15 | 10 | - |
+| 4 | Monster Penyergap | gel. 14 sampai 20, siang dan malam | 7,6 | 5,1 | Gigit 12,2, terkam 20,2 | 10 | penyergap |
+| 5 | Monster Gajah | gel. 13 sampai 20, siang dan malam | 19,8 | 3,2 | Gigit 15,3, terkam 25,5 | 10 | abu, berbelalai dan bergading, ukuran x1,35 |
+
+Hewan liar mutasi di babak ini (Ular Mutasi, Elang Mutasi, Harimau Mutasi, Singa Mutasi, Serigala Mutasi, Kelelawar Mutasi, Beruang Mutasi): lihat Daftar_Hewan.md.
+
+**Bos babak ini:**
+
+| Gel. | Bos | Waktu | Darah (Normal) |
 |---|---|---|---|
-| Zombie cepat | x0,67 | x0,83 | x2,2 |
-| Zombie kuat | x2,5 | x2 | x0,82 |
-| Zombie pelindung | x2,2 | x1,33 | x0,88 |
-| Zombie pelempar | x1,2 | melempar batu 5 dari 24 m | sama |
-| Zombie Tulang | x0,93 | melempar tulang 6 dari 22 m, jeda 2 s | sama |
-| Rusa Zombie | x1,1 | gigit 7, terkam 13 | x2,7 dari zombie |
-| Kelinci Zombie | x0,44 | gigit 4, terkam 10 | x3,2 dari zombie |
-| Burung Zombie | x0,55 | mematuk 8, menukik dari udara | terbang |
-| Monster cepat | x0,65 | x0,9 | x1,3 |
-| Monster kuat | x2,2 | x1,7 | x0,6 |
-| Monster penyergap | x0,85 | x1,35 | x0,95 |
-| Monster racun | x0,9 | melempar racun 6 dari 26 m | x0,5 |
-| Robot berat | x2,3 | x1,5 | x0,55 |
-| Zombie Gajah | x3,2 | x2 | x0,7, ukuran x1,5, berbelalai dan bergading |
-| Zombie Rusa Tulang | x2,4 | x1,6 | ukuran x1,25, putih tulang |
-| Monster Gajah | x2,2 | x1,7 | x0,6, ukuran x1,35, berbelalai dan bergading |
-| Alien Gemuk | x2,2 | x1,2 | x0,55, tubuh lebar |
-| Robot Gigant Tank | x1,6 | x1,3 | x0,9, ukuran x1,5 |
-| Robot Tank / Robot Penghancur / Drone Pemburu / Robot Anjing | x1 sampai x2,9 | x1 sampai x1,7 | warna dan ukuran berbeda |
-| Gundul Pringis / Kuntilanak Merah / Kuntilanak Hitam / Wewe Gombel / Pocong Hitam / Kuyang / Hantu Kabut / Banaspati Biru | x0,9 sampai x2,6 | x1 sampai x1,8 | ukuran dan warna berbeda |
+| 15 | RAKSASA BATU | Siang | 400 |
+| 20 | BERSERK MONSTER | Siang | 500 |
 
-Sistem musuh "elite" acak sudah dihapus. Musuh yang lebih kuat sekarang adalah jenis tersendiri dengan nama dan warna berbeda (lihat tabel di atas dan Daftar_Gelombang.md).
+### Babak 3: Invasi Mesin (gelombang 21 sampai 30, siang 60% / malam 40%)
+
+| Urutan | Musuh | Muncul | Darah | Kecepatan | Serangan | Hadiah koin | Ciri |
+|---|---|---|---|---|---|---|---|
+| 1 | Drone | gel. 22 sampai 30, siang dan malam | 5 | 5,5 | Tembak 6, jeda 1,5 s (terbang) | 10 | - |
+| 2 | Robot Cepat | gel. 21 sampai 30, siang dan malam | 6,3 | 4,2 | Tembak 7,2, jeda 1,5 s | 8 | ringan |
+| 3 | Alien | gel. 26 sampai 30, malam | 10 | 2,7 | Laser 4, jeda 0,5 s | 12 | - |
+| 4 | Robot | gel. 21 sampai 30, siang dan malam | 9 | 2,8 | Tembak 8, jeda 1,5 s | 8 | - |
+| 5 | Laser Robot | gel. 24 sampai 30, siang dan malam | 10 | 2,6 | 2 laser 7 | 15 | - |
+| 6 | Drone Berat | gel. 26 sampai 29, siang atau malam | 10 | 5 | Tembak 8,4, jeda 1,5 s (terbang) | 10 | berlapis baja |
+| 7 | Alien Gemuk | gel. 23 sampai 30, siang dan malam | 22 | 1,5 | Laser 4,8, jeda 0,5 s | 12 | hijau, tubuh lebar |
+| 8 | Drone Pemburu | gel. 28 sampai 30, malam | 14,5 | 6,1 | Tembak 10,2, jeda 1,5 s (terbang) | 10 | merah |
+| 9 | Mecha Robot | gel. 27 sampai 29, malam | 24 | 1,5 | 3 tembakan 8 | 25 | - |
+| 10 | Robot Tank | gel. 30, malam | 18 | 1,6 | Meriam 14 (ledakan radius 3 m), jeda 2,8 s, jarak 30 m | 30 | robot tank |
+| 11 | Robot Penghancur | gel. 30, malam | 23,4 | 2,8 | Tembak 12,8, jeda 1,5 s | 8 | abu gelap |
+| 12 | Robot Anjing | gel. 30, malam | 14,4 | 6,8 | Gigit 14, terkam 22,4 | 15 | biru baja, berkaki empat |
+
+**Bos babak ini:**
+
+| Gel. | Bos | Waktu | Darah (Normal) |
+|---|---|---|---|
+| 25 | TITAN MECHA ROBOT | Siang | 650 |
+| 30 | UFO RAKSASA | Malam | 800 |
+
+### Babak 4: Kebangkitan Gaib (gelombang 31 sampai 40, siang 35% / malam 65%)
+
+| Urutan | Musuh | Muncul | Darah | Kecepatan | Serangan | Hadiah koin | Ciri |
+|---|---|---|---|---|---|---|---|
+| 1 | Tuyul | gel. 33 sampai 40, malam | 6 | 4,6 | Lempar batu 5, curi koin 2 per detik | 20 | - |
+| 2 | Banaspati | gel. 34 sampai 40, malam | 8 | 3,6 | Bola api 8, sentuh 8 | 25 | - |
+| 3 | Kuyang | gel. 36 sampai 40, malam | 12 | 4,6 | Lempar batu 6,5, curi koin 2 per detik | 20 | merah muda, usus menjuntai |
+| 4 | Bayangan Putih | gel. 31 sampai 40, malam | 10 | 3,4 | Sentuh 10, jeda 1,4 s | 25 | - |
+| 5 | Kuntilanak | gel. 31 sampai 40, malam | 12 | 2,3 | Jeritan 12, jeda 3 s | 20 | - |
+| 6 | Gundul Pringis | gel. 36 sampai 38, malam | 10,8 | 5,9 | Tubrukan 12, jeda 1,5 s | 20 | kulit gelap, botak |
+| 7 | Pocong | gel. 32 sampai 40, malam | 12 | 4,2 | Tubrukan 12, jeda 1,5 s | 20 | - |
+| 8 | Banaspati Biru | gel. 40, malam | 15,2 | 3,6 | Bola api 11,2, sentuh 11,2 | 25 | api biru |
+| 9 | Hantu Kabut | gel. 40, malam | 18 | 3,7 | Sentuh 13, jeda 1,4 s | 25 | biru pucat |
+| 10 | Wewe Gombel | gel. 37 sampai 40, malam | 20,4 | 2,8 | Jeritan 15, jeda 3 s | 20 | biru pucat |
+| 11 | Pocong Hitam | gel. 37 sampai 40, malam | 20,4 | 4,8 | Tubrukan 15,6, jeda 1,5 s | 20 | hitam |
+| 12 | Kuntilanak Merah | gel. 38 sampai 39, malam | 26,4 | 2,1 | Jeritan 18, jeda 3 s | 20 | merah darah |
+
+**Bos babak ini:**
+
+| Gel. | Bos | Waktu | Darah (Normal) |
+|---|---|---|---|
+| 35 | GREAT BANASPATI | Malam | 900 |
+| 40 | GENDRUWO PENGUASA HUTAN | Malam | 1100 |
+
+### Babak 5: Kiamat dan Penguasa Dunia (gelombang 41 sampai 50, siang 50% / malam 50%)
+
+| Urutan | Musuh | Muncul | Darah | Kecepatan | Serangan | Hadiah koin | Ciri |
+|---|---|---|---|---|---|---|---|
+| 1 | Zombie | gel. 41 sampai 50, siang | 9 | 1,9 | Gigit 6, jeda 1 s | 5 | - |
+| 2 | Zombie Pelempar | gel. 46 sampai 50, siang dan malam | 10,6 | 1,6 | Lempar batu 5, jeda 2,2 s | 8 | - |
+| 3 | Banaspati | gel. 44 sampai 50, malam | 8 | 3,6 | Bola api 8, sentuh 8 | 25 | - |
+| 4 | Robot | gel. 42 sampai 50, siang dan malam | 9 | 2,8 | Tembak 8, jeda 1,5 s | 8 | - |
+| 5 | Monster | gel. 41 sampai 50, siang dan malam | 9 | 5,4 | Gigit 9, terkam 15 | 10 | - |
+| 6 | Kuntilanak | gel. 43 sampai 50, siang dan malam | 12 | 2,3 | Jeritan 12, jeda 3 s | 20 | - |
+| 7 | Alien Gemuk | gel. 46 sampai 50, siang dan malam | 22 | 1,5 | Laser 4,8, jeda 0,5 s | 12 | hijau, tubuh lebar |
+| 8 | Pocong | gel. 45 sampai 50, siang dan malam | 12 | 4,2 | Tubrukan 12, jeda 1,5 s | 20 | - |
+| 9 | Mecha Robot | gel. 44 sampai 50, malam | 24 | 1,5 | 3 tembakan 8 | 25 | - |
+| 10 | Monster Gajah | gel. 46 sampai 50, siang | 19,8 | 3,2 | Gigit 15,3, terkam 25,5 | 10 | abu, berbelalai dan bergading, ukuran x1,35 |
+| 11 | Robot Gigant Tank | gel. 47 sampai 48, malam | 28,8 | 1,4 | Meriam 18,2 (ledakan radius 3 m), jeda 2,8 s, jarak 30 m | 30 | abu baja, ukuran x1,5 |
+| 12 | Kuntilanak Hitam | gel. 46, siang | 31,2 | 2,8 | Jeritan 21,6, jeda 3 s | 20 | serba hitam |
+
+**Bos babak ini:**
+
+| Gel. | Bos | Waktu | Darah (Normal) |
+|---|---|---|---|
+| 45 | PENJAGA NERAKA | Siang | 1200 |
+| 50 | RAJA KIAMAT | Siang & malam | 2500 |
+
+Sistem musuh "elite" acak sudah dihapus. Musuh yang lebih kuat adalah jenis tersendiri dengan nama dan warna berbeda, dan muncul di gelombang akhir tiap babak.
 
 ### Aturan umum angka
 
@@ -61,7 +143,7 @@ Sistem musuh "elite" acak sudah dihapus. Musuh yang lebih kuat sekarang adalah j
 
 Semua angka **Normal**. "Dasar" adalah damage sebelum pengali kesulitan (Mudah x0,7 · Normal x1 · Susah x1,3). Pengali damage gelombang lama sudah dihapus.
 
-**Tidak lagi muncul sebagai musuh gelombang** (sesuai rancangan baru, hewan adalah bagian lingkungan): Kelelawar, Ular, Serigala, Elang, Harimau, Singa, Beruang, Manusia Serigala, Penyihir Agung, dan Mecha Drone. Hewan liar (kecuali Manusia Serigala) kini hanya muncul sebagai **hewan mutasi** di Babak 2 (gelombang 11 sampai 20): darah 150%, damage 100%, jeda serang 50%. Serigala dan kelelawar hanya keluar malam, hewan lain hanya siang. Daftar lengkap per gelombang ada di Daftar_Gelombang.md. Buaya tetap menjadi penunggu danau (damage dasar 10, hanya dekat air). Darah musuh biasa di tabel di atas belum dikali pengali darah per babak (x1,0 sampai x2,0).
+**Hewan tidak ada di daftar ini.** Hewan jinak, hewan liar, dan hewan mutasi ada di **Daftar_Hewan.md**. Penyihir Agung dan Mecha Drone tidak lagi muncul sebagai musuh gelombang. Darah musuh biasa di tabel di atas belum dikali pengali darah per babak (x1,0 sampai x2,0).
 
 **Siapa yang diserang:** semua musuh hanya menyerang **kamu dan rekan AI yang bisa diserang** (MUSTANG tidak pernah diserang, LUMIO hanya oleh serangan udara). Sasaran dipilih lewat jarak dikurangi prioritas agen dalam 48 m. Musuh tidak menyerang hewan liar atau sesama musuh. Pengecualian: **Buaya** hanya menyerang kamu (bukan rekan AI) dan hanya dekat danau; **Tuyul** mencuri koin hanya darimu.
 
@@ -115,7 +197,7 @@ Catatan: darah bos = angka rancangan pada Normal (dasar dikali pengali kesulitan
 
 ### Detail per musuh
 
-Bagian ini adalah catatan perilaku. Untuk angka damage dan darah yang berlaku, pakai tabel serangan di atas. Musuh hewan dan Manusia Serigala di bawah tidak lagi muncul di gelombang.
+Bagian ini adalah catatan perilaku. Untuk angka damage dan darah yang berlaku, pakai tabel serangan di atas. Catatan perilaku hewan ada di Daftar_Hewan.md.
 
 #### 1. Zombie (siang)
 - **Darah:** 9. **Gerak:** 1,9 m/s (42% kecepatanmu), paling lambat.
@@ -123,99 +205,56 @@ Bagian ini adalah catatan perilaku. Untuk angka damage dan darah yang berlaku, p
 - **Skill:** tidak ada. **Kekurangan:** lambat, tidak bisa naik atau melompat, mudah dikalahkan dari jauh.
 - **Counter:** jaga jarak, tembak dari jauh. Dalam jumlah banyak menjadi tembok yang memperlambat gerak.
 
-#### 2. Kelelawar (malam, baru)
-- **Darah:** 5. **Gerak:** 7 m/s, terbang rendah (4,5 m), mengitari sasaran radius 9 m.
-- **Skill otomatis (menukik):** jika sasaran dalam 30 m, menukik 13 m/s dan menggigit jika sampai 1,7 m: damage dasar 12. Setelah gigit atau meleset, jeda 3 detik. Tidak bisa dijaring WEBRA (terbang).
-- **Kekurangan:** darah sangat kecil, kena dalam satu tembakan hampir semua senjata.
-- **Counter:** tembak saat menukik lurus, AURIX (cakar) dan LUMIO (laser terbang), shotgun.
-
-#### 3. Drone (siang dan malam, terbang)
+#### 2. Drone (siang dan malam, terbang)
 - **Darah:** 5. **Gerak:** 5,5 m/s, mengorbit sasaran radius 13 m di ketinggian sekitar 5 m.
 - **Serangan:** tembakan, damage dasar 6, kecepatan peluru 26 m/s, jeda tetap 1,5 s, jangkauan 22 m. Butuh garis pandang.
 - **Kekurangan:** darah kecil. Peluru lambat dan bisa dihindari.
 - **Counter:** tembakan senapan, LUMIO, AURIX, SPIKO (duri kena yang terbang).
 
-#### 4. Ular (siang, baru)
-- **Darah:** 6. **Gerak:** 4,4 m/s. Tubuh panjang yang meliuk (18 ruas).
-- **Serangan:** gigit jarak dekat damage dasar 5, jeda 1 s. **Terkam:** dari jarak 3 sampai 9 m melompat 0,5 detik berkecepatan 3x, damage dasar 15, jeda 3,2 s.
-- **Skill otomatis (memanjat pohon):** tiap sekitar 9 sampai 15 detik, jika sasaran 9 sampai 26 m, ular memanjat pohon terdekat (dalam 11 m, tinggi pohon 3 m ke atas) sampai tinggi hingga 3,8 m. Dari atas, jika sasaran dalam 13 m, ular **melompat menerkam** selama 0,65 detik, damage dasar 17. Turun lagi jika sasaran menjauh (lebih dari 30 m) atau setelah 16 detik.
-- **Kekurangan:** darah kecil, lambat saat memanjat, lompatan bisa dihindari dengan bergerak ke samping.
-- **Counter:** tembak saat memanjat (diam), AURIX dan GAJARA (damage ke hewan), hindari berdiri dekat pohon.
-
-#### 5. Robot (siang dan malam)
+#### 3. Robot (siang dan malam)
 - **Darah:** 9. **Gerak:** 2,8 m/s (mundur dan menyamping saat menembak).
 - **Serangan:** tembakan, damage dasar 8, peluru 34 m/s, jeda tetap 1,5 s, jangkauan 24 m.
 - **Counter:** berlindung di balik bangunan; jarak jauh.
 
-#### 6. Serigala (malam)
-- **Darah:** 8. **Gerak:** 6,2 m/s. Muncul **berpasangan** (setiap serigala memanggil satu serigala tambahan).
-- **Serangan:** gigit damage dasar 9. **Terkam** (jarak 3 sampai 9 m, 0,5 detik, kecepatan 3x, jeda 3,2 s): damage dasar 15.
-- **Kekurangan:** darah kecil. **Counter:** shotgun, AURIX, GAJARA, BRUTUS sebagai tameng.
-
-#### 7. Alien (siang dan malam)
+#### 4. Alien (siang dan malam)
 - **Darah:** 10. **Gerak:** 2,7 m/s. Laser damage dasar 4, peluru 55 m/s, jeda tetap 0,5 s, jangkauan 34 m (paling sering menembak).
 - **Counter:** tembak dari jarak lebih dari 34 m.
 
-#### 8. Elang (siang, terbang)
-- **Darah:** 5. **Gerak:** 8 m/s, mengitari radius 14 m di ketinggian 13 m.
-- **Skill otomatis (menukik):** jika sasaran dalam 45 m, menukik 17 m/s, cakar damage dasar 15 (jeda 4 detik, juga bila meleset).
-- **Counter:** tembak saat menukik. AURIX dan LUMIO bisa menyerangnya.
-
-#### 9. Monster (siang)
+#### 5. Monster (siang)
 - **Darah:** 9. **Gerak:** 5,4 m/s. Humanoid bertanduk. Gigit damage dasar 8; terkam damage dasar 14 (jeda 3,2 s).
 - **Counter:** tembak sebelum jarak 9 m.
 
-#### 10. Tuyul (malam, baru)
+#### 6. Tuyul (malam, baru)
 - **Darah:** 6. **Gerak:** 4,6 m/s. Anak kecil botak berkulit hijau, bukan hantu (bisa kena semua senjata).
 - **Serangan jarak jauh:** melempar batu, damage dasar 5, peluru 17 m/s, jeda 1,8 sampai 2,8 s, jangkauan 24 m. Mendekat sampai 2,4 m.
 - **Skill otomatis (mencuri koin):** jika berada dalam 3 m darimu dalam keadaan hidup, koinmu **berkurang 2 per detik** (muncul peringatan saat pertama kali). **Pencurian berhenti** jika kamu menyorotnya dengan senter (jarak 22 m, kerucut sorot), dan hanya terjadi **saat koinmu di atas 25**.
 - **Kekurangan:** darah kecil, damage batu kecil.
 - **Counter:** bunuh sebelum dekat (prioritas tinggi), granat, shotgun. WEBRA dapat menjerat.
 
-#### 11. Manusia Serigala (malam)
-- **Darah:** 14. **Gerak:** 5,2 m/s. Gigit 13, terkam 19 (damage dasar).
-- **Counter:** MBAHAKA dan GAJARA tidak khusus; gunakan senapan, tameng BRAVO/BRUTUS.
-
-#### 12. Kuntilanak (malam, hantu)
+#### 7. Kuntilanak (malam, hantu)
 - **Darah:** 12. **Gerak:** 2,3 m/s, melayang dan menembus tembok.
 - **Skill otomatis (teleportasi):** tiap 3,5 sampai 6,5 detik, jika jarak lebih dari 9 m, berpindah ke titik 40 sampai 60% lebih dekat, disertai tawa.
 - **Serangan:** jeritan jarak 2,6 m, damage dasar 15, jeda 3 s, menimbulkan rasa takut (layar bergetar).
 - **Kekurangan:** rentan **senter** (damage 1,6 darah per detik jika kena, jarak 22 m), LUMIO, MBAHAKA.
 
-#### 13. Pocong (malam, hantu)
+#### 8. Pocong (malam, hantu)
 - **Darah:** 12. **Gerak:** 4,2 m/s dengan melompat (siklus 1,2 s, melompat 0,75 s). Tubrukan jarak 2 m damage dasar 14, jeda 1,5 s.
 - **Kekurangan:** senter, LUMIO, MBAHAKA. Berhenti sesaat tiap lompatan.
 
-#### 14. Bayangan Putih (malam, hantu, terbang)
+#### 9. Bayangan Putih (malam, hantu, terbang)
 - **Darah:** 10. **Gerak:** 3,4 m/s, terbang. **Skill otomatis (melesat):** jika sasaran 5 sampai 20 m, melesat 0,75 detik berkecepatan 4,4x, jeda 5 sampai 8 detik. Sentuhan damage dasar 10 (jeda 1,4 s).
 - **Kekurangan:** senter, LUMIO, MBAHAKA.
 
-#### 15. Laser Robot (siang dan malam)
+#### 10. Laser Robot (siang dan malam)
 - **Darah:** 10. **Gerak:** 2,6 m/s. Laser 7 damage dasar beruntun 2 tembakan (jeda 0,15 s antar tembakan, 1,7 s antar rentetan), peluru 75 m/s, jangkauan 44 m.
 - **Counter:** berlindung; satu tembakan sniper tidak membunuhnya (10 darah, sniper 13,5, tembak kepala langsung mati).
 
-#### 16. Banaspati (malam, hantu, terbang, api)
+#### 11. Banaspati (malam, hantu, terbang, api)
 - **Darah:** 8. **Gerak:** 3,6 m/s, melayang 2,6 m di atas sasaran, menjaga jarak 5 sampai 12 m.
 - **Skill otomatis:** melempar bola api (parabola), damage dasar 6, jeda 1 s, jarak 3 sampai 24 m. Bola api menyalakan api lokal kecil yang tidak menyebar (damage api tidak dikali pengali gelombang). Sentuhan jarak 2,2 m damage dasar 12, jeda 1,5 s.
 - **Kekurangan:** MBAHAKA dengan air suci damage x3, senter, LUMIO.
 
-#### 17. Harimau (siang)
-- **Darah:** 10. **Gerak:** 6 m/s. Gigit 16, terkam 22 (damage dasar).
-- **Kekurangan:** kena AURIX dan GAJARA (damage hewan). **Counter:** shotgun, BRUTUS.
-
-#### 18. Singa (siang, baru)
-- **Darah:** 12. **Gerak:** 6,4 m/s. Gigit 18, terkam 24 (damage dasar), jeda terkam 3,2 s. Peluang terkam mulai jarak 9 m.
-- **Counter:** sama seperti harimau. Lebih berbahaya karena lebih cepat dan lebih kuat.
-
-#### 19. Buaya (selalu, di danau)
-- **Darah:** 16. **Gerak:** 2,4 m/s. Gigit damage dasar 10, jeda 1,8 s. Hanya menyerang kamu, hanya saat kamu di dekat danau.
-- **Counter:** hindari tepian danau, tembak dari jauh.
-
-#### 20. Beruang (siang)
-- **Darah:** 28. **Gerak:** 3,6 m/s. Hantaman damage dasar 22, jeda 1,3 s, jarak 2,6 m, layar bergetar. Lebih sering menjatuhkan item (55%).
-- **Counter:** senjata damage besar, BRUTUS, GAJARA.
-
-#### 21. Mecha Robot (siang dan malam, maksimal 2 per gelombang)
+#### 12. Mecha Robot (siang dan malam, maksimal 2 per gelombang)
 - **Darah:** 24. **Gerak:** 1,5 m/s. Rentetan 3 tembakan damage dasar 7 (peluru 30 m/s, jeda tiap tembakan 0,15 s, jeda rentetan 2,6 s), jangkauan 30 m.
 - **Counter:** lambat, tembak dari jauh, tembak kepala.
 

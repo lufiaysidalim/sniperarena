@@ -1,4 +1,4 @@
-# Daftar Musuh per Gelombang, Hewan, dan Hewan Mutasi
+# Daftar Musuh per Gelombang
 
 Semua angka untuk kesulitan **Normal**, kecuali ada keterangan lain. Jumlah musuh Mudah = 0,75 kali dan Susah = 1,3 kali jumlah Normal. Darah Mudah = 0,7 kali dan Susah = 1,5 kali darah Normal. Damage Mudah x0,7, Susah x1,3.
 
@@ -132,107 +132,6 @@ Musuh berikut punya nama, warna, dan ukuran sendiri, dan muncul di gelombang akh
 | Banaspati Biru | Banaspati | 15,2 | x1,4 dari dasar | x1 | x1,2 | api biru |
 | Kuntilanak Hitam | Kuntilanak | 31,2 | x1,8 dari dasar | x1,2 | x1,2 | hitam |
 
-## Detail musuh biasa dan varian
+## Detail musuh
 
-Darah = darah dasar x2 (Normal), sebelum pengali babak. Kecepatan dalam meter per detik. Damage sebelum pengali kesulitan.
-
-| Musuh | Muncul mulai gel. | Darah | Kecepatan | Serangan | Hadiah koin |
-|---|---|---|---|---|---|
-| Zombie | 1 | 9 | 1,9 | Gigit 6, jeda 1 s | 5 |
-| Kelinci Zombie | 1 | 4 | 6 | Gigit 4, terkam 10 (jarak 3 sampai 9 m) | 5 |
-| Zombie Cepat | 2 | 6 | 4,2 | Gigit 5, jeda 1 s | 5 |
-| Rusa Zombie | 3 | 10 | 5,2 | Gigit 7, terkam 13 (jarak 3 sampai 9 m) | 7 |
-| Zombie Tulang | 4 | 8,4 | 2 | Lempar tulang 6, jeda 2 s, jarak 22 m | 8 |
-| Zombie Kuat | 5 | 22,5 | 1,6 | Gigit 12, jeda 1 s | 5 |
-| Burung Zombie | 6 | 5 | 6,5 | Menukik mematuk 8, jeda 3 s (terbang) | 8 |
-| Zombie Pelempar | 6 | 10,6 | 1,6 | Lempar batu 5, jeda 2,2 s | 8 |
-| Zombie Pelindung | 8 | 19,8 | 1,7 | Gigit 8, jeda 1 s | 5 |
-| Zombie Rusa Tulang | 9 | 24 | 5,2 | Gigit 11,2, terkam 20,8 (jarak 3 sampai 9 m) | 7 |
-| Zombie Gajah | 10 | 28,8 | 1,3 | Gigit 12, jeda 1 s | 5 |
-| Robot Gigant Tank | 10 | 28,8 | 1,6 | Tembak meriam 18,2 (ledakan radius 3 m), jeda 2,8 s, jarak 30 m | 30 |
-| Monster | 11 | 9 | 5,4 | Gigit 9, terkam 15 (jarak 3 sampai 9 m) | 10 |
-| Monster Cepat | 12 | 5,9 | 7 | Gigit 8,1, terkam 13,5 (jarak 3 sampai 9 m) | 10 |
-| Monster Gajah | 13 | 19,8 | 3,2 | Gigit 15,3, terkam 25,5 (jarak 3 sampai 9 m) | 10 |
-| Monster Penyergap | 14 | 7,6 | 5,1 | Gigit 12,2, terkam 20,2 (jarak 3 sampai 9 m) | 10 |
-| Monster Racun | 17 | 8 | 2,5 | Lempar racun 6, jeda 2,4 s | 14 |
-| Robot Cepat | 21 | 6,3 | 4,2 | Tembak 7,2, jeda 1,5 s | 8 |
-| Robot | 21 | 9 | 2,8 | Tembak 8, jeda 1,5 s | 8 |
-| Drone | 22 | 5 | 5,5 | Tembak 6, jeda 1,5 s (terbang) | 10 |
-| Alien Gemuk | 23 | 22 | 2,7 | Laser 4,8, jeda 0,5 s | 12 |
-| Laser Robot | 24 | 10 | 2,6 | 2 laser 7 | 15 |
-| Alien | 26 | 10 | 2,7 | Laser 4, jeda 0,5 s | 12 |
-| Drone Berat | 26 | 10 | 5,5 | Tembak 8,4, jeda 1,5 s (terbang) | 10 |
-| Mecha Robot | 27 | 24 | 1,5 | 3 tembakan 8 | 25 |
-| Drone Pemburu | 28 | 14,5 | 5,5 | Tembak 10,2, jeda 1,5 s (terbang) | 10 |
-| Robot Tank | 30 | 18 | 1,6 | Tembak meriam 14 (ledakan radius 3 m), jeda 2,8 s, jarak 30 m | 30 |
-| Robot Anjing | 30 | 14,4 | 6,2 | Gigit 14, terkam 22,4 (jarak 3 sampai 9 m) | 15 |
-| Robot Penghancur | 30 | 23,4 | 2,8 | Tembak 12,8, jeda 1,5 s | 8 |
-| Kuntilanak | 31 | 12 | 2,3 | Jeritan 12, jeda 3 s | 20 |
-| Bayangan Putih | 31 | 10 | 3,4 | Sentuh 10, jeda 1,4 s | 25 |
-| Pocong | 32 | 12 | 4,2 | Tubrukan 12, jeda 1,5 s | 20 |
-| Tuyul | 33 | 6 | 4,6 | Lempar batu 5, curi koin 2 per detik | 20 |
-| Banaspati | 34 | 8 | 3,6 | Bola api 8, sentuh 8 | 25 |
-| Gundul Pringis | 36 | 10,8 | 4,2 | Tubrukan 12, jeda 1,5 s | 20 |
-| Kuyang | 36 | 12 | 4,6 | Lempar batu 6,5, curi koin 2 per detik | 20 |
-| Wewe Gombel | 37 | 20,4 | 2,3 | Jeritan 15, jeda 3 s | 20 |
-| Pocong Hitam | 37 | 20,4 | 4,2 | Tubrukan 15,6, jeda 1,5 s | 20 |
-| Kuntilanak Merah | 38 | 26,4 | 2,3 | Jeritan 18, jeda 3 s | 20 |
-| Banaspati Biru | 40 | 15,2 | 3,6 | Bola api 11,2, sentuh 11,2 | 25 |
-| Hantu Kabut | 40 | 18 | 3,4 | Sentuh 13, jeda 1,4 s | 25 |
-| Kuntilanak Hitam | 46 | 31,2 | 2,3 | Jeritan 21,6, jeda 3 s | 20 |
-
-Zombie hewan (Rusa, Kelinci, Burung) adalah hewan jinak yang berubah menjadi zombie, berbeda dari hewan jinak biasa: mereka menyerang kamu dan agenmu. Zombie Tulang melempar tulang dengan satu tangan (jarak 22 m).
-
-## Hewan
-
-### Hewan jinak (tidak pernah menyerang)
-
-Menembak hewan jinak mengurangi skor 20 dan memunculkan peringatan.
-
-| Hewan | Jumlah di peta | Perilaku | Versi zombie | Bisa dirasuki MYKRO |
-|---|---|---|---|---|
-| Rusa | 18 | Berkeliaran di hutan, lari saat kamu mendekat (8 m) | Rusa Zombie (gel. 3) | Ya (bentuk rusa) |
-| Kelinci | 26 | Melompat-lompat, lari saat kamu mendekat (4,5 m) | Kelinci Zombie (gel. 1) | Ya (bentuk kelinci) |
-| Bebek | 20 | Berenang di danau | - | Tidak |
-| Burung | 30 | Terbang berputar di siang hari | Burung Zombie (gel. 6) | Tidak |
-| Gagak | 8 | Terbang berputar mengikuti kamu di malam hari | - | Tidak |
-
-### Hewan liar (berbahaya)
-
-| Hewan | Di mana muncul | Darah Normal | Kecepatan | Serangan |
-|---|---|---|---|---|
-| Buaya | Penunggu danau (16 ekor), hanya dekat air | 16 | 2,4 | Gigit 10 dari dekat |
-| Serigala | Hanya versi mutasi di gel. 11-20 | 8 | 6,2 | Terkam 9 |
-| Harimau | Hanya versi mutasi di gel. 11-20 | 10 | 6 | Terkam 16 |
-| Singa | Hanya versi mutasi di gel. 11-20 | 12 | 6,4 | Terkam 18 |
-| Beruang | Hanya versi mutasi di gel. 11-20 | 28 | 3,6 | Cakar 22, jeda 1,3 s |
-| Ular | Hanya versi mutasi di gel. 11-20 | 6 | 4,4 | Gigit 5, terkam dari pohon 15 |
-| Elang | Hanya versi mutasi di gel. 11-20 | 5 | 8 | Menukik 15, jeda 4 s |
-| Kelelawar | Hanya versi mutasi di gel. 11-20 | 5 | 7 | Menukik gigit 12, jeda 3 s |
-
-Hewan liar biasa tidak lagi muncul di gelombang. Mereka hanya muncul sebagai **hewan mutasi** di Babak 2: harimau, singa, beruang, ular, elang saat siang; serigala dan kelelawar saat malam. Manusia Serigala tidak muncul di gelombang (hanya sebagai penampakan malam).
-
-## Hewan mutasi (Babak 2: Hutan Mutasi, gelombang 11 sampai 20)
-
-**Aturan waktu:** serigala dan kelelawar (biasa maupun mutasi), serta manusia serigala, hanya keluar di gelombang malam (gelombang 17 dan 18). Harimau, singa, beruang, ular, dan elang hanya di gelombang siang.
-
-Hewan liar yang bermutasi: tubuh 15% lebih besar dan berwarna kehijauan (hewan terbang hanya lebih besar).
-- **Darah 150%** dari hewan acuan (tidak dikali pengali babak).
-- **Damage 100%** dari hewan acuan.
-- **Jeda serang 50%**: menyerang dua kali lebih cepat dari hewan biasa.
-
-| Hewan mutasi | Muncul di gelombang | Darah Normal | Damage | Jeda serang |
-|---|---|---|---|---|
-| Serigala Mutasi | 17, 18 | 12 | Terkam 9 | Terkam tiap 1,6 s (biasa 3,2 s), gigit tiap 0,45 s |
-| Harimau Mutasi | 13, 14, 15, 19, 20 | 15 | Terkam 16 | Terkam tiap 1,6 s, gigit tiap 0,45 s |
-| Singa Mutasi | 15, 16, 19, 20 | 18 | Terkam 18 | Terkam tiap 1,6 s, gigit tiap 0,45 s |
-| Beruang Mutasi | 19, 20 | 42 | Cakar 22 | 0,65 s (biasa 1,3 s) |
-| Ular Mutasi | 11, 15, 19, 20 | 9 | Gigit 5, terkam 15 | Gigit tiap 0,5 s (biasa 1 s) |
-| Elang Mutasi | 12, 16, 20 | 7,5 | Menukik 15 | 2 s (biasa 4 s) |
-| Kelelawar Mutasi | 17, 18 | 7,5 | Menukik 12 | 1,5 s (biasa 3 s) |
-
-Hadiah koin sama dengan hewan aslinya. Hewan mutasi bisa dirasuki MYKRO seperti musuh lain.
-
-## MYKRO (kelinci berjamur)
-
-MYKRO bisa merasuki **musuh** (termasuk hewan mutasi dan zombie hewan), **buaya**, **rusa**, dan **kelinci**. Yang dipilih adalah yang paling kuat (darah terbesar) dalam jarak 30 m. Bebek, burung, dan gagak belum bisa dirasuki.
+Darah, kecepatan, serangan, dan urutan musuh dari terlemah ke terkuat tiap babak ada di **Daftar_Musuh.md**. Hewan jinak, hewan liar, dan hewan mutasi ada di **Daftar_Hewan.md**.

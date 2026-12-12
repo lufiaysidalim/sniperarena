@@ -1456,18 +1456,19 @@ function mkEnemy(type){
   const t=ET[type];o.type=type;o.hp=t.hp*DF().hp;o.vy=0;o.gr=true;o.atk=.5;o.cd=rnd(.6,1.6);o.ni=0;o.R=null;o.aw=0;o.fl=0;o.wt=0;o.wx=0;o.wz=0;o.los=false;o.lt=0;o.bq=0;o.sd=Math.random()<.5?1:-1;o.sdt=rnd(1,3);o.lng=0;o.cdn=rnd(1,3);o.hy=rnd(5,8);o.orb=rnd(0,6.28);o.od=Math.random()<.5?1:-1;o.seed=o.seed||Math.random()*6;o.thr=0;o.bt=rnd(2,4);o.al=1;o.hc=0;o.dive=0;o.lit=0;o.gt=rnd(8,22);o.dash=0;o.wh=rnd(1,4);o.howled=0;o.spm=1;if(type==='bzombie'||type==='bbeast')o.cf=CF[mt];
   o.g.userData.e=o;return o;
 }
+let evenSp=false;
 function spawnE(type){
   const e=mkEnemy(type);let x=0,z=0;
-  for(let k=0;k<25;k++){const a=rnd(0,6.283),d=ET[type].ghost?rnd(24,40):rnd(38,68);x=cl(p.x+Math.cos(a)*d,-MH+3,MH-3);z=cl(p.z+Math.sin(a)*d,-MH+3,MH-3);if(terrH(x,z)<-.5||solidAt(x,.5,z)||solidAt(x,1.5,z))continue;break}
+  for(let k=0;k<40;k++){if(evenSp){x=rnd(-MH+8,MH-8);z=rnd(-MH+8,MH-8);if(Math.hypot(x-p.x,z-p.z)<34||terrH(x,z)<-.5||solidAt(x,.5,z)||solidAt(x,1.5,z)||inShop(x,z,-3))continue;break}const a=rnd(0,6.283),d=ET[type].ghost?rnd(24,40):rnd(38,68);x=cl(p.x+Math.cos(a)*d,-MH+3,MH-3);z=cl(p.z+Math.sin(a)*d,-MH+3,MH-3);if(terrH(x,z)<-.5||solidAt(x,.5,z)||solidAt(x,1.5,z))continue;break}
   e.x=x;e.z=z;e.y=terrH(x,z)+(ET[type].fly?e.hy:0);e.g.position.set(e.x,e.y,e.z);S.add(e.g);enemies.push(e);return e;
 }
 const BOSSES=[{t:'mech',n:'TITAN MECHA ROBOT',sc:1.6,hp:110,tm:'Siang & malam'},{t:'ldrone',n:'MECHA DRONE',sc:1.6,hp:90,tm:'Siang & malam'},{t:'ogre',n:'RAKSASA BATU',sc:1.35,hp:80,tm:'Siang'},{t:'were',n:'ALFA MANUSIA SERIGALA',sc:2.1,hp:90,tm:'Malam'},{t:'wizard',n:'PENYIHIR AGUNG',sc:2.1,hp:80,tm:'Siang & malam'},{t:'ufo',n:'UFO RAKSASA',sc:1.5,hp:100,tm:'Siang & malam'},{t:'gbana',n:'GREAT BANASPATI',sc:3.2,hp:120,tm:'Malam'},{t:'bzombie',n:'BERSERK ZOMBIE',sc:1.9,hp:100,tm:'Siang'},{t:'gendruwo',n:'GENDRUWO PENGUASA HUTAN',sc:1.5,hp:110,tm:'Malam'},{t:'bbeast',n:'BERSERK MONSTER',sc:1.8,hp:110,tm:'Siang'}];
 function waveComp(w){
-  const n=Math.round(Math.min(3+w*2,14)*DF().cnt),L=[],night=1-dayF,jm=typeof jumF==='number'?jumF:0,pool=[['zombie',5,1,'d'],['robot',3,2,0],['beast',2,3,'d'],['drone',2,2,0],['mech',1,4,0],['wolf',3,2,'n'],['eagle',2,3,'d'],['tiger',2,4,'d'],['bear',1,5,'d'],['snake',3,2,'d'],['lion',2,4,'d'],['kunti',2,3,'n'],['pocong',2,3,'n'],['were',3,2,'n'],['shade',2,3,'n'],['banaspati',2,4,'n'],['bat',3,2,'n'],['tuyul',2,3,'n'],['alien',3,3,0],['lrobot',2,4,0]];
+  const n=Math.round(Math.min(3+w*2,14)*DF().cnt*4),L=[],night=1-dayF,jm=typeof jumF==='number'?jumF:0,pool=[['zombie',5,1,'d'],['robot',3,2,0],['beast',2,3,'d'],['drone',2,2,0],['mech',1,4,0],['wolf',3,2,'n'],['eagle',2,3,'d'],['tiger',2,4,'d'],['bear',1,5,'d'],['snake',3,2,'d'],['lion',2,4,'d'],['kunti',2,3,'n'],['pocong',2,3,'n'],['were',3,2,'n'],['shade',2,3,'n'],['banaspati',2,4,'n'],['bat',3,2,'n'],['tuyul',2,3,'n'],['alien',3,3,0],['lrobot',2,4,0]];
   let mechs=0,gd=0;
   const wt=q=>q[1]*(q[3]==='n'?(.1+2.6*night)*(1+jm):q[3]==='d'?(.1+2.2*dayF):1);
   for(let i=0;i<n;i++){
-    const ok=pool.filter(q=>q[2]<=w&&!(q[0]==='mech'&&mechs>=2)&&!(q[0]==='gendruwo'&&gd>=1)),tot=ok.reduce((a,q)=>a+wt(q),0);
+    const ok=pool.filter(q=>q[2]<=w&&!(q[0]==='mech'&&mechs>=6)&&!(q[0]==='gendruwo'&&gd>=1)),tot=ok.reduce((a,q)=>a+wt(q),0);
     let r=Math.random()*tot,ch=ok[0][0];for(const q of ok){r-=wt(q);if(r<=0){ch=q[0];break}}
     if(ch==='mech')mechs++;if(ch==='gendruwo')gd++;L.push(ch);if(ch==='wolf'&&L.length<n)L.push('wolf');
   }
@@ -3223,7 +3224,7 @@ const HEALR=.5;let fallPk=0,lowPrev=false,hbT=0,t0=performance.now();
       nextT-=dt;
       if(bossWait&&(!tAuto||jumForce))bossWait=false;
       if(nextT<=0&&(wave+1)%5===0&&tAuto&&!jumForce){const B=BOSSES[((wave+1)/5-1)%BOSSES.length],need=B.tm==='Siang'?1:B.tm==='Malam'?2:0,ok=need===0||(need===1?dayF>.6:dayF<.3);if(!ok){tod=(tod+dt*8/300)%1;if(!bossWait){bossWait=true;banner('Bos '+B.n+' menunggu '+(need===1?'siang':'malam')+'...')}nextT=0;}else bossWait=false}
-      if(nextT<=0&&!bossWait){wave++;const L=waveComp(wave);L.forEach(n=>{if(n[0]==='B')spawnBoss(n.slice(2),wave);else spawnE(n)});nextT=-1;const u=[];L.forEach(n=>{const nm=EN[n[0]==='B'?n.slice(2):n];if(u.indexOf(nm)<0)u.push(nm)});banner('Gelombang '+wave+': '+u.join(', '))}
+      if(nextT<=0&&!bossWait){wave++;const L=waveComp(wave);L.forEach(n=>{if(n[0]==='B')spawnBoss(n.slice(2),wave);else{evenSp=true;spawnE(n);evenSp=false}});nextT=-1;const u=[];L.forEach(n=>{const nm=EN[n[0]==='B'?n.slice(2):n];if(u.indexOf(nm)<0)u.push(nm)});banner('Gelombang '+wave+': '+u.join(', '))}
     }
   }else if(started){solveBody(p,.45,1.75,.5,dt)}
   updWeather(dt);updTornado(dt);

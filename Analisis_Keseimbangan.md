@@ -10,7 +10,7 @@ Damage rata-rata per detik (DPS) yang bisa dicapai tiap agen pada kondisi ideal:
 |---|---|---|---|
 | NINJA | 6,9 | Hanya musuh darat yang tidak menembak | Kuat |
 | RAMBO | 5,5 sampai 9,4 | Shotgun jarak sampai 11 m, tank 150% | Kuat (dipertahankan) |
-| RUSHO | 6,0 sendiri, tim x1,1, tim terima damage x0,9 | Kapak jarak 2,2 m | **Terkuat** (pasif tim) |
+| RUSHO | 6,0 sendiri, tim x1,15 (hantu x0,85), tim terima damage x0,9 | Kapak jarak 2,2 m | **Terkuat** (pasif tim) |
 | HAYHA | sekitar 5,1 (18 per tembakan) | Jangkauan 100 m, reload 10 s | Seimbang |
 | GANESHO | 2,5 ke hewan, 0,8 ke lainnya; skill 10/5 area dan serangan 2x cepat 8 s | Tank 150%, tim terima damage hewan x0,25, memakai slot hewan | Spesialis hewan, cukup berguna sebagai tank |
 | GEMINI | 1,8 busur, 6,4 belati | Bonus misi | Lemah dalam tempur, kuat dalam misi |
@@ -21,11 +21,11 @@ Damage rata-rata per detik (DPS) yang bisa dicapai tiap agen pada kondisi ideal:
 | MAFIA | 0,9 | +50% koin dan harga jual | Ekonomi kuat, tempur lemah |
 | ALAP | 2,7 ke hewan, skill 5% darah sisa per detik | Hanya hewan, skill 120 s | Kuat vs bos |
 | NEON | 1 siang, 2 malam | Hanya musuh terbang, malam | Lemah (kecuali anti hantu) |
-| BUNGLO | 8 sampai 88 tergantung senjata yang kamu punya (x1,44, memakai peluru milikmu) | 13 s tiap 60 sampai 120 s (Helm) | **Sangat kuat** jika punya senapan serbu atau mesin |
+| BUNGLO | 8 sampai 88 tergantung senjata yang kamu punya (x1,44, memakai peluru milikmu) | 12 s tiap 60 sampai 120 s (Helm) | **Sangat kuat** jika punya senapan serbu atau mesin |
 | PARASIT | 100% damage musuh yang dirasuki (250% dalam 11 s pertama), darah 500% saat boost | Satu kali per 100 s, tidak bisa bos | Seimbang |
 | ROBOTO | 1,7 (serangan sendiri); armor 15 s: damage kamu +50%, tameng sekitar 150 (300 dengan Rompi 3) | Darah nyawa di bawah 20%, cooldown 100 s | Kuat, belum over power |
 | ROCKY | 0 (pantulan 50% dari serangan musuh) | 9 s per 90 s, tim tidak bisa menyerang, bencana 66,6% | Seimbang sampai kuat |
-| WILSON | 2,2 sampai 14,5 (stack 20, kritis 35%) | Hanya jarak dekat, darah 50%, tumpukan -10 saat gugur | Kuat, batas atas; rapuh |
+| WILSON | 2,0 sampai 13,6 (stack 20, kritis 35%) | Hanya jarak dekat, darah 50%, tumpukan -10 saat gugur | Kuat, batas atas; rapuh |
 | TEMONGGO | 0 | Jaring 8 s (bos 3 s) per 120 s | Kuat sebagai pengendali, lemah sendiri |
 | RANGGO | tidak menyerang | +20% gerak dan jeda serang −10% untuk semua rekan, slot dan peluru x4 | Seimbang setelah dikurangi |
 | DISAR | 0 | Damage bencana tinggal 30% (peluang 25% tinggal 20%) | Sangat kuat situasional |

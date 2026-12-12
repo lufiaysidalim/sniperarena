@@ -6,11 +6,11 @@ Permainan terdiri dari 5 babak, tiap babak 10 gelombang. **Popup tema muncul seb
 
 | Babak | Gelombang | Siang / malam | Musuh |
 |---|---|---|---|
-| 1. Wabah Zombie | 1 sampai 10 | 80% / 20% | Zombie biasa, cepat (3), kuat (5), pelempar (6), pelindung (8) |
-| 2. Hutan Mutasi | 11 sampai 20 | 65% / 35% | Monster biasa, cepat (12), kuat (13), penyergap (14), racun (17), zombie elite (18) |
-| 3. Invasi Mesin | 21 sampai 30 | 60% / 40% | Robot, drone (22), robot berat (23), laser robot (24), alien (26), mecha robot (27), drone elite (28) |
-| 4. Kebangkitan Gaib | 31 sampai 40 | 35% / 65% | Kuntilanak, Bayangan Putih (31), Pocong (32), Tuyul (33), Banaspati (34), hantu elite (36 sampai 40) |
-| 5. Kiamat dan Penguasa Dunia | 41 sampai 50 | 50% / 50% | Campuran semua golongan dengan banyak elite |
+| 1. Wabah Zombie | 1 sampai 10 | 80% / 20% | 12 varian: zombie biasa, cepat (3), kuat (5), pelempar (6), pelindung (8), Zombie Tulang (4), Kelinci Zombie (1), Rusa Zombie (3), Burung Zombie (6), Zombie Rusa Tulang (9), Robot Gigant Tank (10), Zombie Gajah (10) |
+| 2. Hutan Mutasi | 11 sampai 20 | 65% / 35% | 12 varian: monster biasa, cepat, Monster Gajah, penyergap, racun, dan 7 hewan mutasi (siang: harimau, singa, beruang, ular, elang; malam gel. 17-18: serigala, kelelawar) |
+| 3. Invasi Mesin | 21 sampai 30 | 60% / 40% | 12 varian: robot, robot cepat, Alien Gemuk, Robot Penghancur, drone, drone berat, Drone Pemburu, laser robot, Robot Anjing, alien, Robot Tank, mecha robot |
+| 4. Kebangkitan Gaib | 31 sampai 40 | 35% / 65% | 12 varian: Kuntilanak, Bayangan Putih, Pocong, Tuyul, Banaspati, Gundul Pringis, Kuntilanak Merah, Wewe Gombel, Pocong Hitam, Kuyang, Hantu Kabut, Banaspati Biru |
+| 5. Kiamat dan Penguasa Dunia | 41 sampai 50 | 50% / 50% | 12 varian campuran: zombie, zombie pelempar, Kuntilanak Hitam, Robot Gigant Tank, monster, Monster Gajah, robot, Alien Gemuk, mecha robot, Kuntilanak, Pocong, Banaspati |
 
 **Varian musuh** (angka relatif terhadap musuh dasar):
 
@@ -20,25 +20,35 @@ Permainan terdiri dari 5 babak, tiap babak 10 gelombang. **Popup tema muncul seb
 | Zombie kuat | x2,5 | x2 | x0,82 |
 | Zombie pelindung | x2,2 | x1,33 | x0,88 |
 | Zombie pelempar | x1,2 | melempar batu 5 dari 24 m | sama |
+| Zombie Tulang | x0,93 | melempar tulang 6 dari 22 m, jeda 2 s | sama |
+| Rusa Zombie | x1,1 | gigit 7, terkam 13 | x2,7 dari zombie |
+| Kelinci Zombie | x0,44 | gigit 4, terkam 10 | x3,2 dari zombie |
+| Burung Zombie | x0,55 | mematuk 8, menukik dari udara | terbang |
 | Monster cepat | x0,65 | x0,9 | x1,3 |
 | Monster kuat | x2,2 | x1,7 | x0,6 |
 | Monster penyergap | x0,85 | x1,35 | x0,95 |
 | Monster racun | x0,9 | melempar racun 6 dari 26 m | x0,5 |
 | Robot berat | x2,3 | x1,5 | x0,55 |
-| Elite (semua golongan) | x2 sampai x2,9 | x1,25 sampai x1,7 | sedikit lebih cepat, badan lebih besar |
+| Zombie Gajah | x3,2 | x2 | x0,7, ukuran x1,5, berbelalai dan bergading |
+| Zombie Rusa Tulang | x2,4 | x1,6 | ukuran x1,25, putih tulang |
+| Monster Gajah | x2,2 | x1,7 | x0,6, ukuran x1,35, berbelalai dan bergading |
+| Alien Gemuk | x2,2 | x1,2 | x0,55, tubuh lebar |
+| Robot Gigant Tank | x1,6 | x1,3 | x0,9, ukuran x1,5 |
+| Robot Tank / Robot Penghancur / Drone Pemburu / Robot Anjing | x1 sampai x2,9 | x1 sampai x1,7 | warna dan ukuran berbeda |
+| Gundul Pringis / Kuntilanak Merah / Kuntilanak Hitam / Wewe Gombel / Pocong Hitam / Kuyang / Hantu Kabut / Banaspati Biru | x0,9 sampai x2,6 | x1 sampai x1,8 | ukuran dan warna berbeda |
 
-Jumlah elite per gelombang mengikuti rancangan (1 di gel. 4-5, naik sampai sekitar 9 di gel. 46-50), diambil dari musuh gelombang itu sendiri.
+Sistem musuh "elite" acak sudah dihapus. Musuh yang lebih kuat sekarang adalah jenis tersendiri dengan nama dan warna berbeda (lihat tabel di atas dan Daftar_Gelombang.md).
 
 ### Aturan umum angka
 
 - **Darah musuh** = nilai dasar × pengali tingkat kesulitan: **Mudah x1,4 · Normal x2 · Susah x3**. Semua angka darah di bawah memakai **Normal** (dasar dalam kurung). Satuan sama dengan damage senjatamu (Sniper 13,5 per tembakan, Pistol 1,95, Pisau 2,4).
 - **Damage ke kamu dan agen** = damage dasar × pengali kesulitan (Mudah x0,7 · Normal x1 · Susah x1,3) × pelindung. **Pengali damage gelombang lama (x2 sampai x3) sudah dihapus**: damage tidak lagi naik hanya karena nomor gelombang. Angka "Gel.1" dan "x2" pada tabel di bawah sudah tidak berlaku; pakai damage dasar.
-  - Gantinya, **darah musuh biasa** naik tiap 5 gelombang: x1,0 (gel. 1-5), x1,1, x1,2, x1,3, x1,4, x1,5, x1,6, x1,7, x1,8, x2,0 (gel. 46-50).
+  - Gantinya, **kekuatan musuh biasa naik tiap gelombang**: darah x(1 + (gel. - 1) / 49), dari x1,0 sampai x2,0; damage x(1 + 0,4 x (gel. - 1) / 49), dari x1,0 sampai x1,4. Hewan mutasi dan bos tidak memakai pengali ini.
   - Pelindung: Vest level 1/2/3 mengalikan damage badan x0,9 / x0,75 / x0,5. Helm sama untuk tembakan kepala.
 - **Kebal setelah terkena serangan:** kamu 1 detik, agen 0,5 detik. Artinya kamu **paling banyak menerima 1 serangan per detik**, dari musuh sebanyak apa pun. Yang menentukan bahayanya adalah **besar satu serangan**, bukan jumlah musuh.
 - **Darah kamu 100 poin**, tanpa pemulihan alami (lihat Medkit +50, meditasi, MEDIKA).
 - **Waktu gelombang:** gelombang baru muncul **tiap 2 menit (120 detik)**, tanpa perlu menghabiskan musuh dulu, jadi musuh yang tersisa menumpuk (maksimal 150 musuh hidup). Saat bos hidup, waktu gelombang berhenti. Saat darah bos tinggal 10%, gelombang berikutnya langsung masuk (hanya satu, contoh bos gelombang 5 masuk gelombang 6), lalu berhenti lagi sampai bos mati. Setelah bos mati, 2 menit kemudian gelombang berikutnya masuk (contoh gelombang 7). Bos masih menunggu siang atau malam sesuai bosnya. Peluru terisi 35% tiap gelombang baru.
-- **Munculnya:** jumlah musuh tiap gelombang mengikuti rancangan 50 gelombang (gel. 1: 8 × 2 = 16 musuh, gel. 10: 48, gel. 30: 80, gel. 50: 100, dikali pengali jumlah Mudah x0,75 · Normal x1 · Susah x1,3). Komposisi tiap gelombang ditentukan tema babak (lihat bagian Babak). Musuh biasa tersebar merata di seluruh peta (minimal 34 m dari kamu, bukan di dalam toko); musuh yang jauh dari deteksimu hanya berkeliaran sampai kamu mendekat. Maksimal 150 musuh hidup (100 di HP) dan 10 elite hidup. Mecha Robot maksimal 6 per gelombang. Waktu dominan tiap gelombang (siang atau malam) dicapai dengan mempercepat waktu.
+- **Munculnya:** jumlah musuh tiap gelombang mengikuti rancangan 50 gelombang (gel. 1: 8 × 2 = 16 musuh, gel. 10: 48, gel. 30: 80, gel. 50: 100, dikali pengali jumlah Mudah x0,75 · Normal x1 · Susah x1,3). Komposisi tiap gelombang ditentukan tema babak (lihat bagian Babak). Musuh biasa tersebar merata di seluruh peta (minimal 34 m dari kamu, bukan di dalam toko); musuh yang jauh dari deteksimu hanya berkeliaran sampai kamu mendekat. Maksimal 150 musuh hidup (100 di HP) hidup bersamaan. Mecha Robot maksimal 6 per gelombang. Waktu dominan tiap gelombang (siang atau malam) dicapai dengan mempercepat waktu.
 - **Mengamuk (khusus bos):** darah di bawah 30% lalu kecepatan x1,4 dan memanggil pasukan lebih cepat. Pasukan panggilan tiap bos berbeda (lihat bagian Bos).
 - **Salju dan badai salju abadi:** salju biasa memperlambat musuh 10%. Badai salju abadi (3 menit) memperlambat gerak dan serang semua pihak 40%.
 - **Skill musuh semuanya otomatis** (tidak ada yang manual). Lama skill dan cooldown tertera pada tiap musuh. Hadiah = koin / skor (koin dikali 1,5 jika VITO hidup).
@@ -62,31 +72,36 @@ Semua angka **Normal**. "Dasar" adalah damage sebelum pengali kesulitan (Mudah x
 | Zombie kuat | 5 sampai 50 | 22,5 | Pukul 12 | 1,9 m | 12 |
 | Zombie pelempar | 6 sampai 50 | 10,6 (5,3) | Lempar batu 5, jeda 2,2 s | 24 m | 2,3 |
 | Zombie pelindung | 8 sampai 50 | 19,8 | Pukul 8 | 1,9 m | 8 |
+| Zombie Tulang | 4 sampai 50 | 8,4 (4,2) | Lempar tulang 6, jeda 2 s | 22 m | 3 |
+| Rusa Zombie | 3 sampai 50 | 10 (5) | Gigit 7, terkam 13 | gigit 1,9 m, terkam 3 sampai 9 m | 7 |
+| Kelinci Zombie | 1 sampai 50 | 4 (2) | Gigit 4, terkam 10 | sama | 4 |
+| Burung Zombie | 6 sampai 50 | 5 (2,5), terbang | Mematuk 8, jeda 3 s | menukik | 2,7 |
 | Monster biasa | 11 sampai 50 | 9 (4,5) | Gigit 9, terkam 15 | gigit 1,9 m, terkam 3 sampai 9 m | 9 |
 | Monster cepat | 12 sampai 50 | 5,9 | Gigit 8, terkam 14 | sama | 8 |
-| Monster kuat | 13 sampai 50 | 19,8 | Gigit 15, terkam 23 | sama | 15 |
+| Monster Gajah | 13 sampai 50 | 19,8 | Gigit 15, terkam 23 | sama | 15 |
 | Monster penyergap | 14 sampai 50 | 7,7 | Gigit 12, terkam 19 | sama | 12 |
 | Monster racun | 17 sampai 50 | 8 (4) | Lempar racun 6, jeda 2,4 s | 26 m | 2,5 |
 | Robot biasa | 21 sampai 50 | 9 (4,5) | Tembak 8, jeda 1,5 s | 24 m | 5,3 |
 | Drone | 22 sampai 50 | 5 (2,5), terbang | Tembak 6, jeda 1,5 s | 22 m | 4 |
-| Robot berat | 23 sampai 50 | 20,7 | Tembak 12 | 24 m | 8 |
+| Alien Gemuk | 23 sampai 50 | 22 | Laser 4,8, jeda 0,5 s | 34 m | 9,6 |
 | Laser Robot | 24 sampai 50 | 10 (5) | 2 laser 7, jeda sekitar 1,85 s | 44 m | 7,6 |
 | Alien | 26 sampai 50 | 10 (5) | Laser 4, jeda 0,5 s | 34 m | 8 |
 | Mecha Robot | 27 sampai 50 (maks 6 per gelombang) | 24 (12) | 3 tembakan 8, jeda sekitar 2,9 s | 30 m | 8,3 |
-| Drone elite | 28 sampai 50 | 14,5, terbang | Tembak 10 | 22 m | 6,8 |
+| Drone Pemburu | 28 sampai 50 | 14,5, terbang | Tembak 10 | 22 m | 6,8 |
 | Kuntilanak | 31 sampai 50 | 12 (6) | Jeritan 12, jeda 3 s | 2,6 m | 4 |
 | Bayangan Putih | 31 sampai 50 | 10 (5) | Sentuh 10, jeda 1,4 s | 1,8 m | 7,1 |
 | Pocong | 32 sampai 50 | 12 (6) | Tubrukan 12, jeda 1,5 s | 2 m | 8 |
 | Tuyul | 33 sampai 50 | 6 (3) | Lempar batu 5, jeda 1,8 sampai 2,8 s; curi koin 2 per detik | batu 24 m, curi koin 3 m | 2,2 (+2 koin) |
 | Banaspati | 34 sampai 50 | 8 (4), terbang | Bola api 8 (jeda 1 s), sentuh 8 (jeda 1,5 s) | bola api 3 sampai 24 m, sentuh 2,2 m | 8 |
-| Kuntilanak / Pocong / Tuyul elite | 36 sampai 50 | sekitar x1,7 sampai x2 dari biasa | x1,25 sampai x1,3 dari biasa | sama | - |
-| Zombie elite / Monster elite | 18 / 41 sampai 50 | x2,6 / x2,5 | x1,7 / x1,6 | sama | - |
+| Gundul Pringis / Kuntilanak Merah / Wewe Gombel / Pocong Hitam / Kuyang / Hantu Kabut / Banaspati Biru | 36 sampai 40 | sekitar x1,7 sampai x2 dari biasa | x1,25 sampai x1,4 dari biasa | sama | - |
+| Robot Gigant Tank | 10 sampai 50 | 28,8 | Meriam 18 (ledakan 3 m), jeda 2,8 s | 30 m | 6,5 |
+| Kuntilanak Hitam | 46 sampai 50 | 31,2 | Jeritan 21,6, jeda 3 s | 2,6 m | 7,2 |
 | Raksasa Batu (bos, gel. 15) | - | 400 (200) | Batu 18 (jeda 3,2 s), pukulan 20 (jeda 1,5 s) | batu 6 sampai 34 m, pukulan 5,5 m | 5,6 (batu) / 13,3 (pukul) |
 | Titan Mecha Robot (bos, gel. 25) | - | 650 (325) | 3 tembakan 9 (8 x 1,125) | 30 m | 9,3 |
 | UFO Raksasa (bos, gel. 30) | - | 800 (400) | Laser ledak area radius 7 m: 20, jeda 5 s | 95 m | 4 |
 | Great Banaspati (bos, gel. 35) | - | 900 (450) | Bola api besar 12 (jeda 1 s), sentuh 22 (jeda 6 s) | bola api 3 sampai 42 m, sentuh 2,2 m | 12 (bola api) / 3,7 (sentuh) |
 | Gendruwo (bos, gel. 40) | - | 1100 (550) | Bantingan area 25 (jeda 2 s), rekan dalam 9 m terkena 16 | area 9 m | 12,5 |
-| Berserk Zombie (bos, gel. 45) | - | 1200 (600) | Hantam 20, jeda 0,9 s | 3,2 m | 22 |
+| Penjaga Neraka (bos, gel. 45) | - | 1200 (600) | Bantingan area 9 m (maks 34), bola api 3 sekaligus 20 (area 5,5 m, tiap 3,6 s), lautan api 3 zona radius 12 m 14 per detik (tiap 9 s), ledakan neraka radius 14 m (maks 34, tiap 13 s) | sampai 55 m | tinggi |
 | Berserk Monster (bos, gel. 20) | - | 500 (250) | Gigit 20, terkam 24 | gigit 3,4 m, terkam 3 sampai 9 m | 22 |
 | Zombie Utama (bos, gel. 5) | - | 180 (90) | Pukul 14 | 2,8 m | 14 |
 | Zombie Panglima (bos, gel. 10) | - | 300 (150) | Lempar batu 10, pukul 16 | batu 30 m, pukul 5,5 m | 3,3 (batu) / 10,7 (pukul) |
@@ -94,7 +109,7 @@ Semua angka **Normal**. "Dasar" adalah damage sebelum pengali kesulitan (Mudah x
 
 ### Ringkasan
 
-Ringkasan per babak ada di bagian **Sistem Babak dan Gelombang** di atas, dan angka lengkap tiap musuh ada di tabel serangan. Hadiah koin / skor: Zombie 5 / 10, Monster 10 / 20, Robot 8 / 15, Drone 10 / 20, Laser Robot 15 / 30, Alien 12 / 22, Mecha Robot 25 / 40, Kuntilanak dan Pocong 20 / 40, Bayangan Putih 25 / 50, Tuyul 20 / 35, Banaspati 25 / 50; bos 100 sampai 300 koin. Elite memberi hadiah 2x.
+Ringkasan per babak ada di bagian **Sistem Babak dan Gelombang** di atas, dan angka lengkap tiap musuh ada di tabel serangan. Hadiah koin / skor: Zombie 5 / 10, Monster 10 / 20, Robot 8 / 15, Drone 10 / 20, Laser Robot 15 / 30, Alien 12 / 22, Mecha Robot 25 / 40, Kuntilanak dan Pocong 20 / 40, Bayangan Putih 25 / 50, Tuyul 20 / 35, Banaspati 25 / 50; bos 100 sampai 300 koin.
 
 Catatan: darah bos = angka rancangan pada Normal (dasar dikali pengali kesulitan); setelah gelombang 50 bos mengulang dengan darah +50% tiap putaran 50 gelombang. "Skor" bertambah 1,5x untuk tembakan kepala.
 
@@ -213,11 +228,11 @@ Darah bos (Normal) sama dengan angka di rancangan; bos tidak memakai pengali dar
 - **B3 Raksasa Batu (gel. 15, siang):** melempar batu, memukul; memanggil 2 monster tiap 15 s.
 - **B4 Berserk Monster (gel. 20, siang):** kecepatan 4,5 (naik saat mengamuk), menerkam (24) dan menggigit (20); tanpa pasukan.
 - **B5 Titan Mecha Robot (gel. 25, siang):** 3 tembakan beruntun 9; memanggil 2 robot atau drone tiap 14 s; mengamuk di bawah 30% darah.
-- **B6 UFO Raksasa (gel. 30, malam):** laser area radius 7 m; memanggil 2 drone elite tiap 14 s.
+- **B6 UFO Raksasa (gel. 30, malam):** laser area radius 7 m; memanggil 2 Drone Pemburu tiap 14 s.
 - **B7 Great Banaspati (gel. 35, malam):** bola api dan area api; memanggil 2 Banaspati tiap 14 s.
 - **B8 Gendruwo Penguasa Hutan (gel. 40, malam):** bantingan area radius 9 m; memanggil 2 hantu tiap 14 s.
-- **B9 Berserk Zombie (gel. 45, siang):** hantaman kuat, cepat; memanggil 3 zombie elite tiap 12 s.
-- **B10 Raja Kiamat (gel. 50, siang dan malam):** 3 fase. Fase 1 (100% sampai 65%): pasukan zombie. Fase 2 (65% sampai 30%): lebih cepat, memanggil monster dan robot. Fase 3 (di bawah 30%): mengamuk, memanggil campuran elite.
+- **B9 Penjaga Neraka (gel. 45, siang):** raksasa neraka bertanduk, gerak 2,4 m/s. Serangan: (1) bantingan area radius 9 m; (2) lautan api, tiap 9 detik membuat 3 zona api radius 12 m di sekitarmu selama 9 detik, 14 damage per detik; (3) bola api, 3 sekaligus tiap 3,6 detik, 20 damage dengan ledakan radius 5,5 m; (4) ledakan neraka tiap 13 detik, radius 14 m (damage sampai 34 jika dekat) dan meninggalkan api 7 detik, 18 damage per detik. Memanggil 3 musuh (Banaspati, Kuntilanak Hitam, Banaspati Biru) tiap 13 detik. Saat darah di bawah 30% semua serangan 30% lebih cepat.
+- **B10 Raja Kiamat (gel. 50, siang dan malam):** 3 fase. Fase 1 (100% sampai 65%): pasukan zombie. Fase 2 (65% sampai 30%): lebih cepat, memanggil monster dan robot. Fase 3 (di bawah 30%): mengamuk, memanggil campuran musuh kuat (Robot Gigant Tank, Monster Buas, Drone Pemburu, Wewe Gombel, Alien Gemuk, Banaspati Biru).
 
 **Aturan darah 10%:**
 - Bos gelombang 5, 15, 25, 35, 45: saat darah tinggal 10%, gelombang berikutnya langsung masuk (hanya satu). Waktu gelombang berhenti sampai bos mati, lalu 2 menit kemudian gelombang berikutnya masuk.

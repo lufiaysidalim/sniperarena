@@ -1456,7 +1456,7 @@ function mkEnemy(type){
   const t=ET[type];o.type=type;o.hp=t.hp*DF().hp;o.vy=0;o.gr=true;o.atk=.5;o.cd=rnd(.6,1.6);o.ni=0;o.R=null;o.aw=0;o.fl=0;o.wt=0;o.wx=0;o.wz=0;o.los=false;o.lt=0;o.bq=0;o.sd=Math.random()<.5?1:-1;o.sdt=rnd(1,3);o.lng=0;o.cdn=rnd(1,3);o.hy=rnd(5,8);o.orb=rnd(0,6.28);o.od=Math.random()<.5?1:-1;o.seed=o.seed||Math.random()*6;o.thr=0;o.bt=rnd(2,4);o.al=1;o.hc=0;o.dive=0;o.lit=0;o.gt=rnd(8,22);o.dash=0;o.wh=rnd(1,4);o.howled=0;o.spm=1;if(type==='bzombie'||type==='bbeast')o.cf=CF[mt];
   o.g.userData.e=o;return o;
 }
-let evenSp=false;
+let evenSp=false;const WAVET=120;
 function spawnE(type){
   const e=mkEnemy(type);let x=0,z=0;
   for(let k=0;k<40;k++){if(evenSp){x=rnd(-MH+8,MH-8);z=rnd(-MH+8,MH-8);if(Math.hypot(x-p.x,z-p.z)<34||terrH(x,z)<-.5||solidAt(x,.5,z)||solidAt(x,1.5,z)||inShop(x,z,-3))continue;break}const a=rnd(0,6.283),d=ET[type].ghost?rnd(24,40):rnd(38,68);x=cl(p.x+Math.cos(a)*d,-MH+3,MH-3);z=cl(p.z+Math.sin(a)*d,-MH+3,MH-3);if(terrH(x,z)<-.5||solidAt(x,.5,z)||solidAt(x,1.5,z))continue;break}
@@ -3219,12 +3219,12 @@ const HEALR=.5;let fallPk=0,lowPrev=false,hbT=0,t0=performance.now();
     if(depth>.05&&(mf||mr)&&Math.random()<dt*4)ripple(p.x,wlAt(p.x,p.z)+floodH+.01,p.z,.9);
     rgn+=dt;if(K.br&&rcT<=0&&rgn>1&&hp<100&&hp>0)hp=Math.min(100,hp+HEALR*dt);
     if(!p.gr&&depth<.3){fallPk=Math.max(fallPk,p.y)}else{const fd=fallPk-p.y;if(fd>4&&depth<.5&&!disarOn()){hurt(Math.round((fd-3.5)*6),true,'Jatuh dari ketinggian');shake=Math.max(shake,.9);snd('boom')}fallPk=p.y}
-    if(!enemies.length&&!dying.length){
-      if(nextT<0){nextT=2;if(wave>0){for(let s=0;s<8;s++)if(AT[s]&&own[s]){AM[s]=MAG[s];addRes(AT[s],Math.round(ATA[AT[s]]*.35))}rl=0}}
+    {
+      if(nextT<0)nextT=2;
       nextT-=dt;
       if(bossWait&&(!tAuto||jumForce))bossWait=false;
       if(nextT<=0&&(wave+1)%5===0&&tAuto&&!jumForce){const B=BOSSES[((wave+1)/5-1)%BOSSES.length],need=B.tm==='Siang'?1:B.tm==='Malam'?2:0,ok=need===0||(need===1?dayF>.6:dayF<.3);if(!ok){tod=(tod+dt*8/300)%1;if(!bossWait){bossWait=true;banner('Bos '+B.n+' menunggu '+(need===1?'siang':'malam')+'...')}nextT=0;}else bossWait=false}
-      if(nextT<=0&&!bossWait){wave++;const L=waveComp(wave);L.forEach(n=>{if(n[0]==='B')spawnBoss(n.slice(2),wave);else{evenSp=true;spawnE(n);evenSp=false}});nextT=-1;const u=[];L.forEach(n=>{const nm=EN[n[0]==='B'?n.slice(2):n];if(u.indexOf(nm)<0)u.push(nm)});banner('Gelombang '+wave+': '+u.join(', '))}
+      if(nextT<=0&&!bossWait&&!((wave+1)%5===0&&bossOn)){if(wave>0){for(let s=0;s<8;s++)if(AT[s]&&own[s]){AM[s]=MAG[s];addRes(AT[s],Math.round(ATA[AT[s]]*.35))}rl=0}wave++;const L=waveComp(wave);L.forEach(n=>{if(n[0]==='B')spawnBoss(n.slice(2),wave);else if(enemies.length<150){evenSp=true;spawnE(n);evenSp=false}});nextT=WAVET;const u=[];L.forEach(n=>{const nm=EN[n[0]==='B'?n.slice(2):n];if(u.indexOf(nm)<0)u.push(nm)});banner('Gelombang '+wave+': '+u.join(', '))}
     }
   }else if(started){solveBody(p,.45,1.75,.5,dt)}
   updWeather(dt);updTornado(dt);
@@ -3262,7 +3262,7 @@ const HEALR=.5;let fallPk=0,lowPrev=false,hbT=0,t0=performance.now();
   {const w=W(),md=getMode(),mainT=w.n+(wi===7?(bowT>0?'  memasang panah…':'  ∞'):rl>0?'  mengisi…':wi===2?'':'  '+AM[wi]+'/'+MAG[wi]+'  ['+RES[AT[wi]]+']'),infoT=[w.cal,w.dc?'Dmg '+w.dc:'',w.rc,md?MODEN[md].split(' (')[0]:''].filter(Boolean).join(' · ')+(w.fm&&w.fm.length>1?' (X / ketuk: ganti mode)':''),h=mainT+(infoT?'<br><small>'+infoT+'</small>':'');if(h!==amC){amC=h;$('am').innerHTML=h}}
   $('mkn').textContent=mkc;$('mkb').classList.toggle('off',mkc<=0);$('gen').textContent=gE;$('gsn').textContent=gS;$('geb').classList.toggle('off',gE<=0);$('gsb').classList.toggle('off',gS<=0);$('zmb').classList.toggle('off',!(wi===0||wi===5));for(const k of EQK){const el=EQE[k],v=eq[k];if(el._v!==v){el._v=v;el.classList.toggle('on',v>0);el.lastChild.textContent=v||''}}
   $('hd').textContent=rcT>0&&!over?'🪨 Berlindung dalam batu ROCKY ('+Math.ceil(rcT)+' d). Hanya Medkit yang bisa dipakai':arT>0&&!over?'🤖 Armor ROBOTO ('+Math.ceil(arT)+' d): +50% damage, nyawa pulih, tidak bisa lari':K.br&&!over?(hp<100?'🧘 Bermeditasi… nyawa pulih (tidak bisa gerak/menembak)':'🧘 Nyawa penuh'):hidden?'🌿 Bersembunyi':nunHeal?'💚 NUUN menyembuhkan tim':'';
-  $('sc').textContent='Skor '+score;$('cn').textContent='Koin '+coins;$('wv').textContent=wave?'Gelombang '+wave+' · '+DF().n:'';
+  $('sc').textContent='Skor '+score;$('cn').textContent='Koin '+coins;$('wv').textContent=wave?'Gelombang '+wave+' · '+DF().n+' · ⏱'+(nextT>0?Math.ceil(nextT)+'d':(bossWait?'bos':'..')):'';
   let nd=99;for(const e of enemies)if(ET[e.type].ghost){const q=Math.hypot(e.x-p.x,e.z-p.z);if(q<nd)nd=q}
   fear=Math.max(Math.max(0,1-nd/22),fearT);fearT=Math.max(0,fearT-dt);$('fr').style.opacity=Math.min(.85,fear*.9);
   const low=hp<35&&!over;if(low!==lowPrev){R.domElement.style.filter=low?'saturate(.55) contrast(1.1)':'';lowPrev=low}
@@ -3460,7 +3460,7 @@ const SLIDES=[
   rw('','🌊','Banjir bandang','Air naik dan berlumpur. Naik ke lantai atas bangunan.')+
   rw('','⛈','Hujan badai petir','Petir menyambar tempat terbuka dan menara. Jauhi tempat terbuka.')+
   rw('','❄','Badai salju abadi','Berlangsung 3 menit. Kecepatan gerak dan kecepatan serangan kamu, rekan AI, dan musuh turun 40%.')},
- {t:'Dunia & Lainnya',f:()=>rw('','⚔','Kekuatan musuh','Darah dan damage musuh 2x lipat. Damage musuh naik 4% tiap gelombang (maksimal +100%). Tingkat kesulitan mengalikan lagi.')+
+ {t:'Dunia & Lainnya',f:()=>rw('','🌊','Gelombang','Gelombang baru muncul tiap 2 menit, tanpa perlu menghabiskan musuh dulu, jadi sisa musuh menumpuk. Waktu menuju gelombang berikut tampil di samping nomor gelombang. Peluru terisi 35% tiap gelombang baru. Gelombang bos menunggu bos sebelumnya kalah.')+rw('','⚔','Kekuatan musuh','Darah dan damage musuh 2x lipat. Damage musuh naik 4% tiap gelombang (maksimal +100%). Tingkat kesulitan mengalikan lagi.')+
   rw('','🌿','Semak','Masuk semak membuatmu tidak terlihat (musuh baru melihat dari jarak dekat). Hanya muat 1 orang, termasuk rekan AI (HAYHA).')+
   rw('','🌗','Siang & malam','Musuh berbeda muncul siang dan malam. Malam lebih gelap dan banyak hantu.')+
   rw('','🌧','Cuaca','Hujan, salju, kabut memengaruhi jarak pandang dan kecepatan.')+

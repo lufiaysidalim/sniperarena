@@ -8,7 +8,7 @@ Semua angka untuk kesulitan **Normal**, kecuali ada keterangan lain. Jumlah musu
 - Gelombang 51 ke atas mengulang pola gelombang 1 sampai 50, bosnya +50% darah tiap putaran.
 - **Kekuatan naik tiap gelombang, sedikit demi sedikit:** darah musuh biasa x(1 + (gelombang - 1) / 49), jadi x1,0 di gelombang 1, x1,2 di gelombang 11, x1,4 di gelombang 21, x1,6 di gelombang 31, x1,8 di gelombang 41, dan x2,0 di gelombang 50. Damage musuh biasa x(1 + 0,4 x (gelombang - 1) / 49), dari x1,0 sampai x1,4. **Hewan mutasi tidak dikali pengali ini** (darah tetap 150% dan damage 100% dari hewan acuan). Bos memakai angka sendiri.
 - Tidak ada sistem musuh acak yang lebih kuat. Musuh yang lebih kuat adalah jenis tersendiri dengan nama, warna, dan ukuran berbeda, dan muncul di gelombang akhir tiap babak.
-- Waktu: Siang atau Malam. Serigala dan kelelawar (biasa maupun mutasi) hanya keluar di gelombang malam, hewan siang hanya di gelombang siang.
+- Waktu: tiap gelombang adalah 1 siklus siang-malam 24 jam yang berlangsung 2 menit. Gelombang 1 sampai 30 mulai pukul 06.00, gelombang 31 sampai 50 mulai pukul 18.00. Gelombang 0 (awal permainan) adalah satu siklus tanpa musuh. Gelombang bos mengikuti darah bos, dan setelah bos gel. 10, 20, 30, 40 ada gelombang penenang tanpa musuh. Cuaca dan waktu terkunci selama permainan. Musuh siang dan malam bisa muncul bersamaan.
 - Kolom Jumlah adalah total musuh per gelombang. Jenis dipilih acak dari kolom Jenis musuh, jadi tiap jenis kira-kira sama banyak.
 
 ## Jumlah varian musuh (sama di tiap babak)
@@ -29,16 +29,16 @@ Varian babak ini (12): Zombie, Kelinci Zombie, Zombie Cepat, Rusa Zombie, Zombie
 
 | Gel. | Waktu | Jumlah varian | Jumlah musuh (Mudah / Normal / Susah) | Jenis musuh | Bos |
 |---|---|---|---|---|---|
-| 1 | Siang | 2 | 12 / 16 / 21 | Zombie, Kelinci Zombie | - |
-| 2 | Siang | 3 | 15 / 20 / 26 | Zombie, Kelinci Zombie, Zombie Cepat | - |
-| 3 | Siang | 3 | 18 / 24 / 31 | Zombie, Zombie Cepat, Rusa Zombie | - |
-| 4 | Siang | 4 | 18 / 24 / 31 | Zombie, Zombie Cepat, Rusa Zombie, Zombie Tulang | - |
-| 5 | Siang | 5 | 21 / 28 / 36 | Zombie, Zombie Cepat, Rusa Zombie, Zombie Tulang, Zombie Kuat | ZOMBIE UTAMA (darah 180, Siang) |
-| 6 | Siang | 5 | 24 / 32 / 42 | Zombie, Zombie Cepat, Zombie Tulang, Zombie Pelempar, Burung Zombie | - |
-| 7 | Siang | 6 | 27 / 36 / 47 | Zombie, Zombie Kuat, Zombie Pelempar, Zombie Tulang, Rusa Zombie, Burung Zombie | - |
-| 8 | Siang | 7 | 30 / 40 / 52 | Zombie, Zombie Cepat, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Kelinci Zombie | - |
-| 9 | Bebas | 8 | 33 / 44 / 57 | Zombie, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Rusa Zombie, Kelinci Zombie, Zombie Rusa Tulang | - |
-| 10 | Siang | 10 | 36 / 48 / 62 | Zombie, Zombie Cepat, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Burung Zombie, Zombie Penjagal, Zombie Gajah, Kelinci Zombie | ZOMBIE PANGLIMA (darah 300, Siang) |
+| 1 | Mulai 06.00 | 2 | 12 / 16 / 21 | Zombie, Kelinci Zombie | - |
+| 2 | Mulai 06.00 | 3 | 15 / 20 / 26 | Zombie, Kelinci Zombie, Zombie Cepat | - |
+| 3 | Mulai 06.00 | 3 | 18 / 24 / 31 | Zombie, Zombie Cepat, Rusa Zombie | - |
+| 4 | Mulai 06.00 | 4 | 18 / 24 / 31 | Zombie, Zombie Cepat, Rusa Zombie, Zombie Tulang | - |
+| 5 | Mulai 06.00 | 5 | 21 / 28 / 36 | Zombie, Zombie Cepat, Rusa Zombie, Zombie Tulang, Zombie Kuat | ZOMBIE UTAMA (darah 180, Siang) |
+| 6 | Mulai 06.00 | 5 | 24 / 32 / 42 | Zombie, Zombie Cepat, Zombie Tulang, Zombie Pelempar, Burung Zombie | - |
+| 7 | Mulai 06.00 | 6 | 27 / 36 / 47 | Zombie, Zombie Kuat, Zombie Pelempar, Zombie Tulang, Rusa Zombie, Burung Zombie | - |
+| 8 | Mulai 06.00 | 7 | 30 / 40 / 52 | Zombie, Zombie Cepat, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Kelinci Zombie | - |
+| 9 | Mulai 06.00 | 8 | 33 / 44 / 57 | Zombie, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Rusa Zombie, Kelinci Zombie, Zombie Rusa Tulang | - |
+| 10 | Mulai 06.00 | 10 | 36 / 48 / 62 | Zombie, Zombie Cepat, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Burung Zombie, Zombie Penjagal, Zombie Gajah, Kelinci Zombie | ZOMBIE PANGLIMA (darah 300, Siang) |
 
 ### Babak 2: Hutan Mutasi (11-20)
 
@@ -46,16 +46,16 @@ Varian babak ini (12): Monster, Ular Mutasi, Monster Cepat, Elang Mutasi, Monste
 
 | Gel. | Waktu | Jumlah varian | Jumlah musuh (Mudah / Normal / Susah) | Jenis musuh | Bos |
 |---|---|---|---|---|---|
-| 11 | Siang | 2 | 30 / 40 / 52 | Monster, Ular Mutasi | - |
-| 12 | Siang | 3 | 30 / 40 / 52 | Monster, Monster Cepat, Elang Mutasi | - |
-| 13 | Siang | 3 | 33 / 44 / 57 | Monster, Monster Gajah, Harimau Mutasi | - |
-| 14 | Siang | 4 | 36 / 48 / 62 | Monster, Monster Cepat, Monster Penyergap, Harimau Mutasi | - |
-| 15 | Siang | 5 | 36 / 48 / 62 | Monster, Monster Penyergap, Singa Mutasi, Harimau Mutasi, Ular Mutasi | RAKSASA BATU (darah 400, Siang) |
-| 16 | Siang | 5 | 39 / 52 / 68 | Monster, Monster Cepat, Monster Gajah, Elang Mutasi, Singa Mutasi | - |
-| 17 | Malam | 6 | 42 / 56 / 73 | Monster, Monster Cepat, Monster Gajah, Monster Racun, Serigala Mutasi, Kelelawar Mutasi | - |
-| 18 | Malam | 7 | 45 / 60 / 78 | Monster, Monster Cepat, Monster Gajah, Monster Penyergap, Monster Racun, Serigala Mutasi, Kelelawar Mutasi | - |
-| 19 | Siang | 8 | 48 / 64 / 83 | Monster, Monster Cepat, Monster Penyergap, Monster Racun, Harimau Mutasi, Singa Mutasi, Beruang Mutasi, Ular Mutasi | - |
-| 20 | Siang | 10 | 51 / 68 / 88 | Monster, Monster Cepat, Monster Gajah, Monster Penyergap, Monster Racun, Harimau Mutasi, Singa Mutasi, Beruang Mutasi, Ular Mutasi, Elang Mutasi | BERSERK MONSTER (darah 500, Siang) |
+| 11 | Mulai 06.00 | 2 | 30 / 40 / 52 | Monster, Ular Mutasi | - |
+| 12 | Mulai 06.00 | 3 | 30 / 40 / 52 | Monster, Monster Cepat, Elang Mutasi | - |
+| 13 | Mulai 06.00 | 3 | 33 / 44 / 57 | Monster, Monster Gajah, Harimau Mutasi | - |
+| 14 | Mulai 06.00 | 4 | 36 / 48 / 62 | Monster, Monster Cepat, Monster Penyergap, Harimau Mutasi | - |
+| 15 | Mulai 06.00 | 5 | 36 / 48 / 62 | Monster, Monster Penyergap, Singa Mutasi, Harimau Mutasi, Ular Mutasi | RAKSASA BATU (darah 400, Siang) |
+| 16 | Mulai 06.00 | 5 | 39 / 52 / 68 | Monster, Monster Cepat, Monster Gajah, Elang Mutasi, Singa Mutasi | - |
+| 17 | Mulai 06.00, hujan (kelelawar mutasi) | 6 | 42 / 56 / 73 | Monster, Monster Cepat, Monster Gajah, Monster Racun, Serigala Mutasi, Kelelawar Mutasi | - |
+| 18 | Mulai 06.00, gerhana (serigala mutasi) | 7 | 45 / 60 / 78 | Monster, Monster Cepat, Monster Gajah, Monster Penyergap, Monster Racun, Serigala Mutasi, Kelelawar Mutasi | - |
+| 19 | Mulai 06.00 | 8 | 48 / 64 / 83 | Monster, Monster Cepat, Monster Penyergap, Monster Racun, Harimau Mutasi, Singa Mutasi, Beruang Mutasi, Ular Mutasi | - |
+| 20 | Mulai 06.00 | 10 | 51 / 68 / 88 | Monster, Monster Cepat, Monster Gajah, Monster Penyergap, Monster Racun, Harimau Mutasi, Singa Mutasi, Beruang Mutasi, Ular Mutasi, Elang Mutasi | BERSERK MONSTER (darah 500, Siang) |
 
 ### Babak 3: Invasi Mesin (21-30)
 
@@ -63,16 +63,16 @@ Varian babak ini (12): Robot, Robot Cepat, Drone, Alien Gemuk, Laser Robot, Dron
 
 | Gel. | Waktu | Jumlah varian | Jumlah musuh (Mudah / Normal / Susah) | Jenis musuh | Bos |
 |---|---|---|---|---|---|
-| 21 | Siang | 2 | 39 / 52 / 68 | Robot, Robot Cepat | - |
-| 22 | Siang | 3 | 42 / 56 / 73 | Robot, Drone, Robot Cepat | - |
-| 23 | Siang | 3 | 45 / 60 / 78 | Robot, Alien Gemuk, Drone | - |
-| 24 | Siang | 4 | 48 / 64 / 83 | Robot, Drone, Alien Gemuk, Laser Robot | - |
-| 25 | Siang | 5 | 51 / 68 / 88 | Robot, Drone, Alien Gemuk, Laser Robot, Robot Cepat | TITAN MECHA ROBOT (darah 650, Siang) |
-| 26 | Bebas | 5 | 51 / 68 / 88 | Robot, Drone, Drone Berat, Laser Robot, Alien | - |
-| 27 | Bebas | 6 | 54 / 72 / 94 | Robot, Alien Gemuk, Drone, Laser Robot, Alien, Mecha Robot | - |
-| 28 | Malam | 7 | 57 / 76 / 99 | Robot, Drone, Alien Gemuk, Laser Robot, Alien, Mecha Robot, Drone Pemburu | - |
-| 29 | Bebas | 8 | 60 / 80 / 104 | Robot, Robot Cepat, Alien Gemuk, Drone, Drone Berat, Laser Robot, Alien, Mecha Robot | - |
-| 30 | Malam | 10 | 60 / 80 / 104 | Robot, Robot Cepat, Alien Gemuk, Robot Penghancur, Drone, Drone Pemburu, Laser Robot, Robot Anjing, Alien, Robot Tank | UFO RAKSASA (darah 800, Malam) |
+| 21 | Mulai 06.00 | 2 | 39 / 52 / 68 | Robot, Robot Cepat | - |
+| 22 | Mulai 06.00 | 3 | 42 / 56 / 73 | Robot, Drone, Robot Cepat | - |
+| 23 | Mulai 06.00 | 3 | 45 / 60 / 78 | Robot, Alien Gemuk, Drone | - |
+| 24 | Mulai 06.00 | 4 | 48 / 64 / 83 | Robot, Drone, Alien Gemuk, Laser Robot | - |
+| 25 | Mulai 06.00 | 5 | 51 / 68 / 88 | Robot, Drone, Alien Gemuk, Laser Robot, Robot Cepat | TITAN MECHA ROBOT (darah 650, Siang) |
+| 26 | Mulai 06.00 | 5 | 51 / 68 / 88 | Robot, Drone, Drone Berat, Laser Robot, Alien | - |
+| 27 | Mulai 06.00 | 6 | 54 / 72 / 94 | Robot, Alien Gemuk, Drone, Laser Robot, Alien, Mecha Robot | - |
+| 28 | Mulai 06.00, mendung (drone) | 7 | 57 / 76 / 99 | Robot, Drone, Alien Gemuk, Laser Robot, Alien, Mecha Robot, Drone Pemburu | - |
+| 29 | Mulai 06.00 | 8 | 60 / 80 / 104 | Robot, Robot Cepat, Alien Gemuk, Drone, Drone Berat, Laser Robot, Alien, Mecha Robot | - |
+| 30 | Mulai 06.00, mendung, 3 fase | 10 | 60 / 80 / 104 | Robot, Robot Cepat, Alien Gemuk, Robot Penghancur, Drone, Drone Pemburu, Laser Robot, Robot Anjing, Alien, Robot Tank | UFO RAKSASA (darah 800, Malam) |
 
 ### Babak 4: Kebangkitan Gaib (31-40)
 
@@ -80,16 +80,16 @@ Varian babak ini (12): Kuntilanak, Bayangan Putih, Pocong, Tuyul, Banaspati, Kuy
 
 | Gel. | Waktu | Jumlah varian | Jumlah musuh (Mudah / Normal / Susah) | Jenis musuh | Bos |
 |---|---|---|---|---|---|
-| 31 | Malam | 2 | 42 / 56 / 73 | Kuntilanak, Bayangan Putih | - |
-| 32 | Malam | 3 | 45 / 60 / 78 | Kuntilanak, Pocong, Bayangan Putih | - |
-| 33 | Malam | 3 | 48 / 64 / 83 | Pocong, Bayangan Putih, Tuyul | - |
-| 34 | Malam | 4 | 51 / 68 / 88 | Kuntilanak, Pocong, Tuyul, Banaspati | - |
-| 35 | Malam | 5 | 54 / 72 / 94 | Kuntilanak, Pocong, Bayangan Putih, Tuyul, Banaspati | GREAT BANASPATI (darah 900, Malam) |
-| 36 | Malam | 5 | 54 / 72 / 94 | Banaspati, Bayangan Putih, Tuyul, Kuyang, Gundul Pringis | - |
-| 37 | Malam | 6 | 57 / 76 / 99 | Kuntilanak, Pocong, Bayangan Putih, Wewe Gombel, Pocong Hitam, Gundul Pringis | - |
-| 38 | Malam | 7 | 60 / 80 / 104 | Kuntilanak, Pocong, Banaspati, Gundul Pringis, Kuntilanak Merah, Tuyul, Bayangan Putih | - |
-| 39 | Malam | 8 | 63 / 84 / 109 | Kuntilanak, Pocong, Bayangan Putih, Tuyul, Banaspati, Wewe Gombel, Pocong Hitam, Kuntilanak Merah | - |
-| 40 | Malam | 10 | 63 / 84 / 109 | Kuntilanak, Pocong, Bayangan Putih, Tuyul, Banaspati, Wewe Gombel, Pocong Hitam, Kuyang, Hantu Kabut, Banaspati Biru | GENDRUWO PENGUASA HUTAN (darah 1100, Malam) |
+| 31 | Mulai 18.00, hujan-kabut | 2 | 42 / 56 / 73 | Kuntilanak, Bayangan Putih | - |
+| 32 | Mulai 18.00, hujan-kabut | 3 | 45 / 60 / 78 | Kuntilanak, Pocong, Bayangan Putih | - |
+| 33 | Mulai 18.00, hujan-kabut | 3 | 48 / 64 / 83 | Pocong, Bayangan Putih, Tuyul | - |
+| 34 | Mulai 18.00, hujan-kabut | 4 | 51 / 68 / 88 | Kuntilanak, Pocong, Tuyul, Banaspati | - |
+| 35 | Mulai 18.00, hujan-kabut | 5 | 54 / 72 / 94 | Kuntilanak, Pocong, Bayangan Putih, Tuyul, Banaspati | GREAT BANASPATI (darah 900, Malam) |
+| 36 | Mulai 18.00, hujan-kabut | 5 | 54 / 72 / 94 | Banaspati, Bayangan Putih, Tuyul, Kuyang, Gundul Pringis | - |
+| 37 | Mulai 18.00, hujan-kabut | 6 | 57 / 76 / 99 | Kuntilanak, Pocong, Bayangan Putih, Wewe Gombel, Pocong Hitam, Gundul Pringis | - |
+| 38 | Mulai 18.00, hujan-kabut | 7 | 60 / 80 / 104 | Kuntilanak, Pocong, Banaspati, Gundul Pringis, Kuntilanak Merah, Tuyul, Bayangan Putih | - |
+| 39 | Mulai 18.00, hujan-kabut | 8 | 63 / 84 / 109 | Kuntilanak, Pocong, Bayangan Putih, Tuyul, Banaspati, Wewe Gombel, Pocong Hitam, Kuntilanak Merah | - |
+| 40 | Mulai 18.00, hujan-kabut | 10 | 63 / 84 / 109 | Kuntilanak, Pocong, Bayangan Putih, Tuyul, Banaspati, Wewe Gombel, Pocong Hitam, Kuyang, Hantu Kabut, Banaspati Biru | GENDRUWO PENGUASA HUTAN (darah 1100, Malam) |
 
 ### Babak 5: Kiamat dan Penguasa Dunia (41-50)
 
@@ -97,16 +97,16 @@ Varian babak ini (12): Zombie, Monster, Robot, Kuntilanak, Mecha Robot, Banaspat
 
 | Gel. | Waktu | Jumlah varian | Jumlah musuh (Mudah / Normal / Susah) | Jenis musuh | Bos |
 |---|---|---|---|---|---|
-| 41 | Siang | 2 | 54 / 72 / 94 | Zombie, Monster | - |
-| 42 | Siang | 3 | 57 / 76 / 99 | Zombie, Monster, Robot | - |
-| 43 | Malam | 3 | 60 / 80 / 104 | Monster, Robot, Kuntilanak | - |
-| 44 | Malam | 4 | 63 / 84 / 109 | Robot, Mecha Robot, Banaspati, Monster | - |
-| 45 | Siang | 5 | 66 / 88 / 114 | Zombie, Monster, Robot, Kuntilanak, Pocong | PENJAGA NERAKA (darah 1200, Siang) |
-| 46 | Siang | 5 | 63 / 84 / 109 | Kuntilanak Hitam, Monster, Alien Gemuk, Zombie Pelempar, Monster Gajah | - |
-| 47 | Malam | 6 | 66 / 88 / 114 | Kuntilanak, Pocong, Banaspati, Zombie Pelempar, Alien Gemuk, Zombie Penjagal | - |
-| 48 | Bebas | 7 | 69 / 92 / 120 | Zombie, Monster, Robot, Mecha Robot, Kuntilanak, Pocong, Zombie Penjagal | - |
-| 49 | Bebas | 8 | 72 / 96 / 125 | Zombie, Zombie Pelempar, Monster, Monster Gajah, Robot, Alien Gemuk, Kuntilanak, Pocong | - |
-| 50 | Bebas | 10 | 75 / 100 / 130 | Zombie, Zombie Pelempar, Monster, Monster Gajah, Robot, Alien Gemuk, Mecha Robot, Kuntilanak, Pocong, Banaspati | RAJA KIAMAT (darah 2500, Siang & malam) |
+| 41 | Mulai 18.00, langit merah | 2 | 54 / 72 / 94 | Zombie, Monster | - |
+| 42 | Mulai 18.00, langit merah | 3 | 57 / 76 / 99 | Zombie, Monster, Robot | - |
+| 43 | Mulai 18.00, langit merah | 3 | 60 / 80 / 104 | Monster, Robot, Kuntilanak | - |
+| 44 | Mulai 18.00, langit merah | 4 | 63 / 84 / 109 | Robot, Mecha Robot, Banaspati, Monster | - |
+| 45 | Mulai 18.00, langit merah | 5 | 66 / 88 / 114 | Zombie, Monster, Robot, Kuntilanak, Pocong | PENJAGA NERAKA (darah 1200, Siang) |
+| 46 | Mulai 18.00, langit merah | 5 | 63 / 84 / 109 | Kuntilanak Hitam, Monster, Alien Gemuk, Zombie Pelempar, Monster Gajah | - |
+| 47 | Mulai 18.00, langit merah | 6 | 66 / 88 / 114 | Kuntilanak, Pocong, Banaspati, Zombie Pelempar, Alien Gemuk, Zombie Penjagal | - |
+| 48 | Mulai 18.00, langit merah | 7 | 69 / 92 / 120 | Zombie, Monster, Robot, Mecha Robot, Kuntilanak, Pocong, Zombie Penjagal | - |
+| 49 | Mulai 18.00, langit merah | 8 | 72 / 96 / 125 | Zombie, Zombie Pelempar, Monster, Monster Gajah, Robot, Alien Gemuk, Kuntilanak, Pocong | - |
+| 50 | Mulai 18.00, langit merah | 10 | 75 / 100 / 130 | Zombie, Zombie Pelempar, Monster, Monster Gajah, Robot, Alien Gemuk, Mecha Robot, Kuntilanak, Pocong, Banaspati | RAJA KIAMAT (darah 2500, Malam) |
 
 ## Musuh kuat tiap babak
 

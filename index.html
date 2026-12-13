@@ -156,7 +156,7 @@ html:not(.pc) #pad #r2{grid-template-columns:repeat(2,38px);gap:4px}html:not(.pc
 #thm{width:min(440px,94vw);z-index:30}#thm h2{color:#ffd45a}#thm p{font-size:14px;line-height:1.4;margin:6px 0}#tsw{width:min(420px,94vw)}#twg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#twg b{display:block;font-size:12px}#twg button{padding:5px 2px}#twg .sel{outline:2px solid #ffd45a;background:rgba(255,212,90,.25)}.pc #twg,#twg.ls{grid-template-columns:repeat(4,1fr)}#gq button.on{outline:2px solid #ffd45a}
 </style>
 </head>
-<body>
+<body><div id="tfr" style="display:none;position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#30343a,#1c1f23);clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,7% 7%,93% 7%,98% 88%,2% 88%,7% 7%)"></div>
 <div id="x"></div><div id="sr"></div><div id="hm">✕</div><div id="dm"></div><div id="lf"></div><div id="rm"></div><div id="hf"></div><div id="vz"></div><div id="rtn"></div><div id="db"></div><div id="dl"></div><div id="bb"><b id="bbn"></b><div><i id="bbf"></i></div></div><div id="bc"><div id="en"></div><div id="ms"></div></div><div id="ev"></div><div id="bl"></div><div id="fr"></div>
 <div id="hud">
   <div><div class="bar"><i id="hpb"></i></div><div class="bar"><i id="nb"></i></div><div id="am"></div><button id="pv" type="button">👁 POV: Mata</button><button id="vb" type="button">📳 Getar: Nyala</button><button id="bt" type="button">🔋 Hemat baterai: Mati</button><button id="sd" type="button">🔊 Suara: Nyala</button><div id="hd"></div></div>
@@ -172,7 +172,7 @@ html:not(.pc) #pad #r2{grid-template-columns:repeat(2,38px);gap:4px}html:not(.pc
 <div id="mn" class="pn"><h2>Sniper Arena</h2><p>Tingkat kesulitan</p><div class="gr" id="df" style="grid-template-columns:1fr 1fr 1fr"><button data-d="0">MUDAH</button><button data-d="1" class="on">NORMAL</button><button data-d="2">SUSAH</button></div><p>Pilih mode</p><div class="gr" id="md" style="grid-template-columns:1fr 1fr"><button data-m="0" class="on">SOLO</button><button data-m="1">REKAN AI</button></div><div id="tm" hidden><div id="tl"></div><button id="ta">+ Tambah rekan AI (0/3)</button><div id="tp" hidden></div><small style="opacity:.75;font-size:11px">Kemampuan tiap rekan: lihat tombol ⓘ (kanan atas).</small></div><p>Kualitas grafis</p><div class="gr" id="gq" style="grid-template-columns:1fr 1fr 1fr"><button data-g="lo">RENDAH</button><button data-g="mid">SEDANG</button><button data-g="hi">TINGGI</button></div><button id="startbtn">MULAI</button></div>
 <div id="sh" class="pn" hidden></div>
 <div id="thm" class="pn" hidden><h2 id="thn"></h2><small id="thr"></small><p id="tht"></p><small id="thb"></small><button id="thok">MULAI</button></div>
-<div id="thp" style="display:none;position:fixed;left:50%;top:64%;transform:translateX(-50%);z-index:5;color:#fff;font:bold 15px system-ui;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none"></div>
+<div id="tmr" style="display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 52px);left:50%;transform:translateX(-50%);width:min(300px,32vw);aspect-ratio:3/1;box-sizing:border-box;border:4px solid #14161a;border-radius:10px;box-shadow:0 0 0 2px #50565e,0 3px 8px #000;pointer-events:none;z-index:1"></div><div id="thp" style="display:none;position:fixed;left:50%;top:64%;transform:translateX(-50%);z-index:5;color:#fff;font:bold 15px system-ui;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none"></div>
 <div id="vc" class="pn" hidden><h2>🏆 SELAMAT, GAME SELESAI!</h2><small id="vcs"></small><p>Raja Kiamat telah dikalahkan dan dunia selamat.</p><button id="vcr">MAIN LAGI</button> <button id="vcn">LANJUT TANPA AKHIR</button></div>
 <div id="tsw" class="pn" hidden><h2>Ganti rekan AI?</h2><small id="twi"></small><div id="twg"></div><button id="twok">LANJUTKAN</button></div>
 <div id="wp" class="pn" hidden>
@@ -3367,7 +3367,7 @@ function driveTruck(dt,mf){
   const d=((p.yaw-trk.h+9.4248)%6.2832)-3.1416,mt=1.15*dt*Math.max(.25,Math.min(1,Math.abs(trk.v)/2));trk.h+=cl(d,-mt,mt);
   const tg=mf*TRK_SPD*(mf<0?.5:1);trk.v=lp(trk.v,tg,Math.min(1,dt*1.6));
   const fx=-Math.sin(trk.h),fz=-Math.cos(trk.h);let nx=trk.x+fx*trk.v*dt,nz=trk.z+fz*trk.v*dt;
-  if(Math.abs(trk.v)>.05){const sg=trk.v>0?1:-1,ex=nx+fx*3.2*sg,ez=nz+fz*3.2*sg;let bl=Math.abs(nx)>MH-4||Math.abs(nz)>MH-4||terrH(ex,ez)<-.12||terrH(nx,nz)<-.12||Math.abs(terrH(ex,ez)-trk.y)>1.3;
+  if(Math.abs(trk.v)>.05){const sg=trk.v>0?1:-1,ex=nx+fx*3.2*sg,ez=nz+fz*3.2*sg;if(Math.abs(trk.v)>.5)for(const b of barrels)if(b.fuse<0&&Math.hypot(b.x-ex,b.z-ez)<2.1)b.fuse=.05;let bl=Math.abs(nx)>MH-4||Math.abs(nz)>MH-4||terrH(ex,ez)<-.12||terrH(nx,nz)<-.12||Math.abs(terrH(ex,ez)-trk.y)>1.3;
     if(!bl)for(const sd of [-1.1,0,1.1]){const qx=ex-fz*sd,qz=ez+fx*sd;if(solidAt(qx,trk.y+.9,qz)||solidAt(qx,trk.y+1.9,qz)){bl=true;break}}
     if(bl){const sp=Math.abs(trk.v);if(sp>.8&&T>trk.cdO){trk.cdO=T+.7;const dm=12*Math.min(1,sp/TRK_SPD);truckHit(dm);burst(V3(ex,trk.y+1,ez),0xcccccc,.6);snd('hurt')}trk.v*=-.15;nx=trk.x;nz=trk.z}
     else if(Math.abs(trk.v)>.8){const sp=Math.abs(trk.v),dm=12*Math.min(1,sp/TRK_SPD),cx=nx+fx*2.6*sg,cz=nz+fz*2.6*sg;let self=0;
@@ -3393,7 +3393,7 @@ function explodeTruck(){
   enemies.slice().concat(crocs,wild).forEach(e=>{if(!e.dead&&Math.hypot(e.x-x,e.z-z)<Rr+(ET[e.type]?ET[e.type].r:0))hitE(e,50,false,true)});
   animals.slice().forEach(a=>{if(Math.hypot(a.x-x,a.z-z)<Rr)killAnimal(a)});
   barrels.forEach(b=>{if(b.fuse<0){const d=Math.hypot(b.x-x,b.z-z);if(d<Rr)b.fuse=.12+d*.03}});
-  trk.on=false;trk.fuse=-1;trk.g.visible=false;trk.resp=120;trk.v=0;banner('Truk meledak! Muncul lagi 120 detik');
+  trk.on=false;trk.fuse=-1;trk.g.visible=false;{const f=$('tfr'),m=$('tmr');if(f)f.style.display='none';if(m)m.style.display='none'}trk.resp=120;trk.v=0;banner('Truk meledak! Muncul lagi 120 detik');
 }
 function updTruck(dt){
   if(!trk.on){if(trk.resp>0){trk.resp-=dt;if(trk.resp<=0){spawnTruck();banner('Truk baru muncul di dekat titik awal')}}trk.near=false;trkLabel('💥');return}
@@ -3402,10 +3402,35 @@ function updTruck(dt){
     if(Math.floor(trk.fuse)!==Math.floor(trk.fuse+dt)){banner('⚠ TRUK MELEDAK DALAM '+Math.floor(trk.fuse)+'! KELUAR DAN MENJAUH!');snd('hurt')}
     if(trk.fuse<=0){explodeTruck();return}}
   if(!trk.in){trk.v=0;trk.near=!over&&started&&trk.fuse<0&&Math.hypot(p.x-trk.x,p.z-trk.z)<5&&Math.abs(p.y-trk.y)<3}else trk.near=false;
-  trk.g.position.set(trk.x,trk.y,trk.z);trk.g.rotation.y=trk.h+Math.PI;
+  trk.g.position.set(trk.x,trk.y,trk.z);trk.g.rotation.y=trk.h+Math.PI;trk.g.visible=!(trk.in&&!tps);{const f=$('tfr'),m=$('tmr'),on=trk.in&&!tps;if(f)f.style.display=on?'block':'none';if(m)m.style.display=on&&!trkMir.bad?'block':'none'}
   for(const a of allies)if(a.tk){const s=TSEATS[a.si||0],w=trkLoc(s[0],s[1]);a.x=w[0];a.z=w[1];a.y=trk.y+1.2;a.vy=0;a.g.position.set(a.x,a.y,a.z);if(TKR.indexOf(a.type)<0)a.g.rotation.y=trk.h+Math.PI}
   trkLabel(trk.in?'⬇':trk.near?'⬆':'💥');
   const e=$('thp');if(e){if(trk.in){e.style.display='block';e.textContent='🚚 Truk '+Math.max(0,Math.ceil(trk.hp))+'/'+TRK_HP+(trk.fuse>=0?' · MELEDAK '+Math.max(0,Math.floor(trk.fuse)):'')}else e.style.display='none'}
+}
+
+/* spion atas (kaca spion tengah) saat di dalam truk, POV mata */
+const trkMir={bad:false,n:0};
+function trkMirror(){
+  if(trkMir.bad)return;
+  try{
+    const el=$('tmr');if(!el)return;
+    if(!trkMir.rt){
+      trkMir.rt=new THREE.WebGLRenderTarget(256,96);
+      trkMir.cam=new THREE.PerspectiveCamera(46,256/96,.3,260);trkMir.cam.rotation.order='YXZ';
+      trkMir.sc=new THREE.Scene();trkMir.oc=new THREE.OrthographicCamera(-1,1,1,-1,0,2);
+      const pl=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({map:trkMir.rt.texture,side:THREE.DoubleSide}));
+      pl.scale.x=-1;trkMir.sc.add(pl);
+    }
+    const mc=trkMir.cam;mc.position.copy(cam.position);mc.position.y+=.15;mc.rotation.set(0,trk.h+Math.PI,0);
+    mc.far=Math.min(260,cam.far||260);mc.updateProjectionMatrix();
+    const ev=qLv>=3?3:2;
+    if(++trkMir.n%ev===1||ev===1){R.setRenderTarget(trkMir.rt);R.render(S,mc);R.setRenderTarget(null)}
+    const r=el.getBoundingClientRect(),W=R.domElement.clientWidth,H=R.domElement.clientHeight,b=4;
+    const x=r.left+b,y=H-r.bottom+b,w=r.width-2*b,h=r.height-2*b;
+    const ac=R.autoClear;R.autoClear=false;R.setViewport(x,y,w,h);R.setScissor(x,y,w,h);R.setScissorTest(true);
+    R.render(trkMir.sc,trkMir.oc);
+    R.setScissorTest(false);R.setViewport(0,0,W,H);R.autoClear=ac;
+  }catch(e){trkMir.bad=true;try{R.setRenderTarget(null);R.setScissorTest(false);R.autoClear=true}catch(_){}const m=$('tmr');if(m)m.style.display='none'}
 }
 /* ================= SENJATA ================= */
 const targetsList=()=>{const a=[];for(const e of enemies)a.push(e.g);for(const e of wild)a.push(e.g);for(const q of animals)if(q.g.visible)a.push(q.g);for(const c of crocs)a.push(c.g);if(trk.on&&!trk.in)a.push(trk.g);return a};
@@ -4012,7 +4037,7 @@ applyGQ();
   }else cam.position.set(p.x+sx,p.y+(hidden?1.25:1.7)-.7*sitK+sy2,p.z);
   sky.position.copy(cam.position);
   cam.rotation.set(p.pitch+kick+Math.cos(T*1.1)*amp,p.yaw+(Math.sin(T*1.3)+Math.sin(T*2.9)*.5)*amp,0);
-  if(t-radLast>(!$('fm').hidden?100:130)){radLast=t;radar()}R.shadowMap.needsUpdate=(++shN%shEvery===0);R.render(S,cam);requestAnimationFrame(loop);
+  if(t-radLast>(!$('fm').hidden?100:130)){radLast=t;radar()}R.shadowMap.needsUpdate=(++shN%shEvery===0);R.render(S,cam);if(trk.in&&!tps)trkMirror();requestAnimationFrame(loop);
 })(t0);
 
 let PS=1;
@@ -4259,6 +4284,8 @@ const SLIDES=[
   rw('','🔒','Senjata terkunci','Pemain tidak bisa menembak, menikam, atau melempar granat saat di truk. Hanya rekan penembak jarak menengah dan jauh (HA-YHA, SENA, RUMI, JAGRA, TWIN) yang menyerang dari bak truk, dengan akurasi turun 60%.')+
   rw('','🛡','Darah truk','Darah truk 50, setengah darah pemain. Selama kamu di dalam, serangan musuh jarak jauh mengenai truk, sedangkan musuh jarak dekat tidak bisa melukai. Rekan di bak tidak terluka.')+
   rw('','🚗','Menabrak','Truk yang melaju bisa menabrak musuh dan hewan: damage 0 sampai 12 tergantung kecepatan (makin cepat makin sakit, pelan hanya sedikit). Penabrak juga terluka sebesar itu (darah truk berkurang). Menabrak pohon atau bangunan tidak melukai apa pun, hanya melukai truk.')+
+  rw('','🪟','Bingkai kaca','Di POV Mata, bagian dalam truk tidak digambar; hanya ada bingkai besi di tepian layar agar pandangan depan tetap jelas. Di bagian atas tengah ada spion kecil yang menampilkan pandangan ke belakang (seperti kaca spion tengah). Di POV Tubuh, truk terlihat utuh dan spion tidak ada.')+
+  rw('','🛢','Tabrak tong','Menabrak tong merah meledakkannya. Truk menerima damage tabrakan (sesuai kecepatan) ditambah damage ledakan tong seperti biasa.')+
   rw('','🎯','Bisa ditembak','Dari luar truk, kamu bisa menembak truk (juga dari jauh). Setiap peluru mengurangi darah truk sebesar damage-nya, jadi bos yang berdiri di dekat truk bisa diledakkan dengan menembak truk sampai darahnya 0 lalu menunggu hitung mundur.')+
   rw('','💥','Meledak','Saat darah truk 0 (darah tidak pernah minus), muncul hitung mundur 5, 4, 3, 2, 1, 0 lalu truk meledak. Segera turun dan menjauh! Ledakan (radius 10 m) memberi damage 50 kepada siapa pun di dekatnya: pemain, rekan AI, hewan, dan semua musuh termasuk bos. Jadi truk bisa dijadikan bom untuk melawan bos (parkir dekat bos, lalu turun dan menjauh). Truk hilang lalu muncul lagi di titik awal setelah 120 detik.')},
 

@@ -172,7 +172,7 @@ html:not(.pc) #pad #r2{grid-template-columns:repeat(2,38px);gap:4px}html:not(.pc
 <div id="mn" class="pn"><h2>Sniper Arena</h2><p>Tingkat kesulitan</p><div class="gr" id="df" style="grid-template-columns:1fr 1fr 1fr"><button data-d="0">MUDAH</button><button data-d="1" class="on">NORMAL</button><button data-d="2">SUSAH</button></div><p>Pilih mode</p><div class="gr" id="md" style="grid-template-columns:1fr 1fr"><button data-m="0" class="on">SOLO</button><button data-m="1">REKAN AI</button></div><div id="tm" hidden><div id="tl"></div><button id="ta">+ Tambah rekan AI (0/3)</button><div id="tp" hidden></div><small style="opacity:.75;font-size:11px">Kemampuan tiap rekan: lihat tombol ⓘ (kanan atas).</small></div><p>Kualitas grafis</p><div class="gr" id="gq" style="grid-template-columns:1fr 1fr 1fr"><button data-g="lo">RENDAH</button><button data-g="mid">SEDANG</button><button data-g="hi">TINGGI</button></div><button id="startbtn">MULAI</button></div>
 <div id="sh" class="pn" hidden></div>
 <div id="thm" class="pn" hidden><h2 id="thn"></h2><small id="thr"></small><p id="tht"></p><small id="thb"></small><button id="thok">MULAI</button></div>
-<div id="tmr" style="display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 52px);left:50%;transform:translateX(-50%);width:min(300px,32vw);aspect-ratio:3/1;box-sizing:border-box;border:4px solid #14161a;border-radius:10px;box-shadow:0 0 0 2px #50565e,0 3px 8px #000;pointer-events:none;z-index:1"></div><div id="thp" style="display:none;position:fixed;left:50%;top:64%;transform:translateX(-50%);z-index:5;color:#fff;font:bold 15px system-ui;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none"></div>
+<div id="tmr" style="display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 28px);left:50%;transform:translateX(-50%);width:min(180px,19.2vw);aspect-ratio:3/1;box-sizing:border-box;border:3px solid #14161a;border-radius:10px;box-shadow:0 0 0 2px #50565e,0 3px 8px #000;pointer-events:none;z-index:1"></div><div id="thp" style="display:none;position:fixed;left:50%;top:64%;transform:translateX(-50%);z-index:5;color:#fff;font:bold 15px system-ui;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none"></div>
 <div id="vc" class="pn" hidden><h2>🏆 SELAMAT, GAME SELESAI!</h2><small id="vcs"></small><p>Raja Kiamat telah dikalahkan dan dunia selamat.</p><button id="vcr">MAIN LAGI</button> <button id="vcn">LANJUT TANPA AKHIR</button></div>
 <div id="tsw" class="pn" hidden><h2>Ganti rekan AI?</h2><small id="twi"></small><div id="twg"></div><button id="twok">LANJUTKAN</button></div>
 <div id="wp" class="pn" hidden>
@@ -3425,7 +3425,7 @@ function trkMirror(){
     mc.far=Math.min(260,cam.far||260);mc.updateProjectionMatrix();
     const ev=qLv>=3?3:2;
     if(++trkMir.n%ev===1||ev===1){R.setRenderTarget(trkMir.rt);R.render(S,mc);R.setRenderTarget(null)}
-    const r=el.getBoundingClientRect(),W=R.domElement.clientWidth,H=R.domElement.clientHeight,b=4;
+    const r=el.getBoundingClientRect(),W=R.domElement.clientWidth,H=R.domElement.clientHeight,b=3;
     const x=r.left+b,y=H-r.bottom+b,w=r.width-2*b,h=r.height-2*b;
     const ac=R.autoClear;R.autoClear=false;R.setViewport(x,y,w,h);R.setScissor(x,y,w,h);R.setScissorTest(true);
     R.render(trkMir.sc,trkMir.oc);

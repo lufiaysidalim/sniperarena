@@ -1660,7 +1660,7 @@ const ray=new THREE.Raycaster(),hint=$('hint');
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
 function banner(t){$('bn').textContent=t;bt=1.4}
 const burstG=new THREE.SphereGeometry(1,8,6);
-function burst(pt,c,s){const m=new THREE.Mesh(burstG,new THREE.MeshBasicMaterial({color:c}));m.scale.setScalar(s);m.position.copy(pt);S.add(m);fx.push({o:m,t:.35});fl.position.copy(pt);fl.position.y+=.5;fl.color.setHex(c);fl.intensity=s>1?4:1.5}
+function burst(pt,c,s){const m=new THREE.Mesh(burstG,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.5,depthWrite:false}));m.scale.setScalar(s);m.position.copy(pt);S.add(m);fx.push({o:m,t:.35});fl.position.copy(pt);fl.position.y+=.5;fl.color.setHex(c);fl.intensity=s>1?4:1.5}
 const ringG=new THREE.RingGeometry(.35,.5,20);
 function ripple(x,y,z,s){if(ripples.length>40)return;const m=new THREE.Mesh(ringG,new THREE.MeshBasicMaterial({color:0xd8eef5,transparent:true,opacity:.6,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.scale.setScalar(s);S.add(m);ripples.push({m,t:0,s})}
 function tracer(a,b,life,c){const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),new THREE.LineBasicMaterial({color:c||0xfff2a0}));S.add(ln);fx.push({o:ln,t:life})}
@@ -1917,12 +1917,12 @@ function slingFire(e){vx('s_sling',e.x,e.z);
   const ty=ET[e.type],fa=e.g.rotation.y,o=V3(e.x+Math.sin(fa)*3.2,e.y+ty.h*.5,e.z+Math.cos(fa)*3.2),dx=TG.x-o.x,dz=TG.z-o.z,dist=Math.hypot(dx,dz),tf=Math.max(.5,dist/38),g2=12;
   launch(o,V3(dx/tf+rnd(-1.4,1.4),((TG.y+1)-o.y+.5*g2*tf*tf)/tf,dz/tf+rnd(-1.4,1.4)),ty.dmg,0,g2,3.5,true);projs[projs.length-1].src='Batu ketapel Minotaur';sndAt('boom',e.x,e.z);
 }
-const zones=[],ZR=8,ZT=6,ZD=9,zoneM=new THREE.MeshBasicMaterial({color:0xff6a10,transparent:true,opacity:.42,depthWrite:false}),zoneG=new THREE.CircleGeometry(1,40),zoneMW=new THREE.MeshBasicMaterial({color:0xcfe6ff,transparent:true,opacity:.42,depthWrite:false});
+const zones=[],ZR=8,ZT=6,ZD=9,zoneM=new THREE.MeshBasicMaterial({color:0xff6a10,transparent:true,opacity:.15,depthWrite:false}),zoneG=new THREE.CircleGeometry(1,40),zoneMW=new THREE.MeshBasicMaterial({color:0xcfe6ff,transparent:true,opacity:.15,depthWrite:false});
 function mkZone(P,o){o=o||{};const y=terrH(P.x,P.z),m=new THREE.Mesh(zoneG,o.white?zoneMW:zoneM);m.rotation.x=-Math.PI/2;const R=o.r||ZR;m.scale.set(R,R,1);m.position.set(P.x,y+.12,P.z);S.add(m);zones.push({m,x:P.x,z:P.z,y,t:o.t||ZT,tk:.2,r:R,dmg:o.dmg||ZD,src:o.src||'Lingkaran api'});burst(V3(P.x,y+.5,P.z),o.white?0xdfeeff:0xff7a18,1.2);sndAt('boom',P.x,P.z)}
 function updZones(dt){
   for(let i=zones.length-1;i>=0;i--){
-    const z=zones[i];z.t-=dt;z.tk-=dt;z.m.material.opacity=.3+.12*Math.sin(T*9+i);
-    if(Math.random()<dt*14)spray(V3(z.x+rnd(-z.r,z.r)*.7,z.y+.3,z.z+rnd(-z.r,z.r)*.7),1,'spark',1.5,.08,-1.5,.7);
+    const z=zones[i];z.t-=dt;z.tk-=dt;z.m.material.opacity=.11+.04*Math.sin(T*9+i);
+    if(Math.random()<dt*7.7)spray(V3(z.x+rnd(-z.r,z.r)*.7,z.y+.3,z.z+rnd(-z.r,z.r)*.7),1,'spark',1.5,.08,-1.5,.7);
     if(z.tk<=0){z.tk=1;
       if(!over&&Math.hypot(p.x-z.x,p.z-z.z)<z.r&&Math.abs(p.y-z.y)<3)hurt(z.dmg,0,z.src);
       for(const a of allies)if(a.alive&&a.tt.targ&&Math.hypot(a.x-z.x,a.z-z.z)<z.r&&Math.abs(a.y-z.y)<3)hurtAlly(a,z.dmg,z.src)}
@@ -2343,7 +2343,7 @@ function audioAmb(dt){
 }
 /* ---------- partikel darah, percikan, asap, dekal ---------- */
 const bpG=new THREE.SphereGeometry(1,5,4),gibG=new THREE.BoxGeometry(1,1,1),decG=new THREE.CircleGeometry(1,10),woundG=new THREE.SphereGeometry(1,6,5),woundM=new THREE.MeshBasicMaterial({color:0x4a0505});
-const pM={blood:new THREE.MeshBasicMaterial({color:0x8e0c0c}),blood2:new THREE.MeshBasicMaterial({color:0xc41414}),spark:new THREE.MeshBasicMaterial({color:0xffd060}),ecto:new THREE.MeshBasicMaterial({color:0xbfffe0,transparent:true,opacity:.8}),smoke:new THREE.MeshBasicMaterial({color:0x555555,transparent:true,opacity:.5,depthWrite:false}),gib:new THREE.MeshLambertMaterial({color:0x7a1818}),dust:new THREE.MeshBasicMaterial({color:0x8a7a60,transparent:true,opacity:.6,depthWrite:false})};
+const pM={blood:new THREE.MeshBasicMaterial({color:0x8e0c0c}),blood2:new THREE.MeshBasicMaterial({color:0xc41414}),spark:new THREE.MeshBasicMaterial({color:0xffd060}),ecto:new THREE.MeshBasicMaterial({color:0xbfffe0,transparent:true,opacity:.8}),smoke:new THREE.MeshBasicMaterial({color:0x555555,transparent:true,opacity:.5,depthWrite:false}),fsmoke:new THREE.MeshBasicMaterial({color:0x555555,transparent:true,opacity:.2,depthWrite:false}),gib:new THREE.MeshLambertMaterial({color:0x7a1818}),dust:new THREE.MeshBasicMaterial({color:0x8a7a60,transparent:true,opacity:.6,depthWrite:false})};
 function spray(pt,n,mat,spd,sz,g,life,dir,gib){
   n=n>1?Math.max(1,Math.round(n*PF)):n;
   for(let i=0;i<n&&parts.length<PARTCAP;i++){
@@ -2362,7 +2362,7 @@ function updParts(dt){
   for(let i=parts.length-1;i>=0;i--){
     const q=parts[i],P=q.m.position;q.v.y-=q.g*dt;P.addScaledVector(q.v,dt);q.t-=dt;
     if(q.gib){q.m.rotation.x+=q.sx*dt;q.m.rotation.z+=q.sz*dt}
-    if(q.mat==='smoke'||q.mat==='dust')q.m.scale.multiplyScalar(1+dt*1.1);
+    if(q.mat==='smoke'||q.mat==='fsmoke'||q.mat==='dust')q.m.scale.multiplyScalar(1+dt*1.1);
     const gy=terrH(P.x,P.z)+.03,hitG=q.g>0&&P.y<gy&&q.v.y<0;
     if(q.t<=0||hitG){if(hitG&&(q.mat==='blood'||q.mat==='blood2')&&Math.random()<.5)decal(P.x,P.z,rnd(.1,.28),0x6a0808,gy-.04);S.remove(q.m);parts.splice(i,1)}
   }
@@ -2415,7 +2415,7 @@ placeBarrels();
 function resetBarrels(){barrels.forEach(b=>{S.remove(b.m);b.box.off=true});barrels.length=0;barPos.forEach(q=>addBarrel(q[0],q[1]))}
 function hitBarrel(b,d){b.hp-=d;if(b.hp<=0){if(b.fuse<0)b.fuse=.1}else spray(V3(b.x,1.1,b.z),3,'smoke',1.5,.25,-1,.8)}
 function barrelAt(pt,d){for(const b of barrels)if(Math.abs(pt.x-b.x)<.7&&Math.abs(pt.z-b.z)<.7&&pt.y<1.4){hitBarrel(b,d);return true}return false}
-const fireG=new THREE.ConeGeometry(.5,1.6,6),fireM=new THREE.MeshBasicMaterial({color:0xff7a1a,transparent:true,opacity:.8,depthWrite:false}),fireM2=new THREE.MeshBasicMaterial({color:0xffd040,transparent:true,opacity:.85,depthWrite:false});
+const fireG=new THREE.ConeGeometry(.5,1.6,6),fireM=new THREE.MeshBasicMaterial({color:0xff7a1a,transparent:true,opacity:.4,depthWrite:false}),fireM2=new THREE.MeshBasicMaterial({color:0xffd040,transparent:true,opacity:.42,depthWrite:false});
 function addFire(x,z,y){
   if(fires.length>=6)S.remove(fires.shift().m);
   const g=new THREE.Group();for(let i=0;i<4;i++){const c=new THREE.Mesh(fireG,i?fireM:fireM2);c.position.set(rnd(-.8,.8)*(i>0),.8,rnd(-.8,.8)*(i>0));c.scale.setScalar(i?rnd(.7,1.1):.6);g.add(c)}
@@ -2633,7 +2633,7 @@ function updMission(dt){
 }
 /* ---------- kebakaran hutan ---------- */
 const mkF=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,blending:THREE.AdditiveBlending}),
-  wfG=[new THREE.ConeGeometry(1.1,4.2,7),new THREE.ConeGeometry(.8,3.3,7),new THREE.ConeGeometry(.5,2.3,6)],wfMs=[mkF(0xff3208,.55),mkF(0xff8a1a,.65),mkF(0xffe070,.85)],
+  wfG=[new THREE.ConeGeometry(1.1,4.2,7),new THREE.ConeGeometry(.8,3.3,7),new THREE.ConeGeometry(.5,2.3,6)],wfMs=[mkF(0xff3208,.28),mkF(0xff8a1a,.33),mkF(0xffe070,.43)],
   wfire={on:false,x:0,z:0,px:0,pz:0,r:0,t:0,fl:[],tk:0,hk:0},wfL=new THREE.PointLight(0xff6a20,0,130,1.2),fireC=new THREE.Color(.95,.38,.1);S.add(wfL);
 function addFlame(){
   const a=rnd(0,6.283),d=Math.sqrt(Math.random())*wfire.r,x=wfire.x+Math.cos(a)*d,z=wfire.z+Math.sin(a)*d,g=new THREE.Group(),s=rnd(2.8,5.5);
@@ -2656,7 +2656,7 @@ function updFire(dt){
     f.m.children.forEach((c,j)=>{c.scale.y=(1+Math.sin(T*14+f.ph+j*2.1)*.32);const k=1+Math.sin(T*19+j*1.7+f.ph)*.14;c.scale.x=c.scale.z=k;c.rotation.y+=dt*(1+j)})}
   wfL.position.set(wfire.x,9,wfire.z);wfL.intensity=lp(wfL.intensity,(4+Math.sin(T*13)*.8+Math.sin(T*7.3)*.6)*Math.min(1,wfire.r/10),Math.min(1,dt*5));
   const R2=wfire.r;
-  if(Math.random()<dt*3.5){const a=rnd(0,6.283),d=Math.sqrt(Math.random())*R2*.55;spray(V3(wfire.x+Math.cos(a)*d,6,wfire.z+Math.sin(a)*d),1,'smoke',1.2,1.1,-2.6,2.6)}
+  if(Math.random()<dt*3.5){const a=rnd(0,6.283),d=Math.sqrt(Math.random())*R2*.55;spray(V3(wfire.x+Math.cos(a)*d,6,wfire.z+Math.sin(a)*d),1,'fsmoke',1.2,1.1,-2.6,2.6)}
   if(Math.random()<dt*45){const a=rnd(0,6.283),d=Math.sqrt(Math.random())*R2*1.1;spray(V3(wfire.x+Math.cos(a)*d,3,wfire.z+Math.sin(a)*d),1,'spark',3.5,.07,-3.5,2.4)}
   const pd=Math.hypot(p.x-wfire.x,p.z-wfire.z);let near=99,ns=1;for(const f of wfire.fl){const d=Math.hypot(p.x-f.x,p.z-f.z)-f.s*.8;if(d<near){near=d;ns=f.s}}
   smokeK=lp(smokeK,pd<R2*.9?cl(1.05-pd/(R2*.9),0,1):0,Math.min(1,dt*1.5));
@@ -3395,7 +3395,7 @@ function updLFires(dt){
     if(f.t<=0){S.remove(f.m);lfires.splice(i,1);continue}
     const k=Math.min(1,f.t/2);f.m.scale.setScalar(f.s*k);
     f.m.children.forEach((c,j)=>{c.scale.y=1+Math.sin(T*14+f.ph+j*2.1)*.3;c.rotation.y+=dt*(1+j)});
-    if(Math.random()<dt*10)spray(V3(f.x,2.5*f.s,f.z),1,'smoke',1.2,1.6,-2,3);
+    if(Math.random()<dt*5.5)spray(V3(f.x,2.5*f.s,f.z),1,'smoke',1,1,-2,1.8);
     f.tk-=dt;if(f.tk<=0){f.tk=.7;const r=1.3*f.s;
       if(!over&&Math.hypot(p.x-f.x,p.z-f.z)<r&&p.y<f.m.position.y+3)hurt(f.w?6:4,0,f.w?'Terbakar api putih':'Terbakar api');
       for(const a of allies)if(a.alive&&a.tt.targ&&Math.hypot(a.x-f.x,a.z-f.z)<r&&a.y<f.m.position.y+3)hurtAlly(a,f.w?6:4,f.w?'Terbakar api putih':'Terbakar api')}
@@ -5013,13 +5013,14 @@ function secPick(o){
   if(started||over){over=false;reset()}
   SEC={w:o[0]||50,k:o[1],c:o[2],end:!o[0]};TSEL=o[1];ASEL=SEC.w>=30?2:1;
   mode=1;team.length=0;
-  $('mnsec').textContent='Uji coba: '+(SEC.end?'Gelombang Tanpa Henti':'Gelombang '+SEC.w)+' · saldo '+SEC.c+' · maks '+TSEL+' rekan AI. Musuh gelombang itu muncul 30 detik setelah mulai.';$('mnsec').hidden=false;
+  $('mnsec').textContent='Uji coba: '+(SEC.end?'Gelombang Tanpa Henti':'Gelombang '+SEC.w)+' · saldo '+SEC.c+' · maks '+TSEL+' rekan AI. '+(SEC.end?'Mode tanpa henti (seperti setelah bos 50 kalah) dimulai 30 detik setelah mulai.':'Musuh gelombang itu muncul 30 detik setelah mulai.');$('mnsec').hidden=false;
   syncMenu();
 }
-function secApply(){coins=SEC.c;TMX=SEC.k;ANMAX=SEC.w>=30?2:1;secT=30;banner('Uji coba: gelombang '+SEC.w+' dimulai 30 detik lagi')}
+function secApply(){coins=SEC.c;TMX=SEC.k;ANMAX=SEC.w>=30?2:1;secT=30;banner(SEC.end?'Uji coba: mode tanpa henti dimulai 30 detik lagi':'Uji coba: gelombang '+SEC.w+' dimulai 30 detik lagi')}
 function secTick(dt){
   if(!SEC||secT<=0||!started||over||isPaused())return;
   secT-=dt;
+  if(secT<=0&&SEC.end){wave=50;lastBw=50;won=true;bossFz=false;foeStart();return}
   if(secT<=0){const N=SEC.w;wave=N-1;nextT=0;calm=false;wInit=true;won=false;bossFz=false;banner('Gelombang '+N+' dimulai!')}
 }
 $('sxx').onclick=()=>{$('sx').hidden=true;if(!started&&!over)$('mn').hidden=false};

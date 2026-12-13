@@ -206,6 +206,9 @@ R.setPixelRatio(Math.min(devicePixelRatio||1,MOB?1:1.5));R.toneMapping=THREE.ACE
 document.body.prepend(R.domElement);
 const S=new THREE.Scene();S.background=new THREE.Color(0xbdd9eb);S.fog=new THREE.Fog(0xbdd9eb,60,200);
 const cam=new THREE.PerspectiveCamera(72,1,.1,230);S.add(cam);
+function rlim(x,z){const dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz)||1,f=(-Math.sin(p.yaw)*dx-Math.cos(p.yaw)*dz)/d,k=f<=-.2?0:f>=.5?1:(f+.2)/.7,bk=trk.in?90:50;return bk+(RR-bk)*k}
+let PF=1,PARTCAP=380,DECCAP=90;/* jumlah partikel menurut tingkat grafis */
+let RR=MOB?75:130,RRt=RR;/* radius gambar (m): jangkauan senjata + beberapa meter; di luar itu tidak digambar */
 function rs(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',rs);rs();
 
@@ -384,7 +387,21 @@ const GMS=540,GSEG=270,gg=new THREE.PlaneGeometry(GMS,GMS,GSEG,GSEG);gg.rotateX(
   C[i*3]=r;C[i*3+1]=g;C[i*3+2]=b}
  gg.setAttribute('color',new THREE.BufferAttribute(C,3));gg.computeVertexNormals()}
 const gdM=fxm(new THREE.MeshStandardMaterial({map:grassT,vertexColors:true,roughness:1}),false);
-const gd=new THREE.Mesh(gg,gdM);gd.receiveShadow=true;S.add(gd);
+function tileGround(P,N,U,C,SEG,TS){const N1=SEG+1,out=[];
+  for(let ty=0;ty<SEG/TS;ty++)for(let tx=0;tx<SEG/TS;tx++){
+    const nv=(TS+1)*(TS+1),pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),col=new Float32Array(nv*3),uv=new Float32Array(nv*2);let k=0;
+    for(let iy=0;iy<=TS;iy++)for(let ix=0;ix<=TS;ix++){const s=(ty*TS+iy)*N1+tx*TS+ix;
+      for(let c=0;c<3;c++){pos[k*3+c]=P[s*3+c];nor[k*3+c]=N[s*3+c];col[k*3+c]=C[s*3+c]}uv[k*2]=U[s*2];uv[k*2+1]=U[s*2+1];k++}
+    const idx=[];for(let iy=0;iy<TS;iy++)for(let ix=0;ix<TS;ix++){const a=iy*(TS+1)+ix,b=(iy+1)*(TS+1)+ix,c=b+1,d=a+1;idx.push(a,b,d,b,c,d)}
+    out.push({pos,nor,col,uv,idx})}
+  return out}
+{const at=gg.attributes;let done=false;
+ if(at.position.array&&at.uv&&at.uv.array&&at.normal.array&&at.color.array){
+  for(const t of tileGround(at.position.array,at.normal.array,at.uv.array,at.color.array,GSEG,30)){
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(t.pos,3));g.setAttribute('normal',new THREE.BufferAttribute(t.nor,3));g.setAttribute('color',new THREE.BufferAttribute(t.col,3));g.setAttribute('uv',new THREE.BufferAttribute(t.uv,2));g.setIndex(t.idx);
+   const m=new THREE.Mesh(g,gdM);m.receiveShadow=true;S.add(m)}
+  done=true}
+ if(!done){const gd=new THREE.Mesh(gg,gdM);gd.receiveShadow=true;S.add(gd)}}
 /* ---------- air ---------- */
 const waterM=new THREE.MeshStandardMaterial({color:0x2d7392,transparent:true,opacity:.82,roughness:.12,metalness:.05,normalMap:waterNT,normalScale:new THREE.Vector2(.55,.55)});
 for(const L of lakes){const pts=[];for(let k=0;k<64;k++){const th=k/64*6.2832,rr=lakeR(L,th)*.985;pts.push(new THREE.Vector2(Math.cos(th)*rr,-Math.sin(th)*rr))}
@@ -740,7 +757,8 @@ function plantAll(geo,n,opt){
     const bx=Math.floor(key/64)*CH-MH,bz=(key%64)*CH-MH;im.userData.b=[bx,bx+CH,bz,bz+CH];im.userData.far=opt.far||(opt.small?95:205);vegCh.push(im)}
 }
 let vegShOff=false,shR=48;
-function updVeg(){for(const im of vegCh){const b=im.userData.b,dx=Math.max(b[0]-p.x,0,p.x-b[1]),dz=Math.max(b[2]-p.z,0,p.z-b[3]),d=Math.hypot(dx,dz);im.visible=d<im.userData.far;im.castShadow=!vegShOff&&im.userData.cast&&d<shR+12}}
+const _vfr=new THREE.Frustum(),_vfm=new THREE.Matrix4(),_vfs=new THREE.Sphere();
+function updVeg(){_vfm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);_vfr.setFromProjectionMatrix(_vfm);for(const im of vegCh){const b=im.userData.b,dx=Math.max(b[0]-p.x,0,p.x-b[1]),dz=Math.max(b[2]-p.z,0,p.z-b[3]),d=Math.hypot(dx,dz);let vs=d<Math.min(im.userData.far,RR+6);if(vs&&d>50){_vfs.center.set((b[0]+b[1])*.5,8,(b[2]+b[3])*.5);_vfs.radius=CH*.72+14;vs=_vfr.intersectsSphere(_vfs)}im.visible=vs;im.castShadow=!vegShOff&&im.userData.cast&&d<shR+12}}
 const DN=MOB?1.6:2.4;
 plantAll(gPine(),80,{m:2,s0:.85,s1:1.45,tr:.28,th:5});plantAll(gPine(),36,{m:2,s0:1.5,s1:1.9,tr:.3,th:5,rmin:25});
 plantAll(gOak(),55,{m:2.2,s0:.9,s1:1.4,tr:.4,th:4,hue:1});plantAll(gBirch(),45,{m:1.6,s0:.9,s1:1.3,tr:.2,th:5});
@@ -1787,7 +1805,7 @@ function updE(e,dt){
   const ty=ET[e.type],TGT=pickT(e),tg=TGT||p;TG=tg;const dx=tg.x-e.x,dz=tg.z-e.z,pd=Math.hypot(dx,dz);
   if(e.eco&&ty.ghost){if(!e.prov){if(e.agg&&pd<26)e.aw=6;else{e.aw=0;e.wt-=dt;if(e.wt<=0){e.wt=rnd(2,5);e.wa=rnd(0,6.283)}const nx=e.x+Math.cos(e.wa||0)*ty.spd*.25*dt,nz=e.z+Math.sin(e.wa||0)*ty.spd*.25*dt;if(!solidAt(nx,.5,nz)&&Math.abs(nx)<MH-4&&Math.abs(nz)<MH-4){e.x=nx;e.z=nz}e.y=terrH(e.x,e.z)+(ty.fly?e.hy:0);e.g.rotation.y=Math.atan2(Math.cos(e.wa||0),Math.sin(e.wa||0));e.g.position.set(e.x,e.y,e.z)}if(e.aw>0)e.g.position.set(e.x,e.y,e.z);return}else if(pd<44)e.aw=Math.max(e.aw,6);else e.aw-=dt*3}
   if(ty.ghost){if(TGT)updGhost(e,ty,dt,pd,dx,dz);e.g.position.set(e.x,e.y,e.z);return}
-  if(!e.boss&&!ty.fly&&!(e.aw>0)){if(pd>140){e.g.visible=false}else e.g.visible=true;if(pd>75){e.thr2=(e.thr2||0)+dt;if(e.thr2<(pd>110?.2:.1))return;dt=e.thr2;e.thr2=0}}else e.g.visible=true
+  if(!e.boss&&!ty.fly&&!(e.aw>0)){if(pd>rlim(e.x,e.z)+6){e.g.visible=false}else e.g.visible=true;if(pd>75){e.thr2=(e.thr2||0)+dt;if(e.thr2<(pd>110?.2:.1))return;dt=e.thr2;e.thr2=0}}else e.g.visible=true
   if(e.web>0){e.web-=dt;if(e.web<=0){if(e.wm)e.wm.visible=false}else{e.fl=Math.max(0,e.fl-dt);if(e.mat)e.mat.emissive.setRGB(e.fl*5,e.fl*1.4,e.fl*.8);solveBody(e,ty.r,ty.h,.5,dt);e.g.position.set(e.x,e.y,e.z);if(e.wm)e.wm.rotation.y+=dt*.5;return}}
   if(e.eco){if(!e.prov){if(e.agg&&pd<(hidden?7:ty.fly?30:26))e.aw=6;else e.aw=0}else if(pd<44)e.aw=Math.max(e.aw,6);else e.aw-=dt*3}
   else if(pd<detectR()||pd<3.5)e.aw=Math.max(e.aw,6);else e.aw-=dt;
@@ -2044,7 +2062,8 @@ function audioAmb(dt){
 const bpG=new THREE.SphereGeometry(1,5,4),gibG=new THREE.BoxGeometry(1,1,1),decG=new THREE.CircleGeometry(1,10),woundG=new THREE.SphereGeometry(1,6,5),woundM=new THREE.MeshBasicMaterial({color:0x4a0505});
 const pM={blood:new THREE.MeshBasicMaterial({color:0x8e0c0c}),blood2:new THREE.MeshBasicMaterial({color:0xc41414}),spark:new THREE.MeshBasicMaterial({color:0xffd060}),ecto:new THREE.MeshBasicMaterial({color:0xbfffe0,transparent:true,opacity:.8}),smoke:new THREE.MeshBasicMaterial({color:0x555555,transparent:true,opacity:.5,depthWrite:false}),gib:new THREE.MeshLambertMaterial({color:0x7a1818}),dust:new THREE.MeshBasicMaterial({color:0x8a7a60,transparent:true,opacity:.6,depthWrite:false})};
 function spray(pt,n,mat,spd,sz,g,life,dir,gib){
-  for(let i=0;i<n&&parts.length<380;i++){
+  n=n>1?Math.max(1,Math.round(n*PF)):n;
+  for(let i=0;i<n&&parts.length<PARTCAP;i++){
     const m=new THREE.Mesh(gib?gibG:bpG,pM[mat]),s=sz*rnd(.5,1.2);m.scale.setScalar(s);m.position.copy(pt);S.add(m);
     const v=V3(rnd(-1,1),rnd(.2,1.2),rnd(-1,1));if(dir)v.addScaledVector(dir,1.2);v.multiplyScalar(spd*rnd(.4,1));
     parts.push({m,v,g:g===undefined?14:g,t:life*rnd(.6,1.1),mat,gib,sx:rnd(-6,6),sz:rnd(-6,6)});
@@ -2052,7 +2071,7 @@ function spray(pt,n,mat,spd,sz,g,life,dir,gib){
 }
 const decMs={};
 function decal(x,z,r,col,y){
-  if(decs.length>90){S.remove(decs.shift())}
+  while(decs.length>DECCAP){S.remove(decs.shift())}
   const mt=decMs[col]||(decMs[col]=new THREE.MeshLambertMaterial({color:col,transparent:true,opacity:.88,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));
   const m=new THREE.Mesh(decG,mt);m.rotation.x=-Math.PI/2;m.rotation.z=rnd(0,6);m.scale.set(r,r*rnd(.6,1),1);m.position.set(x,(y===undefined?terrH(x,z):y)+.04+Math.random()*.01,z);S.add(m);decs.push(m);
 }
@@ -2434,6 +2453,8 @@ function updApp(dt){
 function resetEvents(){disWave=-1;if(app){S.remove(app.o.g);app=null}appT=40;clearMis();stopFire();dis=null;floodPh=0;floodH=0;floodM.visible=false;$('ev').style.opacity=0;jumOn=false;jumForce=false;jumF=0;evT=140;msT=18;bossOn=false;$('bb').style.display='none'}
 /* ================= INVENTARIS, MEDKIT, BARANG DI PETA ================= */
 const W=()=>WV[wi][cv[wi]];
+/* semua jangkauan tembak senjata turun 20% (hemat jarak render); pisau/pentungan tidak diubah */
+for(const a of WV)for(const w of a)if(w.rg>=10){w.rg=Math.round(w.rg*.8);if(w.er)w.er=Math.round(w.er*.8)}
 function setVar(s,v){amv[s][cv[s]]=AM[s];cv[s]=v;AM[s]=amv[s][v];MAG[s]=WV[s][v].mag||0}
 let burstN=0,burstT=0,bowT=0,bloom=0;const fmv={};
 function switchTo(s,v){if(cv[s]!==v)setVar(s,v);wi=s;rl=0;zm=0;swing=0;burstN=0}
@@ -2526,7 +2547,7 @@ function collect(q){
   return true;
 }
 function updItems(dt){
-  for(let i=items.length-1;i>=0;i--){const q=items[i];q.g.visible=Math.abs(q.x-p.x)<140&&Math.abs(q.z-p.z)<140;q.m.rotation.y+=dt*1.5;q.m.position.y=Math.sin(T*2.4+q.ph)*.12;
+  for(let i=items.length-1;i>=0;i--){const q=items[i];q.g.visible=Math.hypot(q.x-p.x,q.z-p.z)<rlim(q.x,q.z)+6;q.m.rotation.y+=dt*1.5;q.m.position.y=Math.sin(T*2.4+q.ph)*.12;
     q.age+=dt;{const rem=q.life-q.age;let sc=Math.min(1,q.age/.6);if(rem<2.5)sc=Math.min(sc,Math.max(.001,rem/2.5));q.g.scale.setScalar(Math.max(.001,sc));
       if(rem<=0){if(Math.hypot(p.x-q.x,p.z-q.z)<18)q.life+=12;else{const sp=itemSpot();q.x=sp.x;q.z=sp.z;q.y=sp.y;q.g.position.set(sp.x,sp.y+.3,sp.z);q.age=0;q.life=rnd(70,150);q.g.scale.setScalar(.001)}}}
     if(!over&&Math.hypot(p.x-q.x,p.z-q.z)<1.7&&Math.abs(p.y-q.y)<1.9){if(collect(q)){S.remove(q.g);items.splice(i,1)}}}
@@ -3145,7 +3166,7 @@ const sellers=[];
 (function(){for(const S0 of SHOPS)for(const dz of [-1.7,1.7]){const z=S0.cz+dz,xx=S0.cx-1.1,o=mkHuman('seller');decorHuman(o,'seller');o.g.position.set(xx,.14,z);o.x=xx;o.z=z;o.g.rotation.y=Math.PI/2;S.add(o.g);sellers.push(o)}})();
 function updSellers(dt){
   for(const o of sellers){
-    const d=Math.hypot(p.x-o.x,p.z-o.z);if(d>70){o.g.visible=false;continue}o.g.visible=true;const want=d<16?Math.atan2(p.x-o.x,p.z-o.z):Math.PI/2;
+    const d=Math.hypot(p.x-o.x,p.z-o.z);if(d>Math.min(70,rlim(o.x,o.z)+6)){o.g.visible=false;continue}o.g.visible=true;const want=d<16?Math.atan2(p.x-o.x,p.z-o.z):Math.PI/2;
     let df=want-o.g.rotation.y;while(df>Math.PI)df-=6.2832;while(df<-Math.PI)df+=6.2832;o.g.rotation.y+=df*Math.min(1,dt*4);
     animHum(o,dt,0,T);o.armR.rotation.x=-.2+Math.sin(T*1.3+o.seed)*.06;o.armL.rotation.x=-.2-Math.sin(T*1.1+o.seed)*.06;o.inn.position.y=Math.sin(T*1.6+o.seed)*.01;
   }
@@ -3433,6 +3454,8 @@ function trkMirror(){
   }catch(e){trkMir.bad=true;try{R.setRenderTarget(null);R.setScissorTest(false);R.autoClear=true}catch(_){}const m=$('tmr');if(m)m.style.display='none'}
 }
 /* ================= SENJATA ================= */
+/* jangkauan serang musuh turun 20% */
+for(const k in ET)if(ET[k].rng)ET[k].rng=Math.round(ET[k].rng*.8);
 const targetsList=()=>{const a=[];for(const e of enemies)a.push(e.g);for(const e of wild)a.push(e.g);for(const q of animals)if(q.g.visible)a.push(q.g);for(const c of crocs)a.push(c.g);if(trk.on&&!trk.in)a.push(trk.g);return a};
 let TMX=3,ANMAX=1,won=false,twBonus=false,kick=0,bossWait=false,wInit=false,calm=false,lastBw=0,fxCap=1,redK=0,fxWk='';
 function cast(maxD,jx,jy){
@@ -3850,7 +3873,7 @@ function updWeather(dt){
   tmpC.copy(cHorN).lerp(cHorD,dayF);tmpC.lerp(cDusk,dusk*.8);tmpD.copy(gHorN).lerp(gHorD,dayF);tmpC.lerp(tmpD,oc*.9);tmpC.multiplyScalar(1-.3*Wc.st);SKU.uHor.value.copy(tmpC);
   tmpC.lerp(jumHor,jumF*.7*(1-dayF));if(fireHeat>.01)tmpC.lerp(fireC,fireHeat*.55);if(Wc.fog>.02)tmpC.lerp(tmpD.setRGB(.62,.64,.68).multiplyScalar(lp(.25,1,dayF)),Wc.fog*.8);
   S.fog.color.copy(tmpC).multiplyScalar(.95);S.background.copy(tmpC);SKU.uTop.value.lerp(jumTop,jumF*.6*(1-dayF));if(redK>.01){SKU.uTop.value.lerp(jumTop,redK*.5);tmpC.lerp(tmpD.setRGB(.6,.1,.07),redK*.5);S.fog.color.copy(tmpC).multiplyScalar(.95);S.background.copy(tmpC)}SKU.uMc.value.setRGB(lp(.9,1,jumF),lp(.93,.16,jumF),lp(1,.1,jumF));SKU.uJ.value=jumF;
-  const J=jumF,vis=Math.max(Wc.rain*.55,Wc.snow*.85,Wc.tor*.6,Wc.st*.2,Wc.fog*.95,J*.75);S.fog.near=lp(60,10,vis)*lp(.7,1,dayF);S.fog.far=lp(200,78,vis)*lp(.75,1,dayF);if(Wc.fog>.02||J>.02){const fk=Math.max(Wc.fog,J*.8);S.fog.near=lp(S.fog.near,3,fk);S.fog.far=lp(S.fog.far,46,fk)}
+  const J=jumF,vis=Math.max(Wc.rain*.55,Wc.snow*.85,Wc.tor*.6,Wc.st*.2,Wc.fog*.95,J*.75);S.fog.near=lp(60,10,vis)*lp(.7,1,dayF);S.fog.far=lp(200,78,vis)*lp(.75,1,dayF);if(Wc.fog>.02||J>.02){const fk=Math.max(Wc.fog,J*.8);S.fog.near=lp(S.fog.near,3,fk);S.fog.far=lp(S.fog.far,46,fk)}S.fog.far=Math.min(S.fog.far,RR);S.fog.near=Math.min(S.fog.near,RR*.45)
   const cc=SKU.uCl.value;cc.setRGB(lp(1,.55,oc),lp(1,.58,oc),lp(1,.62,oc));cc.lerp(C(.06,.07,.12),1-dayF);cc.lerp(C(1,.7,.5),dusk*.5);
   const sunI=1.1*sm(-.02,.3,e)*(1-.78*oc),moonI=.28*(1-sm(-.1,.12,e))*(1-.6*oc);
   sun.intensity=sunI*(fxCap<1?.35+.65*fxCap:1)+moonI+.22*jumF*(1-dayF);tmpC.copy(dayC).lerp(duskC,dusk);sun.color.copy(moonC).lerp(jumSun,jumF*(1-dayF)).lerp(tmpC,sm(-.05,.15,e));
@@ -3917,6 +3940,18 @@ function radar(){
    if(mis.k==='barrel')for(const b of barrels)mk(b.x,b.z);else if(mis.k==='hantu'||mis.k==='mesin'){for(const e of enemies)if(MKT[mis.k].indexOf(e.type)>=0)mk(e.x,e.z)}else for(const q of mis.pts)mk(q.x,q.z)}
 }
 
+/* ===== radius gambar: hanya yang terjangkau senjata + beberapa meter ===== */
+let cfN=0;
+let RRmax=0;
+function updRR(dt){
+  if(!RRmax){for(const a of WV)for(const w of a)if(w.rg>RRmax)RRmax=w.rg;RRmax+=10}
+  RRt=RRmax;RR=RRt;
+  const f=RR+4;if(Math.abs(cam.far-f)>1.5){cam.far=f;cam.updateProjectionMatrix()}
+  sky.scale.setScalar(cam.far*.92/200);
+  if(++cfN%2===0){const hf=(o,x,z)=>{if(Math.hypot(x-p.x,z-p.z)>rlim(x,z)+6){if(o.visible){o.visible=false;o.userData.rc=1}}else if(o.userData.rc){o.userData.rc=0;o.visible=true}};
+    for(const a of animals)if(a.kind!=='bird'&&a.kind!=='crow')hf(a.g,a.x,a.z);
+    for(const e of wild)hf(e.g,e.x,e.z);for(const c of crocs)hf(c.g,c.x,c.z);for(const b of barrels)hf(b.m,b.x,b.z)}
+}
 /* ================= LOOP UTAMA ================= */
 const HEALR=.5;let fallPk=0,lowPrev=false,hbT=0,t0=performance.now();
 const FRMIN=MOB?31:13,FRPAUSE=110,FRMENU=66;let lastRT=0,fcnt=0,fsum=0,qLv=0,shEvery=1,shN=0,goodN=0,upN=0,radN=0,radLast=0,batt=false,gq=MOB?'mid':'hi',bossFz=false,bossEarly=false;const BASEPR=MOB?1:1.5,MPR=[1,.85,.75,.7],GQN={hi:'Tinggi',mid:'Sedang',lo:'Rendah'};
@@ -3924,7 +3959,7 @@ try{const o=JSON.parse(localStorage.getItem('sa_q')||'{}');if(o.batt)batt=true;i
 function saveQ(){try{localStorage.setItem('sa_q',JSON.stringify({batt,gq}))}catch(e){}}
 function setQ(l){
   R.setPixelRatio(MOB?MPR[l]*(batt?.9:1):Math.min(devicePixelRatio||1,l>=3?.85:l>=1?1:BASEPR));rs();
-  shEvery=[1,2,3,3][l];vegShOff=l>=2||(MOB&&batt);sun.castShadow=l<3&&!(MOB&&batt);shR=[48,32,24,24][l];
+  shEvery=[1,2,3,3][l];vegShOff=l>=2||(MOB&&batt);sun.castShadow=l<3&&!(MOB&&batt);shR=[48,28,24,24][l];PF=[1,.6,.45,.3][l];PARTCAP=[380,240,170,110][l];DECCAP=[90,55,40,25][l];if(rGeo.setDrawRange){rGeo.setDrawRange(0,Math.round(NR*2*PF));sGeo.setDrawRange(0,Math.round(NSN*PF))}
   sc2.left=sc2.bottom=-shR;sc2.right=sc2.top=shR;sc2.updateProjectionMatrix()}
 function applyGQ(){qLv=gq==='hi'?0:gq==='mid'?1:3;setQ(qLv);
   document.querySelectorAll('#gq button').forEach(b=>b.classList.toggle('on',b.dataset.g===gq));
@@ -3977,7 +4012,7 @@ applyGQ();
   if(rl>0){rl-=dt*bzF();if(rl<=0){rl=0;const t=AT[wi];if(t){const take=Math.min(MAG[wi]-AM[wi],RES[t]);AM[wi]+=take;RES[t]-=take}}}
   const hold=false;
   dmg=Math.max(0,dmg-dt);hmT=Math.max(0,hmT-dt);shake=Math.max(0,shake-dt*1.4);kick=Math.max(0,kick-dt*.25);
-  if(started){enemies.slice().forEach(e=>{curE=e;updE(e,dt*bzF());shopPush(e)});curE=null;updWild(dt);updEco(dt);updSellers(dt);updShopState();updWorld(dt);updVeg();updTeam(dt);allies.forEach(a=>{trkMiss=!!a.tk;if(a.tk&&TKR.indexOf(a.type)<0){a.cdA-=dt}else updAlly(a,dt*bzF());trkMiss=false});animals.slice().forEach(a=>updAnimal(a,dt));updProjs(dt);crocs.slice().forEach(c=>updCroc(c,dt));updBarrels(dt);updPickups(dt);updItems(dt);if(!over){updBoss(dt);updMission(dt);updEvents(dt)}}
+  if(started){enemies.slice().forEach(e=>{curE=e;updE(e,dt*bzF());shopPush(e)});curE=null;updWild(dt);updEco(dt);updSellers(dt);updShopState();updWorld(dt);updRR(dt);updVeg();updTeam(dt);allies.forEach(a=>{trkMiss=!!a.tk;if(a.tk&&TKR.indexOf(a.type)<0){a.cdA-=dt}else updAlly(a,dt*bzF());trkMiss=false});animals.slice().forEach(a=>updAnimal(a,dt));updProjs(dt);crocs.slice().forEach(c=>updCroc(c,dt));updBarrels(dt);updPickups(dt);updItems(dt);if(!over){updBoss(dt);updMission(dt);updEvents(dt)}}
   updTruck(dt);updFire(dt);updLFires(dt);updKBolts(dt);updJumat(dt);updSense(dt);
   updDying(dt);updParts(dt);updSmoke(dt);
   for(let i=gs.length-1;i>=0;i--){
@@ -4305,7 +4340,7 @@ const SLIDES=[
   rw('','🌊','Banjir bandang','Air naik dan berlumpur. Naik ke lantai atas bangunan.')+
   rw('','⛈','Hujan badai petir','Petir menyambar tempat terbuka dan menara. Jauhi tempat terbuka.')+
   rw('','❄','Badai salju abadi','Berlangsung 15 sampai 25 detik seperti bencana lain. Kecepatan gerak dan serangan kamu, rekan AI, dan musuh turun 50%. Di luar bangunan kamu kehilangan 3 nyawa per detik; berlindung di dalam bangunan untuk menghindarinya.')},
- {t:'Dunia & Lainnya',f:()=>rw('','🔋','Grafis dan baterai','Pilih kualitas grafis (Tinggi, Sedang, Rendah) di menu awal; mengatur bayangan dan resolusi, dan bayangan hanya digambar di sekitar pemain. Tombol Hemat baterai (batas 30 FPS) dan Suara ada di sisi layar di bawah tombol Getar. Pilihan tersimpan.')+rw('','🌊','Gelombang','Gelombang baru muncul tiap 2 menit, tanpa perlu menghabiskan musuh dulu, jadi sisa musuh menumpuk. Waktu menuju gelombang berikut tampil di samping nomor gelombang. Peluru terisi 35% tiap gelombang baru. Saat bos hidup, waktu gelombang berhenti. Saat darah bos tinggal 10% gelombang berikutnya langsung masuk (hanya satu), lalu waktu berhenti lagi sampai bos mati. Setelah bos mati, 2 menit kemudian gelombang berikutnya masuk.')+rw('','⚔','Kekuatan musuh','Darah dan damage musuh 2x lipat. Damage musuh naik 4% tiap gelombang (maksimal +100%). Tingkat kesulitan mengalikan lagi.')+
+ {t:'Dunia & Lainnya',f:()=>rw('','🔋','Grafis dan baterai','Jarak gambar sampai jangkauan senjata terjauh (50 Cow, 300 m) ditambah 10 m; di luar itu tidak digambar, hanya penanda peta. Pilih kualitas grafis (Tinggi, Sedang, Rendah) di menu awal; makin rendah, makin kecil resolusi, jarak bayangan, dan jumlah partikel (darah, percikan, asap, hujan, salju); mengatur bayangan dan resolusi, dan bayangan hanya digambar di sekitar pemain. Tombol Hemat baterai (batas 30 FPS) dan Suara ada di sisi layar di bawah tombol Getar. Pilihan tersimpan.')+rw('','🌊','Gelombang','Gelombang baru muncul tiap 2 menit, tanpa perlu menghabiskan musuh dulu, jadi sisa musuh menumpuk. Waktu menuju gelombang berikut tampil di samping nomor gelombang. Peluru terisi 35% tiap gelombang baru. Saat bos hidup, waktu gelombang berhenti. Saat darah bos tinggal 10% gelombang berikutnya langsung masuk (hanya satu), lalu waktu berhenti lagi sampai bos mati. Setelah bos mati, 2 menit kemudian gelombang berikutnya masuk.')+rw('','⚔','Kekuatan musuh','Darah dan damage musuh 2x lipat. Damage musuh naik 4% tiap gelombang (maksimal +100%). Tingkat kesulitan mengalikan lagi.')+
   rw('','🌿','Semak','Masuk semak membuatmu tidak terlihat (musuh baru melihat dari jarak dekat). Hanya muat 1 orang, termasuk rekan AI (HA-YHA).')+
   rw('','🌗','Siang & malam','Musuh berbeda muncul siang dan malam. Malam lebih gelap dan banyak hantu.')+
   rw('','🌧','Cuaca','Hujan, salju, kabut memengaruhi jarak pandang dan kecepatan.')+

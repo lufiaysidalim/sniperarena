@@ -120,7 +120,7 @@ Tombol di layar: joystick analog di kiri bawah (geser sedikit = jalan pelan, ges
 | M | Matikan / nyalakan suara |
 | Esc atau P | Jeda (hanya Lanjutkan dan Mulai awal, mulai awal meminta konfirmasi) |
 
-Kualitas **Grafis** (Tinggi, Sedang, Rendah) dipilih di menu awal. Di HP, game otomatis dibatasi 30 FPS dan resolusi render diturunkan sesuai grafis (Tinggi 100%, Sedang 85%, Rendah 70%; HUD tetap tajam). Saat jeda atau menu, render turun ke sekitar 9 FPS. Musuh jauh (>75 m) diperbarui lebih jarang. Tombol **Hemat baterai** (di HP: resolusi x0,9 dan bayangan mati) dan **Suara** ada di sisi layar di bawah tombol Getar. Bayangan hanya digambar di sekitar pemain, dan asap kebakaran hutan hanya terasa dekat api.
+Kualitas **Grafis** (Tinggi, Sedang, Rendah) dipilih di menu awal. **Jarak gambar:** semua jangkauan serang senjata (pemain, rekan, dan musuh) dikurangi 20% (kecuali pisau dan senjata jarak dekat), jadi senjata terjauh 50 Cow turun dari 300 m menjadi 240 m. Game menggambar sampai 250 m (jangkauan terjauh + 10 m) hanya di arah depan pemain; ke samping jaraknya menyempit dan di belakang hanya 50 m (90 m di dalam truk). Di luar area itu tanah, bangunan, pohon, musuh, hewan, dan barang tidak digambar (hanya penanda di peta). Tanah dipecah menjadi petak, dan pohon, semak, serta bangunan hanya digambar di arah pandang. Di HP, game otomatis dibatasi 30 FPS dan resolusi render diturunkan sesuai grafis (Tinggi 100%, Sedang 85%, Rendah 70%; HUD tetap tajam). Tingkat grafis juga mengatur bayangan dan jumlah partikel: Tinggi (bayangan sampai 48 m, partikel darah, percikan, dan asap 100%, hujan dan salju penuh), Sedang (bayangan sampai 28 m, partikel 60%, hujan dan salju 60%, noda darah di tanah maksimal 55), Rendah (tanpa bayangan matahari, partikel 30%, hujan dan salju 30%, noda darah maksimal 25). Saat jeda atau menu, render turun ke sekitar 9 FPS. Musuh jauh (>75 m) diperbarui lebih jarang. Tombol **Hemat baterai** (di HP: resolusi x0,9 dan bayangan mati) dan **Suara** ada di sisi layar di bawah tombol Getar. Bayangan hanya digambar di sekitar pemain, dan asap kebakaran hutan hanya terasa dekat api.
 
 | Roda mouse | Maju / mundur |
 | Klik kiri tahan + geser | Membidik |
@@ -445,7 +445,7 @@ Permainan terdiri dari 5 babak, tiap babak 10 gelombang. **Popup tema muncul seb
 | 1 | Zombie Cepat | gel. 2 sampai 10, siang | 6 | 4,2 | Gigit 5, jeda 1 s | 5 | kurus |
 | 2 | Kelinci Zombie | gel. 1 sampai 10, siang | 4 | 6 | Gigit 4, terkam 10 | 5 | - |
 | 3 | Burung Zombie | gel. 6 sampai 10, siang | 5 | 6,5 | Menukik mematuk 8, jeda 3 s (terbang) | 8 | - |
-| 4 | Zombie Tulang | gel. 4 sampai 10, siang | 8,4 | 2 | Lempar tulang 6, jeda 2 s, jarak 22 m | 8 | - |
+| 4 | Zombie Tulang | gel. 4 sampai 10, siang | 8,4 | 2 | Lempar tulang 6, jeda 2 s, jarak 18 m | 8 | - |
 | 5 | Zombie | gel. 1 sampai 10, siang | 9 | 1,9 | Gigit 6, jeda 1 s | 5 | - |
 | 6 | Zombie Pelempar | gel. 6 sampai 10, siang | 10,6 | 1,6 | Lempar batu 5, jeda 2,2 s | 8 | - |
 | 7 | Rusa Zombie | gel. 3 sampai 9, siang | 10 | 5,2 | Gigit 7, terkam 13 | 7 | - |
@@ -520,7 +520,7 @@ Hadiah koin sama dengan hewan aslinya. Hewan mutasi bisa dirasuki MYKRO seperti 
 | 7 | Alien Gemuk | gel. 23 sampai 30, siang dan malam | 22 | 1,5 | Laser 4,8, jeda 0,5 s | 12 | hijau, tubuh lebar |
 | 8 | Drone Pemburu | gel. 28 sampai 30, malam | 14,5 | 6,1 | Tembak 10,2, jeda 1,5 s (terbang) | 10 | merah |
 | 9 | Mecha Robot | gel. 27 sampai 29, malam | 24 | 1,5 | 3 tembakan 8 | 25 | - |
-| 10 | Robot Tank | gel. 30, malam | 18 | 1,6 | Meriam 14 (ledakan radius 3 m), jeda 2,8 s, jarak 30 m | 30 | robot tank |
+| 10 | Robot Tank | gel. 30, malam | 18 | 1,6 | Meriam 14 (ledakan radius 3 m), jeda 2,8 s, jarak 24 m | 30 | robot tank |
 | 11 | Robot Penghancur | gel. 30, malam | 23,4 | 2,8 | Tembak 12,8, jeda 1,5 s | 8 | abu gelap |
 | 12 | Robot Anjing | gel. 30, malam | 14,4 | 6,8 | Gigit 14, terkam 22,4 | 15 | biru baja, berkaki empat |
 
@@ -624,9 +624,9 @@ Semua angka **Normal**. "Dasar" adalah damage sebelum pengali kesulitan (Mudah x
 | Zombie biasa | 1 sampai 50 | 9 (4,5) | Gigit 6, jeda 1 s | 1,9 m | 6 |
 | Zombie cepat | 3 sampai 50 | 6 | Gigit 5 | 1,9 m | 5 |
 | Zombie kuat | 5 sampai 50 | 22,5 | Pukul 12 | 1,9 m | 12 |
-| Zombie pelempar | 6 sampai 50 | 10,6 (5,3) | Lempar batu 5, jeda 2,2 s | 24 m | 2,3 |
+| Zombie pelempar | 6 sampai 50 | 10,6 (5,3) | Lempar batu 5, jeda 2,2 s | 19 m | 2,3 |
 | Zombie pelindung | 8 sampai 50 | 19,8 | Pukul 8 | 1,9 m | 8 |
-| Zombie Tulang | 4 sampai 50 | 8,4 (4,2) | Lempar tulang 6, jeda 2 s | 22 m | 3 |
+| Zombie Tulang | 4 sampai 50 | 8,4 (4,2) | Lempar tulang 6, jeda 2 s | 18 m | 3 |
 | Rusa Zombie | 3 sampai 50 | 10 (5) | Gigit 7, terkam 13 | gigit 1,9 m, terkam 3 sampai 9 m | 7 |
 | Kelinci Zombie | 1 sampai 50 | 4 (2) | Gigit 4, terkam 10 | sama | 4 |
 | Burung Zombie | 6 sampai 50 | 5 (2,5), terbang | Mematuk 8, jeda 3 s | menukik | 2,7 |
@@ -634,13 +634,13 @@ Semua angka **Normal**. "Dasar" adalah damage sebelum pengali kesulitan (Mudah x
 | Monster cepat | 12 sampai 50 | 5,9 | Gigit 8, terkam 14 | sama | 8 |
 | Monster Gajah | 13 sampai 50 | 19,8 | Gigit 15, terkam 23 | sama | 15 |
 | Monster penyergap | 14 sampai 50 | 7,7 | Gigit 12, terkam 19 | sama | 12 |
-| Monster racun | 17 sampai 50 | 8 (4) | Lempar racun 6, jeda 2,4 s | 26 m | 2,5 |
-| Robot biasa | 21 sampai 50 | 9 (4,5) | Tembak 8, jeda 1,5 s | 24 m | 5,3 |
-| Drone | 22 sampai 50 | 5 (2,5), terbang | Tembak 6, jeda 1,5 s | 22 m | 4 |
-| Alien Gemuk | 23 sampai 50 | 22 | Laser 4,8, jeda 0,5 s | 34 m | 9,6 |
-| Laser Robot | 24 sampai 50 | 10 (5) | 2 laser 7, jeda sekitar 1,85 s | 44 m | 7,6 |
-| Alien | 26 sampai 50 | 10 (5) | Laser 4, jeda 0,5 s | 34 m | 8 |
-| Mecha Robot | 27 sampai 50 (maks 6 per gelombang) | 24 (12) | 3 tembakan 8, jeda sekitar 2,9 s | 30 m | 8,3 |
+| Monster racun | 17 sampai 50 | 8 (4) | Lempar racun 6, jeda 2,4 s | 21 m | 2,5 |
+| Robot biasa | 21 sampai 50 | 9 (4,5) | Tembak 8, jeda 1,5 s | 19 m | 5,3 |
+| Drone | 22 sampai 50 | 5 (2,5), terbang | Tembak 6, jeda 1,5 s | 18 m | 4 |
+| Alien Gemuk | 23 sampai 50 | 22 | Laser 4,8, jeda 0,5 s | 27 m | 9,6 |
+| Laser Robot | 24 sampai 50 | 10 (5) | 2 laser 7, jeda sekitar 1,85 s | 35 m | 7,6 |
+| Alien | 26 sampai 50 | 10 (5) | Laser 4, jeda 0,5 s | 27 m | 8 |
+| Mecha Robot | 27 sampai 50 (maks 6 per gelombang) | 24 (12) | 3 tembakan 8, jeda sekitar 2,9 s | 24 m | 8,3 |
 | Drone Pemburu | 28 sampai 50 | 14,5, terbang | Tembak 10 | 22 m | 6,8 |
 | Kuntilanak | 31 sampai 50 | 12 (6) | Jeritan 12, jeda 3 s | 2,6 m | 4 |
 | Bayangan Putih | 31 sampai 50 | 10 (5) | Sentuh 10, jeda 1,4 s | 1,8 m | 7,1 |
@@ -648,11 +648,11 @@ Semua angka **Normal**. "Dasar" adalah damage sebelum pengali kesulitan (Mudah x
 | Tuyul | 33 sampai 50 | 6 (3) | Lempar batu 5, jeda 1,8 sampai 2,8 s; curi koin 2 per detik | batu 24 m, curi koin 3 m | 2,2 (+2 koin) |
 | Banaspati | 34 sampai 50 | 8 (4), terbang | Bola api 8 (jeda 1 s), sentuh 8 (jeda 1,5 s) | bola api 3 sampai 24 m, sentuh 2,2 m | 8 |
 | Gundul Pringis / Kuntilanak Merah / Wewe Gombel / Pocong Hitam / Kuyang / Hantu Kabut / Banaspati Biru | 36 sampai 40 | sekitar x1,7 sampai x2 dari biasa | x1,25 sampai x1,4 dari biasa | sama | - |
-| Robot Gigant Tank | 10 sampai 50 | 28,8 | Meriam 18 (ledakan 3 m), jeda 2,8 s | 30 m | 6,5 |
+| Robot Gigant Tank | 10 sampai 50 | 28,8 | Meriam 18 (ledakan 3 m), jeda 2,8 s | 24 m | 6,5 |
 | Kuntilanak Hitam | 46 sampai 50 | 31,2 | Jeritan 21,6, jeda 3 s | 2,6 m | 7,2 |
 | Raksasa Batu (bos, gel. 15) | - | 400 (200) | Batu 18 (jeda 3,2 s), pukulan 20 (jeda 1,5 s) | batu 6 sampai 34 m, pukulan 5,5 m | 5,6 (batu) / 13,3 (pukul) |
 | Titan Mecha Robot (bos, gel. 25) | - | 650 (325) | 3 tembakan 9 (8 x 1,125) | 30 m | 9,3 |
-| UFO Raksasa (bos, gel. 30) | - | 800 (400) | Laser ledak area radius 7 m: 20, jeda 5 s | 95 m | 4 |
+| UFO Raksasa (bos, gel. 30) | - | 800 (400) | Laser ledak area radius 7 m: 20, jeda 5 s | 76 m | 4 |
 | Great Banaspati (bos, gel. 35) | - | 900 (450) | Bola api besar 12 (jeda 1 s), sentuh 22 (jeda 6 s) | bola api 3 sampai 42 m, sentuh 2,2 m | 12 (bola api) / 3,7 (sentuh) |
 | Gendruwo (bos, gel. 40) | - | 1100 (550) | Bantingan area 25 (jeda 2 s), rekan dalam 9 m terkena 16 | area 9 m | 12,5 |
 | Penjaga Neraka (bos, gel. 45) | - | 1200 (600) | Bantingan area 9 m (maks 34), bola api 3 sekaligus 20 (area 5,5 m, tiap 3,6 s), lautan api 3 zona radius 12 m 14 per detik (tiap 9 s), ledakan neraka radius 14 m (maks 34, tiap 13 s) | sampai 55 m | tinggi |
@@ -689,8 +689,8 @@ Bagian ini adalah catatan perilaku. Untuk angka damage dan darah yang berlaku, p
 - **Counter:** berlindung di balik bangunan; jarak jauh.
 
 #### 4. Alien (siang dan malam)
-- **Darah:** 10. **Gerak:** 2,7 m/s. Laser damage dasar 4, peluru 55 m/s, jeda tetap 0,5 s, jangkauan 34 m (paling sering menembak).
-- **Counter:** tembak dari jarak lebih dari 34 m.
+- **Darah:** 10. **Gerak:** 2,7 m/s. Laser damage dasar 4, peluru 55 m/s, jeda tetap 0,5 s, jangkauan 27 m (paling sering menembak).
+- **Counter:** tembak dari jarak lebih dari 27 m.
 
 #### 5. Monster (siang)
 - **Darah:** 9. **Gerak:** 5,4 m/s. Humanoid bertanduk. Gigit damage dasar 8; terkam damage dasar 14 (jeda 3,2 s).
@@ -1002,7 +1002,6 @@ Bagian ini hanya catatan perilaku. Hewan liar hidup di peta sebagai ekosistem (p
 - **Darah:** 28. **Gerak:** 3,6 m/s. Hantaman damage dasar 22, jeda 1,3 s, jarak 2,6 m, layar bergetar. Lebih sering menjatuhkan item (55%).
 - **Counter:** senjata damage besar, BRUTUS, GAJARA.
 
-
 ## Panduan agen AI: kekuatan, combo, kelemahan, dan counter
 
 Berdasarkan angka terbaru. Aturan pilihan: maksimal 3 agen per permainan; hewan (MUSTANG, AURIX, BUNGLO, GAJARA, WEBRA, SPIKO, MYKRO) hanya boleh satu. "Counter" di sini berarti dua hal: musuh atau situasi yang paling mengalahkan agen itu, dan cara menutup kelemahannya.
@@ -1186,8 +1185,8 @@ Semua angka diambil langsung dari kode game (versi terbaru).
 - **Reload:** waktu isi ulang magasin. Helm level 1 sampai 3 mengurangi reload dan jeda skill rekan (x0,9 / x0,75 / x0,5).
 - **Penyebaran:** besar sebaran tembakan (makin kecil makin akurat). Glasses menguranginya, dan bidikan zoom jauh lebih rapat.
 - **Hentakan:** besar sentakan senjata; makin tinggi, tembakan beruntun makin melebar.
-- **Harga jual** di toko adalah 50% harga beli (naik 50% bila VITO hidup).
-- **Senjata awal:** Pisau dan Busur. Maksimal 5 senjata dibawa (10 bila MUSTANG ikut).
+- **Harga jual** di toko adalah 50% harga beli (naik 50% bila MAFIA hidup).
+- **Senjata awal:** Pisau dan Busur. Maksimal 5 senjata dibawa (10 bila RANGGO ikut).
 
 ### Sniper Rifle
 
@@ -1195,10 +1194,10 @@ Peluru: **Peluru Sniper** (paket 10 peluru seharga 16 koin, isi maksimal 40).
 
 | Senjata | Kaliber | Damage | Peluru per tembak | Pengali kepala | Jeda tembak | DPS | Mode | Magasin | Reload | Jarak efektif | Jarak maks | Penyebaran | Hentakan | Harga |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| AWP | .338 Lapua Magnum | 13,5 | 1 | x2,4 | 1,5 s | 9 | Pump/bolt | 5 | 2,8 s | 170 m | 260 m | 0,008 | 0,1 | 190 |
-| Kar98k | 7.92x57mm Mauser | 9 | 1 | x2,4 | 1,75 s | 5,1 | Pump/bolt | 5 | 3 s | 120 m | 190 m | 0,011 | 0,085 | 70 |
-| M24 | 7.62x51mm NATO | 9,75 | 1 | x2,4 | 1,3 s | 7,5 | Pump/bolt | 5 | 2,6 s | 150 m | 220 m | 0,007 | 0,075 | 120 |
-| 50 Cow | .50 BMG | 18 | 1 | x2,4 | 0,85 s | 21,2 | Semi | 10 | 3 s | 200 m | 300 m | 0,014 | 0,15 | 280 |
+| AWP | .338 Lapua Magnum | 13,5 | 1 | x2,4 | 1,5 s | 9 | Pump/bolt | 5 | 2,8 s | 136 m | 208 m | 0,008 | 0,1 | 190 |
+| Kar98k | 7.92x57mm Mauser | 9 | 1 | x2,4 | 1,75 s | 5,1 | Pump/bolt | 5 | 3 s | 96 m | 152 m | 0,011 | 0,085 | 70 |
+| M24 | 7.62x51mm NATO | 9,75 | 1 | x2,4 | 1,3 s | 7,5 | Pump/bolt | 5 | 2,6 s | 120 m | 176 m | 0,007 | 0,075 | 120 |
+| 50 Cow | .50 BMG | 18 | 1 | x2,4 | 0,85 s | 21,2 | Semi | 10 | 3 s | 160 m | 240 m | 0,014 | 0,15 | 280 |
 
 ### Pistol
 
@@ -1206,9 +1205,9 @@ Peluru: **Peluru Pistol** (paket 34 peluru seharga 6 koin, isi maksimal 250).
 
 | Senjata | Kaliber | Damage | Peluru per tembak | Pengali kepala | Jeda tembak | DPS | Mode | Magasin | Reload | Jarak efektif | Jarak maks | Penyebaran | Hentakan | Harga |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Glock 17 | 9x19mm | 1,95 | 1 | x2 | 0,16 s | 12,2 | Semi | 17 | 1,4 s | 28 m | 60 m | 0,014 | 0,03 | 20 |
-| Desert Eagle | .50 AE | 6,3 | 1 | x2 | 0,5 s | 12,6 | Semi | 7 | 1,9 s | 40 m | 85 m | 0,01 | 0,1 | 60 |
-| USP Tactical | .45 ACP | 3 | 1 | x2 | 0,2 s | 15 | Semi | 12 | 1,5 s | 38 m | 75 m | 0,006 | 0,05 | 30 |
+| Glock 17 | 9x19mm | 1,95 | 1 | x2 | 0,16 s | 12,2 | Semi | 17 | 1,4 s | 22 m | 48 m | 0,014 | 0,03 | 20 |
+| Desert Eagle | .50 AE | 6,3 | 1 | x2 | 0,5 s | 12,6 | Semi | 7 | 1,9 s | 32 m | 68 m | 0,01 | 0,1 | 60 |
+| USP Tactical | .45 ACP | 3 | 1 | x2 | 0,2 s | 15 | Semi | 12 | 1,5 s | 30 m | 60 m | 0,006 | 0,05 | 30 |
 
 ### Shotgun
 
@@ -1216,9 +1215,9 @@ Peluru: **Peluru Shotgun** (paket 16 peluru seharga 10 koin, isi maksimal 60).
 
 | Senjata | Kaliber | Damage | Peluru per tembak | Pengali kepala | Jeda tembak | DPS | Mode | Magasin | Reload | Jarak efektif | Jarak maks | Penyebaran | Hentakan | Harga |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| SPAS-12 | 12 gauge | 1,5 | 8 | x1,5 | 0,95 s (semi 0,45 s) | 26,7 | Pump/bolt, Semi | 8 | 2,6 s | 14 m | 40 m | 0,15 | 0,1 | 80 |
-| Remington 870 | 12 gauge | 1,65 | 9 | x1,5 | 1 s | 14,8 | Pump/bolt | 6 | 2,4 s | 13 m | 38 m | 0,14 | 0,1 | 50 |
-| AA-12 | 12 gauge | 0,975 | 8 | x1,5 | 0,2 s | 39 | Otomatis | 20 | 3 s | 12 m | 34 m | 0,17 | 0,07 | 150 |
+| SPAS-12 | 12 gauge | 1,5 | 8 | x1,5 | 0,95 s (semi 0,45 s) | 26,7 | Pump/bolt, Semi | 8 | 2,6 s | 11 m | 32 m | 0,15 | 0,1 | 80 |
+| Remington 870 | 12 gauge | 1,65 | 9 | x1,5 | 1 s | 14,8 | Pump/bolt | 6 | 2,4 s | 10 m | 30 m | 0,14 | 0,1 | 50 |
+| AA-12 | 12 gauge | 0,975 | 8 | x1,5 | 0,2 s | 39 | Otomatis | 20 | 3 s | 10 m | 27 m | 0,17 | 0,07 | 150 |
 
 ### Assault Rifle
 
@@ -1226,9 +1225,9 @@ Peluru: **Peluru Rifle** (paket 60 peluru seharga 12 koin, isi maksimal 240).
 
 | Senjata | Kaliber | Damage | Peluru per tembak | Pengali kepala | Jeda tembak | DPS | Mode | Magasin | Reload | Jarak efektif | Jarak maks | Penyebaran | Hentakan | Harga |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| AK-47 | 7.62x39mm | 4,5 | 1 | x2 | 0,1 s (semi 0,17 s) | 45 | Otomatis, Semi | 30 | 2,5 s | 65 m | 120 m | 0,024 | 0,03 | 80 |
-| M4A1 | 5.56x45mm NATO | 3 | 1 | x2 | 0,08 s (semi 0,12 s) | 37,5 | Otomatis, Semi | 30 | 2 s | 90 m | 150 m | 0,013 | 0,02 | 120 |
-| FAMAS | 5.56x45mm NATO | 3 | 1 | x2 | 0,07 s (semi 0,13 s) (burst 3 peluru tiap 0,055 s, jeda rentetan 0,28 s) | 23,1 | Burst, Semi | 25 | 2,2 s | 75 m | 130 m | 0,015 | 0,02 | 100 |
+| AK-47 | 7.62x39mm | 4,5 | 1 | x2 | 0,1 s (semi 0,17 s) | 45 | Otomatis, Semi | 30 | 2,5 s | 52 m | 96 m | 0,024 | 0,03 | 80 |
+| M4A1 | 5.56x45mm NATO | 3 | 1 | x2 | 0,08 s (semi 0,12 s) | 37,5 | Otomatis, Semi | 30 | 2 s | 72 m | 120 m | 0,013 | 0,02 | 120 |
+| FAMAS | 5.56x45mm NATO | 3 | 1 | x2 | 0,07 s (semi 0,13 s) (burst 3 peluru tiap 0,055 s, jeda rentetan 0,28 s) | 23,1 | Burst, Semi | 25 | 2,2 s | 60 m | 104 m | 0,015 | 0,02 | 100 |
 
 ### Machine Gun
 
@@ -1236,13 +1235,13 @@ Peluru: **Peluru MG** (paket 100 peluru seharga 22 koin, isi maksimal 400).
 
 | Senjata | Kaliber | Damage | Peluru per tembak | Pengali kepala | Jeda tembak | DPS | Mode | Magasin | Reload | Jarak efektif | Jarak maks | Penyebaran | Hentakan | Harga |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| MP5 SMG | 9x19mm | 1,65 | 1 | x2 | 0,075 s (semi 0,1 s) (burst 3 peluru tiap 0,06 s, jeda rentetan 0,22 s) | 22 | Otomatis, Semi, Burst | 30 | 1,9 s | 40 m | 90 m | 0,028 | 0,015 | 60 |
-| LMG M249 | 5.56x45mm NATO | 2,85 | 1 | x2 | 0,075 s | 38 | Otomatis | 100 | 3 s | 100 m | 160 m | 0,035 | 0,025 | 150 |
-| HMG M2 Browning | .50 BMG | 6,75 | 1 | x2 | 0,11 s | 61,4 | Otomatis | 100 | 3 s | 130 m | 200 m | 0,045 | 0,045 | 260 |
+| MP5 SMG | 9x19mm | 1,65 | 1 | x2 | 0,075 s (semi 0,1 s) (burst 3 peluru tiap 0,06 s, jeda rentetan 0,22 s) | 22 | Otomatis, Semi, Burst | 30 | 1,9 s | 32 m | 72 m | 0,028 | 0,015 | 60 |
+| LMG M249 | 5.56x45mm NATO | 2,85 | 1 | x2 | 0,075 s | 38 | Otomatis | 100 | 3 s | 80 m | 128 m | 0,035 | 0,025 | 150 |
+| HMG M2 Browning | .50 BMG | 6,75 | 1 | x2 | 0,11 s | 61,4 | Otomatis | 100 | 3 s | 104 m | 160 m | 0,045 | 0,045 | 260 |
 
 ### Senjata jarak dekat
 
-Tanpa peluru. Menyerang musuh di depan dalam sudut sempit (sekitar 66 derajat) dan satu lantai. Damage ikut bonus tim (AXEL +15%) dan armor AUTO (x1,5).
+Tanpa peluru. Menyerang musuh di depan dalam sudut sempit (sekitar 66 derajat) dan satu lantai. Damage ikut bonus tim (RUSHO +15%) dan armor ROBOTO (x1,5).
 
 | Senjata | Damage | Jeda | Jangkauan | DPS | Harga |
 |---|---|---|---|---|---|
@@ -1258,7 +1257,7 @@ Panah tidak terbatas, tidak perlu beli peluru. Senjata bawaan.
 
 | Senjata | Damage | Pengali kepala | Waktu pasang panah | DPS | Jarak efektif | Jarak maks | Penyebaran |
 |---|---|---|---|---|---|---|---|
-| Busur | 2,6 | x2,2 | 1,5 s | 1,7 | 45 m | 85 m | 0,008 |
+| Busur | 2,6 | x2,2 | 1,5 s | 1,7 | 36 m | 68 m | 0,008 |
 
 ### Granat dan perlengkapan
 
@@ -1284,12 +1283,12 @@ Tiap gelombang baru mengisi penuh magasin dan menambah 35% isi paket ke cadangan
 
 | Pemilik | Senjata | Damage | Kecepatan serang | Jarak / catatan |
 |---|---|---|---|---|
-| VITO | Colt M1911 (pistol khusus) | 4 (kepala x2) | tiap 4 s | optimal 7 sampai 16 m, jangkauan 34 m, akurasi dasar 78% |
-| VITO | Belati | 8 | cooldown 60 s | hanya saat musuh terlalu dekat (di bawah sekitar 3 m) |
-| KAGE | Shuriken lempar | 6 | cooldown 30 s | 18 m, hanya musuh yang menembak |
-| MEDIKA | Suntikan lempar | 3,2 | cooldown 25 s | 16 m |
-| AXEL | Kapak lempar | 6 | cooldown 40 s | 14 m |
-| BRUTUS | Batu lempar | 4 | cooldown 15 s | 18 m |
+| MAFIA | Colt M1911 (pistol khusus) | 4 (kepala x2) | tiap 4 s | optimal 7 sampai 16 m, jangkauan 34 m, akurasi dasar 78% |
+| MAFIA | Belati | 8 | cooldown 60 s | hanya saat musuh terlalu dekat (di bawah sekitar 3 m) |
+| NINJA | Shuriken lempar | 6 | cooldown 30 s | 18 m, hanya musuh yang menembak |
+| NUUN | Suntikan lempar | 3,2 | cooldown 25 s | 16 m |
+| RUSHO | Kapak lempar | 6 | cooldown 40 s | 14 m |
+| BUTO | Batu lempar | 4 | cooldown 15 s | 18 m |
 | BUNGLO | Senjata milikmu (cadangan peluru berkurang 1 per tembak) | damage senjata x1,2 | kecepatan senjata x1,2 | berubah 12 s, cooldown 120 s |
 
 Daftar lengkap serangan tiap rekan ada di `Daftar_Agen_AI.md`.

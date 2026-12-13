@@ -22,7 +22,7 @@ Hewan liar hidup di peta sebagai bagian ekosistem dan tampil di radar dan peta p
 
 - Berkeliaran pelan dan **tidak menyerang** selama tidak diganggu.
 - **Menyerang jika diserang:** ditembak, ditikam, atau terkena ledakan. Serigala, singa, dan kelelawar membawa kawanannya (dalam 25 m) ikut menyerang.
-- **20% hewan agresif:** begitu lahir sudah ditentukan, dan menyerang duluan jika kamu mendekat dalam sekitar 26 m (30 m untuk yang terbang, 7 m jika kamu bersembunyi di semak).
+- **25% hewan agresif:** begitu lahir sudah ditentukan, dan menyerang duluan jika kamu mendekat dalam sekitar 26 m (30 m untuk yang terbang, 7 m jika kamu bersembunyi di semak).
 - **Tenang kembali:** hewan yang menyerang berhenti mengejar jika kamu lebih dari 44 m darinya, dan setelah 10 detik tanpa mengejar ia menjadi pasif lagi (tidak lagi agresif).
 - **Bukan musuh gelombang:** tidak dihitung dalam gelombang, tidak ditarget rekan AI selama pasif, dan memberi koin serta skor bila dibunuh.
 
@@ -44,9 +44,11 @@ Saat peralihan waktu, hewan yang salah waktu menghilang jika berada lebih dari 4
 | Ular | Siang | 4 | 6 | 4,4 | Gigit 5, terkam dari pohon 15 |
 | Elang | Siang | 3 | 5 | 8 | Menukik 15, jeda 4 s |
 | Serigala | Malam | 5 | 8 | 6,2 | Terkam 9 |
+| Hyena | Malam | 4 | 8 | 6,2 | Terkam 9 |
+| Manusia Serigala | Malam | 3 | 14 | 5,2 | Terkam 13 |
 | Kelelawar | Malam | 5 | 5 | 7 | Menukik gigit 12, jeda 3 s |
 
-Buaya tetap penunggu danau dan tidak mengikuti aturan pasif di atas. Manusia Serigala tidak muncul sebagai hewan ekosistem (hanya sebagai penampakan malam).
+Buaya tetap penunggu danau dan tidak mengikuti aturan pasif di atas. Di malam hari ekosistem berisi serigala, hyena, manusia serigala, dan kelelawar yang juga pasif dan 25% agresif.
 
 ## MYKRO (kelinci berjamur)
 
@@ -54,7 +56,7 @@ MYKRO bisa merasuki **musuh** (termasuk hewan mutasi dan zombie hewan), **buaya*
 
 ## Catatan perilaku hewan liar
 
-Bagian ini hanya catatan perilaku. Hewan liar hidup di peta sebagai ekosistem (pasif, kecuali diserang atau 20% agresif). Versi mutasinya adalah musuh gelombang Babak 2. Buaya adalah penunggu danau, dan Manusia Serigala hanya penampakan malam. Angka damage dan darah memakai tabel di atas.
+Bagian ini hanya catatan perilaku. Hewan liar hidup di peta sebagai ekosistem (pasif, kecuali diserang atau 25% agresif). Versi mutasinya adalah musuh gelombang Babak 2. Buaya adalah penunggu danau, dan Manusia Serigala hanya penampakan malam. Angka damage dan darah memakai tabel di atas.
 
 ### Kelelawar (malam)
 - **Darah:** 5. **Gerak:** 7 m/s, terbang rendah (4,5 m), mengitari sasaran radius 9 m.
@@ -78,6 +80,10 @@ Bagian ini hanya catatan perilaku. Hewan liar hidup di peta sebagai ekosistem (p
 - **Darah:** 5. **Gerak:** 8 m/s, mengitari radius 14 m di ketinggian 13 m.
 - **Skill otomatis (menukik):** jika sasaran dalam 45 m, menukik 17 m/s, cakar damage dasar 15 (jeda 4 detik, juga bila meleset).
 - **Counter:** tembak saat menukik. AURIX dan LUMIO bisa menyerangnya.
+
+### Hyena (malam)
+- **Darah:** 8. **Gerak:** 6,2 m/s. Terkam 9 (damage dasar). Mirip serigala tetapi lebih kecil, berbulu cokelat keabuan, dan sedikit lebih lambat.
+- **Counter:** sama seperti serigala; jangan biarkan berkelompok.
 
 ### Manusia Serigala (malam)
 - **Darah:** 14. **Gerak:** 5,2 m/s. Gigit 13, terkam 19 (damage dasar).

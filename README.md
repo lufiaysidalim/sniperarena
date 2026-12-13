@@ -24,9 +24,10 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
   - Babak 5 Kiamat: campuran semua golongan. Musuh gelombang berlumur darah merah gelap yang pekat. Semua jenis musuh Babak 1 sampai 4 juga berkeliaran di peta sebagai makhluk berdarah (pasif, 25% menyerang duluan, menyerang jika diserang). Bos: Penjaga Neraka (membakar area luas), Raja Kiamat (malaikat berjubah putih bersayap dengan api putih, muncul malam, bisa terbang, memanggil semua jenis musuh, membakar sekitar dengan api putih, dan mengubah hewan menjadi zombie api putih).
   - Daftar lengkap tiap babak ada di menu Informasi (tombol i) dan di bagian Daftar Musuh di bawah.
 - **Tambah rekan AI:** di mode Tim AI, setelah bos gelombang 10, 20, 30, 40, dan 50 kalah, batas tim naik 1 dan muncul pilihan menambah 1 rekan gratis (maksimal 3 sampai 8).
-- **Rekan hewan kedua:** setelah bos gelombang 30 kalah, tim boleh berisi 2 rekan hewan. Skill hewan kedua punya tombol sendiri di kiri tombol skill hewan pertama (keyboard: B untuk pertama, N untuk kedua).
+- **Rekan hewan kedua:** setelah bos gelombang 30 kalah, tim boleh berisi 2 rekan hewan. Skill hewan kedua punya tombol sendiri di kiri tombol skill hewan pertama (keyboard: B untuk pertama, K untuk kedua).
 - **Tamat:** setelah bos gelombang 50 (Raja Kiamat) kalah, muncul layar selesai dengan pilihan Main Lagi atau Lanjut Tanpa Akhir.
-- **Hewan (ekosistem):** hewan jinak (rusa, kelinci, bebek, burung, gagak) tidak menyerang. Hewan liar hidup di peta dan tampil di radar sebagai titik hijau. Mereka tidak menyerang kecuali diserang, tetapi 20% bersifat agresif dan menyerang duluan. Siang: harimau, singa, beruang, ular, elang. Malam (nokturnal): serigala, kelelawar. Buaya menjaga danau. Hewan mutasi di Babak 2 adalah musuh gelombang tersendiri.
+- **Hewan (ekosistem):** hewan jinak (rusa, kelinci, bebek, burung, gagak) tidak menyerang. Hewan liar hidup di peta dan tampil di radar sebagai lingkaran kuning (siang: harimau, singa, beruang, ular, elang; malam: serigala, hyena, manusia serigala, kelelawar). Mereka tidak menyerang kecuali diserang, tetapi 25% bersifat agresif dan menyerang duluan. Siang: harimau, singa, beruang, ular, elang. Malam (nokturnal): serigala, hyena, manusia serigala, kelelawar. Buaya menjaga danau. Hewan mutasi di Babak 2 adalah musuh gelombang tersendiri.
+- **Simbol peta (radar dan peta penuh):** kamu segitiga putih, rekan AI segitiga kuning. Hewan jinak lingkaran abu-abu, hewan buas lingkaran kuning, musuh lingkaran oranye, bos lingkaran merah. Senjata kotak penuh (sniper biru, pistol kuning, shotgun merah, machine gun hijau, rifle pink, jarak dekat abu-abu) dan peluru kotak kecil tepian saja dengan warna yang sama. Medkit tanda + merah, granat tanda + putih. Bencana lingkaran merah terang tepian saja, misi lingkaran ungu berkedip. Danau dan sungai area biru muda transparan, hutan area hijau terang transparan, tower huruf T dalam lingkaran abu-abu, toko ikon rumah merah.
 - **Misi sampingan:** generator, jimat, tong meledak, buru hantu, dan buru mesin. Lokasinya ditandai di peta radar.
 - **Perlengkapan (4 jenis, level 1–3, tiap pungutan menaikkan 1 level):**
   - Shoes: kecepatan +10% / +25% / +50%.
@@ -208,7 +209,7 @@ Peta seluas 480 × 480 m. Bukit tinggi bertebing jurang di barat laut punya dana
 
 **Benda di peta:** jumlah senjata, peluru, Medkit, granat, dan perlengkapan 3 kali lipat dan tersebar merata di seluruh peta. Benda yang tidak segera diambil menghilang (sekitar 70 sampai 150 detik) dan muncul tiba-tiba di tempat acak lain, seperti game FPS.
 
-**Peta penuh:** ketuk bagian tengah radar (atau tekan N di keyboard). Game dijeda dan tampil peta utuh: air (danau dan sungai, biru transparan), air terjun, bukit, bangunan, toko (rumah kuning), tower (T putih = tower tengah, T jingga = gedung 10 lantai), benda, musuh, rekan, dan posisimu. Ketuk lagi untuk kembali bermain.
+**Peta penuh:** ketuk bagian tengah radar (atau tekan N di keyboard). Game dijeda dan tampil peta utuh: air (danau dan sungai, biru transparan), air terjun, bukit, bangunan, toko (rumah merah), tower (T putih = tower tengah, T jingga = gedung 10 lantai), benda, musuh, rekan, dan posisimu. Ketuk lagi untuk kembali bermain.
 
 **Tombol lompat:** kini di kanan atas tombol isi ulang, ukuran 80% dari sebelumnya, berikon orang melompat.
 
@@ -917,7 +918,7 @@ Hewan liar hidup di peta sebagai bagian ekosistem dan tampil di radar dan peta p
 
 - Berkeliaran pelan dan **tidak menyerang** selama tidak diganggu.
 - **Menyerang jika diserang:** ditembak, ditikam, atau terkena ledakan. Serigala, singa, dan kelelawar membawa kawanannya (dalam 25 m) ikut menyerang.
-- **20% hewan agresif:** begitu lahir sudah ditentukan, dan menyerang duluan jika kamu mendekat dalam sekitar 26 m (30 m untuk yang terbang, 7 m jika kamu bersembunyi di semak).
+- **25% hewan agresif:** begitu lahir sudah ditentukan, dan menyerang duluan jika kamu mendekat dalam sekitar 26 m (30 m untuk yang terbang, 7 m jika kamu bersembunyi di semak).
 - **Tenang kembali:** hewan yang menyerang berhenti mengejar jika kamu lebih dari 44 m darinya, dan setelah 10 detik tanpa mengejar ia menjadi pasif lagi (tidak lagi agresif).
 - **Bukan musuh gelombang:** tidak dihitung dalam gelombang, tidak ditarget rekan AI selama pasif, dan memberi koin serta skor bila dibunuh.
 
@@ -939,9 +940,11 @@ Saat peralihan waktu, hewan yang salah waktu menghilang jika berada lebih dari 4
 | Ular | Siang | 4 | 6 | 4,4 | Gigit 5, terkam dari pohon 15 |
 | Elang | Siang | 3 | 5 | 8 | Menukik 15, jeda 4 s |
 | Serigala | Malam | 5 | 8 | 6,2 | Terkam 9 |
+| Hyena | Malam | 4 | 8 | 6,2 | Terkam 9 |
+| Manusia Serigala | Malam | 3 | 14 | 5,2 | Terkam 13 |
 | Kelelawar | Malam | 5 | 5 | 7 | Menukik gigit 12, jeda 3 s |
 
-Buaya tetap penunggu danau dan tidak mengikuti aturan pasif di atas. Manusia Serigala tidak muncul sebagai hewan ekosistem (hanya sebagai penampakan malam).
+Buaya tetap penunggu danau dan tidak mengikuti aturan pasif di atas. Di malam hari ekosistem berisi serigala, hyena, manusia serigala, dan kelelawar yang juga pasif dan 25% agresif.
 
 ## MYKRO (kelinci berjamur)
 
@@ -949,7 +952,7 @@ MYKRO bisa merasuki **musuh** (termasuk hewan mutasi dan zombie hewan), **buaya*
 
 ## Catatan perilaku hewan liar
 
-Bagian ini hanya catatan perilaku. Hewan liar hidup di peta sebagai ekosistem (pasif, kecuali diserang atau 20% agresif). Versi mutasinya adalah musuh gelombang Babak 2. Buaya adalah penunggu danau, dan Manusia Serigala hanya penampakan malam. Angka damage dan darah memakai tabel di atas.
+Bagian ini hanya catatan perilaku. Hewan liar hidup di peta sebagai ekosistem (pasif, kecuali diserang atau 25% agresif). Versi mutasinya adalah musuh gelombang Babak 2. Buaya adalah penunggu danau, dan Manusia Serigala hanya penampakan malam. Angka damage dan darah memakai tabel di atas.
 
 ### Kelelawar (malam)
 - **Darah:** 5. **Gerak:** 7 m/s, terbang rendah (4,5 m), mengitari sasaran radius 9 m.
@@ -973,6 +976,10 @@ Bagian ini hanya catatan perilaku. Hewan liar hidup di peta sebagai ekosistem (p
 - **Darah:** 5. **Gerak:** 8 m/s, mengitari radius 14 m di ketinggian 13 m.
 - **Skill otomatis (menukik):** jika sasaran dalam 45 m, menukik 17 m/s, cakar damage dasar 15 (jeda 4 detik, juga bila meleset).
 - **Counter:** tembak saat menukik. AURIX dan LUMIO bisa menyerangnya.
+
+### Hyena (malam)
+- **Darah:** 8. **Gerak:** 6,2 m/s. Terkam 9 (damage dasar). Mirip serigala tetapi lebih kecil, berbulu cokelat keabuan, dan sedikit lebih lambat.
+- **Counter:** sama seperti serigala; jangan biarkan berkelompok.
 
 ### Manusia Serigala (malam)
 - **Darah:** 14. **Gerak:** 5,2 m/s. Gigit 13, terkam 19 (damage dasar).

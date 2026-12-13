@@ -4112,7 +4112,7 @@ function syncMenu(){
   if(team.length>=TSEL)TPE.hidden=true;
   if(MGM()){TPE.hidden=false;TLE.innerHTML='';TAE.textContent=team.length>=TSEL?'Tim penuh (maks '+TSEL+')':'Pilih rekan AI ('+team.length+'/'+TSEL+')'}
   TPE.innerHTML='';
-  if(!TPE.hidden)for(const k of TTK){const b=document.createElement('button');b.dataset.t=k;const sel=team.includes(k);b.disabled=MGM()?(!sel&&(team.length>=TSEL||!!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL))):(sel||!!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL));if(MGM()&&sel)b.classList.add('sel');b.title=b.disabled&&!sel&&team.length<TSEL?'Batas rekan hewan tercapai':'';b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+'</b>';b.onclick=()=>{if(MGM()&&team.includes(k)){team.splice(team.indexOf(k),1);syncMenu();return}if(team.length<3&&!team.includes(k)&&!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL)){team.push(k);TPE.hidden=true;syncMenu()}};TPE.appendChild(b)}
+  if(!TPE.hidden)for(const k of TTK){const b=document.createElement('button');b.dataset.t=k;const sel=team.includes(k);b.disabled=MGM()?(!sel&&(team.length>=TSEL||!!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL))):(sel||!!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL));if(MGM()&&sel)b.classList.add('sel');b.title=b.disabled&&!sel&&team.length<TSEL?'Batas rekan hewan tercapai':'';b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+'</b>';b.onclick=()=>{if(MGM()&&team.includes(k)){team.splice(team.indexOf(k),1);syncMenu();return}if(team.length<TSEL&&!team.includes(k)&&!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL)){team.push(k);TPE.hidden=true;syncMenu()}};TPE.appendChild(b)}
   MSB.disabled=mode===1&&!team.length;MSB.textContent=mode===1&&!team.length?'MULAI (pilih rekan dulu)':'MULAI';
   fitMenu();
 }

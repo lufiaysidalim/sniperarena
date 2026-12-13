@@ -1569,7 +1569,7 @@ const ET={
  deer:{hp:2.2,spd:7,coin:0,sc:0,r:.45,h:1.3,md:6,quad:1},
  rabbit:{hp:1.2,spd:7.5,coin:0,sc:0,r:.3,h:.5,md:4,quad:1}
 };
-const EN={zombie:'Zombie',robot:'Robot',mech:'Mecha Robot',drone:'Drone',beast:'Monster',ogre:'Raksasa',wolf:'Serigala',tiger:'Harimau',bear:'Beruang',eagle:'Elang',croc:'Buaya',kunti:'Kuntilanak',pocong:'Pocong',gendruwo:'Gendruwo',were:'Manusia Serigala',shade:'Bayangan Putih',ldrone:'Mecha Drone',lrobot:'Laser Robot',wizard:'Penyihir',ufo:'UFO',alien:'Alien',snake:'Ular',lion:'Singa',banaspati:'Banaspati',bzombie:'Berserk Zombie',bbeast:'Berserk Monster',zutama:'Zombie Utama',zpang:'Zombie Panglima',kiamat:'Raja Kiamat',zthrow:'Zombie Pelempar',rdog:'Robot Anjing',rtank:'Robot Tank',hellg:'Penjaga Neraka',zbone:'Zombie Tulang',zdeer:'Rusa Zombie',zrabbit:'Kelinci Zombie',zbird:'Burung Zombie',mwolf:'Serigala Mutasi',zbelite:'Zombie Gajah',zdelite:'Zombie Rusa Tulang',rfast:'Robot Cepat',relite:'Robot Penghancur',dstrong:'Drone Berat',lelite:'Robot Anjing',aelite:'Robot Tank',selite:'Hantu Kabut',bnelite:'Banaspati Biru',mtiger:'Harimau Mutasi',mlion:'Singa Mutasi',mbear:'Beruang Mutasi',msnake:'Ular Mutasi',meagle:'Elang Mutasi',mbat:'Kelelawar Mutasi',bthrow:'Monster Racun',deer:'Rusa',rabbit:'Kelinci',bat:'Kelelawar',tuyul:'Tuyul',gbana:'Great Banaspati'};
+const EN={hyena:'Hyena',zombie:'Zombie',robot:'Robot',mech:'Mecha Robot',drone:'Drone',beast:'Monster',ogre:'Raksasa',wolf:'Serigala',tiger:'Harimau',bear:'Beruang',eagle:'Elang',croc:'Buaya',kunti:'Kuntilanak',pocong:'Pocong',gendruwo:'Gendruwo',were:'Manusia Serigala',shade:'Bayangan Putih',ldrone:'Mecha Drone',lrobot:'Laser Robot',wizard:'Penyihir',ufo:'UFO',alien:'Alien',snake:'Ular',lion:'Singa',banaspati:'Banaspati',bzombie:'Berserk Zombie',bbeast:'Berserk Monster',zutama:'Zombie Utama',zpang:'Zombie Panglima',kiamat:'Raja Kiamat',zthrow:'Zombie Pelempar',rdog:'Robot Anjing',rtank:'Robot Tank',hellg:'Penjaga Neraka',zbone:'Zombie Tulang',zdeer:'Rusa Zombie',zrabbit:'Kelinci Zombie',zbird:'Burung Zombie',mwolf:'Serigala Mutasi',zbelite:'Zombie Gajah',zdelite:'Zombie Rusa Tulang',rfast:'Robot Cepat',relite:'Robot Penghancur',dstrong:'Drone Berat',lelite:'Robot Anjing',aelite:'Robot Tank',selite:'Hantu Kabut',bnelite:'Banaspati Biru',mtiger:'Harimau Mutasi',mlion:'Singa Mutasi',mbear:'Beruang Mutasi',msnake:'Ular Mutasi',meagle:'Elang Mutasi',mbat:'Kelelawar Mutasi',bthrow:'Monster Racun',deer:'Rusa',rabbit:'Kelinci',bat:'Kelelawar',tuyul:'Tuyul',gbana:'Great Banaspati'};
 function mkEnemy(type){
   let o;
   const mt=ET[type].mt||(type==='bzombie'?'zombie':type==='bbeast'?'beast':type);
@@ -1597,7 +1597,7 @@ const VAR={
  bpoison:['bthrow',{}],belite:['beast',{hp:2.5,dm:1.6,sm:1,sc:1.2,tn:[1.3,.7,.5]}],
  rbig:['alien',{hp:2.2,dm:1.2,sm:.55,sc:1.15,sx:1.7,tn:[.7,1.2,.6]}],delite:['drone',{hp:2.9,dm:1.7,sm:1.1,sc:1.2,tn:[1.5,.6,.6]}],
  kelite:['kunti',{hp:1.7,dm:1.25,sm:1.2,sc:1.15,tn:[.8,.9,1.5]}],pelite:['pocong',{hp:1.7,dm:1.3,sm:1.15,sc:1.1,tn:[.45,.45,.5]}],telite:['tuyul',{hp:2,dm:1.3,sc:1.2,dec:'kuyang',tn:[1.1,.95,.95]}],
- mwolf:['wolf',MUT],mtiger:['tiger',MUT],mlion:['lion',MUT],mbear:['bear',MUT],msnake:['snake',MUT],meagle:['eagle',MUT],mbat:['bat',MUT],
+ hyena:['wolf',{hp:.9,dm:.9,sm:.95,sc:.92,nw:1,tn:[1.35,1.05,.55]}],mwolf:['wolf',MUT],mtiger:['tiger',MUT],mlion:['lion',MUT],mbear:['bear',MUT],msnake:['snake',MUT],meagle:['eagle',MUT],mbat:['bat',MUT],
  zbelite:['zombie',{hp:3.2,dm:2,sm:.7,sc:1.5,dec:'gajah',tn:[.85,.85,.95]}],zdelite:['zdeer',{hp:2.4,dm:1.6,sm:1,sc:1.25,tn:[2.3,2.4,2.5]}],
  rfast:['robot',{hp:.7,dm:.9,sm:1.5,sc:.95}],relite:['robot',{hp:2.6,dm:1.6,sm:1,sc:1.3,tn:[.6,.6,.75]}],dstrong:['drone',{hp:2,dm:1.4,sm:.9,sc:1.15}],lelite:['rdog',{hp:1.8,dm:1.4,sm:1.1,sc:1.2,tn:[.55,.65,.85]}],aelite:['rtank',{hp:1,dm:1,sm:1,sc:1,tn:[1,1,1]}],
  selite:['shade',{hp:1.8,dm:1.3,sm:1.1,sc:1.15,dec:'kabut',tn:[.85,.95,1.1]}],bnelite:['banaspati',{hp:1.9,dm:1.4,sm:1,sc:1.2,dec:'biru'}],
@@ -1884,7 +1884,7 @@ function updAnimal(a,dt){
   solveBody(a,deer?.5:.25,deer?1.6:.4,.5,dt);a.g.position.set(a.x,a.y,a.z);animQuad(a,dt,mv,T,k==='rabbit');
 }
 /* ---------- ekosistem hewan liar: pasif, menyerang bila diserang (atau 20% menyerang duluan) ---------- */
-const ECO={day:{tiger:3,lion:2,bear:3,snake:4,eagle:3},night:{wolf:5,bat:5}};
+const ECO={day:{tiger:3,lion:2,bear:3,snake:4,eagle:3},night:{wolf:5,bat:5,hyena:4,were:3}};
 let ecoT=0,ecoMsgT=-9,ecoPh='',ecoFill=true,ecoRep=25;
 const ecoPhase=t=>ECO.day[t]?'day':'night';
 function provoke(e){
@@ -1900,12 +1900,12 @@ function mkTokE(tok){
   const v=VAR[tok]||[tok,{}],m=v[1],e=mkEnemy(v[0]);e.tok=tok;e.hp*=(m.hp||1)*(m.nw?1:HPW(cwv(wave)));e.hpMax=e.hp;e.dmx=(m.dm||1)*(m.nw?1:DMW(cwv(wave)));e.spm=(e.spm||1)*(m.sm||1);if(m.sc)e.g.scale.setScalar(m.sc);if(m.sx){e.g.scale.x*=m.sx;e.g.scale.z*=m.sx}if(m.dec)decorVar(e,m.dec);if(m.tn&&e.mat)e.mat.color.setRGB(m.tn[0],m.tn[1],m.tn[2]);if(m.af)e.afs=m.af;if(m.mut){e.mut=1;if(e.mat)e.mat.color.setRGB(.55,1.5,.5)}return e;
 }
 function spawnWild(type,tok){
-  const e=tok?mkTokE(tok):mkEnemy(type);type=e.type;let x=0,z=0,ok=false;
+  const vt=!tok&&VAR[type]&&VAR[type][0]!==type?type:null,e=tok?mkTokE(tok):vt?mkTokE(vt):mkEnemy(type);type=e.type;let x=0,z=0,ok=false;
   for(let k=0;k<40;k++){x=rnd(-MH+10,MH-10);z=rnd(-MH+10,MH-10);if(Math.hypot(x-p.x,z-p.z)<45||terrH(x,z)<-.3||solidAt(x,.5,z)||solidAt(x,1.5,z)||inShop(x,z,-3))continue;ok=true;break}
   if(!ok){S.remove(e.g);return null}
-  e.eco=1;e.k5=tok?1:0;e.agg=Math.random()<(tok?.25:.2);if(tok)decorBlood(e,7,false);e.prov=0;e.x=x;e.z=z;e.y=terrH(x,z)+(ET[type].fly?e.hy:0);e.g.position.set(e.x,e.y,e.z);S.add(e.g);wild.push(e);return e;
+  e.eco=1;e.k5=tok?1:0;e.agg=Math.random()<.25;if(tok)decorBlood(e,7,false);e.prov=0;e.x=x;e.z=z;e.y=terrH(x,z)+(ET[type].fly?e.hy:0);e.g.position.set(e.x,e.y,e.z);S.add(e.g);wild.push(e);return e;
 }
-function ecoCount(t){let n=0;for(const e of wild)if(e.type===t&&!e.dead&&!e.k5)n++;for(const e of enemies)if(e.eco&&!e.k5&&e.type===t&&!e.dead)n++;return n}
+function ecoCount(t){let n=0;for(const e of wild)if((e.tok||e.type)===t&&!e.dead&&!e.k5)n++;for(const e of enemies)if(e.eco&&!e.k5&&(e.tok||e.type)===t&&!e.dead)n++;return n}
 let k5Fill=true,k5Rep=8,k5Ph='day',KP=null;const KT=MOB?14:20;
 function k5Count(){let n=0;for(const e of wild)if(e.k5&&!e.dead)n++;for(const e of enemies)if(e.k5&&!e.dead)n++;return n}
 function ensureKP(){if(!KP){KP=[0,1,2,3].map(a=>{const s=[];for(let w=a*10+1;w<=a*10+10;w++)WC[w].split(' ').forEach(t=>{t=t.replace('+','');if(!s.includes(t))s.push(t)});return s})}}
@@ -2958,7 +2958,7 @@ function bgRevert(a){
   a.tf=0;a.hpMax=60;a.hp=Math.max(a.alive?1:0,a.hp/2);a.pri=undefined;a.gC.visible=true;a.gH.visible=false;
   if(a.alive){burst(V3(a.x,a.y+1,a.z),0x9aff80,.8);banner('BUNGLO kembali menjadi bunglon')}
 }
-addEventListener('keydown',e=>{if((e.code==='KeyB'||e.code==='KeyN')&&typeof started!=='undefined'&&started)abStart(e.code==='KeyN'?1:0)});
+addEventListener('keydown',e=>{if((e.code==='KeyB'||e.code==='KeyK')&&typeof started!=='undefined'&&started)abStart(e.code==='KeyK'?1:0)});
 
 const ALT=['wolf','tiger','bear','eagle','croc','were','snake','lion','bat'],ANM=['wolf','tiger','bear','eagle','croc','snake','lion','bat'],GHN=['kunti','pocong','shade','gendruwo','banaspati','gbana'];
 function updAlap(a,dt){
@@ -3716,6 +3716,25 @@ function updWeather(dt){
   tlab-=dt;if(tlab<=0){tlab=.5;const h=tod*24,hh=Math.floor(h),mm=Math.floor((h%1)*60);$('tw').textContent=(dayF>.5?'☀ ':'🌙 ')+(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm+' · '+WTN[wk]}
 }
 
+
+/* ===== simbol peta (dipakai radar dan peta penuh) ===== */
+const WCOL={0:'#3a8bff',1:'#ffd400',2:'#9a9a9a',4:'#ff3030',5:'#ff6ec7',6:'#30d040'},ACOL={sniper:'#3a8bff',pistol:'#ffd400',shotgun:'#ff3030',mg:'#30d040',ar:'#ff6ec7'};
+function symItem(c,it,x,y,s,dim){
+  c.globalAlpha=dim?.55:1;c.lineJoin='round';
+  if(it.k==='wpn'){const w=7*s;c.fillStyle=WCOL[it.s]||'#9a9a9a';c.strokeStyle='rgba(0,0,0,.8)';c.lineWidth=1;c.fillRect(x-w/2,y-w/2,w,w);c.strokeRect(x-w/2,y-w/2,w,w)}
+  else if(it.k==='ammo'){const w=4.6*s;c.strokeStyle=ACOL[it.t]||'#fff';c.lineWidth=1.5*s;c.strokeRect(x-w/2,y-w/2,w,w)}
+  else if(it.k==='med'||it.k==='gren'){const w=4*s;c.lineCap='butt';c.strokeStyle='rgba(0,0,0,.85)';c.lineWidth=3.6*s;c.beginPath();c.moveTo(x-w,y);c.lineTo(x+w,y);c.moveTo(x,y-w);c.lineTo(x,y+w);c.stroke();c.strokeStyle=it.k==='med'?'#ff2020':'#ffffff';c.lineWidth=2*s;c.stroke()}
+  else{c.fillStyle='#ff9a3a';c.beginPath();c.arc(x,y,1.8*s,0,6.283);c.fill()}
+  c.globalAlpha=1;
+}
+let FOR=null;
+function forestCells(){
+  if(FOR)return FOR;const C=12,g=new Map(),add=(x,z,w)=>{const k=Math.floor(x/C)+','+Math.floor(z/C);g.set(k,(g.get(k)||0)+w)};
+  for(const t of treePts)add(t.x,t.z,1);for(const b of bushes)add(b.x,b.z,.5);
+  const sm=new Map();for(const [k,v] of g){const q=k.split(','),i=+q[0],j=+q[1];for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const kk=(i+a)+','+(j+b);sm.set(kk,(sm.get(kk)||0)+v*(a||b?.5:1))}}
+  FOR=[];for(const [k,v] of sm)if(v>=7){const q=k.split(',');FOR.push([+q[0]*C,+q[1]*C,C])}return FOR;
+}
+function lakePath(c,L){c.beginPath();for(let i=0;i<=28;i++){const th=i/28*6.2832,R=lakeR(L,th),x=L.x+Math.cos(th)*R,z=L.z+Math.sin(th)*R;i?c.lineTo(x,z):c.moveTo(x,z)}c.closePath()}
 /* ================= RADAR ================= */
 if(PC)$('rd').width=$('rd').height=540;const RS=$('rd').width/180,rc=$('rd').getContext('2d'),ETC={zutama:'#7fcf5a',zpang:'#9fdf5a',kiamat:'#e8f4ff',zthrow:'#7fcf5a',hellg:'#ff3a10',zbone:'#e8e4d0',zdeer:'#7fcf5a',zrabbit:'#7fcf5a',zbird:'#7fcf5a',bthrow:'#c06cff',gbana:'#ff8a20',zombie:'#7fcf5a',robot:'#ff5a3c',mech:'#ff9a2a',drone:'#6cf0a0',beast:'#c06cff',ogre:'#ff2a7a',wolf:'#aab0b8',tiger:'#ff9a2a',bear:'#a0663a',ldrone:'#ff6a6a',lrobot:'#40c8ff',wizard:'#c060ff',ufo:'#70ff90',alien:'#80ff60',eagle:'#ffe27a',kunti:'#e8f4ff',pocong:'#ffffff',gendruwo:'#ff2a2a',croc:'#6a8a3a',were:'#d6a45a',shade:'#ffffff',snake:'#b4e04a',lion:'#ffcc55',banaspati:'#ff8a20',bzombie:'#7fcf5a',bbeast:'#c06cff'};
 function radar(){
@@ -3723,16 +3742,21 @@ function radar(){
   const sy=Math.sin(p.yaw),cy=Math.cos(p.yaw);
   rc.fillStyle='#fff';rc.beginPath();rc.moveTo(90,80);rc.lineTo(84,96);rc.lineTo(96,96);rc.fill();
   const dot=(x0,z0,c,r)=>{const dx=x0-p.x,dz=z0-p.z,f=dx*-sy+dz*-cy,rr=dx*cy+dz*-sy,x=90+rr/90*80,y=90-f/90*80;if(Math.hypot(x-90,y-90)<84){rc.fillStyle=c;rc.beginPath();rc.arc(x,y,r,0,6.283);rc.fill()}};
+  {const k=80/90;rc.save();rc.beginPath();rc.arc(90,90,84,0,6.283);rc.clip();rc.transform(k*cy,k*sy,-k*sy,k*cy,90,90);rc.translate(-p.x,-p.z);
+   rc.fillStyle='rgba(120,255,120,.24)';for(const q of forestCells())if(Math.abs(q[0]+6-p.x)<130&&Math.abs(q[1]+6-p.z)<130)rc.fillRect(q[0]-.3,q[1]-.3,q[2]+.6,q[2]+.6);
+   rc.fillStyle='rgba(110,200,255,.5)';for(const L of lakes)if(Math.abs(L.x-p.x)<150&&Math.abs(L.z-p.z)<150){lakePath(rc,L);rc.fill()}
+   rc.strokeStyle='rgba(110,200,255,.55)';rc.lineJoin='round';rc.lineWidth=6.5;rc.beginPath();RIV.forEach((q,i)=>i?rc.lineTo(q[0],q[1]):rc.moveTo(q[0],q[1]));rc.stroke();rc.lineWidth=3.5;rc.beginPath();STR.forEach((q,i)=>i?rc.lineTo(q[0],q[1]):rc.moveTo(q[0],q[1]));rc.stroke();rc.restore()}
   for(const H of hills)if(H.H>=5)dot(H.x,H.z,'rgba(170,140,95,.3)',H.r*.45);
-  for(const L of lakes)dot(L.x,L.z,'rgba(80,160,220,.45)',L.r*.45);
-  for(let i=0;i<RIV.length;i+=2)dot(RIV[i][0],RIV[i][1],'rgba(90,170,230,.7)',1.2);for(let i=0;i<STR.length;i++)dot(STR[i][0],STR[i][1],'rgba(90,170,230,.7)',1.2);
+  for(const R of routes)if(R.tower){const dx=R.cx-p.x,dz=R.cz-p.z,f=dx*-sy+dz*-cy,rr=dx*cy+dz*-sy,x=90+rr/90*80,y=90-f/90*80;if(Math.hypot(x-90,y-90)<82){rc.fillStyle='#8a8f96';rc.strokeStyle='#000';rc.lineWidth=1;rc.beginPath();rc.arc(x,y,5.5,0,6.283);rc.fill();rc.stroke();rc.fillStyle='#fff';rc.font='bold 8px system-ui';rc.textAlign='center';rc.textBaseline='middle';rc.fillText('T',x,y+.5)}}
   for(const S0 of SHOPS){const dx=S0.cx-p.x,dz=S0.cz-p.z,f=dx*-sy+dz*-cy,rr=dx*cy+dz*-sy;let x=90+rr/90*80,y=90-f/90*80;const dd=Math.hypot(x-90,y-90),far=dd>76;if(far){x=90+(x-90)/dd*76;y=90+(y-90)/dd*76}
-   rc.globalAlpha=far?.65:1;rc.fillStyle='#ffd24a';rc.strokeStyle='rgba(0,0,0,.7)';rc.lineWidth=1;rc.beginPath();rc.moveTo(x-4.5,y-.5);rc.lineTo(x,y-5);rc.lineTo(x+4.5,y-.5);rc.lineTo(x+3.4,y-.5);rc.lineTo(x+3.4,y+3.5);rc.lineTo(x-3.4,y+3.5);rc.lineTo(x-3.4,y-.5);rc.closePath();rc.fill();rc.stroke();rc.fillStyle='#8a4a14';rc.fillRect(x-1,y+1,2,2.5);rc.globalAlpha=1}
-  for(const a of animals)if(a.kind==='deer'||a.kind==='rabbit')dot(a.x,a.z,'#e8e0a0',2);
+   rc.globalAlpha=far?.65:1;rc.fillStyle='#e02828';rc.strokeStyle='rgba(255,255,255,.9)';rc.lineWidth=1;rc.beginPath();rc.moveTo(x-4.5,y-.5);rc.lineTo(x,y-5);rc.lineTo(x+4.5,y-.5);rc.lineTo(x+3.4,y-.5);rc.lineTo(x+3.4,y+3.5);rc.lineTo(x-3.4,y+3.5);rc.lineTo(x-3.4,y-.5);rc.closePath();rc.fill();rc.stroke();rc.fillStyle='#fff';rc.fillRect(x-1,y+1,2,2.5);rc.globalAlpha=1}
+  for(const a of animals)dot(a.x,a.z,'#9a9a9a',2.2);
   for(const a of allies)if(a.alive&&a.type!=='neon'){const dx=a.x-p.x,dz=a.z-p.z,f=dx*-sy+dz*-cy,rr=dx*cy+dz*-sy,x=90+rr/90*80,y=90-f/90*80;if(Math.hypot(x-90,y-90)<84){const r=a.g.rotation.y,hx=Math.sin(r),hz=Math.cos(r);rc.save();rc.translate(x,y);rc.rotate(Math.atan2(hx*cy+hz*-sy,hx*-sy+hz*-cy));rc.fillStyle='#ffe21a';rc.strokeStyle='rgba(0,0,0,.75)';rc.lineWidth=1;rc.beginPath();rc.moveTo(0,-5);rc.lineTo(-4,4);rc.lineTo(4,4);rc.closePath();rc.fill();rc.stroke();rc.restore()}}
-  for(const e of enemies)dot(e.x,e.z,e.eco?'#e0d070':ETC[e.type],e.boss?6:4);for(const e of wild)dot(e.x,e.z,'#9fd070',3);for(const c of crocs)dot(c.x,c.z,ETC.croc,3);for(const it of items){const dx=it.x-p.x,dz=it.z-p.z,f=dx*-sy+dz*-cy,rr=dx*cy+dz*-sy,x=90+rr/90*80,y=90-f/90*80;if(Math.hypot(x-90,y-90)<84){rc.strokeStyle=rc.fillStyle=it.col;if(Math.abs(it.y-p.y)<2.5)rc.fillRect(x-3,y-3,6,6);else{rc.lineWidth=1.5;rc.strokeRect(x-3,y-3,6,6)}}}
-  if(wfire.on)dot(wfire.x,wfire.z,'rgba(255,110,30,.55)',wfire.r*.5);else if(dis&&dis.k==='fire')dot(wfire.px,wfire.pz,'rgba(255,210,60,'+(.4+.4*Math.sin(T*8))+')',9);if(mis){const sh=MSH[mis.k],mk=(x0,z0)=>{const dx=x0-p.x,dz=z0-p.z,f=dx*-sy+dz*-cy,rr=dx*cy+dz*-sy,x=90+rr/90*80,y=90-f/90*80;if(Math.hypot(x-90,y-90)>84)return;rc.lineWidth=2;rc.strokeStyle='#fff';rc.fillStyle=sh[1];rc.beginPath();
-    if(sh[0]==='square'){rc.rect(x-5,y-5,10,10);rc.fill();rc.stroke()}else if(sh[0]==='ring'){rc.strokeStyle=sh[1];rc.arc(x,y,7,0,6.283);rc.stroke()}else{rc.arc(x,y,6,0,6.283);rc.fill();rc.stroke()}rc.lineWidth=1};
+  for(const e of wild)dot(e.x,e.z,'#ffd400',3);for(const c of crocs)dot(c.x,c.z,'#ffd400',3);
+  for(const e of enemies)dot(e.x,e.z,e.boss?'#e01010':e.eco?'#ffd400':'#ff8c1a',e.boss?(e.sub?5:6.5):e.eco?3:4);
+  for(const it of items){const dx=it.x-p.x,dz=it.z-p.z,f=dx*-sy+dz*-cy,rr=dx*cy+dz*-sy,x=90+rr/90*80,y=90-f/90*80;if(Math.hypot(x-90,y-90)<84)symItem(rc,it,x,y,1,Math.abs(it.y-p.y)>=2.5)}
+  const ring=(x0,z0,rw)=>{const dx=x0-p.x,dz=z0-p.z,f=dx*-sy+dz*-cy,rr=dx*cy+dz*-sy,x=90+rr/90*80,y=90-f/90*80;if(Math.hypot(x-90,y-90)<84+rw*.89){rc.strokeStyle='#ff2a2a';rc.lineWidth=2;rc.beginPath();rc.arc(x,y,Math.max(4,rw*.89),0,6.283);rc.stroke()}};
+  if(wfire.on)ring(wfire.x,wfire.z,wfire.r);else if(dis&&dis.k==='fire'&&Math.sin(T*8)>0)ring(wfire.px,wfire.pz,9);if(tAct&&Wc.tor>.3)ring(tX,tZ,10);if(mis){const sh=MSH[mis.k],mk=(x0,z0)=>{const dx=x0-p.x,dz=z0-p.z,f=dx*-sy+dz*-cy,rr=dx*cy+dz*-sy,x=90+rr/90*80,y=90-f/90*80;if(Math.hypot(x-90,y-90)>84)return;rc.lineWidth=2;rc.strokeStyle='#fff';rc.fillStyle='rgba(176,77,255,'+(.55+.45*Math.sin(T*6))+')';rc.beginPath();rc.arc(x,y,6,0,6.283);rc.fill();rc.stroke();rc.lineWidth=1};
    if(mis.k==='barrel')for(const b of barrels)mk(b.x,b.z);else if(mis.k==='hantu'||mis.k==='mesin'){for(const e of enemies)if(MKT[mis.k].indexOf(e.type)>=0)mk(e.x,e.z)}else for(const q of mis.pts)mk(q.x,q.z)}
 }
 
@@ -3919,7 +3943,7 @@ function wrow(s,v){
   return rw('w:'+s+':'+v,em,w.n,d);
 }
 const wsl=(L,intro)=>()=>tx(intro)+L.map(s=>'<h3>'+SLN[s]+'</h3>'+WV[s].map((w,v)=>wrow(s,v)).join('')).join('');
-const ED={zombie:['Berjalan lambat dan menggigit dari dekat. Paling sering muncul.','Siang'],beast:['Monster humanoid bertanduk yang berdiri seperti manusia, menerkam dari dekat.','Siang'],eagle:['Elang terbang lalu menukik menyerang.','Siang'],croc:['Buaya di tepi danau, menyergap yang lewat.','Siang, dekat danau'],snake:['Ular hijau panjang yang meliuk. Bisa memanjat pohon lalu melompat menerkam.','Siang'],lion:['Singa berambut lebat, menerkam dengan gigitan keras.','Siang'],tiger:['Harimau, menerkam dengan gigitan keras.','Siang'],bear:['Beruang tebal dan kuat, cakarnya sakit sekali.','Siang'],kunti:['Hantu perempuan berbaju putih. Melayang dan tembus tembok. Senter melukainya.','Malam'],pocong:['Hantu terbungkus kain kafan, melompat cepat. Senter melukainya.','Malam'],shade:['Bayangan putih melayang. Senter melukainya.','Malam'],banaspati:['Bola api terbang. Dari jarak dekat sampai menengah melempar api yang bisa membakar semak dan pohon di sekitar (kecil, tidak sampai kebakaran hutan). Senter melukainya.','Malam'],wolf:['Serigala sangat cepat, menerkam.','Malam'],were:['Manusia serigala, cepat dan menerkam.','Malam'],robot:['Robot penembak, peluru merah.','Siang & malam'],mech:['Mecha Robot berlapis baja, menembak 3 peluru beruntun.','Siang & malam'],drone:['Drone terbang cepat, menembak dari udara.','Siang & malam'],lrobot:['Laser Robot jarak menengah, 2 tembakan beruntun.','Siang & malam'],alien:['Alien berpistol laser, jarak menengah.','Siang & malam'],ogre:['Raksasa pelempar batu.','Bos siang'],bat:['Kelelawar kecil yang terbang rendah, menukik menggigit.','Malam'],tuyul:['Makhluk kecil botak. Melempar batu, dan jika dia sangat dekat (3 m) dalam keadaan hidup, koinmu berkurang 2 per detik.','Malam'],gbana:['Bola api raksasa putih kekuningan dengan kilat sesekali. Melempar bola api besar yang bisa memicu kebakaran hutan.','Bos malam'],bzombie:['Zombie raksasa yang jauh lebih besar, kuat, dan cepat dari zombie biasa.','Bos siang'],bbeast:['Monster raksasa yang jauh lebih besar, kuat, dan cepat dari monster biasa. Menerkam.','Bos siang'],gendruwo:['Raksasa hantu hutan, sangat kuat.','Bos malam'],were:['Manusia serigala, cepat dan menerkam.','Malam'],ldrone:['Mecha Drone, melayang tinggi, laser dari jauh.','Bos siang & malam'],ufo:['UFO melayang sangat tinggi, laser berjarak sangat jauh.','Bos siang & malam'],wizard:['Penyihir, melempar bola sihir ungu jarak menengah.','Bos siang & malam']};
+const ED={zombie:['Berjalan lambat dan menggigit dari dekat. Paling sering muncul.','Siang'],beast:['Monster humanoid bertanduk yang berdiri seperti manusia, menerkam dari dekat.','Siang'],eagle:['Elang terbang lalu menukik menyerang.','Siang'],croc:['Buaya di tepi danau, menyergap yang lewat.','Siang, dekat danau'],snake:['Ular hijau panjang yang meliuk. Bisa memanjat pohon lalu melompat menerkam.','Siang'],lion:['Singa berambut lebat, menerkam dengan gigitan keras.','Siang'],tiger:['Harimau, menerkam dengan gigitan keras.','Siang'],bear:['Beruang tebal dan kuat, cakarnya sakit sekali.','Siang'],kunti:['Hantu perempuan berbaju putih. Melayang dan tembus tembok. Senter melukainya.','Malam'],pocong:['Hantu terbungkus kain kafan, melompat cepat. Senter melukainya.','Malam'],shade:['Bayangan putih melayang. Senter melukainya.','Malam'],banaspati:['Bola api terbang. Dari jarak dekat sampai menengah melempar api yang bisa membakar semak dan pohon di sekitar (kecil, tidak sampai kebakaran hutan). Senter melukainya.','Malam'],wolf:['Serigala sangat cepat, menerkam.','Malam'],were:['Manusia serigala, cepat dan menerkam.','Malam'],robot:['Robot penembak, peluru merah.','Siang & malam'],mech:['Mecha Robot berlapis baja, menembak 3 peluru beruntun.','Siang & malam'],drone:['Drone terbang cepat, menembak dari udara.','Siang & malam'],lrobot:['Laser Robot jarak menengah, 2 tembakan beruntun.','Siang & malam'],alien:['Alien berpistol laser, jarak menengah.','Siang & malam'],ogre:['Raksasa pelempar batu.','Bos siang'],were:['Manusia serigala bermata kuning, menerkam dengan cakar.','ekosistem malam (3 ekor)','Terkam 13'],hyena:['Hyena berbulu cokelat keabuan, lebih kecil dari serigala dan sedikit lebih lambat.','ekosistem malam (4 ekor)','Terkam 9'],bat:['Kelelawar kecil yang terbang rendah, menukik menggigit.','Malam'],tuyul:['Makhluk kecil botak. Melempar batu, dan jika dia sangat dekat (3 m) dalam keadaan hidup, koinmu berkurang 2 per detik.','Malam'],gbana:['Bola api raksasa putih kekuningan dengan kilat sesekali. Melempar bola api besar yang bisa memicu kebakaran hutan.','Bos malam'],bzombie:['Zombie raksasa yang jauh lebih besar, kuat, dan cepat dari zombie biasa.','Bos siang'],bbeast:['Monster raksasa yang jauh lebih besar, kuat, dan cepat dari monster biasa. Menerkam.','Bos siang'],gendruwo:['Raksasa hantu hutan, sangat kuat.','Bos malam'],were:['Manusia serigala, cepat dan menerkam.','Malam'],ldrone:['Mecha Drone, melayang tinggi, laser dari jauh.','Bos siang & malam'],ufo:['UFO melayang sangat tinggi, laser berjarak sangat jauh.','Bos siang & malam'],wizard:['Penyihir, melempar bola sihir ungu jarak menengah.','Bos siang & malam']};
 ED.zbone=['Zombie berupa kerangka. Melempar tulang dengan satu tangan dari jauh.','Siang'];ED.zdeer=['Rusa yang berubah menjadi zombie. Menerkam dengan tanduknya.','Siang'];ED.zrabbit=['Kelinci yang berubah menjadi zombie. Kecil, sangat cepat, menerkam.','Siang'];ED.zbird=['Burung yang berubah menjadi zombie. Menukik dan mematuk dari udara.','Siang'];
 ED.hellg=['Raksasa neraka bertanduk. Menciptakan lautan api luas di sekitarmu, menembakkan 3 bola api sekaligus, meledakkan api neraka di sekelilingnya, membanting tanah, dan memanggil Banaspati dan zombie amuk.','Bos siang'];
 ED.mech[0]='Mecha Robot berlapis baja, menembak 3 peluru beruntun.';
@@ -3989,7 +4013,7 @@ function ctlSlide(){
   const B=(n,x,y,w,h,em,st)=>P(n,x,y,w,h,em,'border-radius:'+(w>=40?'18%':'50%')+';'+(st||''));
   const K=[
    ['Bar nyawa (merah) dan bar stamina lari (biru). Nyawa tidak pulih sendiri; pulihkan dengan medkit atau meditasi (0,5 HP per detik).'],
-   ['Toko: ada 4 bangunan, di tengah tiap seperempat peta (ikon rumah kuning kecil di radar). Tombol 🛒 hanya aktif di dalam toko (kecuali kamu membawa VITO: bisa jual beli di mana saja); beli dan jual senjata, peluru, granat, dan medkit dari penjual berjas putih. Musuh jarak dekat, hantu, kelelawar, dan elang tidak bisa masuk, tetapi penembak jarak jauh masih bisa menembak ke dalam. Game berhenti saat toko terbuka.'],
+   ['Toko: ada 4 bangunan, di tengah tiap seperempat peta (ikon rumah merah kecil di radar). Tombol 🛒 hanya aktif di dalam toko (kecuali kamu membawa VITO: bisa jual beli di mana saja); beli dan jual senjata, peluru, granat, dan medkit dari penjual berjas putih. Musuh jarak dekat, hantu, kelelawar, dan elang tidak bisa masuk, tetapi penembak jarak jauh masih bisa menembak ke dalam. Game berhenti saat toko terbuka.'],
    ['Jeda. Menampilkan menu jeda.'],
    ['Cuaca dan waktu: mengatur cuaca dan jam.'],
    ['Mulai ulang dari awal.'],
@@ -4057,15 +4081,15 @@ const SLIDES=[
   [['boots','👢'],['vest','🦺'],['helm','⛑'],['glass','🕶']].map(q=>rw('',q[1],EQN[q[0]],[1,2,3].map(l=>'Lv'+l+': '+EQD[q[0]][l]).join('<br>'))).join('')},
  {t:'Tim AI',f:()=>tx('Pilih "REKAN AI" di menu awal: maksimal 3 rekan, tiap tipe sekali. Rekan gugur kembali setelah 40 sampai 60 detik. Musuh dan bencana juga menyerang rekan.')+
   TTK.map(t=>rw('a:'+t,'🙂',TT[t].n+(TT[t].an?' 🐾':''),TT[t].desc.replace(/\s*\(rekan hewan[^)]*\)/,'')+'<br><i>'+(TT[t].lsh>3?'Jarak maksimal dari kamu: '+TT[t].lsh+' m':'Selalu di atas kamu')+'</i>')).join('')+tx('🐾 = rekan hewan. Hanya boleh memilih salah satu.')},
- {t:'Babak & Gelombang',f:()=>tx('Permainan terdiri dari 5 babak, tiap babak 10 gelombang, dan setiap babak punya tema musuh sendiri. Popup tema muncul sebelum gelombang 1, 11, 21, 31, dan 41. Gelombang baru masuk tiap 2 menit meski musuh belum habis. Mode Tim AI: setelah bos gelombang 10, 20, 30, 40, dan 50 kalah, batas tim bertambah 1 (3 menjadi 4, 5, 6, 7, 8) dan kamu boleh memilih 1 rekan baru gratis. Setelah bos gelombang 30 kalah, rekan hewan boleh 2 ekor dan tombol skill hewan kedua muncul di kiri tombol skill hewan pertama (tombol N di keyboard, B untuk yang pertama). Setelah bos gelombang 50 kalah, game selesai. Setiap gelombang adalah 1 hari penuh (24 jam) yang berlangsung 2 menit. Gelombang 1 sampai 30 mulai pukul 06.00 (siang dulu), gelombang 31 sampai 50 mulai pukul 18.00 (malam dulu). Sebelum gelombang 1 ada gelombang 0: satu siklus tanpa musuh. Pada gelombang bos, jam digerakkan oleh darah bos (gel. 5, 15, 25, 35, 45: 100 sampai 55% separuh pertama hari, 55 sampai 10% separuh kedua; pada 10% gelombang berikutnya mulai sementara bos tetap hidup. Gel. 10, 20, 40, 50: seluruh hari mengikuti darah bos dan pada 10% muncul bos pembantu dengan darah 20%; gel. 30 punya 3 fase, 1,5 hari). Setelah bos gel. 10, 20, 30, 40 mati ada gelombang penenang tanpa musuh (setelah 30 dan 40 mulai pukul 18.00; setelah 40 langit merah). Waktu berhenti saat jeda, menu, atau mati. Cuaca dan waktu terkunci selama permainan. Cuaca khusus: gel. 17 hujan saat kelelawar mutasi hidup; gel. 18 gerhana saat serigala mutasi hidup; gel. 28 mendung tebal saat drone hidup; gel. 30 mendung sepanjang gelombang; gel. 31 sampai 40 hujan, kabut, dan mendung pada siang hari sampai semua musuh gelombang mati; babak 5 langit kemerahan dan siang-malam sulit dibedakan. Musuh biasa juga makin tahan dan makin sakit sedikit demi sedikit tiap gelombang (darah sampai x2 dan damage sampai x1,4 di gelombang 50). Bencana datang paling banyak sekali per gelombang dan berlangsung 15 sampai 25 detik.')+THEMES.map((q,i)=>rw('',['🧟','🧬','🤖','👻','🩸'][i],'Babak '+(i+1)+': '+q.n,q.r+' · siang '+q.day+'% / malam '+(100-q.day)+'%<br>'+q.txt+'<br><i>Bos: '+q.bos+'</i>')).join('')},
+ {t:'Babak & Gelombang',f:()=>tx('Permainan terdiri dari 5 babak, tiap babak 10 gelombang, dan setiap babak punya tema musuh sendiri. Popup tema muncul sebelum gelombang 1, 11, 21, 31, dan 41. Gelombang baru masuk tiap 2 menit meski musuh belum habis. Mode Tim AI: setelah bos gelombang 10, 20, 30, 40, dan 50 kalah, batas tim bertambah 1 (3 menjadi 4, 5, 6, 7, 8) dan kamu boleh memilih 1 rekan baru gratis. Setelah bos gelombang 30 kalah, rekan hewan boleh 2 ekor dan tombol skill hewan kedua muncul di kiri tombol skill hewan pertama (tombol K di keyboard, B untuk yang pertama). Setelah bos gelombang 50 kalah, game selesai. Setiap gelombang adalah 1 hari penuh (24 jam) yang berlangsung 2 menit. Gelombang 1 sampai 30 mulai pukul 06.00 (siang dulu), gelombang 31 sampai 50 mulai pukul 18.00 (malam dulu). Sebelum gelombang 1 ada gelombang 0: satu siklus tanpa musuh. Pada gelombang bos, jam digerakkan oleh darah bos (gel. 5, 15, 25, 35, 45: 100 sampai 55% separuh pertama hari, 55 sampai 10% separuh kedua; pada 10% gelombang berikutnya mulai sementara bos tetap hidup. Gel. 10, 20, 40, 50: seluruh hari mengikuti darah bos dan pada 10% muncul bos pembantu dengan darah 20%; gel. 30 punya 3 fase, 1,5 hari). Setelah bos gel. 10, 20, 30, 40 mati ada gelombang penenang tanpa musuh (setelah 30 dan 40 mulai pukul 18.00; setelah 40 langit merah). Waktu berhenti saat jeda, menu, atau mati. Cuaca dan waktu terkunci selama permainan. Cuaca khusus: gel. 17 hujan saat kelelawar mutasi hidup; gel. 18 gerhana saat serigala mutasi hidup; gel. 28 mendung tebal saat drone hidup; gel. 30 mendung sepanjang gelombang; gel. 31 sampai 40 hujan, kabut, dan mendung pada siang hari sampai semua musuh gelombang mati; babak 5 langit kemerahan dan siang-malam sulit dibedakan. Musuh biasa juga makin tahan dan makin sakit sedikit demi sedikit tiap gelombang (darah sampai x2 dan damage sampai x1,4 di gelombang 50). Bencana datang paling banyak sekali per gelombang dan berlangsung 15 sampai 25 detik.')+THEMES.map((q,i)=>rw('',['🧟','🧬','🤖','👻','🩸'][i],'Babak '+(i+1)+': '+q.n,q.r+' · siang '+q.day+'% / malam '+(100-q.day)+'%<br>'+q.txt+'<br><i>Bos: '+q.bos+'</i>')).join('')},
  {t:'Hewan Jinak',f:()=>tx('Hewan jinak tidak pernah menyerang. Menembaknya mengurangi skor 20 dan memunculkan peringatan. Ada yang berubah menjadi zombie di Babak 1 (itu musuh, lihat daftar Babak 1).')+
   [['🦌','Rusa','18 ekor di peta','Berkeliaran di hutan dan lari saat kamu mendekat (8 m). Versi zombie: Rusa Zombie (gel. 3). Bisa dirasuki MYKRO.'],
    ['🐇','Kelinci','26 ekor di peta','Melompat-lompat dan lari saat kamu mendekat (4,5 m). Versi zombie: Kelinci Zombie (gel. 1). Bisa dirasuki MYKRO.'],
    ['🦆','Bebek','20 ekor di peta','Berenang di danau. Belum punya versi zombie dan belum bisa dirasuki MYKRO.'],
    ['🐦','Burung','30 ekor di peta','Terbang berputar di siang hari. Versi zombie: Burung Zombie (gel. 6). Belum bisa dirasuki MYKRO.'],
    ['🐦‍⬛','Gagak','8 ekor di peta','Terbang berputar mengikuti kamu di malam hari. Belum punya versi zombie dan belum bisa dirasuki MYKRO.']].map(q=>rw('',q[0],q[1],q[3]+'<br>Jumlah: '+q[2])).join('')},
- {t:'Hewan Liar',f:()=>tx('Hewan liar hidup di peta sebagai bagian dari ekosistem dan muncul di radar sebagai titik hijau. Mereka tidak menyerang selama tidak diganggu. Jika ditembak, ditikam, atau terkena ledakan, hewan itu (dan kawanannya untuk serigala, singa, dan kelelawar) langsung menyerang, dan titiknya berubah kuning. Sekitar 20% hewan bersifat agresif: mereka menyerang lebih dulu jika kamu mendekat dalam jarak sekitar 26 m (semak mengurangi jarakmu terlihat). Hewan yang menyerang akan tenang kembali jika kamu menjauh lebih dari 44 m dan lolos 10 detik. Hewan siang (harimau, singa, beruang, ular, elang) hanya ada saat terang. Hewan nokturnal (serigala, kelelawar) hanya ada saat gelap. Hewan yang salah waktu menghilang saat kamu jauh. Hewan yang mati diganti pelan-pelan. Buaya adalah penunggu danau dan selalu menyerang yang mendekat.')+
-  '<h3>Hewan liar</h3>'+['croc','wolf','tiger','lion','bear','snake','eagle','bat'].map(t=>{const e=ET[t],a=WA[t];return rw('e:'+t,'🐾',EN[t],a[0]+'<br>Hidup di: '+a[1]+' · Darah '+f1(e.hp*2)+' · Kecepatan '+f1(e.spd)+' · '+a[2]+' · Hadiah '+e.coin+' koin')}).join('')},
+ {t:'Hewan Liar',f:()=>tx('Hewan liar hidup di peta sebagai bagian dari ekosistem dan muncul di radar sebagai lingkaran kuning. Mereka tidak menyerang selama tidak diganggu. Jika ditembak, ditikam, atau terkena ledakan, hewan itu (dan kawanannya untuk serigala, singa, dan kelelawar) langsung menyerang, dan titiknya berubah kuning. Sekitar 25% hewan bersifat agresif: mereka menyerang lebih dulu jika kamu mendekat dalam jarak sekitar 26 m (semak mengurangi jarakmu terlihat). Hewan yang menyerang akan tenang kembali jika kamu menjauh lebih dari 44 m dan lolos 10 detik. Hewan siang (harimau, singa, beruang, ular, elang) hanya ada saat terang. Hewan nokturnal (serigala, kelelawar) hanya ada saat gelap. Hewan yang salah waktu menghilang saat kamu jauh. Hewan yang mati diganti pelan-pelan. Buaya adalah penunggu danau dan selalu menyerang yang mendekat.')+
+  '<h3>Hewan liar</h3>'+['croc','wolf','hyena','were','tiger','lion','bear','snake','eagle','bat'].map(t=>{const e=ET[t==='hyena'?'wolf':t],a=WA[t];return rw('e:'+t,'🐾',EN[t],a[0]+'<br>Hidup di: '+a[1]+' · Darah '+f1(e.hp*2)+' · Kecepatan '+f1(e.spd)+' · '+a[2]+' · Hadiah '+e.coin+' koin')}).join('')},
  {t:'Babak 1: Wabah Zombie',f:()=>actSlide(0)},
  {t:'Babak 2: Hutan Mutasi',f:()=>actSlide(1)},
  {t:'Babak 3: Invasi Mesin',f:()=>actSlide(2)},
@@ -4073,20 +4097,29 @@ const SLIDES=[
  {t:'Babak 5: Kiamat',f:()=>actSlide(4)},
  {t:'Aturan Bos',f:()=>tx('Bos muncul setiap 5 gelombang. Gelombang 5, 15, 25, 35, 45: saat darah bos tinggal 10%, gelombang berikutnya langsung masuk. Gelombang 10, 20, 30, 40, 50: saat darah bos tinggal 10%, bos 5 gelombang sebelumnya ikut muncul dengan darah 20%. Setelah semua bos kalah, gelombang berikutnya masuk 2 menit kemudian. Daftar tiap bos ada di slide Babak masing-masing.')+
   BOSSES.map(b=>bossRow(b)).join('')},
- {t:'Simbol Peta',f:()=>{const dt=(c,n,d)=>rw('','<span style="color:'+c+';font-size:26px">●</span>',n,d);
-  return tx('Peta bulat di kanan atas. Bagian atas peta = arah depanmu.')+
+ {t:'Simbol Peta',f:()=>{const dt=(c,n,d)=>rw('','<span style="color:'+c+';font-size:26px">●</span>',n,d),sq=(c,n,d,o)=>rw('','<span style="color:'+c+';font-size:26px">'+(o?'□':'■')+'</span>',n,d),pl=(c,n,d)=>rw('','<span style="color:'+c+';font-size:28px;font-weight:bold;text-shadow:0 0 2px #000,0 0 2px #000">+</span>',n,d);
+  return tx('Peta bulat di kanan atas (ketuk tengahnya untuk peta penuh). Bagian atas peta = arah depanmu.')+
   rw('','<span style="color:#fff;font-size:24px">▲</span>','Kamu','Segitiga putih di tengah peta.')+
-  rw('','<span style="color:#ffe21a;font-size:24px">▲</span>','Rekan AI','Segitiga kuning kecil, sama untuk semua rekan. Ujungnya menunjuk arah hadap rekan. LUMIO tidak digambar karena selalu di atasmu.')+
-  dt('#7fcf5a','Musuh','Warna berbeda tiap jenis (Zombie hijau, Robot merah, Drone hijau muda, Penyihir ungu, Laser Robot biru, dst). Titik lebih besar = bos.')+
-  dt('#9fd070','Hewan liar','Titik hijau kecil: hewan ekosistem yang belum menyerang. Titik kuning: hewan liar yang sedang menyerang kamu.')+
-  dt('#4cff6a','Item di tanah','Warna sama dengan cahayanya: hijau medkit, biru senjata, oranye perlengkapan, merah/putih granat, warna peluru.')+
-  dt('#e8e0a0','Hewan','Rusa dan kelinci (tidak berbahaya).')+
-  dt('rgba(80,160,220,.9)','Danau','Lingkaran biru transparan.')+
-  dt('rgba(255,110,30,.9)','Kebakaran hutan','Lingkaran oranye. Kuning berkedip = api akan dimulai di sana.')+
-  rw('','<span style="color:#ffd45a;font-size:26px">●</span>','Misi: generator','Lingkaran kuning.')+
-  rw('','<span style="color:#5dff9a;font-size:26px">●</span>','Misi: jimat','Lingkaran hijau.')+
-  rw('','<span style="color:#ff4a3a;font-size:26px">■</span>','Misi: tong merah','Kotak merah.')+
-  rw('','<span style="color:#c89aff;font-size:26px">◯</span>','Misi: hantu / robot','Cincin ungu (malam) atau cincin biru (siang) di atas musuh target.')}},
+  rw('','<span style="color:#ffe21a;font-size:24px">▲</span>','Rekan AI','Segitiga kuning, sama untuk semua rekan. Ujungnya menunjuk arah hadap rekan. LUMIO tidak digambar karena selalu di atasmu.')+
+  dt('#9a9a9a','Hewan jinak','Lingkaran abu-abu (rusa, kelinci, bebek, burung, gagak).')+
+  dt('#ffd400','Hewan buas','Lingkaran kuning (hewan liar ekosistem, buaya, dan makhluk liar Babak 5).')+
+  dt('#ff8c1a','Musuh','Lingkaran oranye.')+
+  dt('#e01010','Bos','Lingkaran merah, lebih besar.')+
+  sq('#3a8bff','Senjata: Sniper','Kotak biru penuh. Peluru sniper: kotak biru kecil, tepian saja.')+
+  sq('#ffd400','Senjata: Pistol','Kotak kuning penuh. Peluru pistol: kotak kuning kecil, tepian saja.')+
+  sq('#ff3030','Senjata: Shotgun','Kotak merah penuh. Peluru shotgun: kotak merah kecil, tepian saja.')+
+  sq('#30d040','Senjata: Machine Gun','Kotak hijau penuh. Peluru MG: kotak hijau kecil, tepian saja.')+
+  sq('#ff6ec7','Senjata: Rifle','Kotak pink penuh. Peluru rifle: kotak pink kecil, tepian saja.')+
+  sq('#9a9a9a','Senjata jarak dekat','Kotak abu-abu penuh.')+
+  pl('#ff2020','Medkit','Tanda + merah.')+
+  pl('#ffffff','Granat','Tanda + putih (granat ledak dan granat asap).')+
+  dt('#ff9a3a','Perlengkapan','Titik oranye kecil (helm, rompi, sepatu, kacamata).')+
+  rw('','<span style="color:#ff2a2a;font-size:26px">◯</span>','Bencana','Lingkaran merah terang, tepian saja: lokasi kebakaran hutan (kuning berkedip merah = api akan dimulai) dan angin topan.')+
+  rw('','<span style="color:#b04dff;font-size:26px">●</span>','Misi','Lingkaran ungu berkedip di lokasi misi (generator, jimat, tong, hantu, atau mesin target).')+
+  dt('rgba(110,200,255,.9)','Danau dan sungai','Area biru muda transparan mengikuti bentuk danau dan sungai.')+
+  dt('rgba(120,255,120,.9)','Hutan','Area hijau terang transparan di tempat pohon dan semak banyak berkumpul. Pohon tunggal tidak ditandai.')+
+  rw('','<span style="display:inline-block;width:24px;height:24px;border-radius:50%;background:#8a8f96;color:#fff;font:bold 15px/24px system-ui;text-align:center">T</span>','Tower','Huruf T dalam lingkaran abu-abu.')+
+  rw('','<span style="color:#e02828;font-size:26px">⌂</span>','Toko','Ikon rumah merah.')}},
  {t:'Misi',f:()=>tx('Misi baru muncul setiap beberapa saat setelah gelombang pertama. Hadiah: koin, skor, dan 2 item. Jika waktu habis, misi gagal. Rekan TWIN bisa mengerjakan misi genset, jimat, dan tong, serta mencarikan senjata atau perlengkapan lalu menyerahkannya padamu.')+
   rw('','🔆','Nyalakan generator','Berdiri dalam jarak dekat generator selama 10 detik. Waktu 160 detik.')+
   rw('','🟢','Kumpulkan 3 jimat','Dekati bola hijau bercahaya satu per satu. Waktu 160 detik.')+
@@ -4133,6 +4166,7 @@ function fmBuild(){
     D[k]=r;D[k+1]=g;D[k+2]=b;D[k+3]=255;
   }
   c.putImageData(im,0,0);
+  c.fillStyle='rgba(120,255,120,.26)';for(const q of forestCells())c.fillRect(q[0]+MH-.3,q[1]+MH-.3,q[2]+.6,q[2]+.6);
   c.fillStyle='rgba(60,60,64,.7)';for(const f of foot)c.fillRect(f.x0+MH,f.z0+MH,f.x1-f.x0,f.z1-f.z0);
   c.strokeStyle='rgba(150,215,255,.9)';c.lineWidth=2.6;c.beginPath();c.moveTo(FALL[0][0]+MH,FALL[0][1]+MH);for(const q of FALL)c.lineTo(q[0]+MH,q[1]+MH);c.stroke();
   fmBase=cv;
@@ -4143,13 +4177,15 @@ function fmDraw(){
   fmx.imageSmoothingEnabled=true;fmx.drawImage(fmBase,0,0,W,W);
   fmx.strokeStyle='rgba(255,255,255,.35)';fmx.lineWidth=2;fmx.strokeRect(1,1,W-2,W-2);
   const hs=(x,z,col,s)=>{fmx.fillStyle=col;fmx.strokeStyle='#000';fmx.lineWidth=1.5;fmx.beginPath();fmx.moveTo(X(x)-s,Z(z));fmx.lineTo(X(x),Z(z)-s);fmx.lineTo(X(x)+s,Z(z));fmx.lineTo(X(x)+s*.7,Z(z));fmx.lineTo(X(x)+s*.7,Z(z)+s*.8);fmx.lineTo(X(x)-s*.7,Z(z)+s*.8);fmx.lineTo(X(x)-s*.7,Z(z));fmx.closePath();fmx.fill();fmx.stroke()};
-  for(const S0 of SHOPS)hs(S0.cx,S0.cz,'#ffd24a',9);
+  for(const S0 of SHOPS)hs(S0.cx,S0.cz,'#e02828',9);
   const tw=(x,z,col,s,txt)=>{fmx.fillStyle=col;fmx.strokeStyle='#000';fmx.lineWidth=1.5;fmx.beginPath();fmx.arc(X(x),Z(z),s,0,6.283);fmx.fill();fmx.stroke();fmx.fillStyle='#111';fmx.font='bold '+Math.round(s*1.3)+'px system-ui';fmx.textAlign='center';fmx.textBaseline='middle';fmx.fillText(txt,X(x),Z(z)+.5)};
-  for(const R of routes){if(R.tower)tw(R.cx,R.cz,'#ffffff',8,'T');else if(R.ra&&R.fl>=8)tw(R.cx,R.cz,'#ff9a3a',8,'T')}
-  for(const it of items){fmx.fillStyle=it.col;fmx.strokeStyle='rgba(0,0,0,.8)';fmx.lineWidth=1;fmx.fillRect(X(it.x)-3,Z(it.z)-3,6,6);fmx.strokeRect(X(it.x)-3,Z(it.z)-3,6,6)}
-  for(const e of wild){fmx.fillStyle='#9fd070';fmx.beginPath();fmx.arc(X(e.x),Z(e.z),2.2,0,6.283);fmx.fill()}
-  for(const e of enemies){fmx.fillStyle=e.boss?'#ff2a2a':e.eco?'#e0d070':'#d84a3a';fmx.beginPath();fmx.arc(X(e.x),Z(e.z),e.boss?5:2.4,0,6.283);fmx.fill()}
-  if(mis){const sh=MSH[mis.k],mk=(x,z)=>{fmx.lineWidth=2.5;fmx.strokeStyle='#fff';fmx.fillStyle=sh[1];fmx.beginPath();fmx.arc(X(x),Z(z),7,0,6.283);fmx.fill();fmx.stroke()};
+  for(const R of routes){if(R.tower)tw(R.cx,R.cz,'#8a8f96',8,'T')}
+  for(const a of animals){fmx.fillStyle='#9a9a9a';fmx.beginPath();fmx.arc(X(a.x),Z(a.z),2,0,6.283);fmx.fill()}
+  for(const it of items)symItem(fmx,it,X(it.x),Z(it.z),1.4,false);
+  const rg=(x,z,r)=>{fmx.strokeStyle='#ff2a2a';fmx.lineWidth=2.5;fmx.beginPath();fmx.arc(X(x),Z(z),Math.max(8,r*SC),0,6.283);fmx.stroke()};if(wfire.on)rg(wfire.x,wfire.z,wfire.r);else if(dis&&dis.k==='fire')rg(wfire.px,wfire.pz,9);if(tAct&&Wc.tor>.3)rg(tX,tZ,10);
+  for(const e of wild.concat(crocs)){fmx.fillStyle='#ffd400';fmx.beginPath();fmx.arc(X(e.x),Z(e.z),2.2,0,6.283);fmx.fill()}
+  for(const e of enemies){fmx.fillStyle=e.boss?'#e01010':e.eco?'#ffd400':'#ff8c1a';fmx.beginPath();fmx.arc(X(e.x),Z(e.z),e.boss?5:2.4,0,6.283);fmx.fill()}
+  if(mis){const sh=MSH[mis.k],mk=(x,z)=>{fmx.lineWidth=2.5;fmx.strokeStyle='#fff';fmx.fillStyle='rgba(176,77,255,'+(.55+.45*Math.sin(T*6))+')';fmx.beginPath();fmx.arc(X(x),Z(z),7,0,6.283);fmx.fill();fmx.stroke()};
     if(mis.k==='barrel')for(const b of barrels)mk(b.x,b.z);else if(mis.k==='hantu'||mis.k==='mesin'){for(const e of enemies)if(MKT[mis.k].indexOf(e.type)>=0)mk(e.x,e.z)}else for(const q of mis.pts)mk(q.x,q.z)}
   for(const a of allies)if(a.alive&&a.type!=='neon'){fmx.fillStyle='#ffe21a';fmx.strokeStyle='#000';fmx.lineWidth=1;fmx.beginPath();fmx.arc(X(a.x),Z(a.z),4,0,6.283);fmx.fill();fmx.stroke()}
   fmx.save();fmx.translate(X(p.x),Z(p.z));fmx.rotate(-p.yaw);fmx.fillStyle='#fff';fmx.strokeStyle='#000';fmx.lineWidth=2;fmx.beginPath();fmx.moveTo(0,-13);fmx.lineTo(-9,10);fmx.lineTo(0,5);fmx.lineTo(9,10);fmx.closePath();fmx.fill();fmx.stroke();fmx.restore();

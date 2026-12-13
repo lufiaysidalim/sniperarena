@@ -3290,7 +3290,7 @@ function mkTruckModel(){
    bxg(.35,.2,.1,0xffffaa,-.8,1.05,3.07),bxg(.35,.2,.1,0xffffaa,.8,1.05,3.07),bxg(2.3,.15,3.8,0x5a4a30,0,1.15,-1.1),
    bxg(.1,.7,3.8,D,-1.1,1.55,-1.1),bxg(.1,.7,3.8,D,1.1,1.55,-1.1),bxg(2.3,.7,.1,D,0,1.55,-3.0),bxg(2.3,.7,.1,D,0,1.55,.8)];
   for(const z of [2.1,-.6,-2.3])for(const sx of [-1.15,1.15])L.push(cyg(.5,.5,.4,0x1a1a1a,sx,.5,z,0,0,Math.PI/2,10));
-  const G=new THREE.Group(),m=mg(L);m.castShadow=true;G.add(m);G.userData.tr=1;return G;
+  const G=new THREE.Group(),m=new THREE.Mesh(mg(L),new THREE.MeshLambertMaterial({vertexColors:true}));m.castShadow=true;G.add(m);G.userData.tr=1;return G;
 }
 /* ---- jalan berkelok ---- */
 let ROAD=[];

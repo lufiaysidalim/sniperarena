@@ -130,10 +130,10 @@ Catatan umum:
 - **Kelemahan:** kecepatan 75% dan tidak bisa lari selama armor, serangan sendiri hanya 1,7 per detik, cooldown 100 detik.
 - **Counter:** bos berdamage besar dan serangan beruntun yang menghabiskan tameng.
 
-#### PEBBLE (batu di atas kepala, tidak bisa mati)
-- **Kekuatan:** 9 detik tim kebal di dalam batu dan memantulkan 50% serangan. Jendela aman untuk memakai Medkit.
-- **Combo:** Medkit, AUTO, MEDIKA (setelah batu pecah).
-- **Kelemahan:** tim tidak bisa menyerang atau bergerak di dalam, bencana tetap 66,6%, pantulan kecil pada bos.
+#### PEBBLE (awan abu-abu di atas kepala, tidak bisa mati)
+- **Kekuatan:** 15 detik tim kebal di dalam awan. Pantulan serangan 100% di detik 1, turun sampai 0% di detik 10, lalu hanya melindungi. Jendela aman untuk memakai Medkit.
+- **Combo:** Medkit, AUTO, MEDIKA (setelah awan hilang).
+- **Kelemahan:** tim tidak bisa menyerang atau bergerak di dalam, bencana tetap 66,6%, pantulan makin kecil seiring waktu.
 - **Counter:** bencana (petir, topan, banjir) dan kerumunan yang menunggu di luar.
 
 #### AXEL (pegulat, darah 125%)

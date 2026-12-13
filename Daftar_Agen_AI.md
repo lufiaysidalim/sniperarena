@@ -36,7 +36,7 @@ Ada 24 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 | SPIKO | 120% | 4,5 (100%) | Duri Badai | Manual | 6 s | 120 s | 9 m |
 | BRAVO | 150% | 5,0 (111%) | Tidak ada | - | - | - | 14 m |
 | AUTO | 150% | 4,6 (102%) | Armor Auto: menyatu denganmu saat nyawamu di bawah 20% | Otomatis | 15 s | 100 s (sejak aktif; berkurang Helm) | 12 m |
-| PEBBLE | tidak bisa mati | melayang di atas kepalamu | Berlindung dalam batu, serangan dipantulkan 50% | Otomatis | 9 s | 90 s (berkurang Helm) | 3 m |
+| PEBBLE | tidak bisa mati | melayang di atas kepalamu | Berlindung dalam awan, serangan dipantulkan 100% turun ke 0% | Otomatis | 15 s | 90 s (berkurang Helm) | 3 m |
 | AXEL | 125% | 4,4 (98%) | Tim +15% (hantu −15%) | Pasif | Selalu | - | 12 m |
 | WEBRA | 70% | 6,0 (133%) | Jaring massal | Manual (+ otomatis) | 10 s | 120 s | 10 m |
 | BOUNCE | 50% | 6,6 (147%) | Tumpukan damage tiap kill, menghindar 35%, kritis 35% | Pasif | Selalu | - | 14 m |
@@ -178,11 +178,11 @@ Ada 24 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - **Jika gugur di dalam armor:** armor lepas, Auto kembali 40 sampai 60 detik kemudian, dan tidak bisa menjadi armor sampai cooldown selesai.
 - **Kekurangan:** serangannya lemah, tameng habis oleh bos, kamu tetap rawan setelah armor berakhir.
 
-#### PEBBLE (batu)
+#### PEBBLE (awan abu-abu)
 - **Darah:** tidak bisa mati, tidak diincar musuh. Melayang tepat di atas kepalamu.
-- **Skill otomatis:** saat nyawamu di bawah 20%, batu membesar dan kamu serta rekan dalam 12 m bersembunyi di dalamnya 9 detik. Semua serangan musuh tidak melukai dan dipantulkan 50% ke penyerangnya. Cooldown 90 detik (berkurang Helm).
-- **Batasan di dalam batu:** tidak bisa bergerak atau menyerang (kamu dan tim), tidak ada penyembuhan (meditasi, MEDIKA, Auto) selain Medkit untukmu. Damage bencana tetap 66,6%. Rekan di luar 12 m tidak terlindungi.
-- **Kekurangan:** hanya berguna jika kamu punya Medkit atau penyembuh, pantulan kecil terhadap bos.
+- **Skill otomatis:** saat nyawamu di bawah 20%, awan membesar dan kamu serta rekan dalam 12 m berlindung di dalamnya 15 detik. Semua serangan musuh tidak melukai. Detik 1 serangan dipantulkan 100% ke penyerangnya, turun bertahap sampai 0% di detik 10; detik 10 sampai 15 hanya melindungi tanpa pantulan. Cooldown 90 detik (berkurang Helm).
+- **Batasan di dalam awan:** tidak bisa bergerak atau menyerang (kamu dan tim), tidak ada penyembuhan (meditasi, MEDIKA, Auto) selain Medkit untukmu. Damage bencana tetap 66,6%. Rekan di luar 12 m tidak terlindungi.
+- **Kekurangan:** hanya berguna jika kamu punya Medkit atau penyembuh, pantulan hanya kuat di awal (detik 1 sampai 5), setelah itu mengecil.
 
 #### AXEL (pegulat)
 - **Lemparan kapak:** melempar kapak ke musuh darat sejauh 5 sampai 14 m, damage 6 (lebih kecil dari kapak biasa 9), cooldown 40 s.
@@ -206,7 +206,7 @@ Ada 24 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 
 ### Efek lain yang perlu diketahui
 
-- **Badai salju abadi (3 menit):** gerak dan kecepatan serang kamu, semua agen, dan semua musuh turun 40% (cooldown skill agen tidak ikut melambat). SENTRA tidak memberi perlindungan karena badai ini tidak memiliki damage.
+- **Badai salju abadi (20 sampai 35 detik):** gerak dan kecepatan serang kamu, semua agen, dan semua musuh turun 50%; di luar bangunan kamu juga kehilangan 3 nyawa per detik (cooldown skill agen tidak ikut melambat). SENTRA tidak memberi perlindungan karena badai ini tidak memiliki damage.
 - **Tuyul:** ada di musuh malam dan boleh dijaring WEBRA. Prioritaskan membunuhnya agar koin tidak berkurang.
 - **Ular memanjat pohon:** GAJARA dan AURIX dapat melukainya saat ia memanjat atau turun.
 

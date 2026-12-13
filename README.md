@@ -28,6 +28,10 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 - **Tamat:** setelah bos gelombang 50 (Raja Kiamat) kalah, muncul layar selesai dengan pilihan Main Lagi atau Lanjut Tanpa Akhir.
 - **Hewan (ekosistem):** hewan jinak (rusa, kelinci, bebek, burung, gagak) tidak menyerang. Hewan liar hidup di peta dan tampil di radar sebagai lingkaran kuning (siang: harimau, singa, beruang, ular, elang; malam: serigala, hyena, manusia serigala, kelelawar). Mereka tidak menyerang kecuali diserang, tetapi 25% bersifat agresif dan menyerang duluan. Siang: harimau, singa, beruang, ular, elang. Malam (nokturnal): serigala, hyena, manusia serigala, kelelawar. Buaya menjaga danau. Hewan mutasi di Babak 2 adalah musuh gelombang tersendiri.
 - **Simbol peta (radar dan peta penuh):** kamu segitiga putih, rekan AI segitiga kuning. Hewan jinak lingkaran abu-abu, hewan buas lingkaran kuning, musuh lingkaran oranye, bos lingkaran merah. Senjata kotak penuh (sniper biru, pistol kuning, shotgun merah, machine gun hijau, rifle pink, jarak dekat abu-abu) dan peluru kotak kecil tepian saja dengan warna yang sama. Medkit tanda + merah, granat tanda + putih. Bencana lingkaran merah terang tepian saja, misi lingkaran ungu berkedip. Danau dan sungai area biru muda transparan, hutan area hijau terang transparan, tower huruf T dalam lingkaran abu-abu, toko ikon rumah merah.
+- **Efek suara:** hewan jinak, hewan buas, musuh, bos, tembakan musuh, rekan AI, serangan yang mengenai pemain, dan bencana punya suara berbeda yang pendek dan pelan (tanpa dengung terus-menerus, dibatasi 5 suara sekaligus dan ada jeda per jenis). Tombol "Efek suara" di bawah tombol Suara menyalakan atau mematikannya (tersimpan).
+- **Menu dan simpan:** tombol jeda membuka Menu: Lanjutkan, Permainan baru, Simpan permainan (3 slot), Buka permainan, Pengaturan (Suara, Efek suara, Getar, Kualitas grafis), dan Informasi. Tombol ✕ di kanan atas menutup menu dan kembali ke game. "Buka permainan" juga ada di menu awal. Simpanan berisi gelombang, skor, koin, senjata, peluru, perlengkapan, tim, posisi, dan peta (peta dibuat dari benih, jadi sama persis saat dibuka; jika berbeda halaman dimuat ulang otomatis). Musuh dan barang di tanah dibuat ulang saat dibuka. Disimpan di penyimpanan browser perangkat ini.
+- **Mode lanjut (setelah tamat):** pilih LANJUT TANPA AKHIR setelah Raja Kiamat kalah. Selalu siang cerah, tanpa bencana dan tanpa musuh biasa (hewan jinak dan buas tetap ada). Kamu dan rekan AI melawan agen AI musuh: pertama TWIN, MUSTANG, dan PEBBLE (PEBBLE melindungi TWIN), lalu tiap 30 detik satu agen dari yang terlemah (VITO) sampai AXEL, total 24 agen. Agen yang tumbang hidup lagi 30 detik kemudian dengan darah dan damage +10% dari sebelumnya (damage maksimal 6x). Kemampuan agen musuh aktif otomatis. BUNGLO musuh berubah menjadi TWIN dengan LMG tanpa batas peluru. MUSTANG dan PEBBLE musuh tidak bisa dilukai; MUSTANG musuh memberi semua agen musuh +20% gerak dan jeda serang −10%.
+- **Suara senjata:** tiap senjata api punya letusan sendiri. Sniper keras dengan gema panjang (AWP paling berat, Kar98k tajam, M24 tipis), 50 Cow dan HMG M2 paling dalam, Desert Eagle berat, Glock dan USP kecil, shotgun lebar dan berat (Remington dan SPAS-12 ada bunyi pompa), rifle dibedakan nada (AK dalam, M4A1 sedang, FAMAS tinggi), MP5 pendek dan ringan.
 - **Truk:** ada 1 truk (ikon mobil di peta) di dekat titik awal, dan jalan berkelok cokelat transparan melintasi peta. Dekati truk: tombol tembak jadi ⬆ naik, di dalam jadi ⬇ turun. Pemain dan rekan AI (maks 4, bukan hewan) bisa naik. Kecepatan 120% kecepatan lari. Pemain tidak bisa memakai senjata di truk; hanya rekan jarak menengah-jauh (HA-YHA, SENA, RUMI, JAGRA, TWIN) yang menembak dengan akurasi -60%. Darah truk 80, hanya musuh jarak jauh yang melukai truk. Di POV Mata truk memakai bingkai besi di tepian layar (tanpa kaca yang menutupi) plus spion atas kecil yang menampilkan area belakang, dan menabrak tong merah meledakkannya (truk terkena damage tabrakan + ledakan). Truk juga bisa ditembak dari luar (dari jauh sekalipun) untuk meledakkannya dekat bos. Menabrak musuh atau hewan memberi damage 0 sampai 12 sesuai kecepatan dan truk ikut terluka sebesar itu; menabrak pohon atau bangunan hanya melukai truk. Saat darah truk 0, hitung mundur 5, 4, 3, 2, 1, 0 untuk turun dan menjauh sebelum meledak (damage 50 ke siapa pun dalam radius 10 m: pemain, rekan AI, hewan, musuh, dan bos, jadi bisa dipakai sebagai bom melawan bos); truk lalu muncul lagi 120 detik kemudian.
 - **Misi sampingan:** generator, jimat, tong meledak, buru hantu, dan buru mesin. Lokasinya ditandai di peta radar.
 - **Perlengkapan (4 jenis, level 1–3, tiap pungutan menaikkan 1 level):**
@@ -44,14 +48,14 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 | AURIX | Elang emas | Tombol kemampuan (bersama BUNGLO): pusaran angin 10 detik radius 13 m, musuh terdorong keluar dan yang mencoba masuk kehilangan 5% dari darahnya yang tersisa per detik. Cooldown 120 detik (berkurang Helm) | Darah 80%, hanya diserang musuh jarak jauh dan terbang |
 | TWIN | Kembaran pemain | Memanah (reload 3x lebih lama), mengerjakan misi: genset, jimat, tong | Bisa diserang, kena damage bencana, darah 100% |
 | MEDIKA | Perawat berpisau | Saat kamu diam (tidak bergerak/menyerang/terkena serangan) menyembuhkan kamu dan tim 1% per detik | Hanya jarak dekat, diincar setelah Bravo dan Axel, darah 60% |
-| MUSTANG | Hewan pembawa | Tambahan 5 slot senjata (total 10), tidak bisa diserang | Tidak menyerang |
+| MUSTANG | Hewan pembawa | Slot senjata 10, peluru x4, rekan lain +20% gerak dan jeda serang −10%, tidak bisa mati dan tidak diserang | Tidak menyerang |
 | HA-YHA | Sniper berpakaian hitam, 50 Cow, bersembunyi di semak saat musuh mendekat | Sangat akurat di jarak jauh | Reload lama, tidak bisa jarak dekat, darah 80% |
 | SENTRA | Robot anti bencana | Perahu banjir, pagar anti tornado, shield badai, anti petir, parasut otomatis; damage bencana tinggal 10% | Tidak bisa melawan musuh, darah 120% |
 | BRAVO | Tentara, Remington 870 dan pentungan | Ahli jarak dekat sampai menengah, darah 150% | Lemah di jarak jauh, paling diincar musuh |
 | KAGE | Pendekar pedang berpakaian merah | Tim menghilang 5 detik (cooldown 120 detik, berkurang oleh Helm) | Tidak bisa melawan musuh jarak jauh, darah 80% |
 | AXEL | Pegulat berkapak besar | Damage tim +15% (ke hantu −15%), damage diterima tim −10% | Serangan lambat, diincar setelah Bravo, darah 125% |
 | AUTO | Robot humanoid, darah 150% | Menyatu menjadi armor 15 detik saat nyawamu di bawah 20%: musuh melukai Auto, kamu pulih 1 HP per detik dan damage +50% | Kecepatan 75%, tidak bisa lari, cooldown 100 detik |
-| PEBBLE | Batu di atas kepala | Saat nyawamu di bawah 20%, tim dalam 12 m berlindung 9 detik dan serangan musuh dipantulkan 50% | Tim tidak bisa menyerang atau disembuhkan di dalam, cooldown 90 detik |
+| PEBBLE | Awan abu-abu di atas kepala | Saat nyawamu di bawah 20%, tim dalam 12 m berlindung 15 detik; serangan musuh dipantulkan 100% di detik 1, turun ke 0% di detik 10, lalu hanya melindungi | Tim tidak bisa menyerang atau disembuhkan di dalam, cooldown 90 detik |
 | BOUNCE | Bola hitam putih, darah 50% | Damage naik 10% berlipat tiap kill (20 tumpukan), menghindar 35%, kritis 35% | Hanya jarak dekat, rapuh |
 
   Musuh dan bencana menyerang rekan juga. Rekan yang gugur kembali setelah 40 sampai 60 detik. Peluru rekan tidak habis. Shoes, Vest, Helm, dan Glasses milikmu ikut menguat rekan (kecepatan, daya tahan, reload, akurasi).
@@ -252,7 +256,7 @@ Ada 24 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 | SPIKO | 120% | 4,5 (100%) | Duri Badai | Manual | 6 s | 120 s | 9 m |
 | BRAVO | 150% | 5,0 (111%) | Tidak ada | - | - | - | 14 m |
 | AUTO | 150% | 4,6 (102%) | Armor Auto: menyatu denganmu saat nyawamu di bawah 20% | Otomatis | 15 s | 100 s (sejak aktif; berkurang Helm) | 12 m |
-| PEBBLE | tidak bisa mati | melayang di atas kepalamu | Berlindung dalam batu, serangan dipantulkan 50% | Otomatis | 9 s | 90 s (berkurang Helm) | 3 m |
+| PEBBLE | tidak bisa mati | melayang di atas kepalamu | Berlindung dalam awan, serangan dipantulkan 100% turun ke 0% | Otomatis | 15 s | 90 s (berkurang Helm) | 3 m |
 | AXEL | 125% | 4,4 (98%) | Tim +15% (hantu −15%) | Pasif | Selalu | - | 12 m |
 | WEBRA | 70% | 6,0 (133%) | Jaring massal | Manual (+ otomatis) | 10 s | 120 s | 10 m |
 | BOUNCE | 50% | 6,6 (147%) | Tumpukan damage tiap kill, menghindar 35%, kritis 35% | Pasif | Selalu | - | 14 m |
@@ -394,11 +398,11 @@ Ada 24 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - **Jika gugur di dalam armor:** armor lepas, Auto kembali 40 sampai 60 detik kemudian, dan tidak bisa menjadi armor sampai cooldown selesai.
 - **Kekurangan:** serangannya lemah, tameng habis oleh bos, kamu tetap rawan setelah armor berakhir.
 
-#### PEBBLE (batu)
+#### PEBBLE (awan abu-abu)
 - **Darah:** tidak bisa mati, tidak diincar musuh. Melayang tepat di atas kepalamu.
-- **Skill otomatis:** saat nyawamu di bawah 20%, batu membesar dan kamu serta rekan dalam 12 m bersembunyi di dalamnya 9 detik. Semua serangan musuh tidak melukai dan dipantulkan 50% ke penyerangnya. Cooldown 90 detik (berkurang Helm).
-- **Batasan di dalam batu:** tidak bisa bergerak atau menyerang (kamu dan tim), tidak ada penyembuhan (meditasi, MEDIKA, Auto) selain Medkit untukmu. Damage bencana tetap 66,6%. Rekan di luar 12 m tidak terlindungi.
-- **Kekurangan:** hanya berguna jika kamu punya Medkit atau penyembuh, pantulan kecil terhadap bos.
+- **Skill otomatis:** saat nyawamu di bawah 20%, awan membesar dan kamu serta rekan dalam 12 m berlindung di dalamnya 15 detik. Semua serangan musuh tidak melukai. Detik 1 serangan dipantulkan 100% ke penyerangnya, turun bertahap sampai 0% di detik 10; detik 10 sampai 15 hanya melindungi tanpa pantulan. Cooldown 90 detik (berkurang Helm).
+- **Batasan di dalam awan:** tidak bisa bergerak atau menyerang (kamu dan tim), tidak ada penyembuhan (meditasi, MEDIKA, Auto) selain Medkit untukmu. Damage bencana tetap 66,6%. Rekan di luar 12 m tidak terlindungi.
+- **Kekurangan:** hanya berguna jika kamu punya Medkit atau penyembuh, pantulan hanya kuat di awal (detik 1 sampai 5), setelah itu mengecil.
 
 #### AXEL (pegulat)
 - **Lemparan kapak:** melempar kapak ke musuh darat sejauh 5 sampai 14 m, damage 6 (lebih kecil dari kapak biasa 9), cooldown 40 s.
@@ -1136,10 +1140,10 @@ Catatan umum:
 - **Kelemahan:** kecepatan 75% dan tidak bisa lari selama armor, serangan sendiri hanya 1,7 per detik, cooldown 100 detik.
 - **Counter:** bos berdamage besar dan serangan beruntun yang menghabiskan tameng.
 
-#### PEBBLE (batu di atas kepala, tidak bisa mati)
-- **Kekuatan:** 9 detik tim kebal di dalam batu dan memantulkan 50% serangan. Jendela aman untuk memakai Medkit.
-- **Combo:** Medkit, AUTO, MEDIKA (setelah batu pecah).
-- **Kelemahan:** tim tidak bisa menyerang atau bergerak di dalam, bencana tetap 66,6%, pantulan kecil pada bos.
+#### PEBBLE (awan abu-abu di atas kepala, tidak bisa mati)
+- **Kekuatan:** 15 detik tim kebal di dalam awan. Pantulan serangan 100% di detik 1, turun sampai 0% di detik 10, lalu hanya melindungi. Jendela aman untuk memakai Medkit.
+- **Combo:** Medkit, AUTO, MEDIKA (setelah awan hilang).
+- **Kelemahan:** tim tidak bisa menyerang atau bergerak di dalam, bencana tetap 66,6%, pantulan makin kecil seiring waktu.
 - **Counter:** bencana (petir, topan, banjir) dan kerumunan yang menunggu di luar.
 
 #### AXEL (pegulat, darah 125%)

@@ -2324,7 +2324,7 @@ function updMission(dt){
   if(m.t<=0){banner('Misi gagal…');clearMis();msT=25;return}
   const txt={gen:'Nyalakan generator (berdiri dekat)',jimat:'Kumpulkan 3 jimat hijau',barrel:'Ledakkan 3 tong merah',hantu:'Kalahkan 3 hantu / manusia serigala',mesin:'Kalahkan 3 robot / drone / elang',tower:'Naik ke atap tower terdekat (tanda putih)',wkill:m.s!==undefined?'Cari '+WV[m.s][m.v].n+' lalu bunuh 3 musuh dengan senjata itu':'',wsell:m.s!==undefined?'Cari '+WV[m.s][m.v].n+' lalu jual ke toko':'',equip:m.a?'Cari 3 '+EQN[m.a]+' (jadi level 3)':''}[m.k],
     pr=m.k==='gen'?Math.floor(m.prog)+'/'+m.goal+' dtk':m.k==='tower'?'':m.k==='wsell'?(m.recv?'siap dijual':'belum dipegang'):m.prog+'/'+m.goal,s=txt+'   ·   '+pr+'   ⏱ '+Math.max(0,Math.ceil(m.t))+'s';
-  if(s!==msLast){msLast=s;const e=$('ms');e.style.display='block';e.style.whiteSpace='pre-line';const sh=MSH[m.k],ic=document.createElement('i');ic.className='mi mi-'+sh[0];if(sh[0]==='ring')ic.style.borderColor=sh[1];else ic.style.background=sh[1];e.textContent='';e.appendChild(ic);e.appendChild(document.createTextNode(s))}
+  if(s!==msLast){msLast=s;const e=$('ms');e.style.display='block';e.style.whiteSpace='pre-line';const sh=MSH[m.k],ic=document.createElement('i');ic.className='mi mi-circle';ic.style.background='#b04dff';e.textContent='';e.appendChild(ic);e.appendChild(document.createTextNode(s))}
 }
 /* ---------- kebakaran hutan ---------- */
 const mkF=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,blending:THREE.AdditiveBlending}),
@@ -3713,7 +3713,7 @@ function updWeather(dt){
   megaF=Math.max(0,megaF-dt*1.6);$('lf').style.opacity=Math.min(1,lt*.45+megaF*megaF);
   if(Wc.rain>.3&&shK<.5&&Math.random()<dt*8*Wc.rain){const a2=rnd(0,6.28),d2=rnd(2,14),x=p.x+Math.cos(a2)*d2,z=p.z+Math.sin(a2)*d2;if(terrH(x,z)<wlAt(x,z)-.02)ripple(x,wlAt(x,z)+.01,z,.5);else for(const pu of puddles)if(Math.hypot(x-pu.x,z-pu.z)<pu.rx*.8){ripple(x,.04,z,.4);break}}
   waterM.normalMap.offset.x=T*.012;waterM.normalMap.offset.y=T*.007;
-  tlab-=dt;if(tlab<=0){tlab=.5;const h=tod*24,hh=Math.floor(h),mm=Math.floor((h%1)*60);$('tw').textContent=(dayF>.5?'☀ ':'🌙 ')+(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm+' · '+WTN[wk]}
+  tlab-=dt;if(tlab<=0){tlab=.5;const h=tod*24,hh=Math.floor(h),mm=Math.floor((h%1)*60);$('tw').textContent=(dayF>.5?'☀ ':'🌙 ')+WTN[wk]}
 }
 
 

@@ -31,7 +31,7 @@ Catatan umum:
 - **Kekuatan:** damage semua bencana ke tim tinggal 30% (peluang 25% tinggal 20%), perahu banjir, pagar tornado, shield petir, parasut, mantol api. Kebal efek bencana.
 - **Combo:** SENTRA + MBAHAKA + BRAVO. SENTRA + HA-YHA (aman di bencana).
 - **Kelemahan:** tidak ikut bertarung, tidak membantu melawan musuh biasa, tidak berpengaruh pada badai salju abadi.
-- **Counter:** gelombang tanpa bencana; bos berat seperti Berserk Monster. Tutup dengan tameng dan damage tinggi.
+- **Counter:** gelombang tanpa bencana; bos berat seperti Minotaur. Tutup dengan tameng dan damage tinggi.
 
 #### GAJARA (gajah, hewan, darah 150%)
 - **Kekuatan:** damage dari musuh hewan ke tim hanya 25%. Pukulan 7,5 ke hewan dan 2,4 ke lainnya tiap 3 detik. Skill Getaran Tanah (90 s): 10 damage ke musuh darat dan 5 ke musuh udara dalam 16 m, lalu 8 detik memukul 2x lebih cepat. Saat tornado, semua rekan merapat ke kamu dan kamu tidak bisa diterbangkan. Tank (prioritas 45).
@@ -49,7 +49,7 @@ Catatan umum:
 - **Kekuatan:** 50 Cow damage 18 per tembakan dari jarak sampai 100 m, bersembunyi di semak, sangat baik melawan bos dan musuh jauh.
 - **Combo:** BRUTUS + AXEL + HA-YHA, AXEL + HA-YHA + WEBRA, KAGE + HA-YHA.
 - **Kelemahan:** reload 10 detik, lemah jarak dekat, jika tidak ada semak damage turun.
-- **Counter:** musuh cepat dan terkam (Berserk Monster, Singa, Harimau), serta musuh terbang. Tutup dengan tameng dan WEBRA.
+- **Counter:** musuh cepat dan terkam (Minotaur, Singa, Harimau), serta musuh terbang. Tutup dengan tameng dan WEBRA.
 
 #### SENA (sniper presisi, darah 90%)
 - **Kekuatan:** tembakan 13 tiap 2 detik sampai 90 m tanpa reload dan tanpa semak. Mengincar bos dan musuh terkuat.
@@ -140,7 +140,7 @@ Catatan umum:
 - **Kekuatan:** damage seluruh tim +15% (ke hantu −15%), damage diterima tim −10%, kapak 6 DPS.
 - **Combo:** dengan hampir semua agen. Terbaik dengan BRAVO + KAGE, BRAVO + MUSTANG, dan HA-YHA + WEBRA.
 - **Kelemahan:** serangan lambat, tidak bisa menyerang musuh terbang. Bila gugur, bonus hilang 30 detik.
-- **Counter:** bos berserk dan terkam besar (Berserk Monster, Gendruwo) menghabiskan darahnya. Lindungi dengan BRUTUS sebagai tameng atau jaring WEBRA.
+- **Counter:** bos berserk dan terkam besar (Minotaur, Gendruwo) menghabiskan darahnya. Lindungi dengan BRUTUS sebagai tameng atau jaring WEBRA.
 
 #### WEBRA (laba-laba, darah 70%)
 - **Kekuatan:** jaring otomatis 3 detik per 4 detik, jaring massal 8 detik (bos 3 detik) radius 20 m, cooldown 120 s. Pengendali kerumunan terbaik.

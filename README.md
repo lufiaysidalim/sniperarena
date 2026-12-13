@@ -17,9 +17,9 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 - **Cuaca dan waktu:** siang-malam, hujan, badai petir, salju, kabut, dan malam Jumat (bulan merah, kabut tebal). **Tiap gelombang = 1 hari 24 jam (2 menit)**: gel. 1 sampai 30 mulai 06.00, gel. 31 sampai 50 mulai 18.00; gelombang 0 adalah hari persiapan tanpa musuh. Pada gelombang bos jam mengikuti darah bos, dan ada gelombang penenang setelah bos gel. 10, 20, 30, 40. Cuaca khusus: gel. 17 hujan, gel. 18 gerhana, gel. 28 dan 30 mendung, gel. 31 sampai 40 hujan-kabut siang, babak 5 langit merah. Waktu dan cuaca terkunci selama permainan.
 - **Bencana:** tornado, kebakaran hutan, banjir bandang, badai, dan badai salju abadi (paling banyak sekali per gelombang, berlangsung 15 sampai 25 detik; pada badai salju kecepatan gerak dan serangan semua turun 50% dan di luar bangunan kamu kehilangan 3 nyawa per detik). Ada peringatan 10 detik sebelumnya dan notifikasi saat akan berhenti. Berlindunglah di dalam bangunan.
 - **Musuh:** 5 babak, tiap babak 10 gelombang dengan tema sendiri. Bos muncul tiap 5 gelombang. Musuh tiap babak naik bertahap dari yang paling lemah sampai bos terkuat.
-  - Babak 1 Wabah Zombie: zombie, Zombie Tulang (melempar tulang), Kelinci/Rusa/Burung Zombie, Zombie Gajah, Zombie Penjagal. Bos: Zombie Utama, Zombie Panglima.
-  - Babak 2 Hutan Mutasi: monster (cepat, penyergap, racun, Monster Gajah) dan hewan mutasi (musuh gelombang, bukan ekosistem). Bos: Raksasa Batu, Berserk Monster.
-  - Babak 3 Invasi Mesin: robot, drone, alien, laser robot, mecha robot, Robot Anjing, Robot Tank. Bos: Titan Mecha Robot, UFO Raksasa.
+  - Babak 1 Wabah Zombie: zombie, Zombie Tulang (melempar tulang), Kelinci/Rusa/Burung Zombie, Zombie Gajah, Zombie Penjagal. Bos: Cerberus, Oars.
+  - Babak 2 Hutan Mutasi: monster (cepat, penyergap, racun, Monster Gajah) dan hewan mutasi (musuh gelombang, bukan ekosistem). Bos: Kebo Iwa, Minotaur.
+  - Babak 3 Invasi Mesin: robot, drone, alien, laser robot, mecha robot, Robot Anjing, Robot Tank. Bos: Ultramo, UFO Raksasa.
   - Babak 4 Kebangkitan Gaib: kuntilanak, pocong, bayangan putih, tuyul, Banaspati, Kuyang (kepala wanita berambut panjang terbang dengan organ menjuntai), Gundul Pringis (kepala botak yang menggelinding), Wewe Gombel, Kuntilanak Merah, Hantu Kabut (massa kabut lebar bertangan panjang). Bos: Great Banaspati, Gendruwo.
   - Babak 5 Kiamat: campuran semua golongan. Musuh gelombang berlumur darah merah gelap yang pekat. Semua jenis musuh Babak 1 sampai 4 juga berkeliaran di peta sebagai makhluk berdarah (pasif, 25% menyerang duluan, menyerang jika diserang). Bos: Penjaga Neraka (membakar area luas), Raja Kiamat (malaikat berjubah putih bersayap dengan api putih, muncul malam, bisa terbang, memanggil semua jenis musuh, membakar sekitar dengan api putih, dan mengubah hewan menjadi zombie api putih).
   - Daftar lengkap tiap babak ada di menu Informasi (tombol i) dan di bagian Daftar Musuh di bawah.
@@ -597,7 +597,8 @@ Sistem musuh "elite" acak sudah dihapus. Musuh yang lebih kuat adalah jenis ters
 
 - **Darah musuh** = nilai dasar × pengali tingkat kesulitan: **Mudah x1,4 · Normal x2 · Susah x3**. Semua angka darah di bawah memakai **Normal** (dasar dalam kurung). Satuan sama dengan damage senjatamu (Sniper 13,5 per tembakan, Pistol 1,95, Pisau 2,4).
 - **Damage ke kamu dan agen** = damage dasar × pengali kesulitan (Mudah x0,7 · Normal x1 · Susah x1,3) × pelindung. **Pengali damage gelombang lama (x2 sampai x3) sudah dihapus**: damage tidak lagi naik hanya karena nomor gelombang. Angka "Gel.1" dan "x2" pada tabel di bawah sudah tidak berlaku; pakai damage dasar.
-  - Gantinya, **kekuatan musuh biasa naik tiap gelombang**: darah x(1 + (gel. - 1) / 49), dari x1,0 sampai x2,0; damage x(1 + 0,4 x (gel. - 1) / 49), dari x1,0 sampai x1,4. Hewan mutasi dan bos tidak memakai pengali ini.
+  - Gantinya, **Kekuatan musuh biasa naik per babak (10 gelombang) dan sedikit demi sedikit di dalam babak.** Tiap babak punya pengali dasar, lalu naik 2% (darah dan damage) atau 1% (kecepatan serang) tiap gelombang di dalam babak. Pengali dasar babak 1 sampai 5: darah x1,0 / x1,15 / x1,35 / x1,6 / x1,9; damage x1,0 / x1,1 / x1,25 / x1,4 / x1,6; kecepatan serang (jeda serang dibagi) x1,0 / x1,0 / x1,06 / x1,12 / x1,2; kecepatan gerak x1,0 / x1,0 / x1,02 / x1,04 / x1,06. Contoh: gelombang 1 semua x1,0; gelombang 20 darah x1,36, damage x1,30; gelombang 50 darah x2,24, damage x1,89, kecepatan serang x1,31, kecepatan gerak x1,06. Setelah gelombang 50 (siklus berikutnya) darah +50% dan damage +30% per siklus. Hewan mutasi tidak dikali pengali ini.
+  - **Bos:** darah bos naik 10% untuk setiap rekan di atas 3 (bos 15 dan 20 +10%, bos 25 dan 30 +20%, bos 35 dan 40 +30%, bos 45 dan 50 +5% per rekan: +20% dan +20%). Damage bos juga naik mengikuti gelombang (60% dari kenaikan musuh biasa) dan kecepatan serangnya 50% dari kenaikan musuh biasa. Penyesuaian khusus: UFO damage x1,25 dan serang 1,35x lebih sering; Ultramo gerak 1,25x dan serang 1,1x lebih sering; Kebo Iwa serang 1,05x; Gendruwo serang 1,1x; Penjaga Neraka dan Raja Kiamat damage x0,9.
   - Pelindung: Vest level 1/2/3 mengalikan damage badan x0,9 / x0,75 / x0,5. Helm sama untuk tembakan kepala.
 - **Kebal setelah terkena serangan:** kamu 1 detik, agen 0,5 detik. Artinya kamu **paling banyak menerima 1 serangan per detik**, dari musuh sebanyak apa pun. Yang menentukan bahayanya adalah **besar satu serangan**, bukan jumlah musuh.
 - **Darah kamu 100 poin**, tanpa pemulihan alami (lihat Medkit +50, meditasi, MEDIKA).
@@ -615,7 +616,7 @@ Sistem musuh "elite" acak sudah dihapus. Musuh yang lebih kuat adalah jenis ters
 
 Semua angka **Normal**. "Dasar" adalah damage sebelum pengali kesulitan (Mudah x0,7 · Normal x1 · Susah x1,3). Pengali damage gelombang lama sudah dihapus.
 
-**Hewan tidak ada di daftar ini.** Hewan jinak, hewan liar, dan hewan mutasi ada di **Daftar_Hewan.md**. Penyihir Agung dan Mecha Drone tidak lagi muncul sebagai musuh gelombang. Darah musuh biasa di tabel di atas belum dikali pengali darah per babak (x1,0 sampai x2,0).
+**Hewan tidak ada di daftar ini.** Hewan jinak, hewan liar, dan hewan mutasi ada di **Daftar_Hewan.md**. Penyihir Agung dan Mecha Drone tidak lagi muncul sebagai musuh gelombang. Darah musuh biasa di tabel di atas belum dikali pengali darah per babak (lihat aturan umum di atas).
 
 **Siapa yang diserang:** semua musuh hanya menyerang **kamu dan rekan AI yang bisa diserang** (MUSTANG tidak pernah diserang, LUMIO hanya oleh serangan udara). Sasaran dipilih lewat jarak dikurangi prioritas agen dalam 48 m. Musuh tidak menyerang hewan liar atau sesama musuh. Pengecualian: **Buaya** hanya menyerang kamu (bukan rekan AI) dan hanya dekat danau; **Tuyul** mencuri koin hanya darimu.
 
@@ -650,15 +651,15 @@ Semua angka **Normal**. "Dasar" adalah damage sebelum pengali kesulitan (Mudah x
 | Gundul Pringis / Kuntilanak Merah / Wewe Gombel / Pocong Hitam / Kuyang / Hantu Kabut / Banaspati Biru | 36 sampai 40 | sekitar x1,7 sampai x2 dari biasa | x1,25 sampai x1,4 dari biasa | sama | - |
 | Robot Gigant Tank | 10 sampai 50 | 28,8 | Meriam 18 (ledakan 3 m), jeda 2,8 s | 24 m | 6,5 |
 | Kuntilanak Hitam | 46 sampai 50 | 31,2 | Jeritan 21,6, jeda 3 s | 2,6 m | 7,2 |
-| Raksasa Batu (bos, gel. 15) | - | 400 (200) | Batu 18 (jeda 3,2 s), pukulan 20 (jeda 1,5 s) | batu 6 sampai 34 m, pukulan 5,5 m | 5,6 (batu) / 13,3 (pukul) |
-| Titan Mecha Robot (bos, gel. 25) | - | 650 (325) | 3 tembakan 9 (8 x 1,125) | 30 m | 9,3 |
-| UFO Raksasa (bos, gel. 30) | - | 800 (400) | Laser ledak area radius 7 m: 20, jeda 5 s | 76 m | 4 |
-| Great Banaspati (bos, gel. 35) | - | 900 (450) | Bola api besar 12 (jeda 1 s), sentuh 22 (jeda 6 s) | bola api 3 sampai 42 m, sentuh 2,2 m | 12 (bola api) / 3,7 (sentuh) |
-| Gendruwo (bos, gel. 40) | - | 1100 (550) | Bantingan area 25 (jeda 2 s), rekan dalam 9 m terkena 16 | area 9 m | 12,5 |
+| UFO Raksasa (bos, gel. 30) | - | 800 (400) | Laser ledak area radius 7 m: 20 (jeda 5 s), sinar cahaya di bawah UFO 9 per 1 s | 76 m, sinar radius 4 m | 4 |
+| Dracula (bos, gel. 35) | - | 880 (440) | Sambaran gigit 34 (menyembuhkan 2% darahnya), jeritan sonik area 16 (tiap 9 s) | sambar sampai 56 m, jeritan 32 m | 10 |
+| Gendruwo (bos, gel. 40) | - | 1200 (600) | Bantingan area radius 16 m (maks 63, jeda 2 s), rekan dalam 16 m terkena 29 | area 16 m | 12,5 |
 | Penjaga Neraka (bos, gel. 45) | - | 1200 (600) | Bantingan area 9 m (maks 34), bola api 3 sekaligus 20 (area 5,5 m, tiap 3,6 s), lautan api 3 zona radius 12 m 14 per detik (tiap 9 s), ledakan neraka radius 14 m (maks 34, tiap 13 s) | sampai 55 m | tinggi |
-| Berserk Monster (bos, gel. 20) | - | 500 (250) | Gigit 20, terkam 24 | gigit 3,4 m, terkam 3 sampai 9 m | 22 |
-| Zombie Utama (bos, gel. 5) | - | 180 (90) | Pukul 14 | 2,8 m | 14 |
-| Zombie Panglima (bos, gel. 10) | - | 300 (150) | Lempar batu 10, pukul 16 | batu 30 m, pukul 5,5 m | 3,3 (batu) / 10,7 (pukul) |
+| Kebo Iwa (bos, gel. 15) | - | 440 (220) | Hantam palu batu area radius 12 m (maks 52, jeda 2 s) | area 12 m | 15 |
+| Ultramo (bos, gel. 25) | - | 670 (335) | 3 tembakan beruntun 11, semburan 5 sinar area 19 tiap 7 s | 48 m | 4 |
+| Minotaur (bos, gel. 20) | - | 540 (270) | Ketapel 3 batu beruntun 15 (area 3,5 m), seruduk 44, tanduk 34 | batu 62 m, seruduk 10 sampai 26 m | 10 (batu) |
+| Cerberus (bos, gel. 5) | - | 190 (95) | Gigitan 3 kepala 31 (jeda 1,2 s), terkam 30 | gigit 4,4 m, terkam sampai 15 m | 26 (gigit) |
+| Oars (bos, gel. 10) | - | 340 (170) | Bantingan area radius 14 m (maks 42, jeda 2 s), lempar batu 22 (area 4,5 m) | area 14 m, batu 40 m | 21 (batu) |
 | Raja Kiamat (bos, gel. 50) | - | 2500 (1250) | Pukul 22, bantingan area 25 | area 9 m | 12,5 |
 
 ### Ringkasan
@@ -734,20 +735,20 @@ Bagian ini adalah catatan perilaku. Untuk angka damage dan darah yang berlaku, p
 
 Darah bos (Normal) sama dengan angka di rancangan; bos tidak memakai pengali darah gelombang. Mengamuk di bawah 30% darah (kecepatan x1,4, memanggil lebih cepat). Setelah gelombang 50, bos mengulang dengan darah +50% tiap putaran 50 gelombang.
 
-- **B1 Zombie Utama (gel. 5, siang):** zombie raksasa pembuka; memanggil 2 zombie tiap 15 s.
-- **B2 Zombie Panglima (gel. 10, siang):** melempar batu dari jauh dan memukul dari dekat; memanggil 3 zombie (biasa atau pelempar) tiap 14 s.
-- **B3 Raksasa Batu (gel. 15, siang):** melempar batu, memukul; memanggil 2 monster tiap 15 s.
-- **B4 Berserk Monster (gel. 20, siang):** kecepatan 4,5 (naik saat mengamuk), menerkam (24) dan menggigit (20); tanpa pasukan.
-- **B5 Titan Mecha Robot (gel. 25, siang):** 3 tembakan beruntun 9; memanggil 2 robot atau drone tiap 14 s; mengamuk di bawah 30% darah.
-- **B6 UFO Raksasa (gel. 30, malam):** laser area radius 7 m; memanggil 2 Drone Pemburu tiap 14 s.
-- **B7 Great Banaspati (gel. 35, malam):** api putih kekuningan dengan sedikit biru dan kilat sesekali; bola api dan area api; memanggil 2 Banaspati tiap 14 s.
-- **B8 Gendruwo Penguasa Hutan (gel. 40, malam):** bantingan area radius 9 m; memanggil 2 hantu tiap 14 s.
+- **B1 Cerberus (gel. 5, siang):** zombie anjing besar berkepala tiga, ukuran sebesar Brutus. Menerkam cepat (30), menggigit dengan tiga kepala sekaligus (31); memanggil 2 zombie tiap 15 s.
+- **B2 Oars (gel. 10, siang):** zombie raksasa 3 kali ukuran Brutus. Membanting tanah (area radius 14 m), melempar batu besar dari jauh; memanggil 3 zombie (biasa atau pelempar) tiap 14 s.
+- **B3 Kebo Iwa (gel. 15, siang):** raksasa besar dengan palu batu, 2 kali Brutus. Hantaman palu menggetarkan tanah (area radius 12 m); memanggil 2 monster tiap 15 s.
+- **B4 Minotaur (gel. 20, siang):** monster raksasa berkepala kerbau, 2,5 kali Brutus, bersenjata ketapel dari pohon. Menembak 3 batu beruntun dari jauh, menyeruduk cepat (44) lalu menanduk dari dekat (34); tanpa pasukan.
+- **B5 Ultramo (gel. 25, siang):** robot perak-merah, 2 kali Brutus. 3 tembakan beruntun 11, tiap 7 s semburan 5 sinar area; memanggil 2 robot atau drone tiap 14 s.
+- **B6 UFO Raksasa (gel. 30, malam):** 5 kali drone biasa, dengan cahaya terang di bawahnya (melukai pemain yang berdiri di bawahnya); laser area radius 7 m; memanggil 2 Drone Pemburu tiap 14 s.
+- **B7 Dracula (gel. 35, malam):** kelelawar raksasa 5 kali kelelawar biasa. Menyambar dari udara dan menghisap darah (menyembuhkan dirinya), menjerit sonik berarea tiap 9 s; memanggil 3 kelelawar tiap 12 s.
+- **B8 Gendruwo Penguasa Hutan (gel. 40, malam):** makhluk berambut tebal 3,4 kali Brutus; bantingan area radius 16 m; memanggil 2 hantu tiap 14 s.
 - **B9 Penjaga Neraka (gel. 45, siang):** raksasa neraka bertanduk, gerak 2,4 m/s. Serangan: (1) bantingan area radius 9 m; (2) lautan api, tiap 9 detik membuat 3 zona api radius 12 m di sekitarmu selama 9 detik, 14 damage per detik; (3) bola api, 3 sekaligus tiap 3,6 detik, 20 damage dengan ledakan radius 5,5 m; (4) ledakan neraka tiap 13 detik, radius 14 m (damage sampai 34 jika dekat) dan meninggalkan api 7 detik, 18 damage per detik. Memanggil 3 musuh (Banaspati, Kuntilanak Hitam, Banaspati Biru) tiap 13 detik. Saat darah di bawah 30% semua serangan 30% lebih cepat.
 - **B10 Raja Kiamat (gel. 50, malam):** malaikat berjubah putih bermuka datar, bersayap burung, dikelilingi api putih; terbang melayang dan menerangi malam di sekitarnya. 3 fase (100% sampai 65%, 65% sampai 30%, di bawah 30% mengamuk). Memanggil 3 musuh dari **semua babak (siang maupun malam)** tiap 12 detik. Serangan: lautan api putih (3 zona radius 11 m, tiap 9 detik), kilat biru-putih (1 sampai 3 sambaran, damage 18, ditandai lingkaran biru 0,85 detik sebelumnya), ledakan api putih jarak dekat (di bawah 9 m), dan terbang 6 detik lalu menghantam tanah (dentuman radius 13 m). Pohon, semak, dan bangunan dalam 26 m darinya terbakar api putih; hewan dalam 26 m berubah menjadi zombie api putih (maksimal 14); bulan merah menjadi putih.
 
 **Aturan darah 10%:**
 - Bos gelombang 5, 15, 25, 35, 45: saat darah tinggal 10%, gelombang berikutnya langsung masuk (hanya satu). Waktu gelombang berhenti sampai bos mati, lalu 2 menit kemudian gelombang berikutnya masuk.
-- Bos gelombang 10, 20, 30, 40, 50: saat darah tinggal 10%, bos 5 gelombang sebelumnya ikut muncul dengan darah 20% (contoh: bos gelombang 10 hampir mati, muncul Zombie Utama berdarah 20%). Tidak ada gelombang baru; setelah semua bos mati, 2 menit kemudian gelombang berikutnya masuk.
+- Bos gelombang 10, 20, 30, 40, 50: saat darah tinggal 10%, bos 5 gelombang sebelumnya ikut muncul dengan darah 20% (contoh: bos gelombang 10 hampir mati, muncul Cerberus berdarah 20%). Tidak ada gelombang baru; setelah semua bos mati, 2 menit kemudian gelombang berikutnya masuk.
 
 ### Cara melawan tiap golongan (ringkas)
 
@@ -765,7 +766,8 @@ Semua angka untuk kesulitan **Normal**, kecuali ada keterangan lain. Jumlah musu
 
 - Tiap gelombang bertahan 2 menit. Gelombang berikutnya datang setelah 2 menit, atau lebih cepat saat bos sedang di bawah 10% darah (aturan bos ada di Daftar_Musuh.md).
 - Gelombang 51 ke atas mengulang pola gelombang 1 sampai 50, bosnya +50% darah tiap putaran.
-- **Kekuatan naik tiap gelombang, sedikit demi sedikit:** darah musuh biasa x(1 + (gelombang - 1) / 49), jadi x1,0 di gelombang 1, x1,2 di gelombang 11, x1,4 di gelombang 21, x1,6 di gelombang 31, x1,8 di gelombang 41, dan x2,0 di gelombang 50. Damage musuh biasa x(1 + 0,4 x (gelombang - 1) / 49), dari x1,0 sampai x1,4. **Hewan mutasi tidak dikali pengali ini** (darah tetap 150% dan damage 100% dari hewan acuan). Bos memakai angka sendiri.
+- **Kekuatan musuh biasa naik per babak (10 gelombang) dan sedikit demi sedikit di dalam babak.** Tiap babak punya pengali dasar, lalu naik 2% (darah dan damage) atau 1% (kecepatan serang) tiap gelombang di dalam babak. Pengali dasar babak 1 sampai 5: darah x1,0 / x1,15 / x1,35 / x1,6 / x1,9; damage x1,0 / x1,1 / x1,25 / x1,4 / x1,6; kecepatan serang (jeda serang dibagi) x1,0 / x1,0 / x1,06 / x1,12 / x1,2; kecepatan gerak x1,0 / x1,0 / x1,02 / x1,04 / x1,06. Contoh: gelombang 1 semua x1,0; gelombang 20 darah x1,36, damage x1,30; gelombang 50 darah x2,24, damage x1,89, kecepatan serang x1,31, kecepatan gerak x1,06. Setelah gelombang 50 (siklus berikutnya) darah +50% dan damage +30% per siklus. Hewan mutasi tidak dikali pengali ini.
+- **Bos:** darah bos naik 10% untuk setiap rekan di atas 3 (bos 15 dan 20 +10%, bos 25 dan 30 +20%, bos 35 dan 40 +30%, bos 45 dan 50 +5% per rekan: +20% dan +20%). Damage bos juga naik mengikuti gelombang (60% dari kenaikan musuh biasa) dan kecepatan serangnya 50% dari kenaikan musuh biasa. Penyesuaian khusus: UFO damage x1,25 dan serang 1,35x lebih sering; Ultramo gerak 1,25x dan serang 1,1x lebih sering; Kebo Iwa serang 1,05x; Gendruwo serang 1,1x; Penjaga Neraka dan Raja Kiamat damage x0,9.
 - Tidak ada sistem musuh acak yang lebih kuat. Musuh yang lebih kuat adalah jenis tersendiri dengan nama, warna, dan ukuran berbeda, dan muncul di gelombang akhir tiap babak.
 - Waktu: tiap gelombang adalah 1 siklus siang-malam 24 jam yang berlangsung 2 menit. Gelombang 1 sampai 30 mulai pukul 06.00, gelombang 31 sampai 50 mulai pukul 18.00. Gelombang 0 (awal permainan) adalah satu siklus tanpa musuh. Gelombang bos mengikuti darah bos, dan setelah bos gel. 10, 20, 30, 40 ada gelombang penenang tanpa musuh. Cuaca dan waktu terkunci selama permainan. Musuh siang dan malam bisa muncul bersamaan.
 - Kolom Jumlah adalah total musuh per gelombang. Jenis dipilih acak dari kolom Jenis musuh, jadi tiap jenis kira-kira sama banyak.
@@ -792,12 +794,12 @@ Varian babak ini (12): Zombie, Kelinci Zombie, Zombie Cepat, Rusa Zombie, Zombie
 | 2 | Mulai 06.00 | 3 | 15 / 20 / 26 | Zombie, Kelinci Zombie, Zombie Cepat | - |
 | 3 | Mulai 06.00 | 3 | 18 / 24 / 31 | Zombie, Zombie Cepat, Rusa Zombie | - |
 | 4 | Mulai 06.00 | 4 | 18 / 24 / 31 | Zombie, Zombie Cepat, Rusa Zombie, Zombie Tulang | - |
-| 5 | Mulai 06.00 | 5 | 21 / 28 / 36 | Zombie, Zombie Cepat, Rusa Zombie, Zombie Tulang, Zombie Kuat | ZOMBIE UTAMA (darah 180, Siang) |
+| 5 | Mulai 06.00 | 5 | 21 / 28 / 36 | Zombie, Zombie Cepat, Rusa Zombie, Zombie Tulang, Zombie Kuat | CERBERUS (darah 190, Siang) |
 | 6 | Mulai 06.00 | 5 | 24 / 32 / 42 | Zombie, Zombie Cepat, Zombie Tulang, Zombie Pelempar, Burung Zombie | - |
 | 7 | Mulai 06.00 | 6 | 27 / 36 / 47 | Zombie, Zombie Kuat, Zombie Pelempar, Zombie Tulang, Rusa Zombie, Burung Zombie | - |
 | 8 | Mulai 06.00 | 7 | 30 / 40 / 52 | Zombie, Zombie Cepat, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Kelinci Zombie | - |
 | 9 | Mulai 06.00 | 8 | 33 / 44 / 57 | Zombie, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Rusa Zombie, Kelinci Zombie, Zombie Rusa Tulang | - |
-| 10 | Mulai 06.00 | 10 | 36 / 48 / 62 | Zombie, Zombie Cepat, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Burung Zombie, Zombie Penjagal, Zombie Gajah, Kelinci Zombie | ZOMBIE PANGLIMA (darah 300, Siang) |
+| 10 | Mulai 06.00 | 10 | 36 / 48 / 62 | Zombie, Zombie Cepat, Zombie Kuat, Zombie Pelempar, Zombie Pelindung, Zombie Tulang, Burung Zombie, Zombie Penjagal, Zombie Gajah, Kelinci Zombie | OARS (darah 340, Siang) |
 
 ### Babak 2: Hutan Mutasi (11-20)
 
@@ -809,12 +811,12 @@ Varian babak ini (12): Monster, Ular Mutasi, Monster Cepat, Elang Mutasi, Monste
 | 12 | Mulai 06.00 | 3 | 30 / 40 / 52 | Monster, Monster Cepat, Elang Mutasi | - |
 | 13 | Mulai 06.00 | 3 | 33 / 44 / 57 | Monster, Monster Gajah, Harimau Mutasi | - |
 | 14 | Mulai 06.00 | 4 | 36 / 48 / 62 | Monster, Monster Cepat, Monster Penyergap, Harimau Mutasi | - |
-| 15 | Mulai 06.00 | 5 | 36 / 48 / 62 | Monster, Monster Penyergap, Singa Mutasi, Harimau Mutasi, Ular Mutasi | RAKSASA BATU (darah 400, Siang) |
+| 15 | Mulai 06.00 | 5 | 36 / 48 / 62 | Monster, Monster Penyergap, Singa Mutasi, Harimau Mutasi, Ular Mutasi | KEBO IWA (darah 440, Siang) |
 | 16 | Mulai 06.00 | 5 | 39 / 52 / 68 | Monster, Monster Cepat, Monster Gajah, Elang Mutasi, Singa Mutasi | - |
 | 17 | Mulai 06.00, hujan (kelelawar mutasi) | 6 | 42 / 56 / 73 | Monster, Monster Cepat, Monster Gajah, Monster Racun, Serigala Mutasi, Kelelawar Mutasi | - |
 | 18 | Mulai 06.00, gerhana (serigala mutasi) | 7 | 45 / 60 / 78 | Monster, Monster Cepat, Monster Gajah, Monster Penyergap, Monster Racun, Serigala Mutasi, Kelelawar Mutasi | - |
 | 19 | Mulai 06.00 | 8 | 48 / 64 / 83 | Monster, Monster Cepat, Monster Penyergap, Monster Racun, Harimau Mutasi, Singa Mutasi, Beruang Mutasi, Ular Mutasi | - |
-| 20 | Mulai 06.00 | 10 | 51 / 68 / 88 | Monster, Monster Cepat, Monster Gajah, Monster Penyergap, Monster Racun, Harimau Mutasi, Singa Mutasi, Beruang Mutasi, Ular Mutasi, Elang Mutasi | BERSERK MONSTER (darah 500, Siang) |
+| 20 | Mulai 06.00 | 10 | 51 / 68 / 88 | Monster, Monster Cepat, Monster Gajah, Monster Penyergap, Monster Racun, Harimau Mutasi, Singa Mutasi, Beruang Mutasi, Ular Mutasi, Elang Mutasi | MINOTAUR (darah 540, Siang) |
 
 ### Babak 3: Invasi Mesin (21-30)
 
@@ -826,7 +828,7 @@ Varian babak ini (12): Robot, Robot Cepat, Drone, Alien Gemuk, Laser Robot, Dron
 | 22 | Mulai 06.00 | 3 | 42 / 56 / 73 | Robot, Drone, Robot Cepat | - |
 | 23 | Mulai 06.00 | 3 | 45 / 60 / 78 | Robot, Alien Gemuk, Drone | - |
 | 24 | Mulai 06.00 | 4 | 48 / 64 / 83 | Robot, Drone, Alien Gemuk, Laser Robot | - |
-| 25 | Mulai 06.00 | 5 | 51 / 68 / 88 | Robot, Drone, Alien Gemuk, Laser Robot, Robot Cepat | TITAN MECHA ROBOT (darah 650, Siang) |
+| 25 | Mulai 06.00 | 5 | 51 / 68 / 88 | Robot, Drone, Alien Gemuk, Laser Robot, Robot Cepat | ULTRAMO (darah 670, Siang) |
 | 26 | Mulai 06.00 | 5 | 51 / 68 / 88 | Robot, Drone, Drone Berat, Laser Robot, Alien | - |
 | 27 | Mulai 06.00 | 6 | 54 / 72 / 94 | Robot, Alien Gemuk, Drone, Laser Robot, Alien, Mecha Robot | - |
 | 28 | Mulai 06.00, mendung (drone) | 7 | 57 / 76 / 99 | Robot, Drone, Alien Gemuk, Laser Robot, Alien, Mecha Robot, Drone Pemburu | - |
@@ -843,12 +845,12 @@ Varian babak ini (12): Kuntilanak, Bayangan Putih, Pocong, Tuyul, Banaspati, Kuy
 | 32 | Mulai 18.00, hujan-kabut | 3 | 45 / 60 / 78 | Kuntilanak, Pocong, Bayangan Putih | - |
 | 33 | Mulai 18.00, hujan-kabut | 3 | 48 / 64 / 83 | Pocong, Bayangan Putih, Tuyul | - |
 | 34 | Mulai 18.00, hujan-kabut | 4 | 51 / 68 / 88 | Kuntilanak, Pocong, Tuyul, Banaspati | - |
-| 35 | Mulai 18.00, hujan-kabut | 5 | 54 / 72 / 94 | Kuntilanak, Pocong, Bayangan Putih, Tuyul, Banaspati | GREAT BANASPATI (darah 900, Malam) |
+| 35 | Mulai 18.00, hujan-kabut | 5 | 54 / 72 / 94 | Kuntilanak, Pocong, Bayangan Putih, Tuyul, Banaspati | DRACULA (darah 880, Malam) |
 | 36 | Mulai 18.00, hujan-kabut | 5 | 54 / 72 / 94 | Banaspati, Bayangan Putih, Tuyul, Kuyang, Gundul Pringis | - |
 | 37 | Mulai 18.00, hujan-kabut | 6 | 57 / 76 / 99 | Kuntilanak, Pocong, Bayangan Putih, Wewe Gombel, Pocong Hitam, Gundul Pringis | - |
 | 38 | Mulai 18.00, hujan-kabut | 7 | 60 / 80 / 104 | Kuntilanak, Pocong, Banaspati, Gundul Pringis, Kuntilanak Merah, Tuyul, Bayangan Putih | - |
 | 39 | Mulai 18.00, hujan-kabut | 8 | 63 / 84 / 109 | Kuntilanak, Pocong, Bayangan Putih, Tuyul, Banaspati, Wewe Gombel, Pocong Hitam, Kuntilanak Merah | - |
-| 40 | Mulai 18.00, hujan-kabut | 10 | 63 / 84 / 109 | Kuntilanak, Pocong, Bayangan Putih, Tuyul, Banaspati, Wewe Gombel, Pocong Hitam, Kuyang, Hantu Kabut, Banaspati Biru | GENDRUWO PENGUASA HUTAN (darah 1100, Malam) |
+| 40 | Mulai 18.00, hujan-kabut | 10 | 63 / 84 / 109 | Kuntilanak, Pocong, Bayangan Putih, Tuyul, Banaspati, Wewe Gombel, Pocong Hitam, Kuyang, Hantu Kabut, Banaspati Biru | GENDRUWO PENGUASA HUTAN (darah 1200, Malam) |
 
 ### Babak 5: Kiamat dan Penguasa Dunia (41-50)
 
@@ -1035,7 +1037,7 @@ Catatan umum:
 - **Kekuatan:** damage semua bencana ke tim tinggal 30% (peluang 25% tinggal 20%), perahu banjir, pagar tornado, shield petir, parasut, mantol api. Kebal efek bencana.
 - **Combo:** SENTRA + MBAHAKA + BRAVO. SENTRA + HA-YHA (aman di bencana).
 - **Kelemahan:** tidak ikut bertarung, tidak membantu melawan musuh biasa, tidak berpengaruh pada badai salju abadi.
-- **Counter:** gelombang tanpa bencana; bos berat seperti Berserk Monster. Tutup dengan tameng dan damage tinggi.
+- **Counter:** gelombang tanpa bencana; bos berat seperti Minotaur. Tutup dengan tameng dan damage tinggi.
 
 #### GAJARA (gajah, hewan, darah 150%)
 - **Kekuatan:** damage dari musuh hewan ke tim hanya 25%. Pukulan 7,5 ke hewan dan 2,4 ke lainnya tiap 3 detik. Skill Getaran Tanah (90 s): 10 damage ke musuh darat dan 5 ke musuh udara dalam 16 m, lalu 8 detik memukul 2x lebih cepat. Saat tornado, semua rekan merapat ke kamu dan kamu tidak bisa diterbangkan. Tank (prioritas 45).
@@ -1053,7 +1055,7 @@ Catatan umum:
 - **Kekuatan:** 50 Cow damage 18 per tembakan dari jarak sampai 100 m, bersembunyi di semak, sangat baik melawan bos dan musuh jauh.
 - **Combo:** BRUTUS + AXEL + HA-YHA, AXEL + HA-YHA + WEBRA, KAGE + HA-YHA.
 - **Kelemahan:** reload 10 detik, lemah jarak dekat, jika tidak ada semak damage turun.
-- **Counter:** musuh cepat dan terkam (Berserk Monster, Singa, Harimau), serta musuh terbang. Tutup dengan tameng dan WEBRA.
+- **Counter:** musuh cepat dan terkam (Minotaur, Singa, Harimau), serta musuh terbang. Tutup dengan tameng dan WEBRA.
 
 #### SENA (sniper presisi, darah 90%)
 - **Kekuatan:** tembakan 13 tiap 2 detik sampai 90 m tanpa reload dan tanpa semak. Mengincar bos dan musuh terkuat.
@@ -1144,7 +1146,7 @@ Catatan umum:
 - **Kekuatan:** damage seluruh tim +15% (ke hantu −15%), damage diterima tim −10%, kapak 6 DPS.
 - **Combo:** dengan hampir semua agen. Terbaik dengan BRAVO + KAGE, BRAVO + MUSTANG, dan HA-YHA + WEBRA.
 - **Kelemahan:** serangan lambat, tidak bisa menyerang musuh terbang. Bila gugur, bonus hilang 30 detik.
-- **Counter:** bos berserk dan terkam besar (Berserk Monster, Gendruwo) menghabiskan darahnya. Lindungi dengan BRUTUS sebagai tameng atau jaring WEBRA.
+- **Counter:** bos berserk dan terkam besar (Minotaur, Gendruwo) menghabiskan darahnya. Lindungi dengan BRUTUS sebagai tameng atau jaring WEBRA.
 
 #### WEBRA (laba-laba, darah 70%)
 - **Kekuatan:** jaring otomatis 3 detik per 4 detik, jaring massal 8 detik (bos 3 detik) radius 20 m, cooldown 120 s. Pengendali kerumunan terbaik.

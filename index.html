@@ -62,7 +62,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #eqi{display:flex;gap:5px;justify-self:start;pointer-events:none}#eqi span{position:relative;width:27px;height:27px;border-radius:50%;border:2px solid #fff4;background:#0008;display:flex;align-items:center;justify-content:center;font-size:14px;filter:grayscale(1) brightness(.55);opacity:.7}#eqi span.on{filter:none;opacity:1;border-color:#ffd45a;background:#000b}#eqi b{position:absolute;right:-4px;bottom:-5px;min-width:12px;height:12px;line-height:12px;border-radius:6px;background:#ffd45a;color:#222;font-size:10px;text-align:center;font-weight:900;display:none}#eqi span.on b{display:block}
 #gb{display:grid;gap:6px}.gbt i:empty{display:none}.gbt.on{background:rgba(60,160,60,.85);border-color:#9aff80}.gbt{position:relative;width:36px;height:36px;border-radius:50%;font-size:17px;padding:0}.gbt i{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;border-radius:9px;background:#d33;color:#fff;font:700 11px/17px system-ui;font-style:normal;text-align:center;border:2px solid #fff;box-sizing:border-box}.b.off{filter:grayscale(1);opacity:.55}.b.off i{background:#666}
 #sh{width:min(430px,94vw)}#sh h2{margin:0}#sh p{margin:0}.ss{font-weight:700;text-align:left;border-bottom:1px solid #fff3;padding-top:4px;font-size:13px;color:#ffd45a}.sr{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center}.sn{text-align:left;line-height:1.2}.sn b{display:block;font-size:13px}.sn small{font-size:10px;opacity:.8}.sr button{font-size:12px;padding:8px 8px;min-width:62px}.sr .ju{background:#8a3a2a}#sh .cl{margin-top:4px}#sh button:disabled{opacity:.4}
-#ib{position:fixed;top:calc(env(safe-area-inset-top,0px) + 3px);right:calc(env(safe-area-inset-right,0px) + 3px);width:22px;height:22px;border-radius:50%;border:2px solid var(--edge);background:rgba(14,18,12,.88);color:#fff;font:700 14px/16px system-ui;padding:0;z-index:7;text-align:center}#ib::after{content:'';position:absolute;inset:-8px}
+#ib{position:fixed;top:calc(env(safe-area-inset-top,0px) + 3px);right:calc(env(safe-area-inset-right,0px) + 3px);width:22px;height:22px;border-radius:50%;border:2px solid var(--edge);background:rgba(14,18,12,.88);color:#fff;font:700 14px/16px system-ui;padding:0;z-index:2147483000;text-align:center}#ib::after{content:'';position:absolute;inset:-8px}
 #ip{width:min(620px,96vw);grid-template-rows:auto 1fr;padding:8px;gap:6px;z-index:8}#iph{display:grid;grid-template-columns:42px 1fr 42px 42px;gap:6px;align-items:center}#iph h2{margin:0;font-size:17px}#iph small{opacity:.7;font-size:11px}#ipb{overflow:auto;min-height:0;text-align:left;padding-right:4px}#ip{height:min(600px,88vh);max-height:none}
 #ipb h3{margin:8px 0 2px;font-size:13px;color:#ffd45a;border-bottom:1px solid #fff3}#ipb .ipn{margin:4px 0 6px;font-size:12px;opacity:.9;line-height:1.4}
 .it{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #fff2}.im{width:72px;height:72px;border-radius:10px;background:#232b33;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}.im img{width:100%;height:100%;object-fit:contain}.tx b{display:block;font-size:14px}.tx small{display:block;font-size:11.5px;line-height:1.4;opacity:.92;margin-top:2px}
@@ -5022,7 +5022,11 @@ function secTick(dt){
   if(secT<=0){const N=SEC.w;wave=N-1;nextT=0;calm=false;wInit=true;won=false;bossFz=false;banner('Gelombang '+N+' dimulai!')}
 }
 $('sxx').onclick=()=>{$('sx').hidden=true};
-$('ib').addEventListener('click',()=>{const n=performance.now();ibTaps=n-ibLast<1500?ibTaps+1:1;ibLast=n;if(ibTaps>=6){ibTaps=0;setTimeout(secOpen,0)}});
+document.addEventListener('click',e=>{
+  const r=$('ib').getBoundingClientRect(),pd=14;
+  if(!(e.clientX>=r.left-pd&&e.clientX<=r.right+pd&&e.clientY>=r.top-pd&&e.clientY<=r.bottom+pd))return;
+  const n=performance.now();ibTaps=n-ibLast<2000?ibTaps+1:1;ibLast=n;if(ibTaps>=6){ibTaps=0;setTimeout(secOpen,0)}
+},true);
 /* akhir pemuatan: kembalikan acak asli, lalu terapkan simpanan yang menunggu */
 Math.random=ORND;
 if(PEND){const sv=PEND;PEND=null;setTimeout(()=>applySave(sv),250)}

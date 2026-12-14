@@ -4169,7 +4169,7 @@ function agAimT(a,rng){
 }
 
 /* tembak bebas: agen yang kita mainkan menembak / menyerang apa saja di arah bidik (seperti senjata pemain) */
-const AGD={hayha:{cd:1.5,mag:5,rl:10,c:0xffe080,rg:110,d:18,hm:2.4,pl:1,sp:.004},rambo:{cd:1.05,mag:6,rl:2.4,c:0xffd070,rg:30,d:1.2,hm:1.5,pl:6,sp:.06},mafia:{cd:4,mag:12,rl:1.96,c:0xffe8a0,rg:45,d:4,hm:2,pl:1,sp:.01},sena:{cd:2,mag:0,rl:0,c:0xffe060,rg:90,d:13,hm:2,pl:1,sp:.006},jagra:{cd:.9,mag:0,rl:0,c:0xa0ff80,rg:38,d:4.5,hm:2,pl:1,sp:.02},rumi:{cd:2.2,mag:0,rl:0,c:0xff90e0,rg:70,d:3,hm:1.5,pl:3,sp:.04}};
+const AGD={hayha:{cd:1.5,mag:5,rl:10,c:0xffe080,rg:100,d:18,hm:2.4,pl:1,sp:0,acc:.78,hc:.28},rambo:{cd:1.05,mag:6,rl:2.4,c:0xffd070,rg:19,d:0,hm:1,pl:1,sp:.03,acc:.7,hc:0,shot:1},mafia:{cd:4,mag:12,rl:1.96,c:0xffe8a0,rg:34,d:4,hm:2,pl:1,sp:0,acc:.78,hc:.12},sena:{cd:2,mag:0,rl:0,c:0xffe060,rg:90,d:13,hm:1,pl:1,sp:0,acc:.85,hc:0},jagra:{cd:.9,mag:0,rl:0,c:0xa0ff80,rg:38,d:4.5,hm:1,pl:1,sp:0,acc:.8,hc:0},rumi:{cd:2.2,mag:0,rl:0,c:0xff90e0,rg:70,d:3,hm:1,pl:3,sp:.02,acc:.75,hc:0}};
 const AGMEL={rosa:{cd:1.2,rg:3,d:3},monster:{cd:1.5,rg:3.4,d:4},ninja:{cd:.8,rg:2.8,d:3},matengga:{cd:3,rg:3.8,d:3},wilson:{cd:.7,rg:2.4,d:1.5},nun:{cd:1,rg:2.4,d:1.2},mbah:{cd:1.4,rg:2.6,d:2},rumi0:{}};
 function agDry(a){
   if(!K.fire||over||!a||a.rlT>0)return;
@@ -4184,7 +4184,12 @@ function agDry(a){
     if(r.kind==='e'&&r.e.eco&&!r.e.prov)provoke(r.e);
     if(D){tracer(r.o.clone().add(V3(0,-.3,0)),r.end,pl>1?.04:.1,D.c);if(i===0)muzzle(r)}
     if(r.kind!=='none')burst(r.end,D?D.c:0xffcc66,D&&pl===1?.25:.12);
-    resolveHit(r,S0.d*tdm(),D?D.hm:2);
+    let dm=S0.d*tdm(),ok=true;
+    if(D){const acc=Math.min(1,D.acc+(1-LV[eq.glass])*.4);
+      if(r.kind==='e'||r.kind==='a')ok=Math.random()<acc;
+      if(D.shot){const fo=r.t<=11?1:Math.max(.2,1-(r.t-11)/12),hits=Math.round(8*acc*fo);dm=hits*1.65*tdm();ok=r.kind!=='e'&&r.kind!=='a'?true:hits>0}
+      r.head=D.hc>0?Math.random()<D.hc:false}
+    if(ok)resolveHit(r,dm,D?D.hm:2);
   }
   if(D)try{agS(a)}catch(x){}else{a.thr=.3;snd('W')}
 }

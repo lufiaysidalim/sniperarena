@@ -2925,6 +2925,7 @@ function killAlly(a,src){
   banner(a.tt.n+' gugur'+(src?' ('+src+')':'')+'. Kembali '+a.respT+' detik');
 }
 function respawnAlly(a){
+  a.cdA=.5;a.rlT=0;a.mag=a.type==='hayha'?5:a.type==='mafia'?12:6;a.hcd=1.5;a.tgt=null;a.flee=false;a.hid=false;a.stk=0;a.stk2=0;a.sk=0;
   if(a.type==='parasit')psReset(a);
   a.alive=true;a.hp=a.hpMax;if(a.type==='bunglo'){a.tf=0;a.hpMax=60;a.hp=60;a.pri=undefined;a.gC.visible=true;a.gH.visible=false}{const sh=pb&&pb.sh;a.x=p.x+(sh?rnd(-1,1):rnd(-3,3));a.z=p.z+(sh?rnd(-1,1):rnd(2,4));a.y=sh?p.y:terrH(a.x,a.z)}a.vy=0;a.hcd=1.5;a.g.visible=true;a.g.position.set(a.x,a.y,a.z);
   burst(V3(a.x,a.y+1,a.z),0x80ffa0,.8);banner(a.tt.n+' kembali bertempur!');
@@ -3450,6 +3451,7 @@ function updTeam(dt){
   if(arT>0){arT-=dt;if(arT<=0||over)arEnd();else if(rcT<=0&&hp>0)hp=Math.min(100,hp+dt)}
   {const v1=$('arv'),v2=$('rcv');if(v1)v1.style.opacity=arT>0?1:0;if(v2)v2.style.opacity=rcT>0?1:0}
   tmT=Math.max(0,tmT-dt);tmCD=Math.max(0,tmCD-dt);skEdge(dt);
+  if(over&&!ovP){ovP=true;for(const a of allies){if(a.type==='kuda')continue;if(a.alive)killAlly(a);a.respT=1e9}bt=0}else if(!over)ovP=false;
   lkT=Math.max(0,lkT-dt);lkCD=Math.max(0,lkCD-dt);mgT=Math.max(0,mgT-dt);mgCD=Math.max(0,mgCD-dt);psCD=Math.max(0,psCD-dt);
   {const AB=abAn();[0,1].forEach(ix=>{const b=AB[ix],el=$(ix?'bgb2':'bgb');if(!el)return;el.style.display=b?'':'none';if(b){const S2={bunglo:[b.tf,bgCD,'🦎'],alap:[whT,whCD,'🦅'],temonggo:[tmT,tmCD,'🕸'],landak:[lkT,lkCD,'🦔'],matengga:[mgT,mgCD,'🐘'],parasit:[b.pt,psCD,'🍄'],rocky:[rcT,rcCD,'☁️'],roboto:[arT,arCD,'🤖'],ninja:[ninjaT,ninjaCD,'🥷']}[b.type],act=b.alive&&S2[0]>0,cd=S2[1];
     el.firstChild.nodeValue=S2[2];el.classList.toggle('off',!b.alive||(!act&&cd>0));el.classList.toggle('on',act);$(ix?'bgn2':'bgn').textContent=act?Math.ceil(S2[0]):cd>=.5?Math.ceil(cd):''}})}
@@ -3497,7 +3499,7 @@ function skRing(x,y,z,R,c,dur){
   const T0=dur||1;let t=0;
   fx.push({o:m,t:T0,u:(f,dt)=>{t+=dt;const k=Math.min(1,t/T0),e=1-Math.pow(1-k,2);m.scale.setScalar(Math.max(.1,R*e));d.scale.setScalar(Math.max(.1,R*e));m.material.opacity=.85*(1-k);d.material.opacity=.22*(1-k);if(f.t-dt<=0)S.remove(d)}});
 }
-const SKP={};
+const SKP={};let ovP=false;
 function skEdge(dt){
   if(over||typeof started==='undefined'||!started)return;
   const lk=allies.find(q=>q.type==='landak'),mg=allies.find(q=>q.type==='matengga');
@@ -4288,8 +4290,9 @@ function showVc(){vcPend=false;cgShow()}
 function offerAlly(){TMX++;if(mode!==1||team.length>=TMX)return false;twBonus=true;twSel=team.slice();$('tsw').querySelector('h2').textContent='Bos kalah! Tambah 1 rekan AI?';$('tsw').hidden=false;twDraw();return true}
 $('ct').onclick=()=>{
   const rg=allies.find(q=>q.type==='kuda'&&q.flee);if(rg){p.x=rg.x+1.8;p.z=rg.z;p.y=terrH(p.x,p.z)+.1;p.vy=0}
+  whT=0;whCD=0;bgCD=0;ninjaT=0;ninjaCD=0;psCD=0;arT=0;arCD=0;rcT=0;rcCD=0;tmT=0;tmCD=0;lkT=0;lkCD=0;mgT=0;mgCD=0;
   loseGear();hp=100;over=false;hurtCD=4;dmg=0;stm=1;runLock=false;rgn=0;
-  if(mode===1){allies.forEach(a=>{if(!a.alive)respawnAlly(a)});twSel=team.slice();$('tsw').hidden=false;twDraw()}
+  if(mode===1){allies.forEach(a=>{if(a.alive&&a.type!=='kuda')killAlly(a);if(!a.alive)respawnAlly(a)});bt=0;twSel=team.slice();$('tsw').hidden=false;twDraw()}
   projs.forEach(q=>S.remove(q.m));projs.length=0;zones.forEach(z=>S.remove(z.m));zones.length=0;$('go').hidden=true;banner('Dilanjutkan! Senjata api, peluru & perlengkapan hilang. Kebal 4 detik');
 };
 document.querySelectorAll('#df button').forEach(b=>b.onclick=()=>{diff=+b.dataset.d;document.querySelectorAll('#df button').forEach(x=>x.classList.toggle('on',x===b))});

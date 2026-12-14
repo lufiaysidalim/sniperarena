@@ -11,7 +11,7 @@ html,body{height:100%;margin:0;background:#9fd3f0;overflow:hidden;touch-action:n
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #x{position:fixed;left:50%;top:50%;width:22px;height:22px;margin:-11px;pointer-events:none}
 #x:before,#x:after{content:"";position:absolute;background:#fff;mix-blend-mode:difference}
-#tg{position:fixed;left:50%;top:50%;width:46px;height:46px;margin:-23px;border:3px solid #ff2a2a;border-radius:50%;box-shadow:0 0 8px #ff2a2a,inset 0 0 6px rgba(255,40,40,.6);pointer-events:none;display:none;z-index:6}
+#aimc{position:fixed;left:50%;top:50%;width:46px;height:46px;margin:-23px;border:3px solid #ff2a2a;border-radius:50%;box-shadow:0 0 8px #ff2a2a,inset 0 0 6px rgba(255,40,40,.6);pointer-events:none;display:none;z-index:6}
 #x:before{left:10px;top:0;width:2px;height:22px}#x:after{top:10px;left:0;height:2px;width:22px}
 #sr{position:fixed;left:50%;top:50%;width:84vmin;height:84vmin;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 200vmax #000;pointer-events:none;display:none}
 #sr:before,#sr:after{content:"";position:absolute;background:#000}
@@ -200,7 +200,7 @@ html:not(.pc) #pad #r2{grid-template-columns:repeat(2,38px);gap:4px}html:not(.pc
 </style>
 </head>
 <body><div id="tfr" style="display:none;position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#30343a,#1c1f23);clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,7% 7%,93% 7%,98% 88%,2% 88%,7% 7%)"></div>
-<div id="x"></div><div id="tg"></div><div id="sr"></div><div id="hm">✕</div><div id="dm"></div><div id="lf"></div><div id="rm"></div><div id="hf"></div><div id="vz"></div><div id="rtn"></div><div id="db"></div><div id="dl"></div><div id="bb"><b id="bbn"></b><div><i id="bbf"></i></div></div><div id="bc"><div id="en"></div><div id="ms"></div></div><div id="ev"></div><div id="bl"></div><div id="fr"></div>
+<div id="x"></div><div id="aimc"></div><div id="sr"></div><div id="hm">✕</div><div id="dm"></div><div id="lf"></div><div id="rm"></div><div id="hf"></div><div id="vz"></div><div id="rtn"></div><div id="db"></div><div id="dl"></div><div id="bb"><b id="bbn"></b><div><i id="bbf"></i></div></div><div id="bc"><div id="en"></div><div id="ms"></div></div><div id="ev"></div><div id="bl"></div><div id="fr"></div>
 <div id="hud">
   <div><div class="bar"><i id="hpb"></i></div><div class="bar"><i id="nb"></i></div><div id="am"></div><button id="pv" type="button">👁 POV: Mata</button><button id="vb" type="button">📳 Getar: Nyala</button><button id="bt" type="button">🔋 Hemat baterai: Mati</button><button id="sd" type="button">🔊 Suara: Nyala</button><button id="sf" type="button">🎚 Efek suara: Nyala</button><div id="hd"></div></div>
   <div id="rt"><div id="cn"></div><div id="sc"></div><div id="wv"></div><div id="tw"></div><div id="ck"></div><canvas id="rd" width="180" height="180"></canvas></div>
@@ -4141,7 +4141,7 @@ function agStart(){
 }
 function agReset(){
   if(agW0){WANT.wpn=agW0.wpn;WANT.ammo=agW0.ammo;WANT.gre=agW0.gre;WANT.grs=agW0.grs;agW0=null}
-  agMode=false;agA=null;{const t=$('tg');if(t)t.style.display='none'}document.documentElement.classList.remove('ag');document.querySelectorAll('.b.gry').forEach(b=>b.classList.remove('gry'));
+  agMode=false;agA=null;{const t=$('aimc');if(t)t.style.display='none'}document.documentElement.classList.remove('ag');document.querySelectorAll('.b.gry').forEach(b=>b.classList.remove('gry'));
 }
 function agHud(){
   const sc=agA&&AGSC.includes(agA.type),off=(sel,on)=>document.querySelectorAll(sel).forEach(b=>b.classList.toggle('gry',on));
@@ -4159,7 +4159,7 @@ function agPost(a){
   a.x=p.x;a.z=p.z;a.y=p.y;a.g.position.set(a.x,a.y,a.z);
   if(!K.fire||AGD[a.type])a.g.rotation.y=p.yaw+Math.PI;
   if(!a.arm)a.g.visible=!!tps&&!zm;
-  if(a.type==='caping')a.g.position.y=a.y+1.1;
+  if(a.type==='caping')a.g.position.y=a.y+1.7+Math.sin(T*2.5)*.12;
 }
 
 /* AUTO di mode uji: armor manual, kita menyatu ke TWIN */
@@ -4227,7 +4227,7 @@ function agHasT(r){return r.kind==='e'||r.kind==='a'||(r.kind==='w'&&barrels.som
 const AGRG={roboto:3,bunglo:3.5,alap:3};
 let agPT=0,mgPT=0;
 function mgProbe(){
-  const el=$('tg');if(!el||agMode)return;
+  const el=$('aimc');if(!el||agMode)return;
   if(T<mgPT)return;mgPT=T+.12;
   const w=started&&!over&&!trk.in&&!K.br?W():null;
   if(!w||!w.rg){el.style.display='none';return}
@@ -4236,7 +4236,7 @@ function mgProbe(){
   el.style.display=ok?'block':'none';
 }
 function agProbe(a){
-  const el=$('tg');if(!el)return;
+  const el=$('aimc');if(!el)return;
   if(T<agPT)return;agPT=T+.12;
   const D=agCfg(a),M=AGMEL[a.type],rg=D?D.rg:M?M.rg:AGRG[a.type];
   if(!rg||over||K.br||zm&&0){el.style.display='none';return}
@@ -4290,6 +4290,13 @@ function mkLuna(){
   const tail=new THREE.Group();tail.position.set(0,.42,-.34);inn.add(tail);add([cyg(.035,.025,.42,bk,0,.2,-.06,-.9,0,0,6)],tail);
   return {g,inn,legs,tail,mat,ph:0};
 }
+function lnAnim(a,dt,mv,run){
+  const f=run?15:9;a.ph+=dt*f*(mv?1:0);const am=mv?(run?1.05:.7):0;
+  a.legs.forEach((l,k)=>{const front=k<2,ph=run?a.ph+(front?0:Math.PI*.6)+(k%2?.35:0):a.ph+(k%2?0:Math.PI)+(k>1?Math.PI:0);l.rotation.x=Math.sin(ph)*am});
+  a.inn.position.y=(a.gr?0:.04)+(mv?Math.abs(Math.sin(a.ph*(run?1:2)*.5))*(run?.09:.03):0);
+  a.inn.rotation.x=mv?(run?Math.sin(a.ph)*.12-.04:Math.sin(a.ph*2)*.03):Math.sin(T*1.5)*.015;
+  a.tail.rotation.x=run?.1+Math.sin(a.ph)*.1:.35+Math.sin(T*2.2+a.i)*.18;a.tail.rotation.z=Math.sin(T*(mv?5:1.6)+a.i)*.25;
+}
 function lnTarget(a){
   const ok=e=>e&&!e.dead&&!e.invT&&e.fa!=='kuda'&&e.fa!=='rocky'&&Math.hypot(e.x-p.x,e.z-p.z)<22&&!(ET[e.type]&&ET[e.type].fly&&e.y>terrH(e.x,e.z)+2.4);
   if(ok(markE)&&T-markT<2.5&&(enemies.includes(markE)||crocs.includes(markE)))return markE;
@@ -4298,7 +4305,7 @@ function lnTarget(a){
   return b;
 }
 function updLuna(a,dt){
-  if(agMode&&a===agA)return;
+  if(agMode&&a===agA){lnAnim(a,dt,a.agMv,!!K.run);return}
   const tt=a.tt,sp0=tt.spd*Math.pow(1.02,lnS)*LVB[eq.boots]*(a.kf>1?1.2:1),pd=Math.hypot(p.x-a.x,p.z-a.z);
   const tg=over?null:lnTarget(a),thr=!over&&enemies.some(e=>!e.dead&&Math.hypot(e.x-p.x,e.z-p.z)<28);
   a.safeT=(thr||tg)?0:(a.safeT||0)+dt;
@@ -4329,8 +4336,7 @@ function updLuna(a,dt){
   if(dd>stop){const s=Math.min(sp,dd/dt);a.x+=(gx-a.x)/dd*s*dt;a.z+=(gz-a.z)/dd*s*dt;mv=1;faceTo(a,gx,gz,dt,12)}
   if(pd>45){a.x=p.x+rnd(-2,2);a.z=p.z+rnd(2,4);a.y=terrH(a.x,a.z);a.vy=0}
   a.x=cl(a.x,-MH+1,MH-1);a.z=cl(a.z,-MH+1,MH-1);solveBody(a,tt.r,tt.h,.5,dt);a.g.position.set(a.x,a.y,a.z);
-  a.ph+=dt*(a.ls==='go'?16:9)*mv;a.legs.forEach((l,k)=>l.rotation.x=Math.sin(a.ph+(k%2?0:Math.PI)+(k>1?Math.PI:0))*.7*mv);a.tail.rotation.x=.3+Math.sin(T*3+a.ph)*.2;
-  a.inn.position.y=a.gr?0:.05;
+  lnAnim(a,dt,mv,a.ls==='go'||a.ls==='back'||sp>sp0*1.9);
   if(a.mat)a.mat.emissive.setRGB(a.fl*5,a.fl*1.4,a.fl*.8);
 }
 /* CAPING: menyambar lalu kembali; skill otomatis saat musuh berkumpul */
@@ -4355,13 +4361,13 @@ function cpSkill(a,dt){
 }
 function updCaping(a,dt){
   cpCD=Math.max(0,cpCD-dt);
-  if(agMode&&a===agA){cpSkill(a,dt);return}
+  if(agMode&&a===agA){cpSkill(a,dt);a.inn.rotation.y+=dt*(cpT>0?26:a.agMv?14:7);a.inn.rotation.z=Math.sin(T*3)*.12;return}
   cpSkill(a,dt);
   const tt=a.tt;let tx,tz,ty;
   let tg=null,bd=1e9;
   if(cpT<=0&&!over){for(const e of enemies.concat(crocs)){if(e.dead||e.invT>0||e.fa==='kuda'||e.fa==='rocky')continue;if(Math.hypot(e.x-p.x,e.z-p.z)>16)continue;const d=Math.hypot(e.x-a.x,e.z-a.z);if(d<bd&&d<14){bd=d;tg=e}}}
-  const fo=FORM[a.i%3],hy=Math.max(terrH(a.x,a.z),p.y)+1.9+Math.sin(T*2+a.i)*.15;
-  if(cpT>0){const an=T*3;tx=cpX+Math.cos(an)*1.2;tz=cpZ+Math.sin(an)*1.2;ty=terrH(cpX,cpZ)+3;a.cs='home'}
+  const fo=FORM[a.i%3],hy=Math.max(terrH(a.x,a.z),p.y)+3.4+Math.sin(T*2+a.i)*.3;
+  if(cpT>0){const an=T*3;tx=cpX+Math.cos(an)*1.2;tz=cpZ+Math.sin(an)*1.2;ty=terrH(cpX,cpZ)+4.2;a.cs='home'}
   else{
     if(a.cs==='go'&&(!tg||tg.dead))a.cs='back';
     if(tg&&a.cdA<=0&&a.cs!=='go'&&a.cs!=='back'){a.cs='go'}
@@ -4373,7 +4379,7 @@ function updCaping(a,dt){
   if(Math.hypot(p.x-a.x,p.z-a.z)>50){a.x=p.x+rnd(-3,3);a.z=p.z+rnd(2,5);a.cs='home'}
   a.y+=(Math.max(ty,terrH(a.x,a.z)+.5)-a.y)*Math.min(1,dt*(a.cs==='go'||a.cs==='back'?10:3));
   a.g.position.set(a.x,a.y,a.z);
-  a.inn.rotation.y+=dt*(a.cs==='go'?26:cpT>0?18:2.5);a.inn.rotation.z=a.cs==='go'?.9:Math.sin(T*2)*.06;
+  a.inn.rotation.y+=dt*(a.cs==='go'?34:cpT>0?26:a.cs==='back'?20:9);a.inn.rotation.z=a.cs==='go'?.9:Math.sin(T*3+a.i)*.14;a.inn.rotation.x=Math.sin(T*2.3+a.i)*.08;
   if(a.mat)a.mat.emissive.setRGB(a.fl*5,a.fl*1.4,a.fl*.8);
 }
 /* ================= SENJATA ================= */

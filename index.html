@@ -3042,7 +3042,7 @@ function aiAdj(a,gx,gz,stop,sp,sp0,eng,dt){
   if(a.type==='nun'&&!ey){const f=findE(a,45,null);if(f){const dl=Math.hypot(f.e.x-p.x,f.e.z-p.z)||1,k=Math.min(5,dl/2)/dl;return[p.x+(f.e.x-p.x)*k,p.z+(f.e.z-p.z)*k,1.5,sp]}}
   return null}
 function aLos(a,e){const o=V3(a.x,a.y+1.5,a.z),d=V3(e.x-a.x,e.y+1.2-(a.y+1.5),e.z-a.z),L=d.length();d.normalize();return march(o,d,L-.4)===Infinity}
-function aStrike(a,e,dm,head){const d=V3(Math.sin(a.g.rotation.y),0,Math.cos(a.g.rotation.y));hitA(e,dm,!!head,true,V3(e.x,e.y+1.2,e.z),d);sndAt('W',a.x,a.z)}
+function aStrikeNow(a,e,dm,head){const d=V3(Math.sin(a.g.rotation.y),0,Math.cos(a.g.rotation.y));hitA(e,dm,!!head,true,V3(e.x,e.y+1.2,e.z),d);sndAt('W',a.x,a.z)}
 const FORM=[[-3,3.4],[3,3.4],[0,6.2]];
 function safeSpot(){let best=null,bs=-1;for(let i=0;i<48;i++){const x=rnd(-MH+12,MH-12),z=rnd(-MH+12,MH-12);if(terrH(x,z)<-.3||solidAt(x,.5,z)||solidAt(x,1.5,z))continue;let m=1e9;for(const e of enemies){if(e.dead)continue;const d=Math.hypot(e.x-x,e.z-z);if(d<m)m=d}if(m>bs){bs=m;best={x,z}}}return best}
 function allySh(a){for(const RT of routes){if(RT.tower)continue;
@@ -4248,6 +4248,7 @@ function agDry(a){
   const D=agCfg(a),M=AGMEL[a.type];if(!D&&!M)return;
   if((a.fcd||0)>T)return;
   a.fcd=T+(D?D.cd:M.cd)*LV[eq.helm];if(M)a.cdA=Math.max(a.cdA,M.cd*LV[eq.helm]);
+  atkAg(a);
   if(D&&D.mag){a.mag--;if(a.mag<=0){a.mag=D.mag;a.rlT=D.rl*LV[eq.helm]}}
   const S0=D||M,pl=S0.pl||1,sp=(S0.sp||0)*LV[eq.glass]*(zm?.4:1);
   for(let i=0;i<pl;i++){
@@ -4387,6 +4388,51 @@ function updCaping(a,dt){
   if((a.cs==='go'||a.cs==='back')&&Math.random()<.7)burst(V3(a.x,a.y,a.z),0xff5040,.12);
   a.inn.rotation.y+=dt*(a.cs==='go'?34:cpT>0?26:a.cs==='back'?20:9);a.inn.rotation.z=a.cs==='go'?.9:Math.sin(T*3+a.i)*.14;a.inn.rotation.x=Math.sin(T*2.3+a.i)*.08;
   if(a.mat)a.mat.emissive.setRGB(a.fl*5,a.fl*1.4,a.fl*.8);
+}
+
+/* ===== animasi serangan fisik rekan AI: ayun, tusuk, terjang, lalu kembali ke tempat ===== */
+const ATKV={rosa:'chop',rambo:'chop',monster:'smash',ninja:'slash',nun:'stab',mafia:'stab',gemini:'stab',roboto:'punch',matengga:'slam',alap:'dive',bunglo:'bunglo'};
+const KS={chop:{d:.62,h:.42,L:.5},smash:{d:.72,h:.46,L:.5},slash:{d:.44,h:.26,L:.6},stab:{d:.38,h:.22,L:.8},punch:{d:.38,h:.22,L:.6},slam:{d:.72,h:.46,L:.4},dive:{d:.62,h:.4,L:2.6},bunglo:{d:.42,h:.26,L:.6},pounce:{d:.8,h:.45,L:2.6},fly:{d:.7,h:.4,L:3}};
+function aStrike(a,e,dm,head){
+  const k=ATKV[a.type];
+  if(!k||a.at||!a.alive||agMode||(a.type==='bunglo'&&a.tf>0&&false)){aStrikeNow(a,e,dm,head);return}
+  const K=KS[a.type==='bunglo'&&a.tf>0?'stab':k],kk=a.type==='bunglo'&&a.tf>0?'stab':k,Ks=KS[kk];
+  a.at={k:kk,t:0,dur:Ks.d,hu:Ks.h/Ks.d,e,dm,head,hit:false,L:Ks.L};
+}
+function atkAg(a){
+  const k=a.type==='luna'?'pounce':a.type==='caping'?'fly':a.type==='gemini'?(a.agw?'stab':null):ATKV[a.type];
+  if(!k||a.at)return;const Ks=KS[k];
+  a.at={k,t:0,dur:Ks.d,hu:Ks.h/Ks.d,e:null,hit:true,L:Math.min(Ks.L,k==='pounce'||k==='fly'?2.2:Ks.L),fx:-Math.sin(p.yaw),fz:-Math.cos(p.yaw)};
+}
+const _sm=u=>u*u*(3-2*u),_lp=(a,b,u)=>a+(b-a)*u;
+function atkUpd(a,dt){
+  const s=a.at;if(!s)return;
+  if(!a.alive){a.at=null;return}
+  s.t+=dt;const u=Math.min(1,s.t/s.dur),hu=s.hu;
+  if(!s.hit&&u>=hu){s.hit=true;if(s.e&&!s.e.dead)aStrikeNow(a,s.e,s.dm,s.head)}
+  let dx=s.fx||0,dz=s.fz||0,dist=9;
+  if(s.e&&!s.e.dead){const ex=s.e.x-a.x,ez=s.e.z-a.z;dist=Math.hypot(ex,ez);if(dist>.01){dx=ex/dist;dz=ez/dist}}
+  else if(s.e){s.e=null}
+  const f=u<hu?Math.sin(u/hu*1.5708):Math.cos((u-hu)/(1-hu)*1.5708);
+  const Le=s.e?Math.min(s.L,Math.max(0,dist-.9)):s.L;
+  a.g.position.x+=dx*Le*f;a.g.position.z+=dz*Le*f;
+  const H=(a.type==='bunglo'&&a.tf>0&&a.h)?a.h:a,hum=!!(H.armR&&H.armL&&H.legR),k=s.k,p1=hu*.4;
+  const arc=(w0,w1,w2,w3)=>u<p1?_lp(w0,w1,_sm(u/p1)):u<hu?_lp(w1,w2,Math.pow((u-p1)/(hu-p1),1.5)):_lp(w2,w3,_sm((u-hu)/(1-hu)));
+  if(hum){
+    if(k==='chop'||k==='smash'){const g=arc(-.4,-2.9,.3,-.4);H.armR.rotation.x=g;H.armL.rotation.x=k==='smash'?g:g*.5;H.inn.rotation.x=.38*f}
+    else if(k==='slash'){H.armR.rotation.x=-1.3;H.armR.rotation.z=arc(.2,1.4,-1.2,.2);H.inn.rotation.y=-H.armR.rotation.z*.4;H.inn.rotation.x=.12*f}
+    else if(k==='stab'){H.armR.rotation.x=arc(-.5,.15,-1.6,-.5);H.inn.rotation.x=.2*f}
+    else if(k==='punch'){H.armR.rotation.x=arc(-.5,.1,-1.6,-.5);H.armL.rotation.x=arc(-.2,-.2,.3,-.2);H.inn.rotation.x=.25*f}
+  }
+  const I=a.inn;
+  if(!hum&&I){
+    if(k==='slam')I.rotation.x=arc(0,-.55,.45,0);
+    else if(k==='dive')I.rotation.x=.95*f;
+    else if(k==='bunglo')I.rotation.x=.3*f;
+    else if(k==='pounce'){I.rotation.x=arc(0,-.5,.5,0);a.g.position.y+=Math.sin(u*3.1416)*.8}
+    else if(k==='fly'){I.rotation.z=.9*f}
+  }
+  if(u>=1){a.at=null;if(I&&!hum)I.rotation.x=0}
 }
 /* ================= SENJATA ================= */
 /* jangkauan serang musuh turun 20% */
@@ -4787,6 +4833,7 @@ let tlab=0;
 function clkS(w){return w>=31?18:6}
 function clkHours(){
   const mb=enemies.find(e=>e.boss&&!e.dead&&!e.sub);
+  if(won&&wave>=50&&!mb)return 18;
   if(mb&&!bossEarly){const bw=mb.bw||wave,f=cl(mb.hp/mb.hpMax,0,1);
     if(bw===30)return 6+36*(1-f);
     if(bw%10===0)return clkS(bw)+24*(1-f);
@@ -4807,7 +4854,8 @@ function waveFx(){
 }
 function updWeather(dt){
   if(foeMode){tAuto=false;if(!agMode){wAuto=false;wk='clear'}jumForce=false;if(!foeNoon)foePhase(dt);else tod=.5;jumOn=false}else if(started){tAuto=true;jumForce=false;if(wave>=1)wAuto=true}
-  if(started&&!over&&dt>0&&!foeMode){const tg0=(clkHours()%24)/24,d=((tg0-tod+1.5)%1)-.5,ad=Math.abs(d);if(ad<.012)tod=tg0;else tod=(tod+Math.sign(d)*Math.min(ad,dt*.15)+1)%1}
+  if(started&&!over&&dt>0&&!foeMode&&SEC&&SEC.end&&secT>0)tod=.5+.25*(1-cl(secT/30,0,1));
+  else if(started&&!over&&dt>0&&!foeMode){const tg0=(clkHours()%24)/24,d=((tg0-tod+1.5)%1)-.5,ad=Math.abs(d);if(ad<.012)tod=tg0;else tod=(tod+Math.sign(d)*Math.min(ad,dt*.15)+1)%1}
   {const fx=foeMode?null:waveFx();fxCap=lp(fxCap,fx?fx.cap:1,Math.min(1,dt*.5));redK=lp(redK,fx&&fx.red||0,Math.min(1,dt*.4));
    if(fx&&fx.wk&&!busy()){wk=fx.wk;fxWk=fx.wk;wTimer=Math.max(wTimer,5)}else if(fxWk&&!fx){fxWk='';wk='clear';wTimer=rnd(20,40)}}
   if(wAuto){wTimer-=dt;if(wTimer<=0){wTimer=rnd(55,95);const r=Math.random();let nk=r<.3?'clear':r<.48?'rain':r<.62?'storm':r<.75?'snow':r<.88?'fog':'tornado';if((wk==='storm'||wk==='tornado')&&(nk==='storm'||nk==='tornado'))nk='clear';if((nk==='storm'||nk==='tornado')&&started&&!over){if(canDis()){startWarn(nk);wTimer=rnd(60,90)}else{wk='rain';wTimer=rnd(30,50)}}else wk=nk}}
@@ -4959,7 +5007,7 @@ applyGQ();
   if(rl>0){rl-=dt*bzF();if(rl<=0){rl=0;const t=AT[wi];if(t){const take=Math.min(MAG[wi]-AM[wi],RES[t]);AM[wi]+=take;RES[t]-=take}}}
   const hold=false;
   dmg=Math.max(0,dmg-dt);hmT=Math.max(0,hmT-dt);shake=Math.max(0,shake-dt*1.4);kick=Math.max(0,kick-dt*.25);
-  if(started){enemies.slice().forEach(e=>{curE=e;updE(e,dt*bzF());shopPush(e)});curE=null;updWild(dt);updEco(dt);updSellers(dt);updShopState();updWorld(dt);updRR(dt);updVeg();updTeam(dt);allies.forEach(a=>{trkMiss=!!a.tk;if(a.tk&&TKR.indexOf(a.type)<0){a.cdA-=dt}else{const ag=agMode&&a===agA,mg=agMode&&agMerged(a);if(ag){agPre(a);agHud()}if(mg){agPre(a);agBoost=1.5}updAlly(a,dt*bzF());agBoost=1;if(ag)agPost(a);if(mg)agPost(a);if(agMode&&a.type==='gemini')agShellUpd(a,mg)}trkMiss=false});animals.slice().forEach(a=>updAnimal(a,dt));updProjs(dt);crocs.slice().forEach(c=>updCroc(c,dt));updBarrels(dt);updPickups(dt);updItems(dt);foeTick(dt);secTick(dt);if(!over&&!foeMode){updBoss(dt);updEvents(dt);updMission(dt)}}
+  if(started){enemies.slice().forEach(e=>{curE=e;updE(e,dt*bzF());shopPush(e)});curE=null;updWild(dt);updEco(dt);updSellers(dt);updShopState();updWorld(dt);updRR(dt);updVeg();updTeam(dt);allies.forEach(a=>{trkMiss=!!a.tk;if(a.tk&&TKR.indexOf(a.type)<0){a.cdA-=dt}else{const ag=agMode&&a===agA,mg=agMode&&agMerged(a);if(ag){agPre(a);agHud()}if(mg){agPre(a);agBoost=1.5}updAlly(a,dt*bzF());agBoost=1;if(ag)agPost(a);if(mg)agPost(a);if(agMode&&a.type==='gemini')agShellUpd(a,mg);atkUpd(a,dt)}trkMiss=false});animals.slice().forEach(a=>updAnimal(a,dt));updProjs(dt);crocs.slice().forEach(c=>updCroc(c,dt));updBarrels(dt);updPickups(dt);updItems(dt);foeTick(dt);secTick(dt);if(!over&&!foeMode){updBoss(dt);updEvents(dt);updMission(dt)}}
   updTruck(dt);updFire(dt);updLFires(dt);updKBolts(dt);updJumat(dt);updSense(dt);
   updDying(dt);updParts(dt);updSmoke(dt);
   for(let i=gs.length-1;i>=0;i--){

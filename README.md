@@ -30,6 +30,7 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 - **Simbol peta (radar dan peta penuh):** kamu segitiga putih, rekan AI segitiga kuning. Hewan jinak lingkaran abu-abu, hewan buas lingkaran kuning, musuh lingkaran oranye, bos lingkaran merah. Senjata kotak penuh (sniper biru, pistol kuning, shotgun merah, machine gun hijau, rifle pink, jarak dekat abu-abu) dan peluru kotak kecil tepian saja dengan warna yang sama. Medkit tanda + merah, granat tanda + putih. Bencana lingkaran merah terang tepian saja, misi lingkaran ungu berkedip. Danau dan sungai area biru muda transparan, hutan area hijau terang transparan, tower huruf T dalam lingkaran abu-abu, toko ikon rumah merah.
 - **Efek suara:** hewan jinak, hewan buas, musuh, bos, tembakan musuh, rekan AI, serangan yang mengenai pemain, dan bencana punya suara berbeda yang pendek dan pelan (tanpa dengung terus-menerus, dibatasi 5 suara sekaligus dan ada jeda per jenis). Tombol "Efek suara" di bawah tombol Suara menyalakan atau mematikannya (tersimpan).
 - **Menu dan simpan:** tombol jeda membuka Menu: Lanjutkan, Permainan baru, Simpan permainan (3 slot), Buka permainan, Pengaturan (Suara, Efek suara, Getar, Kualitas grafis), dan Informasi. Tombol ✕ di kanan atas menutup menu dan kembali ke game. "Buka permainan" juga ada di menu awal. Simpanan berisi gelombang, skor, koin, senjata, peluru, perlengkapan, tim, posisi, dan peta (peta dibuat dari benih, jadi sama persis saat dibuka; jika berbeda halaman dimuat ulang otomatis). Musuh dan barang di tanah dibuat ulang saat dibuka. Disimpan di penyimpanan browser perangkat ini.
+- **Rekan AI lebih cerdas:** di semua tingkat kesulitan, rekan AI memilih sasaran yang tepat (musuh yang mudah dihabisi dan yang sesuai jangkauan senjatanya lebih dulu), menghindari lingkaran api, api hutan, dan topan, berlindung di balik bangunan atau benda saat menembak dari jauh, mundur saat darahnya rendah, dan penembak berdarah kecil mundur sebentar setelah menyerang. Yang berdarah besar maju menarik serangan musuh, KAGE menyerang lalu lari, dan AURIX mengincar musuh utama lebih dulu. Penembak menjaga jarak di belakang tank, KAGE memakai skill saat musuh berkumpul, dan rekan berdarah rendah berlari ke MEDIKA. Rekan juga mencari, mengambil, dan memakai Medkit saat darahnya di bawah 50%. Saat terlalu jauh, rekan berlari kembali ke arahmu lewat pohon dan semak, tidak lagi menghilang lalu muncul di dekatmu.
 - **Suara senjata:** tiap senjata api punya letusan sendiri. Sniper keras dengan gema panjang (AWP paling berat, Kar98k tajam, M24 tipis), 50 Cow dan HMG M2 paling dalam, Desert Eagle berat, Glock dan USP kecil, shotgun lebar dan berat (Remington dan SPAS-12 ada bunyi pompa), rifle dibedakan nada (AK dalam, M4A1 sedang, FAMAS tinggi), MP5 pendek dan ringan.
 - **Truk:** ada 1 truk (ikon mobil di peta) di dekat titik awal, dan jalan berkelok cokelat transparan melintasi peta. Dekati truk: tombol tembak jadi ⬆ naik, di dalam jadi ⬇ turun. Pemain dan rekan AI (maks 4, bukan hewan) bisa naik. Kecepatan 120% kecepatan lari. Pemain tidak bisa memakai senjata di truk; hanya rekan jarak menengah-jauh (HA-YHA, SENA, RUMI, JAGRA, TWIN) yang menembak dengan akurasi -60%. Darah truk 80, hanya musuh jarak jauh yang melukai truk. Di POV Mata truk memakai bingkai besi di tepian layar (tanpa kaca yang menutupi) plus spion atas kecil yang menampilkan area belakang, dan menabrak tong merah meledakkannya (truk terkena damage tabrakan + ledakan). Truk juga bisa ditembak dari luar (dari jauh sekalipun) untuk meledakkannya dekat bos. Menabrak musuh atau hewan memberi damage 0 sampai 12 sesuai kecepatan dan truk ikut terluka sebesar itu; menabrak pohon atau bangunan hanya melukai truk. Saat darah truk 0, hitung mundur 5, 4, 3, 2, 1, 0 untuk turun dan menjauh sebelum meledak (damage 50 ke siapa pun dalam radius 10 m: pemain, rekan AI, hewan, musuh, dan bos, jadi bisa dipakai sebagai bom melawan bos); truk lalu muncul lagi 120 detik kemudian.
 - **Misi sampingan:** generator, jimat, tong meledak, buru hantu, dan buru mesin. Lokasinya ditandai di peta radar.
@@ -228,7 +229,7 @@ Ada 24 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - **Jeda serang dan cooldown:** Helm level 1/2/3 mengalikan jeda serang dan cooldown skill dengan 0,9 / 0,75 / 0,5.
 - **Damage:** semua damage ke musuh (kamu dan rekan) dikali 1,15 jika AXEL hidup, kecuali ke hantu dikali 0,85. Satuan damage sama dengan senjatamu (zombie Normal berdarah 9, harimau 10, beruang 28).
 - **Prioritas diincar:** musuh memilih sasaran berdasarkan jarak dikurangi prioritas (dalam 48 m). Makin besar angkanya makin sering diincar. Kamu sendiri bernilai 3. Angka minus = paling terakhir diincar.
-- **Jarak maksimal dari kamu:** tiap agen tidak mau menjauh melebihi batas ini (kolom Jarak Ikut). Jika terlalu jauh (55 m), agen langsung diteleport ke dekatmu.
+- **Jarak maksimal dari kamu:** tiap agen tidak mau menjauh melebihi batas ini (kolom Jarak Ikut). Sniper (HA-YHA dan SENA) boleh menjauh sampai 4× lebih jauh agar bisa bersembunyi dan membantu dari jauh. Jika terlalu jauh (55 m), agen langsung diteleport ke dekatmu.
 - **Peluru:** semua agen berpeluru tidak habis.
 
 ### Ringkasan
@@ -240,8 +241,8 @@ Ada 24 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 | BRUTUS | 350% | 2,08 (46%) | Tidak ada | - | - | - | 16 m |
 | SENTRA | 120% | 5,0 (111%) | Anti bencana (damage tinggal 30%, peluang 25% tinggal 20%) | Otomatis | Selama bencana | - | 8 m |
 | TWIN | 100% | 5,0 (111%) | Misi dan antar barang (hanya busur dan belati); tiap misi selesai: koin bonus +50% dan peluang 40% senjata mahal | Otomatis | - | - | 26 m |
-| HA-YHA | 80% | 4,6 (102%) | Sembunyi di semak | Otomatis | maks 10 s | - | 18 m |
-| SENA | 90% | 4,5 (100%) | Sniper energi presisi | Otomatis | - | - | 22 m |
+| HA-YHA | 80% | 4,6 (102%) | Sembunyi di semak | Otomatis | maks 10 s | - | 72 m |
+| SENA | 90% | 4,5 (100%) | Sniper energi presisi | Otomatis | - | - | 88 m |
 | RUMI | 100% | 4,6 (102%) | Tiga proyektil energi dengan percikan | Otomatis | - | - | 16 m |
 | JAGRA | 110% | 4,8 (107%) | Karabin energi otomatis | Otomatis | - | - | 14 m |
 | MUSTANG | 100% (tidak bisa mati) | 6,8 (151%) | Slot senjata +5, peluru x4, rekan +20% gerak dan jeda serang −10% | Pasif | Selalu | - | 8 m |
@@ -304,7 +305,7 @@ Ada 24 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - Prioritas target: bos yang terlihat, kalau tidak ada maka musuh terkuat (darah terbesar) yang terlihat.
 - Tidak menembak musuh yang kurang dari 12 m dan mundur menjauh jika ada musuh kurang dari 25 m. Maju mendekat jika sasaran lebih jauh dari 80 m.
 - Berbeda dari HA-YHA: tidak butuh semak dan tidak punya reload panjang, tetapi damage per tembakan lebih kecil dan lebih lambat.
-- Darah 90%, gerak 4,5 m/s, jarak ikut 22 m.
+- Darah 90%, gerak 4,5 m/s, jarak ikut 88 m.
 
 #### RUMI (penembak energi wanita berambut panjang)
 - Senjata: pelontar energi tiga proyektil. Damage 3 per proyektil (9 jika ketiganya kena), jeda antar rentetan 2,2 detik, akurasi 75%, jangkauan 70 m.

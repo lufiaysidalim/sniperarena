@@ -195,7 +195,7 @@ html:not(.pc) #pad #r2{grid-template-columns:repeat(2,38px);gap:4px}html:not(.pc
 #cgt{margin:10px 0;color:#fff;font-size:13px;opacity:.95}#cgn{margin-top:6px;font:inherit;font-weight:700;font-size:16px;padding:10px 34px;border-radius:30px;border:2px solid #fff2a8;color:#3a2600;background:linear-gradient(180deg,#ffe27a,#e0a210);box-shadow:0 0 18px rgba(255,200,60,.7);cursor:pointer}
 .cf{position:absolute;top:-20px;width:9px;height:14px;opacity:.95;animation:cgfall linear infinite}
 @keyframes cgfall{to{transform:translateY(110vh) rotate(720deg)}}@keyframes cgsh{to{background-position:-250% 0}}@keyframes cgpl{50%{transform:scale(1.2);opacity:.75}}@keyframes cgin{from{transform:scale(.3) rotate(-6deg);opacity:0}}
-.ag #am{display:none!important}.b.gry{filter:grayscale(1);opacity:.4;pointer-events:none}
+.b.gry{filter:grayscale(1);opacity:.4;pointer-events:none}
 </style>
 </head>
 <body><div id="tfr" style="display:none;position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#30343a,#1c1f23);clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,7% 7%,93% 7%,98% 88%,2% 88%,7% 7%)"></div>
@@ -2952,7 +2952,7 @@ function mkAlly(type,i){
   o.g.position.set(o.x,o.y,o.z);S.add(o.g);allies.push(o);return o;
 }
 const SNP=new Set(['hayha','sena']);const PRF={hayha:20,sena:25,rumi:8,jagra:8,mafia:5},PCT=new Set(['alap','landak','temonggo']);
-function findE(a,rng,f){let b=null,bs=1e9,bd=0;const al=a&&a.tt&&a.type,mn=al?PRF[al]:0,pc=al&&PCT.has(al);
+function findE(a,rng,f){if(agMode&&a===agA)return agAimT(a,rng);let b=null,bs=1e9,bd=0;const al=a&&a.tt&&a.type,mn=al?PRF[al]:0,pc=al&&PCT.has(al);
   for(const e of enemies){if(e.dead||e.fa==='kuda'||e.fa==='rocky'||e.invT>0)continue;const d=Math.hypot(e.x-a.x,e.z-a.z);if(d>=rng||(f&&!f(e,d)))continue;
     if((e.fa==='monster'||e.fa==='disar')&&d>4.5)continue;
     let s=d;
@@ -4129,7 +4129,7 @@ const RLD={hayha:[5,10],rambo:[6,2.4],mafia:[12,1.96]};
 function agReload(){const a=agA;if(!a||!RLD[a.type]||a.rlM)return;const R=RLD[a.type];if(a.rlW){a.rlT=a.rlDur;a.rlW=false;a.rlM=true;return}if(a.mag>=R[0]&&a.rlT<=0)return;a.mag=R[0];a.rlT=R[1]*LV[eq.helm];a.rlM=true}
 function agPost(a){
   if(a===agA&&RLD[a.type]){if(a.rlM&&a.rlT<=0)a.rlM=false;if(a.rlT>0&&!a.rlM&&!a.rlW){a.rlDur=a.rlT;a.rlT=1e4;a.rlW=true;sbanner('Peluru habis, tekan tombol isi ulang 🔄')}}
-  a.hp=a.hpMax;a.alive=true;if(a.hb){try{relBush(a,0)}catch(x){a.hb=null}}a.hid=false;
+  a.hp=a.hpMax*Math.max(0,Math.min(100,hp))/100;a.alive=true;if(a.hb){try{relBush(a,0)}catch(x){a.hb=null}}a.hid=false;
   if(AGFREE.includes(a.type))return;
   if(AGC.includes(a.type))return;
   a.x=p.x;a.z=p.z;a.y=p.y;a.g.position.set(a.x,a.y,a.z);
@@ -4143,6 +4143,29 @@ function agShellUpd(tw,on){
   if(on&&!agShell){agShell=new THREE.Mesh(new THREE.SphereGeometry(1.15,12,10),new THREE.MeshBasicMaterial({color:0x40e8ff,transparent:true,opacity:.28,depthWrite:false}));agShell.position.y=.9}
   if(!agShell)return;
   if(on){if(agShell.parent!==tw.g)tw.g.add(agShell);agShell.visible=true}else{agShell.visible=false}
+}
+
+/* info senjata agen + bidikan manual */
+const AGWN={hayha:['50 Cow','Akurat sampai 100 m · reload 10 dtk'],rambo:['Shotgun','Kuat jarak dekat–menengah · reload 2,4 dtk'],mafia:['Pistol Colt M1911','Jeda 4 dtk · reload 2 dtk'],sena:['Sniper energi','Damage 13 · jangkauan 90 m'],jagra:['Karabin otomatis','Damage 4,5 · jangkauan 38 m'],rumi:['Penembak energi','3 proyektil · jangkauan 70 m'],gemini:['Busur dan belati','Jarak dekat–menengah']};
+const AGMAX={hayha:5,rambo:6,mafia:12};
+function agWeaponInfo(a){
+  const t=a.type,w=AGWN[t]||[TT[t].n,'Serangan khas karakter'],mx=AGMAX[t];
+  let main=w[0];
+  if(mx)main+=a.rlM?'  mengisi…':a.rlW?'  habis, tekan 🔄':'  '+a.mag+'/'+mx+'  [∞]';else main+='  ∞';
+  return main+'<br><small>'+w[1]+'</small>';
+}
+function agAimT(a,rng){
+  if(!K.fire||over)return null;
+  const cp=Math.cos(p.pitch),dx=-Math.sin(p.yaw)*cp,dy=Math.sin(p.pitch),dz=-Math.cos(p.yaw)*cp,ox=p.x,oy=p.y+1.6,oz=p.z;
+  let b=null,ba=9,bd=0;
+  for(const e of enemies.concat(wild)){
+    if(e.dead||e.fa==='kuda'||e.fa==='rocky')continue;
+    const vx=e.x-ox,vy=(e.y||0)+1-oy,vz=e.z-oz,d=Math.hypot(vx,vy,vz);if(d<.5||d>rng)continue;
+    const an=Math.acos(Math.max(-1,Math.min(1,(vx*dx+vy*dy+vz*dz)/d))),th=Math.max(.1,2.2/d);
+    if(an<th&&an<ba){ba=an;b=e;bd=Math.hypot(vx,vz)}}
+  if(!b)return null;
+  if(!b.prov&&wild.includes(b))provoke(b);
+  a.tgt=b;return {e:b,d:bd};
 }
 /* ================= SENJATA ================= */
 /* jangkauan serang musuh turun 20% */
@@ -4733,7 +4756,7 @@ applyGQ();
   if(fw){const bz=[-.55,-.5,-.45,-.45,-.55,-.55,-.55,-.6][wi],by=[-.2,-.2,-.25,-.22,-.2,-.2,-.2,-.2][wi],nk=rl>0||(wi===7&&bowT>0);swing=Math.max(0,swing-dt);
     fw.position.z=bz+kick*2.2-(wi===2?Math.sin(swing/.25*Math.PI)*.4:0);fw.position.y=by-(nk?.1:0)+Math.sin(T*1.6)*.002;fw.rotation.x=lp(fw.rotation.x,nk?-.5:0,Math.min(1,dt*8))-0}
   $('hpb').style.width=hp+'%';$('nb').style.width=stm*100+'%';
-  {const w=W(),md=getMode(),mainT=w.n+(wi===7?(bowT>0?'  memasang panah…':'  ∞'):rl>0?'  mengisi…':wi===2?'':'  '+AM[wi]+'/'+MAG[wi]+'  ['+RES[AT[wi]]+']'),infoT=[w.cal,w.dc?'Dmg '+w.dc:'',w.rc,md?MODEN[md].split(' (')[0]:''].filter(Boolean).join(' · ')+(w.fm&&w.fm.length>1?' (X / ketuk: ganti mode)':''),h=mainT+(infoT?'<br><small>'+infoT+'</small>':'');if(h!==amC){amC=h;$('am').innerHTML=h}}
+  if(agMode&&agA){const h=agWeaponInfo(agA);if(h!==amC){amC=h;$('am').innerHTML=h}}else{const w=W(),md=getMode(),mainT=w.n+(wi===7?(bowT>0?'  memasang panah…':'  ∞'):rl>0?'  mengisi…':wi===2?'':'  '+AM[wi]+'/'+MAG[wi]+'  ['+RES[AT[wi]]+']'),infoT=[w.cal,w.dc?'Dmg '+w.dc:'',w.rc,md?MODEN[md].split(' (')[0]:''].filter(Boolean).join(' · ')+(w.fm&&w.fm.length>1?' (X / ketuk: ganti mode)':''),h=mainT+(infoT?'<br><small>'+infoT+'</small>':'');if(h!==amC){amC=h;$('am').innerHTML=h}}
   if((hudT-=dt)<=0){hudT=.5;
   $('mkn').textContent=mkc;$('mkb').classList.toggle('off',mkc<=0);$('gen').textContent=gE;$('gsn').textContent=gS;$('geb').classList.toggle('off',gE<=0);$('gsb').classList.toggle('off',gS<=0);$('zmb').classList.toggle('off',!(wi===0||wi===5));for(const k of EQK){const el=EQE[k],v=eq[k];if(el._v!==v){el._v=v;el.classList.toggle('on',v>0);el.lastChild.textContent=v||''}}
   $('hd').textContent=rcT>0&&!over?'☁️ Berlindung dalam awan PEBBLE ('+Math.ceil(rcT)+' d). Hanya Medkit yang bisa dipakai':arT>0&&!over?'🤖 Armor AUTO ('+Math.ceil(arT)+' d): +50% damage, nyawa pulih, tidak bisa lari':K.br&&!over?(hp<100?'🧘 Bermeditasi… nyawa pulih (tidak bisa gerak/menembak)':'🧘 Nyawa penuh'):hidden?'🌿 Bersembunyi':nunHeal?'💚 MEDIKA menyembuhkan tim':'';
@@ -4750,7 +4773,7 @@ applyGQ();
   torch.intensity=lp(torch.intensity,torchOnG?2.4*(fear>.2&&Math.random()<.25?.15:1):0,Math.min(1,dt*10));
   const amp=(wi===0?(zm?.0016:.003):.0015)*(hold&&wi===0?.1:1)*LV[eq.glass];
   const sx=(Math.random()-.5)*shake*.3,sy2=(Math.random()-.5)*shake*.3;
-  cam.rotation.order='YXZ';pav.g.visible=useT;
+  cam.rotation.order='YXZ';pav.g.visible=useT&&!agMode;
   if(useT){
     pav.g.position.set(p.x,p.y,p.z);pav.g.rotation.y=p.yaw+Math.PI;pav.head.rotation.x=-p.pitch*.6;animHum(pav,dt,mvN&&!K.br?1:0,T);
     {pav.bowB.visible=wi!==7;for(const k in tpW)tpW[k].visible=false;

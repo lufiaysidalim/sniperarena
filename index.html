@@ -44,8 +44,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #tw{font-size:12px;opacity:.95}
 #am{pointer-events:auto;cursor:pointer}#am small{opacity:.8;font-size:11px;line-height:1.3;display:block}#rtn{position:fixed;inset:0;pointer-events:none;opacity:0;background:#a00000}#db{position:fixed;inset:0;pointer-events:none;overflow:hidden}#vz{position:fixed;inset:0;pointer-events:none;opacity:0;--c:0,0,0;background:radial-gradient(rgba(var(--c),.18) 18%,rgba(var(--c),.8))}#pv{display:block}#vb,#bt,#sd,#sf{display:block;pointer-events:auto;font:inherit;font-size:12px;color:var(--ink);background:var(--panel);border:2px solid var(--edge);border-radius:8px;padding:3px 8px;margin:3px 0;touch-action:none}#pv{pointer-events:auto;font:inherit;font-size:12px;color:var(--ink);background:var(--panel);border:2px solid var(--edge);border-radius:8px;padding:3px 8px;margin:3px 0;touch-action:none}
 #hd{font-size:13px;color:#9be37a;height:16px}
+#sn{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 54px);transform:translateX(-50%);padding:3px 10px;border-radius:9px;background:rgba(0,0,0,.45);color:#fff;font:600 11px/1.3 system-ui;text-shadow:0 1px 3px #000;pointer-events:none;opacity:0;z-index:5;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .25s}
+.pc #sn{font-size:19px;padding:4px 14px}
 #nar{position:fixed;left:50%;bottom:13%;transform:translateX(-50%);max-width:min(66vw,440px);padding:6px 12px;border-radius:10px;background:rgba(0,0,0,.42);color:#fff;font:13px/1.35 system-ui;text-align:center;text-shadow:0 1px 3px #000;pointer-events:none;opacity:0;z-index:6}#nar.on{animation:narin 1s forwards}@keyframes narin{from{opacity:0}to{opacity:.92}}.pc #nar{font-size:17px;max-width:620px}
-#bn{position:fixed;top:30%;left:0;right:0;text-align:center;font-size:28px;font-weight:bold;opacity:0;pointer-events:none;text-shadow:0 2px 6px #000;color:#fff}
+#bn{white-space:pre-line;line-height:1.25;position:fixed;top:30%;left:0;right:0;text-align:center;font-size:28px;font-weight:bold;opacity:0;pointer-events:none;text-shadow:0 2px 6px #000;color:#fff}
 #hint{position:fixed;top:calc(env(safe-area-inset-top,0px) + 58px);left:0;right:0;text-align:center;font-size:13px;text-shadow:0 1px 3px #000;pointer-events:none;transition:opacity 1s;padding:0 100px;color:#fff}
 #pad{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 calc(env(safe-area-inset-right,0px) + 14px) calc(env(safe-area-inset-bottom,0px) + 16px) calc(env(safe-area-inset-left,0px) + 14px);pointer-events:none}
 #pad>div{pointer-events:auto;display:grid;gap:8px;justify-items:end}
@@ -74,6 +76,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #tl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.chip{padding:6px 10px!important;font-size:13px!important}#tp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-height:none;overflow:visible}#tp button{text-align:center}#tp b{display:block;font-size:12px}#tp small{display:block;font-size:11px;font-weight:400;opacity:.85;line-height:1.3;margin-top:2px}#startbtn{background:#2e9b4a!important;font-weight:700}#tm{display:grid;gap:6px}#tm[hidden],#tp[hidden]{display:none}#rlb{width:44px;height:44px;border-radius:50%;font-size:19px}
 #en{background:rgba(24,110,52,.88);color:#eaffee;border:2px solid #5fdc84;border-radius:14px;padding:4px 12px;font-size:12px;pointer-events:none;display:none;white-space:nowrap}
 #rb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;margin-left:38px;width:60px;height:38px;border-radius:12px;background:var(--panel);border:2px solid var(--edge);font-size:21px;color:var(--ink);z-index:4;padding:0;touch-action:none}#rb.arm{background:#a33;border-color:#ffb0a0}
+#ck{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;margin-left:36px;height:38px;line-height:38px;padding:0 9px;border-radius:12px;background:var(--panel);border:2px solid var(--edge);font-size:15px;font-weight:700;color:var(--ink);z-index:4;pointer-events:none;white-space:nowrap;box-sizing:border-box}
+#ck:empty{display:none}
 #wb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;margin-left:-30px;width:60px;height:38px;border-radius:12px;background:var(--panel);border:2px solid var(--edge);font-size:19px;color:var(--ink);z-index:4;padding:0;touch-action:none}
 .pn{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,86vw);max-height:92vh;overflow:auto;text-align:center;background:rgba(14,18,12,.94);border:3px solid var(--edge);border-radius:10px;padding:14px;z-index:6;display:grid;gap:8px;box-sizing:border-box}
 .pn[hidden]{display:none}.pn h2{margin:0}.pn p{margin:0}
@@ -104,7 +108,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #bc{max-width:max(200px,calc(100vw - 500px))}
 }
 :root{--s:1}
-.pc #ib,.pc #hud,.pc #wb,.pc #pb,.pc #rb,.pc .sbtn,.pc #bc,.pc #bb,.pc #dl{zoom:calc(2*var(--s))}
+.pc #ib,.pc #hud,.pc #wb,.pc #ck,.pc #pb,.pc #rb,.pc .sbtn,.pc #bc,.pc #bb,.pc #dl{zoom:calc(2*var(--s))}
 .pc #hint{zoom:var(--s)}
 .pc #rd{width:168px;height:168px}
 .pc #bc{max-width:none}
@@ -130,7 +134,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 html:not(.rdy) body{visibility:hidden}
 @media (orientation:landscape) and (max-height:520px){#fi{width:79px;height:79px;font-size:29px}}
 @media (orientation:landscape){
-html:not(.pc) #ib,html:not(.pc) #hud,html:not(.pc) #wb,html:not(.pc) #pb,html:not(.pc) #rb,html:not(.pc) .sbtn,html:not(.pc) #bc,html:not(.pc) #bb,html:not(.pc) #dl,html:not(.pc) #hint,html:not(.pc) #tmh{zoom:var(--s)}
+html:not(.pc) #ib,html:not(.pc) #hud,html:not(.pc) #wb,html:not(.pc) #ck,html:not(.pc) #pb,html:not(.pc) #rb,html:not(.pc) .sbtn,html:not(.pc) #bc,html:not(.pc) #bb,html:not(.pc) #dl,html:not(.pc) #hint,html:not(.pc) #tmh{zoom:var(--s)}
 html:not(.pc) .pn{zoom:var(--s);width:min(300px,calc(86vw/var(--s)));max-height:calc(92vh/var(--s))}
 html:not(.pc) #ip{width:min(620px,calc(96vw/var(--s)));height:calc(88vh/var(--s));max-height:none}
 html:not(.pc) #mn{width:min(600px,calc(94vw/var(--s)))}
@@ -169,6 +173,7 @@ html:not(.pc) #pad #r2{grid-template-columns:repeat(2,38px);gap:4px}html:not(.pc
 #rd{width:96px;height:96px}
 #pb{margin-left:-86px;width:52px;height:36px;top:calc(env(safe-area-inset-top,0px) + 6px)}
 #wb{margin-left:-26px;width:52px;height:36px;top:calc(env(safe-area-inset-top,0px) + 6px)}
+#ck{margin-left:32px;height:36px;line-height:36px;top:calc(env(safe-area-inset-top,0px) + 6px);font-size:14px}
 #rb{margin-left:34px;width:52px;height:36px;top:calc(env(safe-area-inset-top,0px) + 6px)}
 .sbtn{left:auto!important;right:40px!important;top:calc(env(safe-area-inset-top,0px) + 8px)!important}
 #pad #r2{grid-template-columns:repeat(2,44px);gap:5px}
@@ -200,8 +205,8 @@ html:not(.pc) #pad #r2{grid-template-columns:repeat(2,38px);gap:4px}html:not(.pc
   <div><div class="bar"><i id="hpb"></i></div><div class="bar"><i id="nb"></i></div><div id="am"></div><button id="pv" type="button">👁 POV: Mata</button><button id="vb" type="button">📳 Getar: Nyala</button><button id="bt" type="button">🔋 Hemat baterai: Mati</button><button id="sd" type="button">🔊 Suara: Nyala</button><button id="sf" type="button">🎚 Efek suara: Nyala</button><div id="hd"></div></div>
   <div id="rt"><div id="cn"></div><div id="sc"></div><div id="wv"></div><div id="tw"></div><canvas id="rd" width="180" height="180"></canvas></div>
 </div>
-<button id="pb" type="button" aria-label="Jeda"><i class="sq y"><b></b><b></b></i></button><button id="rb" type="button" aria-label="Mulai ulang dari awal"><i class="sq r"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20.5 2.8v5.4h-5.4"/></svg></i></button><button id="wb" aria-label="Cuaca dan waktu">🌦</button>
-<div id="bn"></div><div id="nar"></div>
+<div id="ck"></div><button id="pb" type="button" aria-label="Jeda"><i class="sq y"><b></b><b></b></i></button><button id="rb" type="button" aria-label="Mulai ulang dari awal"><i class="sq r"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20.5 2.8v5.4h-5.4"/></svg></i></button><button id="wb" aria-label="Cuaca dan waktu">🌦</button>
+<div id="bn"></div><div id="sn"></div><div id="nar"></div>
 <div id="hint">Geser layar (atau mouse / panah) untuk membidik. Desktop: panah gerak, Spasi tembak, Shift lompat. tombol orang melompat = lompat, 🛒 toko, 🔁 ganti senjata, 🔦 senter, 🌦 cuaca &amp; waktu. Masuk semak 🌿 untuk bersembunyi. Naik tangga di menara &amp; gedung. Tong merah bisa meledak. Senter melukai hantu. Nyawa tidak pulih sendiri: tahan tombol 🧘 Meditasi untuk memulihkan nyawa pelan-pelan (tidak bisa gerak atau menembak).</div>
 <div id="pm" class="pn" hidden><button class="xb" id="pmx" type="button" aria-label="Tutup">✕</button><h2>Menu</h2><div id="pmmain" class="mg"><button id="pmr">▶ Lanjutkan</button><button id="pms">🆕 Permainan baru</button><button id="pmsv">💾 Simpan permainan</button><button id="pmld">📂 Buka permainan</button><button id="pmst">⚙ Pengaturan</button><button id="pmin">ⓘ Informasi</button></div><div id="pmse" class="mg" hidden><button id="pmm">Suara</button><button id="pmfx">Efek suara</button><button id="pmv">Getar</button><div class="gr" id="pmgq" style="grid-template-columns:1fr 1fr 1fr"><button data-g="lo">RENDAH</button><button data-g="mid">SEDANG</button><button data-g="hi">TINGGI</button></div><button id="pmbk">← Kembali</button></div></div>
 <div id="sx" class="pn" style="z-index:50" hidden><button class="xb" id="sxx" type="button" aria-label="Tutup">✕</button><h2>Uji coba</h2><div id="sxg" class="mg"></div></div>
@@ -1660,6 +1665,7 @@ const have=WV.map(a=>a.map(()=>false)),cv=[2,0,0,0,1,0,0,0],amv=WV.map(a=>a.map(
 const enemies=[],wild=[],animals=[],projs=[],dying=[],fx=[],ripples=[],K={fire:0,br:0,f:0,b:0,l:0,r:0,jmp:0,fl:0};
 const ray=new THREE.Raycaster(),hint=$('hint');
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+let snT=0;function sbanner(t){const e=$('sn');e.textContent=t;e.style.opacity=1;clearTimeout(snT);snT=setTimeout(()=>{e.style.opacity=0},2800)}
 function banner(t){$('bn').textContent=t;bt=1.4}
 const burstG=new THREE.SphereGeometry(1,8,6);
 function burst(pt,c,s){const m=new THREE.Mesh(burstG,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.5,depthWrite:false}));m.scale.setScalar(s);m.position.copy(pt);S.add(m);fx.push({o:m,t:.35});fl.position.copy(pt);fl.position.y+=.5;fl.color.setHex(c);fl.intensity=s>1?4:1.5}
@@ -2553,7 +2559,7 @@ function updCroc(e,dt){
 /* ================= BOS, MISI, KEBAKARAN HUTAN, MALAM JUMAT ================= */
 let kmT=-99,shK=0,bossOn=false,jumOn=false,jumF=0,jumForce=false,prevDay=1,evT=140,fireHeat=0,smokeK=0,mis=null,msT=18,msLast='';
 function bossDown(e){
-  banner('BOS DIKALAHKAN! +300');score+=300;coins+=100;shake=Math.max(shake,.8);
+  banner('BOS\n'+(e.bname||'')+'\nTELAH DIKALAHKAN\n+300');score+=300;coins+=100;shake=Math.max(shake,.8);
   for(let i=0;i<3;i++)drop(e.x+rnd(-2,2),e.z+rnd(-2,2),Math.max(0,terrH(e.x,e.z)));
   snd('chime');
 }
@@ -3943,13 +3949,13 @@ function foeStart(){
 function foeReset(){lumMk=null;if(lumMkM)lumMkM.visible=false;foePh=3;foePT=0;foeNarrI=-1;foeNotif=0;try{$('nar').classList.remove('on')}catch(e){}foeNoon=false;foeWebT=0;foeMode=false;foeIdx=0;foeRev=[];foeNext=30;foeT=0;foeKills=0}
 function foeSpawnNext(){
   if(foeIdx>=FOE_ORDER.length)return;
-  if(foeIdx===0){const q=foePos(),a=mkFoe('gemini',0,q),b=mkFoe('kuda',0,{x:q.x+3,z:q.z+2}),c=mkFoe('rocky',0,{x:q.x-2,z:q.z+2});foeIdx=3;banner('MUSUH: TWIN, MUSTANG, dan PEBBLE muncul!');snd('boom');return}
-  const k=FOE_ORDER[foeIdx++];mkFoe(k,0);banner('MUSUH: '+foeNm(k)+' muncul! ('+foeIdx+'/'+FOE_ORDER.length+')');snd('chime');
+  if(foeIdx===0){const q=foePos(),a=mkFoe('gemini',0,q),b=mkFoe('kuda',0,{x:q.x+3,z:q.z+2}),c=mkFoe('rocky',0,{x:q.x-2,z:q.z+2});foeIdx=3;sbanner('MUSUH: TWIN, MUSTANG, dan PEBBLE muncul');snd('boom');return}
+  const k=FOE_ORDER[foeIdx++];mkFoe(k,0);sbanner('MUSUH: '+foeNm(k)+' muncul');snd('chime');
 }
 function foeDied(e){
   if(e.tmp){foeEndPs(e,true);return}
   foeKills++;foeRev.push({k:e.fa,n:e.rv+1,t:30,tw:e.shT>0});
-  banner(foeNm(e.fa)+' musuh tumbang. Hidup lagi 30 detik, +10% darah dan damage');
+  sbanner(foeNm(e.fa)+(e.rv?' musuh tumbang untuk ke-'+(e.rv+1)+' kalinya':' musuh tumbang'));
 }
 const FNAR=['Malam turun dengan tenang. Untuk pertama kalinya, langit tidak lagi menyimpan ancaman.','Wabah zombi telah menemukan penawarnya, dan mereka yang tersesat kembali menjadi manusia.','Mutasi genetik yang liar akhirnya terkendali, dan makhluk-makhluk itu menjadi jinak.','Hantu-hantu malam telah dikurung jauh di dalam gelap, dan tak akan keluar lagi.','Para robot sudah diatur ulang, kembali menjadi penjaga, bukan pemburu.','Alien telah pergi meninggalkan bumi, dan bencana buatan tak akan dikirim lagi.','Bumi kembali tenang dan damai. Nikmati malam ini, sebab fajar hampir tiba.'];
 function foeNarr(){
@@ -3968,7 +3974,7 @@ function foeTick(dt){
   if(!foeMode||agMode||over||!foeNoon)return;
   foeT+=dt;foeWebT=Math.max(0,foeWebT-dt);
   if(foeIdx<FOE_ORDER.length){foeNext-=dt;if(foeNext<=0){foeNext=30;foeSpawnNext()}}
-  for(let i=foeRev.length-1;i>=0;i--){const r=foeRev[i];r.t-=dt;if(r.t<=0){foeRev.splice(i,1);mkFoe(r.k,r.n);banner(foeNm(r.k)+' musuh bangkit (lv '+r.n+', +'+Math.round((Math.pow(1.1,r.n)-1)*100)+'%)');snd('chime')}}
+  for(let i=foeRev.length-1;i>=0;i--){const r=foeRev[i];r.t-=dt;if(r.t<=0){foeRev.splice(i,1);mkFoe(r.k,r.n);sbanner(foeNm(r.k)+' bangkit untuk '+(r.n===1?'pertama':'ke-'+r.n)+' kalinya');snd('chime')}}
 }
 /* ---------- aura, perisai, kekebalan ---------- */
 const shF=a=>a<1?1:a>=10?0:1-(a-1)/9;
@@ -4726,7 +4732,7 @@ applyGQ();
   if((hudT-=dt)<=0){hudT=.5;
   $('mkn').textContent=mkc;$('mkb').classList.toggle('off',mkc<=0);$('gen').textContent=gE;$('gsn').textContent=gS;$('geb').classList.toggle('off',gE<=0);$('gsb').classList.toggle('off',gS<=0);$('zmb').classList.toggle('off',!(wi===0||wi===5));for(const k of EQK){const el=EQE[k],v=eq[k];if(el._v!==v){el._v=v;el.classList.toggle('on',v>0);el.lastChild.textContent=v||''}}
   $('hd').textContent=rcT>0&&!over?'☁️ Berlindung dalam awan PEBBLE ('+Math.ceil(rcT)+' d). Hanya Medkit yang bisa dipakai':arT>0&&!over?'🤖 Armor AUTO ('+Math.ceil(arT)+' d): +50% damage, nyawa pulih, tidak bisa lari':K.br&&!over?(hp<100?'🧘 Bermeditasi… nyawa pulih (tidak bisa gerak/menembak)':'🧘 Nyawa penuh'):hidden?'🌿 Bersembunyi':nunHeal?'💚 MEDIKA menyembuhkan tim':'';
-  $('sc').textContent='Skor '+score;$('cn').textContent='Koin '+coins;{const hh=tod*24,hs=String(Math.floor(hh)).padStart(2,'0')+':'+String(Math.floor((hh%1)*60)).padStart(2,'0');$('wv').textContent=started&&foeMode&&!foeNoon&&!agMode?'Dunia kembali aman · 🕒'+hs:started&&agMode?'Mode Coba Agen · '+(agA?TT[agA.type].n:'')+' · 🕒12:00 · peluru tak terbatas':started&&foeMode?'Mode Agen Musuh · hidup '+enemies.filter(q=>q.fa&&!q.dead).length+' · tumbang '+foeKills+' · '+(foeIdx<FOE_ORDER.length?'agen berikut '+Math.ceil(foeNext)+'d':'semua agen datang')+(foeRev.length?' · bangkit '+Math.ceil(Math.min(...foeRev.map(r=>r.t)))+'d':''):started?(wave?'Gelombang '+wave+(calm?' (tenang)':'')+' · '+DF().n:'Persiapan')+' · 🕒'+hs+' · ⏱'+(bossFz&&!bossEarly?'bos':nextT>0?Math.ceil(nextT)+'d':'..'):''}}
+  $('ck').textContent=started&&!over?'🕒'+String(Math.floor(tod*24)).padStart(2,'0')+':'+String(Math.floor((tod*24%1)*60)).padStart(2,'0'):'';$('wv').style.fontSize=started&&foeMode&&!agMode?'.68em':'';$('sc').textContent='Skor '+score;$('cn').textContent='Koin '+coins;{const hh=tod*24,hs=String(Math.floor(hh)).padStart(2,'0')+':'+String(Math.floor((hh%1)*60)).padStart(2,'0');$('wv').textContent=started&&foeMode&&!foeNoon&&!agMode?'Dunia kembali aman':started&&agMode?'Mode Coba Agen · '+(agA?TT[agA.type].n:'')+' · peluru tak terbatas':started&&foeMode?'Mode Agen Musuh · hidup '+enemies.filter(q=>q.fa&&!q.dead).length+' · tumbang '+foeKills+(foeIdx>=FOE_ORDER.length?' · semua agen datang':''):started?(wave?'Gelombang '+wave+(calm?' (tenang)':'')+' · '+DF().n:'Persiapan'):''}}
   let nd=99;for(const e of enemies)if(ET[e.type].ghost){const q=Math.hypot(e.x-p.x,e.z-p.z);if(q<nd)nd=q}
   fear=Math.max(Math.max(0,1-nd/22),fearT);fearT=Math.max(0,fearT-dt);$('fr').style.opacity=Math.min(.85,fear*.9);
   const low=hp<35&&!over;if(low!==lowPrev){R.domElement.style.filter=low?'saturate(.55) contrast(1.1)':'';lowPrev=low}

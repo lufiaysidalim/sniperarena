@@ -3053,7 +3053,7 @@ function updAlly(a,dt){
   const tt=a.tt;a.hcd=Math.max(0,a.hcd-dt);a.thr=Math.max(0,a.thr-dt);a.fl=Math.max(0,a.fl-dt);
   if(!a.alive){a.respT-=dt;if(a.respT<=0)respawnAlly(a);return}
   if(a.aar>0){a.aar-=dt;a.hp=Math.min(a.hpMax,a.hp+a.hpMax*.01*dt);if(!a.aarM){a.aarM=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),new THREE.MeshBasicMaterial({color:0x40e8ff,transparent:true,opacity:.26,depthWrite:false}));a.g.add(a.aarM)}a.aarM.visible=a.aar>0;a.aarM.scale.setScalar(Math.max(.6,a.tt.h*.62));a.aarM.position.y=a.tt.h*.5}
-  if(a.carrier&&agMode){a.x=p.x;a.z=p.z;a.y=p.y;a.g.position.set(p.x,p.y,p.z);a.g.rotation.y=p.yaw+Math.PI;a.g.visible=!!tps;return}
+  if(a.carrier&&agMode){a.x=p.x;a.z=p.z;a.y=p.y;a.g.position.set(p.x,p.y,p.z);a.g.rotation.y=p.yaw+Math.PI;a.g.visible=!!tps&&!zm;return}
   const kf=a.type!=='kuda'&&allies.some(q=>q.type==='kuda')?1/.9:1;a.kf=kf;a.cdA-=dt*kf;a.rlT=Math.max(0,a.rlT-dt*kf);
   a.dz-=dt;if(a.dz<=0){a.dz=.6;if(tt.targ)allyDisaster(a)}
   if(a.type==='alap'){updAlap(a,dt);return}
@@ -4159,7 +4159,7 @@ function agShellUpd(tw,on){
 }
 
 /* info senjata agen + bidikan manual */
-const AGWN={neon:['Lampu tembak','Hanya menembak musuh terbang · 1 damage/dtk (malam 2)'],monster:['Pukulan raksasa','Jarak 3,6 m · damage 2,8 · jeda 2,75 dtk'],kuda:['Tanpa serangan','Kuda pembawa barang · rekan lebih cepat'],disar:['Tanpa serangan','Robot anti bencana · damage bencana jadi 30%'],ninja:['Pedang merah','Jarak 2,7 m · damage 4,5 · jeda 0,65 dtk'],rosa:['Kapak','Jarak 3,3 m · damage 9 · jeda 1,5 dtk'],alap:['Cakar elang','Mencakar hewan buas di dekat · skill pusaran angin'],nun:['Pisau','Jarak 2,7 m · damage 3,2 · jeda 0,8 dtk'],temonggo:['Jaring','Jarak 24 m · menjerat 3 dtk · jeda 4 dtk'],landak:['Duri','Damage 1,6 · jangkauan 20 m · jeda 2 dtk'],mbah:['Pukulan tongkat','Jarak 2,8 m · damage 2 · jeda 1,4 dtk'],matengga:['Pukulan gajah','Jarak 4 m · damage 2,4 · jeda 3 dtk'],wilson:['Bola tembak','Jarak 13 m · damage 1,5 · jeda 1 dtk'],parasit:['Tanpa serangan','Gunakan tombol skill untuk merasuki musuh'],bunglo:['Lidah','Serangan jarak dekat · skill berubah jadi pemain'],roboto:['Pukulan robot','Jarak dekat · damage 5 · skill armor'],rocky:['Tanpa serangan','Awan pelindung · tombol skill untuk berlindung'],hayha:['50 Cow','Akurat sampai 100 m · reload 10 dtk'],rambo:['Shotgun','Kuat jarak dekat–menengah · reload 2,4 dtk'],mafia:['Pistol Colt M1911','Jeda 4 dtk · reload 2 dtk'],sena:['Sniper energi','Damage 13 · jangkauan 90 m'],jagra:['Karabin otomatis','Damage 4,5 · jangkauan 38 m'],rumi:['Penembak energi','3 proyektil · jangkauan 70 m'],gemini:['Busur dan belati','Jarak dekat–menengah']};
+const AGWN={neon:['Lampu tembak','Hanya menembak musuh terbang · 1 damage/dtk (malam 2)'],monster:['Pukulan raksasa','Jarak 3,6 m · damage 2,8 · jeda 2,75 dtk'],kuda:['Tanpa serangan','Kuda pembawa barang · rekan lebih cepat'],disar:['Tanpa serangan','Robot anti bencana · damage bencana jadi 30%'],ninja:['Pedang merah','Jarak 3 m · damage 4,5 · jeda 0,65 dtk'],rosa:['Kapak','Jarak 3,3 m · damage 9 · jeda 1,5 dtk'],alap:['Cakar elang','Mencakar hewan buas di dekat · skill pusaran angin'],nun:['Pisau','Jarak 3 m · damage 3,2 · jeda 0,8 dtk'],temonggo:['Jaring','Jarak 24 m · menjerat 3 dtk · jeda 4 dtk'],landak:['Duri','Damage 1,6 · jangkauan 20 m · jeda 2 dtk'],mbah:['Pukulan tongkat','Jarak 3 m · damage 2 · jeda 1,4 dtk'],matengga:['Pukulan gajah','Jarak 4 m · damage 2,4 · jeda 3 dtk'],wilson:['Bola tembak','Jarak 13 m · damage 1,5 · jeda 1 dtk'],parasit:['Tanpa serangan','Gunakan tombol skill untuk merasuki musuh'],bunglo:['Lidah','Serangan jarak dekat · skill berubah jadi pemain'],roboto:['Pukulan robot','Jarak dekat · damage 5 · skill armor'],rocky:['Tanpa serangan','Awan pelindung · tombol skill untuk berlindung'],hayha:['50 Cow','Akurat sampai 100 m · reload 10 dtk'],rambo:['Shotgun','Kuat jarak dekat–menengah · reload 2,4 dtk'],mafia:['Pistol Colt M1911','Jeda 4 dtk · reload 2 dtk'],sena:['Sniper energi','Damage 13 · jangkauan 90 m'],jagra:['Karabin otomatis','Damage 4,5 · jangkauan 38 m'],rumi:['Penembak energi','3 proyektil · jangkauan 70 m'],gemini:['Busur dan belati','Jarak dekat–menengah']};
 const AGMAX={hayha:5,rambo:6,mafia:12};
 function agWeaponInfo(a){
   const t=a.type,w=t==='gemini'?(a.agw?['Belati','Jarak dekat · tekan 🔁 ganti senjata']:['Busur','Jarak dekat–menengah · tekan 🔁 ganti senjata']):(AGWN[t]||[TT[t].n,'Serangan khas karakter']),mx=AGMAX[t];
@@ -4185,8 +4185,20 @@ function agAimT(a,rng){
 const AGD={hayha:{cd:1.5,mag:5,rl:10,c:0xffe080,rg:100,d:18,hm:2.4,pl:1,sp:0,acc:.78,hc:.28},rambo:{cd:1.05,mag:6,rl:2.4,c:0xffd070,rg:19,d:0,hm:1,pl:1,sp:.03,acc:.7,hc:0,shot:1},mafia:{cd:4,mag:12,rl:1.96,c:0xffe8a0,rg:34,d:4,hm:2,pl:1,sp:0,acc:.78,hc:.12},sena:{cd:2,mag:0,rl:0,c:0xffe060,rg:90,d:13,hm:1,pl:1,sp:0,acc:.85,hc:0},jagra:{cd:.9,mag:0,rl:0,c:0xa0ff80,rg:38,d:4.5,hm:1,pl:1,sp:0,acc:.8,hc:0},rumi:{cd:2.2,mag:0,rl:0,c:0xff90e0,rg:70,d:3,hm:1,pl:3,sp:.02,acc:.75,hc:0}};
 AGD.landak={cd:2,mag:0,rl:0,c:0xe8c890,rg:20,d:1.6,hm:1,pl:1,sp:.01,acc:1,hc:0};
 AGD.gemini={cd:1.4583,mag:0,rl:0,c:0xd8b070,rg:40,d:2.6,hm:2,pl:1,sp:0,acc:.8,hc:.18};
-function agCfg(a){if(a.type!=='gemini')return AGD[a.type];return a.agw?{cd:.375,mag:0,rl:0,c:0xd8b070,rg:2.8,d:WV[2][0].d,hm:1,pl:1,sp:0,acc:1,hc:0,melee:1}:{cd:1.4583,mag:0,rl:0,c:0xd8b070,rg:40,d:WV[7][0].d,hm:WV[7][0].hm,pl:1,sp:0,acc:.8,hc:.18}}
-const AGMEL={temonggo:{cd:4,rg:24,d:0,web:3},rosa:{cd:1.5,rg:3.3,d:9},monster:{cd:2.75,rg:3.6,d:2.8},ninja:{cd:.65,rg:2.7,d:4.5},matengga:{cd:3,rg:4,d:2.4},wilson:{cd:1,rg:13,d:1.5,ball:1},nun:{cd:.8,rg:2.7,d:3.2},mbah:{cd:1.4,rg:2.8,d:2},rumi0:{}};
+function agCfg(a){if(a.type!=='gemini')return AGD[a.type];return a.agw?{cd:.375,mag:0,rl:0,c:0xd8b070,rg:3,d:WV[2][0].d,hm:1,pl:1,sp:0,acc:1,hc:0,melee:1}:{cd:1.4583,mag:0,rl:0,c:0xd8b070,rg:40,d:WV[7][0].d,hm:WV[7][0].hm,pl:1,sp:0,acc:.8,hc:.18}}
+const AGMEL={temonggo:{cd:4,rg:24,d:0,web:3},rosa:{cd:1.5,rg:3.3,d:9},monster:{cd:2.75,rg:3.6,d:2.8},ninja:{cd:.65,rg:3,d:4.5},matengga:{cd:3,rg:4,d:2.4},wilson:{cd:1,rg:13,d:1.5,ball:1},nun:{cd:.8,rg:3,d:3.2},mbah:{cd:1.4,rg:3,d:2},rumi0:{}};
+function agNear(r,rg){
+  const fx=-Math.sin(p.yaw),fz=-Math.cos(p.yaw);let b=null,bd=rg+1,bk='';
+  const chk=(o,k)=>{const dx=o.x-p.x,dz=o.z-p.z,d=Math.hypot(dx,dz);if(d>rg+(o.r||.4)||d>=bd)return;if(d>.9&&(dx*fx+dz*fz)/d<.42)return;bd=d;b=o;bk=k};
+  if(r.kind==='e'&&r.t<=rg)return;
+  for(const e of enemies)if(!e.dead&&e.fa!=='kuda'&&e.fa!=='rocky')chk(e,'e');
+  for(const e of wild)chk(e,'e');for(const c of crocs)chk(c,'e');
+  for(const q of animals)if(q.kind!=='bird'&&q.kind!=='crow')chk(q,'a');
+  for(const q of barrels)chk(q,'w');
+  if(!b)return;
+  r.t=Math.min(bd,rg);r.head=false;r.end=V3(b.x,(b.y||0)+.5,b.z);
+  if(bk==='e'){r.kind='e';r.e=b}else if(bk==='a'){r.kind='a';r.a=b}else r.kind='w';
+}
 function agDry(a){
   if(!K.fire||over||!a||a.rlT>0)return;
   const D=agCfg(a),M=AGMEL[a.type];if(!D&&!M)return;
@@ -4196,6 +4208,7 @@ function agDry(a){
   const S0=D||M,pl=S0.pl||1,sp=(S0.sp||0)*LV[eq.glass]*(zm?.4:1);
   for(let i=0;i<pl;i++){
     const r=cast(S0.rg,(Math.random()-.5)*sp*2,(Math.random()-.5)*sp*2);
+    if(S0.rg<=6)agNear(r,S0.rg);
     if(r.kind==='e'&&r.e.eco&&!r.e.prov)provoke(r.e);
     if(M&&M.ball){ballFx(V3(p.x,p.y+1,p.z),r.end,null,26)}
     if(D&&!D.melee){tracer(r.o.clone().add(V3(0,-.3,0)),r.end,pl>1?.04:.1,D.c);if(i===0)muzzle(r)}
@@ -4219,11 +4232,13 @@ for(const k in ET)if(ET[k].rng)ET[k].rng=Math.round(ET[k].rng*.8);
 const targetsList=()=>{const a=[];for(const e of enemies)a.push(e.g);for(const e of wild)a.push(e.g);for(const q of animals)if(q.g.visible)a.push(q.g);for(const c of crocs)a.push(c.g);if(trk.on&&!trk.in)a.push(trk.g);return a};
 let vcPend=false,TMX=3,ANMAX=1,won=false,twBonus=false,kick=0,bossWait=false,wInit=false,calm=false,lastBw=0,fxCap=1,redK=0,fxWk='';
 function cast(maxD,jx,jy){
+  const co=tps&&!zm?Math.hypot(cam.position.x-p.x,cam.position.y-(p.y+1.3),cam.position.z-p.z):0;maxD+=co;
   ray.setFromCamera({x:jx||0,y:jy||0},cam);ray.far=maxD;
   const o=ray.ray.origin.clone(),d=ray.ray.direction.clone().normalize(),hits=ray.intersectObjects(targetsList(),true),tw=march(o,d,maxD);
   const r={o,d,t:tw===Infinity?maxD:tw,kind:tw===Infinity?'none':'w'};
+  const fin=()=>{r.t=Math.max(.1,r.t-co);r.end=o.clone().addScaledVector(d,r.t+co);return r};
   if(hits.length&&hits[0].distance<tw){let ob=hits[0].object;r.head=ob.userData.head;while(ob&&!ob.userData.e&&!ob.userData.a&&!ob.userData.tr)ob=ob.parent;if(ob){if(ob.userData.e){r.kind='e';r.e=ob.userData.e}else if(ob.userData.tr){r.kind='t'}else{r.kind='a';r.a=ob.userData.a}r.t=hits[0].distance}}
-  r.end=o.clone().addScaledVector(d,r.t);return r;
+  return fin();
 }
 function resolveHit(r,d,hm){if(r.kind==='t'){if(trk.on&&!trk.in){truckHit(d);burst(r.end,0xffd080,.25)}}else if(r.kind==='e')hitE(r.e,d*(r.head?hm:1)*pdm(),!!r.head,false,r.end,r.d);else if(r.kind==='a')killAnimal(r.a);else if(r.kind==='w')barrelAt(r.end,d)}
 function muzzle(r){fl.position.copy(r.o).addScaledVector(r.d,1.2);fl.color.setHex(0xffd080);fl.intensity=2.6}

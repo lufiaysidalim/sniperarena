@@ -153,8 +153,8 @@ html.ls #mn{width:620px;max-width:none}
 html:not(.pc) #pad #r2{grid-template-columns:repeat(2,38px);gap:4px}html:not(.pc) #r2 .b{width:38px;height:38px;font-size:16px}html:not(.pc) #lc{transform:translate(-8px,-6px)}html:not(.pc) #gb{gap:4px}html:not(.pc) #gb .gbt{width:38px;height:38px;font-size:16px;border-radius:50%}
 }
 
-#gg{position:relative;display:flex;gap:inherit}#rlw{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);display:block;line-height:0}#rlw [data-k=jmp]{position:absolute;left:calc(100% - 29px);bottom:calc(160% - 29px);width:58px;height:58px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center}#rlw [data-k=jmp] svg{width:58%;height:58%;pointer-events:none}
-@media (orientation:landscape) and (max-height:520px){#rlw [data-k=jmp]{width:48px;height:48px;left:calc(100% - 24px);bottom:calc(160% - 24px)}}
+#gg{position:relative;display:flex;gap:inherit}#rlw{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);display:block;line-height:0}#rlw [data-k=jmp]{position:absolute;left:calc(50% - 29px);bottom:calc(100% + 5px);width:58px;height:58px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center}#rlw [data-k=jmp] svg{width:58%;height:58%;pointer-events:none}
+@media (orientation:landscape) and (max-height:520px){#rlw [data-k=jmp]{width:48px;height:48px;left:calc(50% - 24px);bottom:calc(100% + 5px)}}
 @media (orientation:portrait){#fw{margin-top:40px}}
 #rd{pointer-events:auto;cursor:pointer}
 #fm{position:fixed;inset:0;z-index:20;background:rgba(5,9,5,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}#fm[hidden]{display:none}#fmc{width:min(92vmin,760px);height:min(92vmin,760px);border-radius:8px;border:2px solid #cfd8c8}#fml{color:#e8efe0;font:600 12px system-ui;text-align:center}#fml span{margin:0 4px}
@@ -4119,11 +4119,14 @@ function agReset(){
 }
 function agHud(){
   const sc=agA&&AGSC.includes(agA.type),off=(sel,on)=>document.querySelectorAll(sel).forEach(b=>b.classList.toggle('gry',on));
-  off('[data-k=sw],#rlb,#geb,#gsb',true);off('#zmb',!sc);
+  off('[data-k=sw],#geb,#gsb',true);off('#rlb',!(agA&&RLD[agA.type]));off('#zmb',!sc);
   if(!sc&&zm)zm=0;
 }
 function agPre(a){if(!K.fire){a.cdA=Math.max(a.cdA,.08);return}for(const e of wild.slice())if(!e.prov&&Math.hypot(e.x-p.x,e.z-p.z)<26)provoke(e)}
+const RLD={hayha:[5,10],rambo:[6,2.4],mafia:[12,1.96]};
+function agReload(){const a=agA;if(!a||!RLD[a.type]||a.rlM)return;const R=RLD[a.type];if(a.rlW){a.rlT=a.rlDur;a.rlW=false;a.rlM=true;return}if(a.mag>=R[0]&&a.rlT<=0)return;a.mag=R[0];a.rlT=R[1]*LV[eq.helm];a.rlM=true}
 function agPost(a){
+  if(a===agA&&RLD[a.type]){if(a.rlM&&a.rlT<=0)a.rlM=false;if(a.rlT>0&&!a.rlM&&!a.rlW){a.rlDur=a.rlT;a.rlT=1e4;a.rlW=true;sbanner('Peluru habis, tekan tombol isi ulang 🔄')}}
   a.hp=a.hpMax;a.alive=true;if(a.hb){try{relBush(a,0)}catch(x){a.hb=null}}a.hid=false;
   if(AGFREE.includes(a.type))return;
   if(AGC.includes(a.type))return;
@@ -4213,7 +4216,7 @@ function updSmoke(dt){
     o.e-=dt;if(o.e<=0){o.e=.12;const r=o.r*Math.min(1,(14-o.t)*.7+.3);for(let k=0;k<3;k++){const a=Math.random()*6.283,d=Math.sqrt(Math.random())*r;spray(V3(o.x+Math.cos(a)*d,o.y+.3,o.z+Math.sin(a)*d),1,'smoke',.6,2.6,-.25,4.2)}}
     for(const e of enemies){if(e.dead)continue;if(Math.hypot(e.x-o.x,e.z-o.z)<o.r&&Math.abs(e.y-o.y)<7)e.cnf=Math.max(e.cnf||0,2.5)}}
 }
-function reload(){if(K.br||!AT[wi]||rl>0||AM[wi]>=MAG[wi]||RES[AT[wi]]<=0)return;rl=W().rt*LV[eq.helm]}
+function reload(){if(agMode){agReload();return}if(K.br||!AT[wi]||rl>0||AM[wi]>=MAG[wi]||RES[AT[wi]]<=0)return;rl=W().rt*LV[eq.helm]}
 function cycle(){if(wi===0)zm=(zm+1)%3;else if(wi===5)zm=zm?0:1}
 function swap(){swapNext()}
 /* ---------- TOKO: beli & jual (game dijeda saat terbuka) ---------- */

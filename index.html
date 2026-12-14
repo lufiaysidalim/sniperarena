@@ -4124,7 +4124,7 @@ function agHud(){
   off('[data-k=sw],#geb,#gsb',true);off('#rlb',!(agA&&RLD[agA.type]));off('#zmb',!sc);
   if(!sc&&zm)zm=0;
 }
-function agPre(a){if(!K.fire){a.cdA=Math.max(a.cdA,.08);return}for(const e of wild.slice())if(!e.prov&&Math.hypot(e.x-p.x,e.z-p.z)<26)provoke(e)}
+function agPre(a){if(AGD[a.type])a.cdA=Math.max(a.cdA,.3);if(!K.fire){a.cdA=Math.max(a.cdA,.08);return}agDry(a);for(const e of wild.slice())if(!e.prov&&Math.hypot(e.x-p.x,e.z-p.z)<26)provoke(e)}
 const RLD={hayha:[5,10],rambo:[6,2.4],mafia:[12,1.96]};
 function agReload(){const a=agA;if(!a||!RLD[a.type]||a.rlM)return;const R=RLD[a.type];if(a.rlW){a.rlT=a.rlDur;a.rlW=false;a.rlM=true;return}if(a.mag>=R[0]&&a.rlT<=0)return;a.mag=R[0];a.rlT=R[1]*LV[eq.helm];a.rlM=true}
 function agPost(a){
@@ -4133,7 +4133,7 @@ function agPost(a){
   if(AGFREE.includes(a.type))return;
   if(AGC.includes(a.type))return;
   a.x=p.x;a.z=p.z;a.y=p.y;a.g.position.set(a.x,a.y,a.z);
-  if(!K.fire)a.g.rotation.y=p.yaw+Math.PI;
+  if(!K.fire||AGD[a.type])a.g.rotation.y=p.yaw+Math.PI;
   if(!a.arm)a.g.visible=!!tps;
 }
 
@@ -4166,6 +4166,27 @@ function agAimT(a,rng){
   if(!b)return null;
   if(!b.prov&&wild.includes(b))provoke(b);
   a.tgt=b;return {e:b,d:bd};
+}
+
+/* tembak bebas: agen yang kita mainkan menembak / menyerang apa saja di arah bidik (seperti senjata pemain) */
+const AGD={hayha:{cd:1.5,mag:5,rl:10,c:0xffe080,rg:110,d:18,hm:2.4,pl:1,sp:.004},rambo:{cd:1.05,mag:6,rl:2.4,c:0xffd070,rg:30,d:1.2,hm:1.5,pl:6,sp:.06},mafia:{cd:4,mag:12,rl:1.96,c:0xffe8a0,rg:45,d:4,hm:2,pl:1,sp:.01},sena:{cd:2,mag:0,rl:0,c:0xffe060,rg:90,d:13,hm:2,pl:1,sp:.006},jagra:{cd:.9,mag:0,rl:0,c:0xa0ff80,rg:38,d:4.5,hm:2,pl:1,sp:.02},rumi:{cd:2.2,mag:0,rl:0,c:0xff90e0,rg:70,d:3,hm:1.5,pl:3,sp:.04}};
+const AGMEL={rosa:{cd:1.2,rg:3,d:3},monster:{cd:1.5,rg:3.4,d:4},ninja:{cd:.8,rg:2.8,d:3},matengga:{cd:3,rg:3.8,d:3},wilson:{cd:.7,rg:2.4,d:1.5},nun:{cd:1,rg:2.4,d:1.2},mbah:{cd:1.4,rg:2.6,d:2},rumi0:{}};
+function agDry(a){
+  if(!K.fire||over||!a||a.rlT>0)return;
+  const D=AGD[a.type],M=AGMEL[a.type];if(!D&&!M)return;
+  if(M&&agAimT(a,M.rg+1))return;
+  if((a.fcd||0)>T)return;
+  a.fcd=T+(D?D.cd:M.cd)*LV[eq.helm];
+  if(D&&D.mag){a.mag--;if(a.mag<=0){a.mag=D.mag;a.rlT=D.rl*LV[eq.helm]}}
+  const S0=D||M,pl=S0.pl||1,sp=(S0.sp||0)*LV[eq.glass]*(zm?.4:1);
+  for(let i=0;i<pl;i++){
+    const r=cast(S0.rg,(Math.random()-.5)*sp*2,(Math.random()-.5)*sp*2);
+    if(r.kind==='e'&&r.e.eco&&!r.e.prov)provoke(r.e);
+    if(D){tracer(r.o.clone().add(V3(0,-.3,0)),r.end,pl>1?.04:.1,D.c);if(i===0)muzzle(r)}
+    if(r.kind!=='none')burst(r.end,D?D.c:0xffcc66,D&&pl===1?.25:.12);
+    resolveHit(r,S0.d*tdm(),D?D.hm:2);
+  }
+  if(D)try{agS(a)}catch(x){}else{a.thr=.3;snd('W')}
 }
 /* ================= SENJATA ================= */
 /* jangkauan serang musuh turun 20% */

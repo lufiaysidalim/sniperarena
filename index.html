@@ -3945,12 +3945,15 @@ const foeOn=k=>enemies.some(e=>e.fa===k&&!e.dead);
 const foeNm=k=>TT[k].n;
 function foePos(){for(let n=0;n<60;n++){const a=rnd(0,6.283),d=rnd(46,72),x=cl(p.x+Math.cos(a)*d,-MH+8,MH-8),z=cl(p.z+Math.sin(a)*d,-MH+8,MH-8);
   if(terrH(x,z)<-.3||solidAt(x,.5,z)||solidAt(x,1.5,z)||inShop(x,z,-3))continue;return{x,z}}return{x:cl(p.x+50,-MH+8,MH-8),z:p.z}}
+let HALO_G=null,HALO_M=null;
 function mkFoe(k,n,at,hpf){
   const tt=TT[k],ty=ET['fa_'+k],f=FA[k],o=mkAllyObj(k);
   o.type='fa_'+k;o.fa=k;o.rv=n||0;o.tt=null;o.hpMax=ty.hp*(DF().hp/2)*Math.pow(1.1,o.rv);o.hp=o.hpMax*(hpf||1);
   o.dmx0=Math.min(6,Math.pow(1.1,o.rv));o.dmx=o.dmx0;o.vy=0;o.gr=true;o.atk=rnd(.3,1);o.cd=rnd(.6,1.6);o.sk=rnd(8,14);o.sk2=rnd(10,20);o.mg=(f.mag||0);o.rl=0;o.ni=0;o.R=null;o.aw=10;o.fl=0;o.wt=0;o.wx=0;o.wz=0;o.los=false;o.lt=0;o.thr=0;o.seed=Math.random()*6;o.ph=o.ph||Math.random()*6;o.sd=Math.random()<.5?1:-1;o.sdt=rnd(1,3);o.boost=0;o.arm=0;o.shT=0;o.shAge=0;o.stk=0;o.mph=0;o.eco=0;
   const q=at||foePos();o.x=q.x;o.z=q.z;o.y=terrH(o.x,o.z)+(f.fly||0);o.g.position.set(o.x,o.y,o.z);o.g.userData.e=o;S.add(o.g);enemies.push(o);
   if(o.inn&&k==='rocky')o.inn.scale.setScalar(1.2);
+  if(!HALO_G){HALO_G=new THREE.TorusGeometry(.3,.05,8,28);HALO_M=new THREE.MeshBasicMaterial({color:0xff2a2a})}
+  {const h=new THREE.Mesh(HALO_G,HALO_M);h.rotation.x=Math.PI/2;h.position.y=(tt.h||2)+.4;h.userData.halo=1;o.g.add(h);o.halo=h}
   return o;
 }
 function foeStart(){

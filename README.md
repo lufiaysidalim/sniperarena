@@ -38,7 +38,7 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
   - Shoes: kecepatan +10% / +25% / +50%.
   - Vest: damage musuh ke badan dan bencana -10% / -25% / -50%.
   - Helm: damage musuh ke kepala -10% / -25% / -50%, waktu reload -10% / -25% / -50%.
-  - Glasses: bidikan dan goyangan -10% / -25% / -50%; level 2 sedikit auto aim, level 3 auto aim.
+  - Glasses: bidikan dan goyangan -10% / -25% / -50%; level 2 sedikit auto aim, level 3 auto aim. Setelah tembakan pertama mengenai musuh, arah tembakan ikut mengikuti musuh itu (selama 2,5 detik sejak kena terakhir); makin tinggi level Glasses, makin tepat dan makin kuat mengikuti.
   - Ikon dan levelnya tampil di kanan bawah, di bawah tombol isi ulang. Medkit memulihkan 50% nyawa.
 - **Rekan AI (maks 3, tiap tipe sekali):**
 
@@ -56,7 +56,7 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 | AXEL | Pegulat berkapak besar | Damage tim +15% (ke hantu −15%), damage diterima tim −10% | Serangan lambat, diincar setelah Bravo, darah 125% |
 | AUTO | Robot humanoid, darah 150% | Menyatu menjadi armor 15 detik saat nyawamu di bawah 20%: musuh melukai Auto, kamu pulih 1 HP per detik dan damage +50% | Kecepatan 75%, tidak bisa lari, cooldown 100 detik |
 | PEBBLE | Awan abu-abu di atas kepala | Saat nyawamu di bawah 20%, tim dalam 12 m berlindung 15 detik; serangan musuh dipantulkan 100% di detik 1, turun ke 0% di detik 10, lalu hanya melindungi | Tim tidak bisa menyerang atau disembuhkan di dalam, cooldown 90 detik |
-| BOUNCE | Bola hitam putih, darah 50% | Damage naik 10% berlipat tiap kill (20 tumpukan), menghindar 35%, kritis 35% | Hanya jarak dekat, rapuh |
+| BOUNCE | Bola hitam putih, darah 50% | Damage naik 10% berlipat tiap kill (20 tumpukan), menghindar 35%, kritis 35% | Jarak menengah (sampai 13 m), rapuh |
 
   Musuh dan bencana menyerang rekan juga. Rekan yang gugur kembali setelah 40 sampai 60 detik. Peluru rekan tidak habis. Shoes, Vest, Helm, dan Glasses milikmu ikut menguat rekan (kecepatan, daya tahan, reload, akurasi).
 - **Musuh jarak menengah dan jauh:** Laser Robot dan Alien (siang-malam); Mecha Drone, UFO, dan Penyihir kini menjadi bos.
@@ -220,7 +220,7 @@ Peta seluas 480 × 480 m. Bukit tinggi bertebing jurang di barat laut punya dana
 
 ## Daftar Agen AI (lengkap)
 
-Ada 24 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUSTANG, AURIX, BUNGLO, GAJARA, WEBRA, SPIKO, MYKRO) hanya boleh satu, dan tombol kemampuannya dipakai bersama (kiri granat ledak, atau tombol B).
+Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUSTANG, AURIX, BUNGLO, GAJARA, WEBRA, SPIKO, MYKRO) hanya boleh satu, dan tombol kemampuannya dipakai bersama (kiri granat ledak, atau tombol B).
 
 ### Aturan umum
 
@@ -260,6 +260,8 @@ Ada 24 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 | AXEL | 125% | 4,4 (98%) | Tim +15% (hantu −15%) | Pasif | Selalu | - | 12 m |
 | WEBRA | 70% | 6,0 (133%) | Jaring massal | Manual (+ otomatis) | 10 s | 120 s | 10 m |
 | BOUNCE | 50% | 6,6 (147%) | Tumpukan damage tiap kill, menghindar 35%, kritis 35% | Pasif | Selalu | - | 14 m |
+| CAPING | 70% | 7,0 (156%) | Melempar diri ke musuh; pusaran area saat musuh berkumpul | Otomatis | 20 s | 100 s (berkurang Helm) | 10 m |
+| LUNA | 50% | 2,7 (60%) naik 2% per tumpukan | Terkam musuh yang menyerangmu dan sasaran bertanda lingkaran merah | Otomatis | - | - | 6 m |
 
 ### Detail per agen
 
@@ -411,6 +413,17 @@ Ada 24 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - **Pasif:** semua damage ke musuh (kamu dan rekan) x1,15, tetapi ke hantu (Kuntilanak, Pocong, Tuyul, Bayangan Putih, Banaspati) x0,85. Damage yang diterima tim dikali 0,9 (berkurang 10%).
 - **Kekurangan:** serangan lambat, tidak bisa menyerang musuh terbang.
 
+#### CAPING (topi caping merah terbang)
+- **Darah:** 70%. **Gerak:** 7,0 m/s. Terbang di dekatmu dan tidak bisa dipukul musuh darat jarak dekat.
+- **Serangan:** melempar diri dengan cepat ke musuh dalam jarak dekat–menengah (sampai 14 m), damage 6, jeda 3 detik, lalu terbang kembali.
+- **Skill otomatis:** jika 3 musuh atau lebih berkumpul dalam 5 m, CAPING berputar di atas mereka selama **20 detik** (radius 6,5 m, area mengikuti kerumunan). Damage per detik dimulai dari 20% darah musuh yang tersisa di detik pertama, lalu turun merata sampai 0% di detik terakhir. Cooldown 100 s (berkurang Helm).
+
+#### LUNA (kucing hitam)
+- **Darah:** 50%. **Gerak awal:** 2,7 m/s (60% gerak pemain). Diincar musuh paling akhir.
+- **Serangan:** menyerang musuh yang menyerangmu dan sasaran yang kamu tandai dengan lingkaran merah (dalam 22 m darimu): mengejar, menerkam, lalu kembali. Damage 3, jeda 3 detik.
+- **Tumpukan:** tiap serangan yang kena menambah damage dan kecepatan gerak 2% (maks 50 tumpukan). Jika LUNA gugur, tumpukan berkurang 20.
+- **Saat aman:** LUNA naik dan duduk di bahu kananmu (terlihat di POV tubuh), lalu turun begitu ada musuh.
+
 #### WEBRA (laba-laba, hewan)
 - **Darah:** 70%. **Gerak:** 6,0 m/s. Prioritas -10.
 - **Otomatis:** menembak jaring ke satu musuh darat dalam 24 m tiap 4 s, musuh terjerat dan diam 3 detik. Tidak ada damage. Menjaga jarak minimal 7 m.
@@ -419,10 +432,10 @@ Ada 24 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 
 #### BOUNCE (bola hitam putih)
 - **Darah:** 50%. **Gerak:** 6,6 m/s (sedikit di bawah Kage).
-- **Serangan:** jarak dekat, damage awal 1,5 per detik. Tiap membunuh musuh (last hit milik Bounce sendiri) damage naik 10% berlipat, sampai 20 tumpukan (1,5 jadi sekitar 10,1; dengan kritis rata-rata 13,6 per detik).
+- **Serangan:** menembakkan dirinya seperti bola ke musuh sampai 13 m (jarak menengah), damage awal 1,5 per detik. Tiap membunuh musuh (last hit milik Bounce sendiri) damage naik 10% berlipat, sampai 20 tumpukan (1,5 jadi sekitar 10,1; dengan kritis rata-rata 13,6 per detik).
 - **Pasif:** menghindar 35% (tidak berlaku untuk serangan area dan bencana), kritis 35% (menyerang 2 kali sekaligus).
 - **Jika gugur:** tumpukan berkurang 10, kembali 40 sampai 60 detik kemudian.
-- **Kekurangan:** darah kecil, jarak dekat, mudah mati oleh serangan area dan bos.
+- **Kekurangan:** darah kecil, jarak menengah saja, mudah mati oleh serangan area dan bos.
 
 ### Efek lain yang perlu diketahui
 
@@ -1161,7 +1174,7 @@ Catatan umum:
 #### BOUNCE (bola hitam putih, darah 50%)
 - **Kekuatan:** damage naik sampai 10,8 per detik (14,5 dengan kritis) setelah 20 kill, menghindar 35%, gerak cepat.
 - **Combo:** AXEL (+15% damage tim, hantu −15%), BRAVO yang menjaga garis depan.
-- **Kelemahan:** hanya jarak dekat, rapuh, tidak menghindari area dan bencana, tumpukan turun 10 saat gugur.
+- **Kelemahan:** jarak serang hanya menengah, rapuh, tidak menghindari area dan bencana, tumpukan turun 10 saat gugur.
 - **Counter:** penembak jauh dan musuh terbang, bos dengan serangan area.
 
 ### Ringkasan cepat

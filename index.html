@@ -129,7 +129,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #pad button,#pad #js{pointer-events:auto}
 
 .pc #tmh{zoom:calc(2*var(--s));left:calc(env(safe-area-inset-left,0px) + 192px)}
-#pad #r2{position:fixed;right:calc(env(safe-area-inset-right,0px) + 14px);top:var(--r2t,120px)}
+#pad #r2{position:fixed;zoom:.95;right:calc((env(safe-area-inset-right,0px) + 14px)/.95);top:calc(var(--r2t,120px)/.95)}
 #fi{width:101px;height:101px;font-size:37px}#fw{margin-bottom:10px;margin-right:12px}#lc{transform:translate(-8px,0)}
 html:not(.rdy) body{visibility:hidden}
 @media (orientation:landscape) and (max-height:520px){#fi{width:79px;height:79px;font-size:29px}}
@@ -4772,7 +4772,7 @@ applyGQ();
 let PS=1;
 function setScale(){const ls=innerWidth>innerHeight;PS=PC?Math.max(.45,Math.min(2.5,Math.min(innerWidth/1912,innerHeight/957))):(ls?Math.max(.8,Math.min(1.6,Math.min(innerWidth/800,innerHeight/320))):1);document.documentElement.style.setProperty('--s',PS);document.documentElement.classList.toggle('ls',!PC&&ls);if(lastGM!==MGM()){lastGM=MGM();if(typeof syncMenu==='function'&&!$('mn').hidden)syncMenu()}fitPad();fitMenu();document.documentElement.classList.add('rdy')}
 function fitPad(){const pz=(PC?1.84:1)*PS,hz=(PC?2:1)*PS;$('pad').style.zoom=pz;const sb=document.querySelector('.sbtn');if(sb){const r=sb.getBoundingClientRect();if(r.width>0){$('tmh').style.left=(r.right+12*PS)/hz+'px';$('tmh').style.top=(r.top/hz-2)+'px'}}
-  const rd=$('rd').getBoundingClientRect();if(rd.height>0)$('pad').style.setProperty('--r2t',(rd.bottom+PS)/pz+'px')}
+  const rd=$('rd').getBoundingClientRect();if(rd.height>0)$('pad').style.setProperty('--r2t',(rd.bottom+12*PS)/pz+'px')}
 setScale();addEventListener('resize',setScale);addEventListener('load',setScale);setTimeout(setScale,300);
 /* ================= INFO (tombol i) ================= */
 const IP=$('ip'),IPB=$('ipb'),IPT=$('ipt'),IPD=$('ipd');

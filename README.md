@@ -413,10 +413,12 @@ Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - **Pasif:** semua damage ke musuh (kamu dan rekan) x1,15, tetapi ke hantu (Kuntilanak, Pocong, Tuyul, Bayangan Putih, Banaspati) x0,85. Damage yang diterima tim dikali 0,9 (berkurang 10%).
 - **Kekurangan:** serangan lambat, tidak bisa menyerang musuh terbang.
 
+**Animasi serangan fisik rekan AI:** agen yang menyerang dengan senjata dekat atau tubuhnya kini bergerak saat menyerang. AXEL dan BRAVO menebas dari atas, BRUTUS menghantam dengan dua tangan, KAGE menebas menyamping, MEDIKA, VITO, TWIN, dan BUNGLO (wujud kamu) menusuk, AUTO meninju, GAJARA membanting, AURIX menukik, dan BUNGLO biasa menerjang. Badan agen maju ke arah musuh saat mengenai, lalu kembali ke tempatnya. LUNA melompat menerkam dan CAPING terbang menyambar, lalu keduanya kembali ke posisi awal. Di mode coba agen, gerakan yang sama muncul saat kamu menyerang.
+
 #### CAPING (topi caping merah terbang)
 - **Darah:** 70%. **Gerak:** 7,0 m/s. Terbang di dekatmu dan tidak bisa dipukul musuh darat jarak dekat.
 - **Serangan:** melempar diri dengan cepat ke musuh dalam jarak dekat–menengah (sampai 14 m), damage 6, jeda 3 detik, lalu terbang kembali.
-- **Skill otomatis:** jika 3 musuh atau lebih berkumpul dalam 5 m, CAPING berputar di atas mereka selama **20 detik** (radius 6,5 m, area mengikuti kerumunan). Damage per detik dimulai dari 20% darah musuh yang tersisa di detik pertama, lalu turun merata sampai 0% di detik terakhir. Cooldown 100 s (berkurang Helm).
+- **Skill otomatis:** jika 3 musuh atau lebih berkumpul dalam 5 m, CAPING berputar di atas mereka selama **20 detik** (radius 6,5 m, area mengikuti kerumunan). Damage per detik dimulai dari 10% darah musuh yang tersisa di detik pertama, lalu turun merata sampai 0% di detik terakhir. Cooldown 100 s (berkurang Helm).
 
 #### LUNA (kucing hitam)
 - **Darah:** 50%. **Gerak awal:** 2,7 m/s (60% gerak pemain). Diincar musuh paling akhir.

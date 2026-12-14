@@ -2876,7 +2876,7 @@ const TT={
  sena:{n:'SENA',lsh:88,col:'#ffd23a',hp:.9,r:.5,h:1.9,targ:1,spd:4.5,desc:'Sniper wanita berbaju kuning. Damage 13, jeda 2 dtk, akurasi 85%, jangkauan 90 m (ideal 25–80 m). Mengincar bos, lalu musuh terkuat. Mundur jika musuh <12 m. Tanpa reload. Darah 90%.'},
  rumi:{n:'RUMI',lsh:16,col:'#ff7ad8',hp:1,r:.5,h:1.9,targ:1,spd:4.6,desc:'Penembak energi tiga proyektil: damage 3 per proyektil (9 jika kena semua), jeda 2,2 dtk, akurasi 75%, jangkauan 70 m, percikan radius 2 m. Menyerang darat dan udara. Darah 100%.'},
  jagra:{n:'JAGRA',lsh:14,col:'#8ce05a',hp:1.1,r:.5,h:2,targ:1,spd:4.8,desc:'Ranger berkarabin otomatis. Damage 4,5, jeda 0,9 dtk, akurasi 80%, jarak ideal 8–30 m (maks 38 m). Mengincar musuh terdekat, mundur jika <6 m. Darah 110%.'}
-,caping:{n:'CAPING',lsh:10,col:'#d42020',hp:.7,r:.4,h:.8,targ:1,spd:7,pri:-5,desc:'Topi caping kerucut merah yang terbang. Menyerang jarak dekat–menengah: melempar diri dengan cepat ke musuh (damage 6, jeda 3 dtk) lalu terbang kembali. Skill otomatis saat musuh berkumpul: pusaran area radius 6,5 m selama 20 dtk, damage per detik mulai 20% darah musuh tersisa lalu menurun sampai 0% di detik terakhir (cooldown 100 dtk). Darah 70%.'},
+,caping:{n:'CAPING',lsh:10,col:'#d42020',hp:.7,r:.4,h:.8,targ:1,spd:7,pri:-5,desc:'Topi caping kerucut merah yang terbang. Menyerang jarak dekat–menengah: melempar diri dengan cepat ke musuh (damage 6, jeda 3 dtk) lalu terbang kembali. Skill otomatis saat musuh berkumpul: pusaran area radius 6,5 m selama 20 dtk, damage per detik mulai 10% darah musuh tersisa lalu menurun sampai 0% di detik terakhir (cooldown 100 dtk). Darah 70%.'},
  luna:{n:'LUNA',lsh:6,col:'#8d939e',hp:.5,r:.3,h:.6,targ:1,spd:2.7,pri:-30,desc:'Kucing hitam yang selalu berada di dekatmu. Menyerang musuh yang menyerangmu dan sasaran yang ditandai lingkaran merah (dekat–menengah): mengejar, menerkam, lalu kembali. Damage 3, jeda 3 dtk; tiap serangan yang kena menaikkan damage dan kecepatan gerak 2% (maks 50 tumpukan). Gerak awal 60% pemain, darah 50%. Diincar musuh paling akhir. Gugur: tumpukan berkurang 20. Saat aman, naik dan duduk di bahu kananmu.'}
 };
 const TTK=Object.keys(TT).sort((a,b)=>TT[a].n.localeCompare(TT[b].n));
@@ -3953,15 +3953,16 @@ const foeOn=k=>enemies.some(e=>e.fa===k&&!e.dead);
 const foeNm=k=>TT[k].n;
 function foePos(){for(let n=0;n<60;n++){const a=rnd(0,6.283),d=rnd(46,72),x=cl(p.x+Math.cos(a)*d,-MH+8,MH-8),z=cl(p.z+Math.sin(a)*d,-MH+8,MH-8);
   if(terrH(x,z)<-.3||solidAt(x,.5,z)||solidAt(x,1.5,z)||inShop(x,z,-3))continue;return{x,z}}return{x:cl(p.x+50,-MH+8,MH-8),z:p.z}}
-let HALO_G=null,HALO_M=null;
+let HALO_G=null,HALO_M=null,BAR_G=null,BAR_M=null;
+function foeBars(){for(const e of enemies){if(!e.bar)continue;const f=e.dead?0:Math.max(0,Math.min(1,e.hp/(e.hpMax||1)));e.bar.visible=!e.dead&&f>0;if(!e.bar.visible)continue;if(Math.abs(f-e.barV)>.002){e.barV=f;e.barF.scale.x=Math.max(.001,f);e.barF.position.x=-(1-f)*.55}e.bar.rotation.y=Math.atan2(cam.position.x-e.x,cam.position.z-e.z)-e.g.rotation.y}}
 function mkFoe(k,n,at,hpf){
   const tt=TT[k],ty=ET['fa_'+k],f=FA[k],o=mkAllyObj(k);
   o.type='fa_'+k;o.fa=k;o.rv=n||0;o.tt=null;o.hpMax=ty.hp*(DF().hp/2)*Math.pow(1.1,o.rv);o.hp=o.hpMax*(hpf||1);
   o.dmx0=Math.min(6,Math.pow(1.1,o.rv));o.dmx=o.dmx0;o.vy=0;o.gr=true;o.atk=rnd(.3,1);o.cd=rnd(.6,1.6);o.sk=rnd(8,14);o.sk2=rnd(10,20);o.mg=(f.mag||0);o.rl=0;o.ni=0;o.R=null;o.aw=10;o.fl=0;o.wt=0;o.wx=0;o.wz=0;o.los=false;o.lt=0;o.thr=0;o.seed=Math.random()*6;o.ph=o.ph||Math.random()*6;o.sd=Math.random()<.5?1:-1;o.sdt=rnd(1,3);o.boost=0;o.arm=0;o.shT=0;o.shAge=0;o.stk=0;o.mph=0;o.eco=0;
   const q=at||foePos();o.x=q.x;o.z=q.z;o.y=terrH(o.x,o.z)+(f.fly||0);o.g.position.set(o.x,o.y,o.z);o.g.userData.e=o;S.add(o.g);enemies.push(o);
   if(o.inn&&k==='rocky')o.inn.scale.setScalar(1.2);
-  if(!HALO_G){HALO_G=new THREE.TorusGeometry(.3,.05,8,28);HALO_M=new THREE.MeshBasicMaterial({color:0xff2a2a})}
-  {const h=new THREE.Mesh(HALO_G,HALO_M);h.rotation.x=Math.PI/2;h.position.y=(tt.h||2)+.4;h.userData.halo=1;o.g.add(h);o.halo=h}
+  if(!HALO_G){HALO_G=new THREE.PlaneGeometry(1.2,.15);HALO_M=new THREE.MeshBasicMaterial({color:0x101010,transparent:true,opacity:.75,depthWrite:false});BAR_G=new THREE.PlaneGeometry(1.1,.09);BAR_M=new THREE.MeshBasicMaterial({color:0xff2a2a,depthWrite:false})}
+  {const B=new THREE.Group(),bg=new THREE.Mesh(HALO_G,HALO_M),fl=new THREE.Mesh(BAR_G,BAR_M);fl.position.z=.01;bg.renderOrder=20;fl.renderOrder=21;B.add(bg);B.add(fl);B.position.y=(tt.h||2)+.5;o.g.add(B);o.bar=B;o.barF=fl;o.barV=1}
   return o;
 }
 function foeStart(){
@@ -3994,6 +3995,7 @@ function foePhase(dt){
     if(foePT>=30){foePh=3;tod=.5;foeNoon=true;foeNext=10;foeNotif=5;foeBirdT=12}}
 }
 function foeTick(dt){
+  if(foeMode)foeBars();
   if(foeNotif>0&&foeMode){foeNotif-=dt;banner('Pertarungan Ini Tidak Akan Berhenti Hingga Dirimu Menyerah')}
   if(foeMode&&foeNoon&&!agMode&&!over){foeBirdT-=dt;if(foeBirdT<=0){foeBirdT=12+Math.random()*12;snd('bird')}}
   if(!foeMode||agMode||over||!foeNoon)return;
@@ -4126,8 +4128,9 @@ function foeEndPs(e,dead){
 
 /* ===== mode uji ke-12: jadi agen ===== */
 const AGC=['neon','rocky'],AGF=['kuda','disar','roboto'],AGM=['rocky','roboto','ninja'],AGSC=['hayha','sena'],AGFREE=['alap'];
+let agCk=0;
 function agStart(){
-  agMode=true;foeMode=true;foeNoon=true;foeNext=1e9;tod=.5;wAuto=false;tAuto=false;wk='clear';jumForce=false;nextT=1e9;calm=true;wInit=true;
+  agCk=0;agMode=true;foeMode=true;foeNoon=true;foeNext=1e9;tod=.25;wAuto=false;tAuto=false;wk='clear';jumForce=false;nextT=1e9;calm=true;wInit=true;
   for(const e of enemies.slice()){if(e.eco)continue;S.remove(e.g);const i=enemies.indexOf(e);if(i>=0)enemies.splice(i,1)}
   for(const q of projs)S.remove(q.m);projs.length=0;
   if(!agW0)agW0={wpn:WANT.wpn,ammo:WANT.ammo,gre:WANT.gre,grs:WANT.grs};
@@ -4354,7 +4357,7 @@ function cpCluster(){
 }
 function cpSkill(a,dt){
   if(cpT>0){
-    cpT-=dt;const rate=.2*Math.max(0,cpT/20),R=6.5;
+    cpT-=dt;const rate=.1*Math.max(0,cpT/20),R=6.5;
     {let c=0,sx=0,sz=0;for(const e of enemies)if(!e.dead&&Math.hypot(e.x-cpX,e.z-cpZ)<10){c++;sx+=e.x;sz+=e.z}
      if(c){const mx=sx/c-cpX,mz=sz/c-cpZ,md=Math.hypot(mx,mz);if(md>.2){const st=Math.min(md,7*dt);cpX+=mx/md*st;cpZ+=mz/md*st}}}
     for(const e of enemies){if(e.dead)continue;if(Math.hypot(e.x-cpX,e.z-cpZ)<R)hitA(e,e.hp*rate*dt,false,true)}
@@ -4853,8 +4856,8 @@ function waveFx(){
   return null;
 }
 function updWeather(dt){
-  if(foeMode){tAuto=false;if(!agMode){wAuto=false;wk='clear'}jumForce=false;if(!foeNoon)foePhase(dt);else tod=.5;jumOn=false}else if(started){tAuto=true;jumForce=false;if(wave>=1)wAuto=true}
-  if(started&&!over&&dt>0&&!foeMode&&SEC&&SEC.end&&secT>0)tod=.5+.25*(1-cl(secT/30,0,1));
+  if(foeMode){tAuto=false;if(!agMode){wAuto=false;wk='clear'}jumForce=false;if(!foeNoon)foePhase(dt);else if(agMode){if(dt>0)agCk+=dt;tod=(.25+agCk/120)%1}else tod=.5;jumOn=false}else if(started){tAuto=true;jumForce=false;if(wave>=1)wAuto=true}
+  if(started&&!over&&dt>0&&!foeMode&&SEC&&!SEC.ag&&secT>0)tod=(.25+SEC.span*(1-cl(secT/SEC.pre,0,1)))%1;
   else if(started&&!over&&dt>0&&!foeMode){const tg0=(clkHours()%24)/24,d=((tg0-tod+1.5)%1)-.5,ad=Math.abs(d);if(ad<.012)tod=tg0;else tod=(tod+Math.sign(d)*Math.min(ad,dt*.15)+1)%1}
   {const fx=foeMode?null:waveFx();fxCap=lp(fxCap,fx?fx.cap:1,Math.min(1,dt*.5));redK=lp(redK,fx&&fx.red||0,Math.min(1,dt*.4));
    if(fx&&fx.wk&&!busy()){wk=fx.wk;fxWk=fx.wk;wTimer=Math.max(wTimer,5)}else if(fxWk&&!fx){fxWk='';wk='clear';wTimer=rnd(20,40)}}
@@ -5507,11 +5510,11 @@ function secPick(o){
   if(started||over){over=false;reset()}
   SEC={w:o[0]||50,k:o[1],c:o[2],end:!o[0],ag:o[0]<0};TSEL=o[1];ASEL=SEC.w>=30?2:1;
   mode=1;team.length=0;
-  $('mnsec').textContent='Uji coba: '+(SEC.end?'Gelombang Tanpa Henti':'Gelombang '+SEC.w)+' · saldo '+SEC.c+' · maks '+TSEL+' rekan AI. '+(SEC.end?'Mode tanpa henti (seperti setelah bos 50 kalah) dimulai 30 detik setelah mulai.':'Musuh gelombang itu muncul 30 detik setelah mulai.');$('mnsec').hidden=false;
-  if(SEC.ag)$('mnsec').textContent='Uji coba: jadi agen. Pilih agen yang akan dimainkan, lalu MULAI. Siang terus, tanpa musuh, misi, bencana, dan senjata. Tahan tombol tembak untuk menyerang; hewan dan truk tersedia.';
+  $('mnsec').textContent='Uji coba: '+(SEC.end?'Gelombang Tanpa Henti':'Gelombang '+SEC.w)+' · saldo '+SEC.c+' · maks '+TSEL+' rekan AI. '+(SEC.end?'Mulai pagi 06:00; 1 menit kemudian jam 18:00 mode tanpa henti dimulai (seperti setelah bos 50 kalah).':(SEC.w>=31?'Mulai pagi 06:00; 1 menit kemudian jam 18:00 gelombang itu dimulai.':'Mulai pagi 06:00; 2 menit kemudian (satu hari penuh) gelombang itu dimulai jam 06:00.'));$('mnsec').hidden=false;
+  if(SEC.ag)$('mnsec').textContent='Uji coba: jadi agen. Pilih agen yang akan dimainkan, lalu MULAI. Mulai pagi 06:00, siklus 24 jam (1 menit pagi ke sore, 1 menit sore ke pagi), tanpa musuh, misi, bencana, dan senjata. Tahan tombol tembak untuk menyerang; hewan dan truk tersedia.';
   syncMenu();
 }
-function secApply(){if(SEC.ag){coins=0;TMX=1;ANMAX=1;secT=0;agStart();return}coins=SEC.c;TMX=SEC.k;ANMAX=SEC.w>=30?2:1;secT=30;banner(SEC.end?'Uji coba: mode tanpa henti dimulai 30 detik lagi':'Uji coba: gelombang '+SEC.w+' dimulai 30 detik lagi')}
+function secApply(){if(SEC.ag){coins=0;TMX=1;ANMAX=1;secT=0;agStart();return}coins=SEC.c;TMX=SEC.k;ANMAX=SEC.w>=30?2:1;const ev=SEC.end||SEC.w>=31;SEC.pre=ev?60:120;SEC.span=ev?.5:1;secT=SEC.pre;tod=.25;nextT=1e9;wInit=true;calm=true;banner(SEC.end?'Uji coba: dimulai pagi 06:00, tanpa henti dimulai sore 1 menit lagi':'Uji coba: dimulai pagi 06:00, gelombang '+SEC.w+' dimulai '+(ev?'jam 18:00 (1 menit lagi)':'jam 06:00 besok (2 menit lagi)'))}
 function secTick(dt){
   if(!SEC||secT<=0||!started||over||isPaused())return;
   secT-=dt;

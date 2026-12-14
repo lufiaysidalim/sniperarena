@@ -2857,7 +2857,7 @@ const TT={
  neon:{n:'LUMIO',lsh:3,col:'#fff2a0',hp:.5,r:.5,h:1.5,targ:1,spd:0,desc:'Robot lampu yang melayang di atasmu. Malam: lampu selalu menyala; hantu di cahayanya kehilangan 4% darah tersisa per detik. Menembak musuh terbang saja (1 damage/dtk siang, 2 malam). Hanya diincar dan dilukai serangan udara. Darah 50%.'},
  monster:{n:'BRUTUS',lsh:16,col:'#7fe06a',hp:3.5,r:1.1,h:3.6,targ:1,spd:2.08,pri:45,desc:'Raksasa hijau berdarah 350%, tetapi gerak, serangan, dan damage hanya 40%. Memukul dari dekat; melempar batu ke musuh darat 5–18 m (damage 4, jeda 15 dtk). Paling diincar musuh setelah BUNGLO berubah.'},
  kuda:{n:'MUSTANG',an:1,lsh:8,col:'#c88a50',hp:1,r:.8,h:2.2,targ:0,spd:6.8,desc:'Kuda pembawa barang. Rekan lain +20% gerak dan jeda serang −10%. Slot senjata 10, peluru x4. Tidak bisa mati dan tidak diserang; saat kamu kalah, kabur ke tempat aman.'},
- hayha:{n:'HA-YHA',lsh:72,col:'#c8c8c8',hp:.8,r:.5,h:2,targ:1,spd:4.6,desc:'Sniper berbaju hitam dengan 50 Cow. Akurat sampai 100 m. Bersembunyi di semak saat musuh mendekat. Reload 10 dtk, lemah di jarak dekat. Darah 80%.'},
+ hayha:{n:'HA-YHA',lsh:72,col:'#c8c8c8',hp:.8,r:.5,h:2,targ:1,spd:4.6,desc:'Sniper berbaju hitam dengan 50 Cow. Akurat sampai 100 m. Bersembunyi di semak saat musuh mendekat. Reload 10 dtk (langsung isi ulang saat peluru kurang dari 2 dan saat kabur), lemah di jarak dekat. Darah 80%.'},
  disar:{n:'SENTRA',lsh:8,col:'#ffd23a',hp:1.2,r:.8,h:2.2,targ:1,spd:5,desc:'Robot anti bencana. Damage semua bencana jadi 30% (25% kemungkinan 20%). Tidak bisa melawan musuh. Darah 120%.'},
  rambo:{n:'BRAVO',lsh:14,col:'#9ab070',hp:1.5,r:.55,h:2.2,targ:1,spd:5,pri:30,desc:'Tentara dengan shotgun dan pentungan. Kuat di jarak dekat–menengah, lemah di jauh. Paling diincar musuh. Darah 150%.'},
  ninja:{n:'KAGE',lsh:18,col:'#ff5a5a',hp:.8,r:.5,h:2,targ:1,spd:7.4,desc:'Berpedang merah. Tim menghilang 5 dtk dan 20% lebih cepat (cooldown 120 dtk). Melempar shuriken ke penembak sampai 18 m (damage 6, jeda 30 dtk). Darah 80%.'},
@@ -2962,7 +2962,7 @@ function mkAlly(type,i){
   o.g.position.set(o.x,o.y,o.z);S.add(o.g);allies.push(o);return o;
 }
 const SNP=new Set(['hayha','sena']);const PRF={hayha:20,sena:25,rumi:8,jagra:8,mafia:5},PCT=new Set(['alap','landak','temonggo']);
-function findE(a,rng,f){if(agMode&&a===agA)return agAimT(a,rng);let b=null,bs=1e9,bd=0;const al=a&&a.tt&&a.type,mn=al?PRF[al]:0,pc=al&&PCT.has(al);
+function findE(a,rng,f){if(agMode&&a===agA)return(agCfg(a)||AGMEL[a.type])?null:agAimT(a,rng,f);let b=null,bs=1e9,bd=0;const al=a&&a.tt&&a.type,mn=al?PRF[al]:0,pc=al&&PCT.has(al);
   for(const e of enemies){if(e.dead||e.fa==='kuda'||e.fa==='rocky'||e.invT>0)continue;const d=Math.hypot(e.x-a.x,e.z-a.z);if(d>=rng||(f&&!f(e,d)))continue;
     if((e.fa==='monster'||e.fa==='disar')&&d>4.5)continue;
     let s=d;
@@ -4192,13 +4192,13 @@ function agWeaponInfo(a){
   if(mx)main+=a.rlM?'  mengisi…':a.rlW?'  habis, tekan 🔄':'  '+a.mag+'/'+mx+'  [∞]';else main+='  ∞';
   return main+'<br><small>'+w[1]+'</small>';
 }
-function agAimT(a,rng){
+function agAimT(a,rng,f){
   if(!K.fire||over)return null;
   const cp=Math.cos(p.pitch),dx=-Math.sin(p.yaw)*cp,dy=Math.sin(p.pitch),dz=-Math.cos(p.yaw)*cp,ox=p.x,oy=p.y+1.6,oz=p.z;
   let b=null,ba=9,bd=0;
   for(const e of enemies.concat(wild)){
     if(e.dead||e.fa==='kuda'||e.fa==='rocky')continue;
-    const vx=e.x-ox,vy=(e.y||0)+1-oy,vz=e.z-oz,d=Math.hypot(vx,vy,vz);if(d<.5||d>rng)continue;
+    const vx=e.x-ox,vy=(e.y||0)+1-oy,vz=e.z-oz,d=Math.hypot(vx,vy,vz);if(d<.5||d>rng||(f&&!f(e,d)))continue;
     const an=Math.acos(Math.max(-1,Math.min(1,(vx*dx+vy*dy+vz*dz)/d))),th=Math.max(.1,2.2/d);
     if(an<th&&an<ba){ba=an;b=e;bd=Math.hypot(vx,vz)}}
   if(!b)return null;
@@ -4650,7 +4650,7 @@ function coAgDie(){
 function coRevCost(){return 25*co.deadN}
 function coRevive(pay){
   if(pay){const c=coRevCost();if(coins<c){banner('Koin kurang ('+c+')');return}coins-=c}
-  co.dead=false;co.inv=3;hp=100;co.spec=false;
+  co.dead=false;co.inv=3;hp=100;co.spec=false;agPc=null;agTk=0;
   p.x=co.mc.x+2;p.z=co.mc.z+2;p.y=terrH(p.x,p.z);p.vy=0;
   if(agA)agA.g.visible=!!tps;
   const d=$('cod');if(d)d.style.display='none';banner('Agen bangkit! Kebal 3 detik');snd('chime');

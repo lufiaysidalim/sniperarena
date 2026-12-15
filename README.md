@@ -602,7 +602,7 @@ Hadiah koin sama dengan hewan aslinya. Hewan mutasi bisa dirasuki MYKRO seperti 
 | 8 | Banaspati Biru | gel. 40, malam | 15,2 | 3,6 | Bola api 11,2, sentuh 11,2 | 25 | api biru |
 | 9 | Hantu Kabut | gel. 40, malam | 18 | 3,7 | Sentuh 13, jeda 1,4 s | 25 | kabut lebar, ekor menjuntai, lengan panjang bercakar |
 | 10 | Wewe Gombel | gel. 37 sampai 40, malam | 20,4 | 2,8 | Jeritan 15, jeda 3 s | 20 | biru pucat |
-| 11 | Pocong Hitam | gel. 37 sampai 40, malam | 20,4 | 4,8 | Tubrukan 15,6, jeda 1,5 s | 20 | hitam |
+| 11 | Pocong Merah | gel. 37 sampai 40, malam | 20,4 | 4,8 | Tubrukan 15,6, jeda 1,5 s | 20 | hitam |
 | 12 | Kuntilanak Merah | gel. 38 sampai 39, malam | 26,4 | 2,1 | Jeritan 18, jeda 3 s | 20 | merah darah |
 
 **Bos babak ini:**
@@ -705,7 +705,7 @@ Semua angka **Normal**. "Dasar" adalah damage sebelum pengali kesulitan (Mudah x
 | Pocong | 32 sampai 50 | 12 (6) | Tubrukan 12, jeda 1,5 s | 2 m | 8 |
 | Tuyul | 33 sampai 50 | 6 (3) | Lempar batu 5, jeda 1,8 sampai 2,8 s; curi koin 2 per detik | batu 24 m, curi koin 3 m | 2,2 (+2 koin) |
 | Banaspati | 34 sampai 50 | 8 (4), terbang | Bola api 8 (jeda 1 s), sentuh 8 (jeda 1,5 s) | bola api 3 sampai 24 m, sentuh 2,2 m | 8 |
-| Gundul Pringis / Kuntilanak Merah / Wewe Gombel / Pocong Hitam / Kuyang / Hantu Kabut / Banaspati Biru | 36 sampai 40 | sekitar x1,7 sampai x2 dari biasa | x1,25 sampai x1,4 dari biasa | sama | - |
+| Gundul Pringis / Kuntilanak Merah / Wewe Gombel / Pocong Merah / Kuyang / Hantu Kabut / Banaspati Biru | 36 sampai 40 | sekitar x1,7 sampai x2 dari biasa | x1,25 sampai x1,4 dari biasa | sama | - |
 | Robot Gigant Tank | 10 sampai 50 | 28,8 | Meriam 18 (ledakan 3 m), jeda 2,8 s | 24 m | 6,5 |
 | Kuntilanak Hitam | 46 sampai 50 | 31,2 | Jeritan 21,6, jeda 3 s | 2,6 m | 7,2 |
 | UFO Raksasa (bos, gel. 30) | - | 800 (400) | Laser ledak area radius 7 m: 20 (jeda 5 s), sinar cahaya di bawah UFO 9 per 1 s | 76 m, sinar radius 4 m | 4 |
@@ -894,7 +894,7 @@ Varian babak ini (12): Robot, Robot Cepat, Drone, Alien Gemuk, Laser Robot, Dron
 
 ### Babak 4: Kebangkitan Gaib (31-40)
 
-Varian babak ini (12): Kuntilanak, Bayangan Putih, Pocong, Tuyul, Banaspati, Kuyang, Gundul Pringis, Wewe Gombel, Pocong Hitam, Kuntilanak Merah, Hantu Kabut, Banaspati Biru.
+Varian babak ini (12): Kuntilanak, Bayangan Putih, Pocong, Tuyul, Banaspati, Kuyang, Gundul Pringis, Wewe Gombel, Pocong Merah, Kuntilanak Merah, Hantu Kabut, Banaspati Biru.
 
 | Gel. | Waktu | Jumlah varian | Jumlah musuh (Mudah / Normal / Susah) | Jenis musuh | Bos |
 |---|---|---|---|---|---|
@@ -904,10 +904,10 @@ Varian babak ini (12): Kuntilanak, Bayangan Putih, Pocong, Tuyul, Banaspati, Kuy
 | 34 | Mulai 18.00, hujan-kabut | 4 | 51 / 68 / 88 | Kuntilanak, Pocong, Tuyul, Banaspati | - |
 | 35 | Mulai 18.00, hujan-kabut | 5 | 54 / 72 / 94 | Kuntilanak, Pocong, Bayangan Putih, Tuyul, Banaspati | DRACULA (darah 880, Malam) |
 | 36 | Mulai 18.00, hujan-kabut | 5 | 54 / 72 / 94 | Banaspati, Bayangan Putih, Tuyul, Kuyang, Gundul Pringis | - |
-| 37 | Mulai 18.00, hujan-kabut | 6 | 57 / 76 / 99 | Kuntilanak, Pocong, Bayangan Putih, Wewe Gombel, Pocong Hitam, Gundul Pringis | - |
+| 37 | Mulai 18.00, hujan-kabut | 6 | 57 / 76 / 99 | Kuntilanak, Pocong, Bayangan Putih, Wewe Gombel, Pocong Merah, Gundul Pringis | - |
 | 38 | Mulai 18.00, hujan-kabut | 7 | 60 / 80 / 104 | Kuntilanak, Pocong, Banaspati, Gundul Pringis, Kuntilanak Merah, Tuyul, Bayangan Putih | - |
-| 39 | Mulai 18.00, hujan-kabut | 8 | 63 / 84 / 109 | Kuntilanak, Pocong, Bayangan Putih, Tuyul, Banaspati, Wewe Gombel, Pocong Hitam, Kuntilanak Merah | - |
-| 40 | Mulai 18.00, hujan-kabut | 10 | 63 / 84 / 109 | Kuntilanak, Pocong, Bayangan Putih, Tuyul, Banaspati, Wewe Gombel, Pocong Hitam, Kuyang, Hantu Kabut, Banaspati Biru | GENDRUWO PENGUASA HUTAN (darah 1200, Malam) |
+| 39 | Mulai 18.00, hujan-kabut | 8 | 63 / 84 / 109 | Kuntilanak, Pocong, Bayangan Putih, Tuyul, Banaspati, Wewe Gombel, Pocong Merah, Kuntilanak Merah | - |
+| 40 | Mulai 18.00, hujan-kabut | 10 | 63 / 84 / 109 | Kuntilanak, Pocong, Bayangan Putih, Tuyul, Banaspati, Wewe Gombel, Pocong Merah, Kuyang, Hantu Kabut, Banaspati Biru | GENDRUWO PENGUASA HUTAN (darah 1200, Malam) |
 
 ### Babak 5: Kiamat dan Penguasa Dunia (41-50)
 
@@ -944,7 +944,7 @@ Musuh berikut punya nama, warna, dan ukuran sendiri, dan muncul di gelombang akh
 | Gundul Pringis | Pocong | 10,8 | x1 dari dasar | x1,4 | x1 | kulit gelap, botak |
 | Kuntilanak Merah | Kuntilanak | 26,4 | x1,5 dari dasar | x0,9 | x1,1 | merah |
 | Wewe Gombel | Kuntilanak | 20,4 | x1,2 dari dasar | x1,2 | x1,1 | biru pucat |
-| Pocong Hitam | Pocong | 20,4 | x1,3 dari dasar | x1,1 | x1,1 | hitam |
+| Pocong Merah | Pocong | 20,4 | x1,3 dari dasar | x1,1 | x1,1 | merah bermahkota emas |
 | Kuyang | Tuyul | 12 | x1,3 dari dasar | x1 | x1,2 | merah muda, usus menjuntai |
 | Hantu Kabut | Bayangan Putih | 18 | x1,3 dari dasar | x1,1 | x1,1 | biru pucat |
 | Banaspati Biru | Banaspati | 15,2 | x1,4 dari dasar | x1 | x1,2 | api biru |

@@ -1512,6 +1512,28 @@ function hideMeshes(g){g.children.forEach(c=>{if(c.geometry)c.visible=false;else
 function decorVar(o,k){
   if(k==='biru'){bnColors(o,0xd8f4ff,0x3a8aff,0x1a50ff,[0x2a70ff,0x80c0ff],0x2a60ff);return}
   const M=o.mat;if(!M)return;
+  if(k==='pmewah'||k==='kmewah'){
+    const gm=new THREE.MeshLambertMaterial({vertexColors:true,emissive:0x4a3000}),au=0xf2c14e,ad=0xb8860b,rb=0xff2040,cl=0x9a0f1f,B=[],Hd=[];
+    if(k==='pmewah'){
+      for(const y of [.4,.75,1.1,1.45]){const r=.3-.06*((y-.15)/1.5)+.03;B.push(cyg(r,r,.07,au,0,y,0,0,0,0,14))}
+      B.push(bxg(.62,.09,.06,au,0,1.15,.27,0,0,.75),spg(.075,au,0,1.2,.29,1,1,.5,8,6),spg(.035,rb,0,1.2,.33,1,1,.6,6,5));
+      B.push(bxg(.6,1.35,.04,cl,0,1.0,-.3,.12,0,0),bxg(.62,.05,.06,au,0,.34,-.3,.12,0,0),bxg(.05,1.3,.05,au,.3,1.0,-.3,.12,0,0),bxg(.05,1.3,.05,au,-.3,1.0,-.3,.12,0,0));
+      B.push(cyg(.3,.3,.05,au,0,.08,0,0,0,0,14));
+      Hd.push(cyg(.2,.21,.07,au,0,.17,0,0,0,0,14));
+      for(let i=0;i<8;i++){const a=i*Math.PI/4;Hd.push(cng(.03,.13+(i%2)*.05,au,Math.sin(a)*.19,.27,Math.cos(a)*.19,0,0,0,4));if(i%2===0)Hd.push(spg(.022,rb,Math.sin(a)*.2,.19,Math.cos(a)*.2,1,1,1,5,4))}
+      Hd.push(spg(.04,rb,0,.2,.22,1,1,.6,6,5));
+    }else{
+      B.push(cyg(.27,.28,.09,au,0,1.15,0,0,0,0,16),spg(.065,au,0,1.15,.28,1,1,.5,8,6),spg(.032,rb,0,1.15,.32,1,1,.6,6,5));
+      B.push(cyg(.63,.63,.05,au,0,.12,0,0,0,0,24),cyg(.47,.47,.04,au,0,.55,0,0,0,0,20),cyg(.33,.33,.04,au,0,.9,0,0,0,0,18));
+      B.push(bxg(.95,1.65,.04,cl,0,1.15,-.34,.14,0,0),bxg(.97,.05,.06,au,0,.35,-.4,.14,0,0),bxg(.05,1.6,.05,au,.48,1.15,-.34,.14,0,0),bxg(.05,1.6,.05,au,-.48,1.15,-.34,.14,0,0));
+      for(let i=0;i<11;i++){const a=-1.3+i*.26;B.push(spg(.022,au,Math.sin(a)*.2,1.7-Math.abs(a)*.08,Math.cos(a)*.2,1,1,1,5,4));if(i%5===0)B.push(spg(.034,rb,Math.sin(a)*.21,1.66-Math.abs(a)*.08,Math.cos(a)*.21,1,1,1,5,4))}
+      for(let i=0;i<7;i++){const a=-1.05+i*.35;Hd.push(cng(.025,.12+(i===3?.1:0),au,Math.sin(a)*.15,.15+Math.cos(a)*.1,.09,0,0,0,4))}
+      Hd.push(spg(.036,rb,0,.26,.1,1,1,.6,6,5),spg(.025,au,-.15,.1,-.05,1,1,1,5,4),spg(.025,au,.15,.1,-.05,1,1,1,5,4));
+      for(const ar of [o.armR,o.armL])if(ar)addMesh(ar,[cng(.15,.42,cl,0,-.32,0,3.14,0,0,10),cyg(.05,.05,.05,au,0,-.78,0,0,0,0,8),cyg(.052,.052,.04,au,0,-.62,0,0,0,0,8)],gm);
+    }
+    addMesh(o.inn,B,gm);if(o.head)addMesh(o.head,Hd,gm,true);
+    return;
+  }
   if(k==='kabut'){
     hideMeshes(o.g);const b=mkKabut();o.inn.add(b.inn);o.mat=b.mat;o.head=b.head;o.armR=b.armR;o.armL=b.armL;o.kb=b;return;
   }
@@ -1793,14 +1815,14 @@ const VAR={
  bfast:['beast',{hp:.65,dm:.9,sm:1.3,sc:.95}],bstrong:['beast',{hp:2.2,dm:1.7,sm:.6,sc:1.35,dec:'gajah',tn:[.8,.8,.85]}],bambush:['beast',{hp:.85,dm:1.35,sm:.95}],
  bpoison:['bthrow',{}],belite:['beast',{hp:2.5,dm:1.6,sm:1,sc:1.2,tn:[1.3,.7,.5]}],
  rbig:['alien',{hp:2.2,dm:1.2,sm:.55,sc:1.15,sx:1.7,tn:[.7,1.2,.6]}],delite:['drone',{hp:2.9,dm:1.7,sm:1.1,sc:1.2,tn:[1.5,.6,.6]}],
- kelite:['kunti',{hp:1.7,dm:1.25,sm:1.2,sc:1.15,tn:[.8,.9,1.5]}],pelite:['pocong',{hp:1.7,dm:1.3,sm:1.15,sc:1.1,tn:[.45,.45,.5]}],telite:['tuyul',{hp:2,dm:1.3,sc:1.2,dec:'kuyang',tn:[1.1,.95,.95]}],
+ kelite:['kunti',{hp:1.7,dm:1.25,sm:1.2,sc:1.15,tn:[.8,.9,1.5]}],pelite:['pocong',{hp:1.7,dm:1.3,sm:1.15,sc:1.15,dec:'pmewah',tn:[1.7,.35,.35]}],telite:['tuyul',{hp:2,dm:1.3,sc:1.2,dec:'kuyang',tn:[1.1,.95,.95]}],
  hyena:['wolf',{hp:.9,dm:.9,sm:.95,sc:.92,nw:1,tn:[1.35,1.05,.55]}],mwolf:['wolf',MUT],mtiger:['tiger',MUT],mlion:['lion',MUT],mbear:['bear',MUT],msnake:['snake',MUT],meagle:['eagle',MUT],mbat:['bat',MUT],
  zbelite:['zombie',{hp:3.2,dm:2,sm:.7,sc:1.5,dec:'gajah',tn:[.85,.85,.95]}],zdelite:['zdeer',{hp:2.4,dm:1.6,sm:1,sc:1.25,tn:[2.3,2.4,2.5]}],
  rfast:['robot',{hp:.7,dm:.9,sm:1.5,sc:.95}],relite:['robot',{hp:2.6,dm:1.6,sm:1,sc:1.3,tn:[.6,.6,.75]}],dstrong:['drone',{hp:2,dm:1.4,sm:.9,sc:1.15}],lelite:['rdog',{hp:1.8,dm:1.4,sm:1.1,sc:1.2,tn:[.55,.65,.85]}],aelite:['rtank',{hp:1,dm:1,sm:1,sc:1,tn:[1,1,1]}],
  selite:['shade',{hp:1.8,dm:1.3,sm:1.1,sc:1.15,dec:'kabut',tn:[.85,.95,1.1]}],bnelite:['banaspati',{hp:1.9,dm:1.4,sm:1,sc:1.2,dec:'biru'}],
- gfast:['pocong',{hp:.9,dm:1,sm:1.4,sc:1,dec:'gundul',tn:[1.05,.95,.9]}],gstrong:['kunti',{hp:2.2,dm:1.5,sm:.9,sc:1.15,tn:[1.9,.45,.45]}]
+ gfast:['pocong',{hp:.9,dm:1,sm:1.4,sc:1,dec:'gundul',tn:[1.05,.95,.9]}],gstrong:['kunti',{hp:2.2,dm:1.5,sm:.9,sc:1.2,dec:'kmewah',tn:[1.9,.45,.45]}]
 };
-const VN={cerb:'Cerberus',oars:'Oars',kebo:'Kebo Iwa',mino:'Minotaur',ultramo:'Ultramo',dracula:'Dracula',gendboss:'Gendruwo',zombie:'Zombie',zfast:'Zombie Cepat',zstrong:'Zombie Kuat',zshield:'Zombie Pelindung',zelite:'Zombie Penjagal',zberserk:'Kuntilanak Hitam',zthrow:'Zombie Pelempar',beast:'Monster',bfast:'Monster Cepat',bstrong:'Monster Gajah',bambush:'Monster Penyergap',bpoison:'Monster Racun',belite:'Monster Buas',robot:'Robot',rbig:'Alien Gemuk',drone:'Drone',delite:'Drone Pemburu',lrobot:'Laser Robot',alien:'Alien',mech:'Mecha Robot',kunti:'Kuntilanak',kelite:'Wewe Gombel',pocong:'Pocong',pelite:'Pocong Hitam',shade:'Bayangan Putih',tuyul:'Tuyul',telite:'Kuyang',banaspati:'Banaspati',gfast:'Gundul Pringis',gstrong:'Kuntilanak Merah'};
+const VN={cerb:'Cerberus',oars:'Oars',kebo:'Kebo Iwa',mino:'Minotaur',ultramo:'Ultramo',dracula:'Dracula',gendboss:'Gendruwo',zombie:'Zombie',zfast:'Zombie Cepat',zstrong:'Zombie Kuat',zshield:'Zombie Pelindung',zelite:'Zombie Penjagal',zberserk:'Kuntilanak Hitam',zthrow:'Zombie Pelempar',beast:'Monster',bfast:'Monster Cepat',bstrong:'Monster Gajah',bambush:'Monster Penyergap',bpoison:'Monster Racun',belite:'Monster Buas',robot:'Robot',rbig:'Alien Gemuk',drone:'Drone',delite:'Drone Pemburu',lrobot:'Laser Robot',alien:'Alien',mech:'Mecha Robot',kunti:'Kuntilanak',kelite:'Wewe Gombel',pocong:'Pocong',pelite:'Pocong Merah',shade:'Bayangan Putih',tuyul:'Tuyul',telite:'Kuyang',banaspati:'Banaspati',gfast:'Gundul Pringis',gstrong:'Kuntilanak Merah'};
 const WC=[0,
 'zombie zrabbit',
 'zombie zrabbit zfast',
@@ -1872,7 +1894,7 @@ const THEMES=[
  {n:'WABAH ZOMBIE',r:'Gelombang 1 sampai 10',day:80,txt:'Zombie dari yang terlemah: Kelinci Zombie (1), Zombie Cepat (2), Rusa Zombie (3), Zombie Tulang (4), Zombie Kuat (5), Zombie Pelempar dan Burung Zombie (6), Zombie Pelindung (8), Zombie Rusa Tulang (9), Zombie Gajah dan Zombie Penjagal (10).',bos:'Gel. 5 Cerberus · Gel. 10 Oars'},
  {n:'HUTAN MUTASI',r:'Gelombang 11 sampai 20',day:65,txt:'Monster (11), Monster Cepat (12), Monster Gajah (13), Monster Penyergap (14), Monster Racun (17). Hewan mutasi: ular (11), elang (12), harimau (13), singa (15), serigala dan kelelawar malam (17), beruang (19); darah 150%, serang 2x lebih cepat.',bos:'Gel. 15 Kebo Iwa · Gel. 20 Minotaur'},
  {n:'INVASI MESIN',r:'Gelombang 21 sampai 30',day:60,txt:'Robot dan Robot Cepat (21), Drone (22), Alien Gemuk (23), Laser Robot (24), Drone Berat dan Alien (26), Mecha Robot (27), Drone Pemburu (28), Robot Penghancur, Robot Anjing, dan Robot Tank (30).',bos:'Gel. 25 Ultramo · Gel. 30 UFO Raksasa'},
- {n:'KEBANGKITAN GAIB',r:'Gelombang 31 sampai 40',day:35,txt:'Kuntilanak dan Bayangan Putih (31), Pocong (32), Tuyul (33), Banaspati (34), Kuyang dan Gundul Pringis (36), Wewe Gombel dan Pocong Hitam (37), Kuntilanak Merah (38), Hantu Kabut dan Banaspati Biru (40).',bos:'Gel. 35 Dracula · Gel. 40 Gendruwo Penguasa Hutan'},
+ {n:'KEBANGKITAN GAIB',r:'Gelombang 31 sampai 40',day:35,txt:'Kuntilanak dan Bayangan Putih (31), Pocong (32), Tuyul (33), Banaspati (34), Kuyang dan Gundul Pringis (36), Wewe Gombel dan Pocong Merah (37), Kuntilanak Merah (38), Hantu Kabut dan Banaspati Biru (40).',bos:'Gel. 35 Dracula · Gel. 40 Gendruwo Penguasa Hutan'},
  {n:'KIAMAT DAN PENGUASA DUNIA',r:'Gelombang 41 sampai 50',day:50,txt:'Semua golongan bercampur, ditambah Kuntilanak Hitam, Alien Gemuk, Monster Gajah, dan Zombie Penjagal. Kepadatan puncak di gelombang 50. Musuh berlumur darah gelap pekat; makhluk Babak 1–4 juga berkeliaran (pasif, 25% menyerang lebih dulu).',bos:'Gel. 45 Penjaga Neraka · Gel. 50 Raja Kiamat'}
 ];
 const themeAt=w=>(w-1)%10===0?THEMES[Math.floor(((w-1)%50)/10)]:null;
@@ -5584,10 +5606,10 @@ function thumb(key,make,side){
     o.visible=true;o.position.set(0,0,0);o.rotation.set(0,0,0);thS.add(o);o.updateMatrixWorld(true);
     const bx=new THREE.Box3().setFromObject(o),c=bx.getCenter(new THREE.Vector3()),sz=bx.getSize(new THREE.Vector3()),r=Math.max(sz.x,sz.y,sz.z)||1,d=r/(2*Math.tan(16*Math.PI/180))*1.2;
     if(side)thC.position.set(c.x+d,c.y+d*.1,c.z);else thC.position.set(c.x+d*.5,c.y+d*.18,c.z+d*.86);
-    thC.lookAt(c);thR.render(thS,thC);url=thR.domElement.toDataURL('image/png');
+    thC.lookAt(c);thR.render(thS,thC);url=thR.domElement.toDataURL('image/png');{const W=thR.domElement.width,H=thR.domElement.height,cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d');cx.drawImage(thR.domElement,0,0);const dd=cx.getImageData(0,0,W,H).data;let nz=0;for(let i=3;i<dd.length;i+=16)if(dd[i]>16)nz++;if(nz<12)url=null}
   }catch(e){url=null}
   try{if(o)thS.remove(o)}catch(e){}
-  if(typeof url!=='string'||url.length<2000)url=null;
+  if(typeof url!=='string'||url.length<300)url=null;
   return thCache[key]=url;
 }
 function mkAllyModel(t){
@@ -5609,7 +5631,11 @@ function thRun(){
   if(el.isConnected){const u=thMake(el.dataset.k);if(u){const im=new Image();im.src=u;im.alt='';el.textContent='';el.appendChild(im)}}
   requestAnimationFrame(thRun);
 }
-const rw=(k,em,n,d)=>'<div class="it"><div class="im"'+(k?' data-k="'+k+'"':'')+'>'+em+'</div><div class="tx"><b>'+n+'</b><small>'+d+'</small></div></div>';
+const svgB=(f,w,b)=>'<svg viewBox="0 0 40 40" width="44" height="44"><path d="M2 14 L16 19 L20 12 L24 19 L38 14 L27 27 L20 37 L13 27Z" fill="'+f+'"/><circle cx="20" cy="14" r="4.2" fill="'+w+'"/><path d="M20 15 L25 17 L20 19Z" fill="'+b+'"/><circle cx="21.5" cy="13" r="1" fill="#111"/></svg>',
+ svgCrow='<svg viewBox="0 0 40 40" width="44" height="44"><path d="M3 24 Q12 11 22 18 L35 9 L31 20 Q37 27 26 31 L20 27 Q14 35 7 31Z" fill="#1b1b24"/><path d="M12 22 Q18 16 24 21" stroke="#3a3a48" stroke-width="2" fill="none"/><circle cx="26" cy="17" r="1.5" fill="#fff"/><path d="M33 12 L39 14 L33 16Z" fill="#c9a23a"/></svg>',
+ svgHy='<svg viewBox="0 0 48 40" width="48" height="44"><ellipse cx="22" cy="22" rx="14" ry="7.5" fill="#b08a4a"/><path d="M32 19 L43 15 L46 21 L40 25 L32 25Z" fill="#c29a58"/><path d="M36 15 L37 8 L41 14Z" fill="#8a6a34"/><rect x="10" y="26" width="3.2" height="11" rx="1" fill="#8a6a34"/><rect x="16" y="27" width="3.2" height="10" rx="1" fill="#8a6a34"/><rect x="26" y="27" width="3.2" height="10" rx="1" fill="#8a6a34"/><rect x="31" y="26" width="3.2" height="11" rx="1" fill="#8a6a34"/><path d="M8 20 Q2 18 3 24 L9 24Z" fill="#8a6a34"/><circle cx="17" cy="20" r="1.5" fill="#5a3a1c"/><circle cx="23" cy="24" r="1.5" fill="#5a3a1c"/><circle cx="29" cy="20" r="1.5" fill="#5a3a1c"/><circle cx="42" cy="18" r="1.1" fill="#111"/></svg>',
+ FBK={'e:eagle':svgB('#6b4a2e','#f5f0e8','#e8c030'),'v:meagle':svgB('#5fbf4a','#c8f5b0','#e8c030'),'v:hyena':svgHy,'e:hyena':svgHy};
+const rw=(k,em,n,d)=>'<div class="it"><div class="im"'+(k?' data-k="'+k+'"':'')+'>'+(FBK[k]||em)+'</div><div class="tx"><b>'+n+'</b><small>'+d+'</small></div></div>';
 const tx=s=>'<p class="ipn">'+s+'</p>';
 const MODE={s:'Semi',a:'Otomatis',b:'Burst',p:'Bolt/Pump'};
 function wrow(s,v){
@@ -5635,7 +5661,7 @@ const WA={croc:['Buaya penunggu danau, menyergap yang lewat.','selalu di danau (
 const VD={zfast:'Zombie kurus yang berlari kencang. Darah kecil, sulit dihindari.',zstrong:'Zombie berbadan besar. Pukulannya keras dan darahnya tebal, tetapi lambat.',zshield:'Zombie berpelindung. Tahan banyak tembakan.',zthrow:'Zombie yang melempar batu dari jarak menengah.',zdelite:'Rusa zombie berkerangka dengan tanduk hitam besar. Terkamannya sangat sakit.',zelite:'Robot tank raksasa berlapis baja (muncul di tema zombie). Menembakkan meriam dengan ledakan area.',zbelite:'Zombie raksasa berkepala gajah, lengkap dengan belalai dan gading. Lambat tetapi sangat kuat dan tebal.',
 bfast:'Monster kurus yang sangat cepat.',bambush:'Monster penyergap: darahnya kecil tetapi gigit dan terkamannya lebih sakit.',bstrong:'Monster berkepala gajah dengan belalai dan gading. Lambat, sangat tebal dan sakit.',bpoison:'Monster penyembur racun. Melempar racun dari jauh.',
 rfast:'Robot ringan yang bergerak cepat.',rbig:'Alien gemuk berwarna hijau. Sangat tebal, tetapi laser-nya kecil.',dstrong:'Drone berlapis baja, lebih tebal dan lebih sakit.',delite:'Drone Pemburu berwarna merah. Cepat dan menembak lebih sakit.',relite:'Robot Penghancur berlapis gelap. Tebal dan keras.',lelite:'Robot Anjing berwarna baja. Sangat cepat, menggigit dan menerkam.',aelite:'Robot Tank. Menembakkan meriam dengan ledakan area dari jauh.',
-telite:'Kuyang: hantu wanita berambut panjang. Hanya kepalanya yang terbang, dengan paru-paru, jantung, dan usus manusia menjuntai di bawahnya. Lebih tebal dan lebih sakit.',gfast:'Gundul Pringis: kepala manusia botak yang menyeringai, menggelinding dan memantul seperti bola. Sangat cepat, darahnya kecil.',kelite:'Wewe Gombel: hantu pucat kebiruan, lebih tebal dan cepat.',pelite:'Pocong Hitam: berkain kafan hitam, lebih tebal dan sakit.',gstrong:'Kuntilanak Merah: bergaun merah darah, jeritannya jauh lebih sakit.',selite:'Hantu Kabut: massa kabut kebiruan yang lebar dengan ekor kabut menjuntai, wajah lonjong berongga, dan dua lengan panjang bercakar. Lebih tebal dan sakit.',bnelite:'Banaspati Biru: bola api yang menyala biru, lebih tebal dan sakit.',zberserk:'Kuntilanak Hitam: hantu serba hitam. Sangat tebal, sakit, dan cepat.',
+telite:'Kuyang: hantu wanita berambut panjang. Hanya kepalanya yang terbang, dengan paru-paru, jantung, dan usus manusia menjuntai di bawahnya. Lebih tebal dan lebih sakit.',gfast:'Gundul Pringis: kepala manusia botak yang menyeringai, menggelinding dan memantul seperti bola. Sangat cepat, darahnya kecil.',kelite:'Wewe Gombel: hantu pucat kebiruan, lebih tebal dan cepat.',pelite:'Pocong Merah: berkain kafan merah menyala dengan sabuk, mahkota, dan hiasan emas; lebih tebal dan sakit.',gstrong:'Kuntilanak Merah: bergaun merah darah bertepi emas dengan mahkota dan jubah; lebih mewah daripada kuntilanak biasa, jeritannya jauh lebih sakit.',selite:'Hantu Kabut: massa kabut kebiruan yang lebar dengan ekor kabut menjuntai, wajah lonjong berongga, dan dua lengan panjang bercakar. Lebih tebal dan sakit.',bnelite:'Banaspati Biru: bola api yang menyala biru, lebih tebal dan sakit.',zberserk:'Kuntilanak Hitam: hantu serba hitam. Sangat tebal, sakit, dan cepat.',
 rdog:'Robot berbentuk anjing, sangat cepat, menggigit dan menerkam.',rtank:'Robot tank berlapis baja. Menembakkan meriam dengan ledakan area.'};
 const BD={cerb:'Zombie anjing berkepala tiga. Menerkam dan menggigit dengan tiga kepala; memanggil 2 zombie tiap 15 detik.',oars:'Zombie raksasa. Membanting tanah (radius 14 m), melempar batu besar; memanggil 3 zombie tiap 14 detik.',kebo:'Raksasa berpalu batu. Hantaman menggetarkan tanah (radius 12 m); memanggil 2 monster tiap 15 detik.',mino:'Monster berkepala kerbau. Ketapel pohon menembak 3 batu beruntun, menyeruduk, dan menanduk. Tanpa pasukan.',ultramo:'Robot perak-merah. Menembak 3 peluru beruntun; tiap 7 detik semburan 5 sinar area; memanggil robot atau drone tiap 14 detik.',ufo:'UFO raksasa. Cahaya di bawahnya melukai (9 per detik). Laser ledak radius 7 m; memanggil 2 Drone Pemburu tiap 14 detik.',dracula:'Kelelawar raksasa. Menyambar dan menghisap darah (menyembuhkan dirinya), menjerit sonik tiap 9 detik; memanggil 3 kelelawar tiap 12 detik.',gendboss:'Makhluk berambut tebal. Bantingan radius 16 m; memanggil 2 hantu tiap 14 detik.',zutama:'Zombie raksasa pembuka. Memanggil 2 zombie tiap 15 detik, mengamuk di bawah 30% darah.',zpang:'Panglima zombie. Melempar batu dari jauh, memukul dari dekat, dan memanggil 3 zombie tiap 14 detik.',ogre:'Raksasa pelempar batu dan pemukul. Memanggil 2 monster tiap 15 detik.',bbeast:'Monster berserk yang cepat. Menerkam (24) dan menggigit (20), tanpa pasukan. Makin cepat saat mengamuk.',mech:'Titan Mecha Robot. Menembak 3 peluru beruntun, memanggil 2 robot atau drone tiap 14 detik, mengamuk di bawah 30% darah.',ufo:'UFO raksasa. Laser ledak area radius 7 m dan memanggil 2 Drone Pemburu tiap 14 detik.',gbana:'Bola api raksasa berwarna putih kekuningan dengan sedikit biru, sesekali disambar kilat. Melempar bola api besar dan area api, memanggil 2 Banaspati tiap 14 detik.',gendruwo:'Hantu raksasa penguasa hutan. Bantingan area radius 9 m dan memanggil 2 hantu tiap 14 detik.',hellg:ED.hellg[0],kiamat:ED.kiamat[0]};
 function atkTxt(b,dm,e){
@@ -5757,7 +5783,7 @@ const SLIDES=[
  {t:'Perlengkapan',f:()=>tx('Tersebar di dunia (cahaya oranye). Ambil lagi untuk naik level 1–3. Berlaku juga untuk rekan AI. Hilang jika LANJUTKAN setelah kalah.')+
   [['boots','👢'],['vest','🦺'],['helm','⛑'],['glass','🕶']].map(q=>rw('',q[1],EQN[q[0]],[1,2,3].map(l=>'Lv'+l+': '+EQD[q[0]][l]).join('<br>'))).join('')},
  {t:'Tim AI',f:()=>tx('Pilih "REKAN AI" di menu awal: maks 3 rekan, tiap tipe sekali. Rekan gugur kembali dalam 40–60 detik.')+
-  TTK.map(t=>rw('a:'+t,'🙂',TT[t].n+(TT[t].an?' 🐾':''),TT[t].desc.replace(/\s*\(rekan hewan[^)]*\)/,'')+'<br><i>'+(TT[t].lsh>3?'Jarak maks dari kamu: '+TT[t].lsh+' m':'Selalu di atasmu')+'</i>')).join('')+rw('','🛡','Darah truk','80. Saat kamu di dalam truk, serangan jarak jauh mengenai truk; musuh jarak dekat tidak bisa melukai. Rekan di bak tidak terluka.')+tx('🐾 = rekan hewan (1 ekor; 2 ekor setelah bos gel. 30).')},
+  TTK.map(t=>rw('a:'+t,'🙂',TT[t].n+(TT[t].an?' 🐾':''),TT[t].desc.replace(/\s*\(rekan hewan[^)]*\)/,'')+'<br><i>'+(TT[t].lsh>3?'Jarak maks dari kamu: '+TT[t].lsh+' m':'Selalu di atasmu')+'</i>')).join('')+tx('🐾 = rekan hewan (1 ekor; 2 ekor setelah bos gel. 30).')},
  {t:'Babak & Gelombang',f:()=>tx('5 babak × 10 gelombang, tiap babak punya tema musuh. Tiap gelombang = 1 hari (24 jam) selama 2 menit; gelombang berikut masuk tiap 2 menit walau musuh belum habis. Musuh makin kuat tiap babak dan gelombang (darah sampai ×2, damage sampai ×1,4 di gel. 50). Gel. 0 = satu hari tanpa musuh. Gel. 1–30 mulai 06.00, gel. 31–50 mulai 18.00. Setelah bos gel. 30 dan 40 kalah ada gelombang tenang.')+
   tx('Tim AI: tiap bos gel. 10, 20, 30, 40, 50 kalah, batas tim +1 (maks 8) dan kamu pilih 1 rekan gratis. Bos gel. 30 kalah: rekan hewan boleh 2 (tombol K untuk skill kedua). Bos gel. 50 kalah: game selesai.')+
   tx('Cuaca khusus: gel. 17 hujan, gel. 18 gerhana, gel. 28 dan 30 mendung, gel. 31–40 hujan, kabut, mendung di siang hari, babak 5 langit kemerahan. Bencana: maks sekali per gelombang, 20–35 detik.')+
@@ -5767,9 +5793,9 @@ const SLIDES=[
    ['🐇','Kelinci','26 ekor','Melompat, lari jika didekati (4,5 m). Versi zombie: Kelinci Zombie (gel. 1). Bisa dirasuki MYKRO.'],
    ['🦆','Bebek','20 ekor','Berenang di danau.'],
    ['🐦','Burung','30 ekor','Terbang berputar di siang hari. Versi zombie: Burung Zombie (gel. 6).'],
-   ['🐦‍⬛','Gagak','8 ekor','Terbang berputar di malam hari.']].map(q=>rw('',q[0],q[1],q[3]+'<br>Jumlah: '+q[2])).join('')},
+   [svgCrow,'Gagak','8 ekor','Terbang berputar di malam hari.']].map(q=>rw('',q[0],q[1],q[3]+'<br>Jumlah: '+q[2])).join('')},
  {t:'Hewan Liar',f:()=>tx('Titik kuning di radar. Tidak menyerang kecuali diganggu (ditembak, ditikam, terkena ledakan); kawanan ikut menyerang. Sekitar 25% agresif dan menyerang jika kamu dalam 26 m. Tenang lagi jika kamu menjauh lebih dari 44 m selama 10 detik. Siang: harimau, singa, beruang, ular, elang. Malam: serigala, hyena, manusia serigala, kelelawar. Buaya selalu menjaga danau.')+
-  '<h3>Hewan liar</h3>'+['croc','wolf','hyena','were','tiger','lion','bear','snake','eagle','bat'].map(t=>{const e=ET[t==='hyena'?'wolf':t],a=WA[t];return rw('e:'+t,'🐾',EN[t],a[0]+'<br>Hidup di: '+a[1]+' · Darah '+f1(e.hp*2)+' · Kecepatan '+f1(e.spd)+' · '+a[2]+' · '+e.coin+' koin')}).join('')},
+  '<h3>Hewan liar</h3>'+['croc','wolf','hyena','tiger','lion','bear','snake','eagle','bat'].map(t=>{const e=ET[t==='hyena'?'wolf':t],a=WA[t];return rw((t==='hyena'?'v:':'e:')+t,'🐾',EN[t],a[0]+'<br>Hidup di: '+a[1]+' · Darah '+f1(e.hp*2)+' · Kecepatan '+f1(e.spd)+' · '+a[2]+' · '+e.coin+' koin')}).join('')},
  {t:'Babak 1: Wabah Zombie',f:()=>actSlide(0)},
  {t:'Babak 2: Hutan Mutasi',f:()=>actSlide(1)},
  {t:'Babak 3: Invasi Mesin',f:()=>actSlide(2)},

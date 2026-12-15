@@ -4601,7 +4601,7 @@ function coStart(){
   const m=co.mc;m.y=terrH(m.x,m.z);h.g.position.set(m.x,m.y,m.z);S.add(h.g);
   coMk('cow','left:50%;top:22%;transform:translateX(-50%);font-size:30px;font-weight:800;color:#ff4a3a;text-shadow:0 0 8px #000;pointer-events:none;display:none');
   if(!$('cosk')){const b=document.createElement('button');b.id='cosk';b.className='b gbt';b.type='button';b.style.display='none';$('gb').insertBefore(b,$('gb').firstChild);b.onpointerdown=e=>{e.preventDefault();coSkill()}}
-  coSkUI();
+  coMates();coSkUI();
 }
 function coEnd(keep){
   if(co){S.remove(co.mc.g);if(agA)agA.g.visible=true}
@@ -4667,21 +4667,84 @@ function coReset(){
   co.mcAlive=true;co.mcHp=100;co.mc.h.inn.rotation.x=0;co.mc.h.inn.position.y=0;co.mcCoins=500;co.mcScore=0;co.aScore=0;co.wv=0;co.deadN=0;coins=100;mkc=0;
   if(co.dead)coRevive(false);hp=100;
 }
-function coPick(paid){
-  const pool=Object.keys(TT).filter(k=>k!=='gemini'&&k!=='parasit'&&k!==agA.type);
-  const ch=[];while(ch.length<3&&pool.length)ch.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
-  const d=coMk('cop','left:50%;top:22%;transform:translateX(-50%);background:#000e;padding:14px 18px;border-radius:14px;text-align:center;font-size:14px;max-width:92vw;display:block');
-  d.innerHTML='<div style="font-size:18px;font-weight:800;margin-bottom:6px">PILIH AGEN</div><div id="copb"></div>';
-  const cost=paid?50:0,b=$('copb');
-  for(const k of ch)b.append(coBtn(TT[k].n+(cost?' · '+cost+' koin':''),()=>{if(coins<cost){banner('Koin kurang');return}coins-=cost;d.style.display='none';coSwap(k);if(paid)coRise()}));
-  b.append(coBtn('TETAP '+TT[agA.type].n,()=>{d.style.display='none';if(paid)coRise()},'border-color:#8f8'));
+function coAdj(st){
+  const an=k=>!!TT[k].an;
+  st.au=st.au.filter((k,i,r)=>TT[k]&&k!==st.my&&r.indexOf(k)===i);
+  let na=st.my&&an(st.my)?1:0;const keep=[];
+  for(const k of st.au){if(an(k)){if(na>=st.asel)continue;na++}keep.push(k)}
+  st.au=keep.slice(0,Math.max(0,st.tsel-1));
+  if(!st.my)return;
+  const cur=st.cur||[],nNew=()=>st.au.filter(k=>!cur.includes(k)).length;
+  let pool=TTK.filter(k=>k!==st.my&&!st.au.includes(k)&&k!=='gemini'&&k!=='parasit');
+  pool.sort(()=>Math.random()-.5);if(st.cur)pool.sort((x,y)=>cur.includes(y)-cur.includes(x));
+  for(const k of pool){
+    if(st.au.length>=st.tsel-1)break;
+    if(an(k)&&na>=st.asel)continue;
+    if(st.cur&&!cur.includes(k)&&(nNew()+1-(st.free||0))*50>st.mcc)continue;
+    if(an(k))na++;st.au.push(k)
+  }
+}
+function coClick(st,k){
+  const old=st.my;
+  if(k===st.my){st.my=null;if(!st.keep)st.au=[]}
+  else if(st.au.includes(k)){st.au=st.au.filter(x=>x!==k);if(old)st.au.push(old);st.my=k}
+  else st.my=k;
+  coAdj(st);
+}
+function coGrid(box,st,cb){
+  box.innerHTML='';
+  for(const k of TTK){
+    const b=document.createElement('button');b.type='button';b.dataset.t=k;b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+'</b>';
+    if(k===st.my){b.classList.add('sel');b.style.cssText='border-color:#ff3b30;box-shadow:0 0 0 3px #ff3b30 inset;background:#4a1512'}
+    else if(st.au.includes(k)){b.classList.add('sel');b.style.cssText='border-color:#3a8dff;box-shadow:0 0 0 3px #3a8dff inset;background:#12284a'}
+    b.onclick=()=>{coClick(st,k);cb()};box.appendChild(b);
+  }
+}
+let coSt=null;
+function coMenu(){
+  if(!coSt||coSt.sec!==SEC)coSt={sec:SEC,my:null,au:[],tsel:TSEL,asel:ASEL};
+  mode=1;TMEL.hidden=false;TMEL.style.visibility='visible';TLE.innerHTML='';TPE.hidden=false;TAE.disabled=true;
+  TAE.textContent='Pilih agenmu (garis merah). Rekan AI terisi otomatis (garis biru) · '+(coSt.my?1+coSt.au.length:0)+'/'+TSEL;
+  coGrid(TPE,coSt,coMenu);
+  team.length=0;if(coSt.my)team.push(coSt.my,...coSt.au);
+  MSB.disabled=!coSt.my;MSB.textContent=coSt.my?'MULAI':'MULAI (pilih agenmu dulu)';fitMenu();
+}
+function coCost(st){
+  const my0=agA?agA.type:null;let me=0,mc=0;
+  if(st.my!==my0&&!st.cur.includes(st.my))me=50;
+  for(const k of st.au)if(!st.cur.includes(k))mc+=50;
+  mc=Math.max(0,mc-50*(st.free||0));
+  return{me,mc};
+}
+function coPick(paid,bonus){
+  const cur=allies.filter(a=>a.type!=='gemini').map(a=>a.type),my0=agA?agA.type:cur[0];
+  const st={my:my0,au:cur.filter(k=>k!==my0),tsel:Math.max(TMX,cur.length),asel:Math.max(ANMAX,cur.filter(k=>TT[k].an).length),keep:1,cur,free:bonus?1:0,mcc:co.mcCoins};
+  coAdj(st);
+  const d=coMk('cop','left:50%;top:4%;transform:translateX(-50%);background:#000e;padding:12px 14px;border-radius:14px;text-align:center;font-size:13px;width:min(560px,94vw);max-height:90vh;overflow:auto;display:block');
+  const same=()=>st.my===my0&&st.au.length===cur.length-1&&st.au.every(k=>cur.includes(k));
+  const draw=()=>{
+    const c=coCost(st),ok=!!st.my&&c.me<=coins&&c.mc<=co.mcCoins;
+    d.innerHTML='<div style="font-size:17px;font-weight:800">'+(paid?'KARAKTER UTAMA TUMBANG · ATUR AGEN':'BOS KALAH · ATUR AGEN')+'</div><div style="opacity:.85;margin:4px 0">Merah = kamu · Biru = pendamping MC (AI). Menukar dirimu dengan agen biru gratis. Agen baru untukmu 50 koin (koinmu); pendamping baru 50 koin (koin MC)'+(bonus?', 1 slot baru gratis':'')+'. Tim '+(1+st.au.length)+'/'+st.tsel+'.</div><div id="copg" style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px"></div><div id="copc" style="margin:8px 0 2px"></div><div id="copb"></div>';
+    coGrid($('copg'),st,draw);
+    $('copc').textContent='Biaya: kamu '+c.me+' koin (punya '+coins+') · MC '+c.mc+' koin (punya '+co.mcCoins+')';
+    const bt=coBtn(same()?'LANJUTKAN (tanpa ganti)':'GANTI & LANJUTKAN',()=>{
+      if(!ok)return;coins-=c.me;co.mcCoins-=c.mc;d.style.display='none';
+      if(!same())coApply(st.my,st.au);
+      if(paid)coRise();
+    },'border-color:#8f8'+(ok?'':';opacity:.4'));
+    $('copb').append(bt);
+    if(paid)$('copb').append(coBtn('MULAI DARI AWAL',()=>{d.style.display='none';coReset()}));
+  };
+  draw();
 }
 function coRise(){co.mcAlive=true;co.mcHp=100;co.mc.h.inn.rotation.x=0;co.mc.h.inn.position.y=0;if(co.dead)coRevive(false);banner('Karakter utama bangkit!')}
-function coSwap(k){
-  const old=agA;if(old){S.remove(old.g);const i=allies.indexOf(old);if(i>=0)allies.splice(i,1)}
-  const g=allies.find(a=>a.type==='gemini');if(g&&!AGC.includes(k)&&!AGF.includes(k)){S.remove(g.g);allies.splice(allies.indexOf(g),1)}
-  team.length=0;team.push(k);mkAlly(k,allies.length);
-  agStart();banner('Agen sekarang: '+TT[k].n);co.skCD=0;co.skT=0;co.mcShield=0;co.mcHide=0;co.heal=0;coSkUI();
+function coApply(my,au){
+  const want=[my,...au];
+  for(const o of allies.slice())if(o.type!=='gemini'&&!want.includes(o.type)){S.remove(o.g);allies.splice(allies.indexOf(o),1)}
+  const g=allies.find(x=>x.type==='gemini');if(g&&!AGC.includes(my)&&!AGF.includes(my)){S.remove(g.g);allies.splice(allies.indexOf(g),1)}
+  team.length=0;want.forEach(k=>team.push(k));
+  for(const k of want)if(!allies.some(x=>x.type===k))mkAlly(k,allies.length);
+  agStart();banner('Agen sekarang: '+TT[my].n);co.skCD=0;co.skT=0;co.mcShield=0;co.mcHide=0;co.heal=0;coSkUI();
 }
 function coShop(){
   if(!(inShopNow||(agA&&agA.type==='mafia'))){banner('Masuk ke salah satu bangunan TOKO, atau bawa VITO, untuk belanja medkit');return}
@@ -4689,6 +4752,17 @@ function coShop(){
   const draw=()=>{d.innerHTML='<div style="font-size:18px;font-weight:800">TOKO AGEN</div><div style="margin:6px 0">Koin: '+coins+' · Medkit: '+mkc+'/9</div><div id="cosb"></div>';
     $('cosb').append(coBtn('Beli Medkit '+PM,()=>{if(coins>=PM&&mkc<9){coins-=PM;mkc++;snd('pick')}draw()}),coBtn('Jual '+half(PM),()=>{if(mkc>0){mkc--;coins+=half(PM);snd('pick')}draw()}),coBtn('TUTUP',()=>{d.style.display='none'}))};
   draw();
+}
+function coSw(){const m=co.mc,s={x:p.x,y:p.y,z:p.z};p.x=m.x;p.y=m.y;p.z=m.z;return s}
+function coRs(s){p.x=s.x;p.y=s.y;p.z=s.z}
+function coMates(){
+  if(allies.filter(x=>x.type!=='gemini').length>=2)return;
+  const pool=Object.keys(TT).filter(k=>!TT[k].an&&!AGC.includes(k)&&!AGF.includes(k)&&!['gemini','parasit','neon','kuda'].includes(k)&&!allies.some(a=>a.type===k));
+  for(let i=0;i<2&&pool.length;i++){const k=pool.splice(Math.floor(Math.random()*pool.length),1)[0];mkAlly(k,allies.length)}
+}
+function coMark(g,col,y){
+  const mk=new THREE.Mesh(new THREE.ConeGeometry(.28,.5,3),new THREE.MeshBasicMaterial({color:col,depthTest:false,transparent:true,opacity:.95}));
+  mk.position.y=y;mk.rotation.x=Math.PI;mk.renderOrder=999;g.add(mk);return mk;
 }
 function coTick(dt){
   if(!co||!started||over||isPaused()||dt<=0)return;
@@ -4698,6 +4772,8 @@ function coTick(dt){
   if(co.skCD>0)co.skCD-=dt;if(co.skT>0)co.skT-=dt;if(co.sentOn>0)co.sentOn-=dt;
   if(co.mcShield>0)co.mcShield-=dt;if(co.mcHide>0)co.mcHide-=dt;
   if(co.heal>0){co.heal-=dt;if(co.mcAlive)co.mcHp=Math.min(100,co.mcHp+3*dt);if(!co.dead)hp=Math.min(100,hp+1.5*dt)}
+  if(!m.mk)m.mk=coMark(m.g,0xffffff,2.55);m.mk.visible=co.mcAlive;m.mk.rotation.y+=dt*2;
+  for(const q of allies)if(q.type!=='neon'&&q.type!=='gemini'&&q.g){if(!q.mk)q.mk=coMark(q.g,0xffe21a,(q.tt&&q.tt.mh||2.3)+.5);q.mk.visible=q!==agA}
   coSched(dt);coMcAI(dt);
   /* ping bantuan */
   /* ping bantuan */
@@ -4928,7 +5004,7 @@ $('twok').onclick=()=>{const c=twCost();if(c>coins||!twSel.length)return;coins-=
   team.length=0;twSel.forEach(t=>team.push(t));WMAX=team.includes('kuda')?10:5;$('tsw').hidden=true;$('tsw').querySelector('h2').textContent='Ganti rekan AI?';banner(twBonus?'Rekan AI bertambah! Tim '+team.length+'/'+TMX:c?'Rekan diganti (-'+c+' koin)':'Rekan tetap');twBonus=false;if(vcPend)showVc();{const f=twAfter;twAfter=null;if(f)f()}};
 $('vcr').onclick=()=>{$('vc').hidden=true;reset()};$('vcn').onclick=()=>{$('vc').hidden=true;twAfter=foeStart;if(!offerTeam(true)){twAfter=null;foeStart()}};
 function showVc(){vcPend=false;cgShow()}
-function offerTeam(bonus){if(co){coPick(false);return true}if(bonus)TMX++;if(mode!==1)return false;twBonus=bonus&&team.length<TMX;twSel=team.slice();$('tsw').querySelector('h2').textContent=twBonus?'Bos kalah! Tambah 1 rekan AI?':'Bos kalah! Ganti formasi rekan AI?';$('tsw').hidden=false;twDraw();return true}
+function offerTeam(bonus){if(co){if(bonus)TMX++;coPick(false,bonus);return true}if(bonus)TMX++;if(mode!==1)return false;twBonus=bonus&&team.length<TMX;twSel=team.slice();$('tsw').querySelector('h2').textContent=twBonus?'Bos kalah! Tambah 1 rekan AI?':'Bos kalah! Ganti formasi rekan AI?';$('tsw').hidden=false;twDraw();return true}
 function vcFlow(){cgShow();$('cgn').style.display='none';setTimeout(()=>{if(!$('cg').hidden){$('cg').hidden=true;$('cgc').innerHTML='';$('vc').hidden=false;snd('chime')}},3000)}
 $('ct').onclick=()=>{
   const rg=allies.find(q=>q.type==='kuda'&&q.flee);if(rg){p.x=rg.x+1.8;p.z=rg.z;p.y=terrH(p.x,p.z)+.1;p.vy=0}
@@ -4942,6 +5018,8 @@ const MDE=$('md'),TMEL=$('tm'),TLE=$('tl'),TAE=$('ta'),TPE=$('tp'),MSB=$('startb
 const MGM=()=>PC||innerWidth>innerHeight;let lastGM=null;
 let TSEL=3,ASEL=1,SEC=null;
 function syncMenu(){
+  MDE.querySelectorAll('button').forEach(b=>{const x=!!(SEC&&SEC.co)&&b.dataset.m==='0';b.disabled=x;b.style.filter=x?'grayscale(1)':'';b.style.opacity=x?'.4':''});
+  if(SEC&&SEC.co){coMenu();return}
   MDE.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.m===mode));
   TMEL.hidden=MGM()?false:mode!==1;if(MGM())TMEL.style.visibility=mode===1?'visible':'hidden';
   TLE.innerHTML='';team.forEach((t,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML='<b style="color:'+TT[t].col+'">'+TT[t].n+'</b> ✕';b.onclick=()=>{team.splice(i,1);syncMenu()};TLE.appendChild(b)});
@@ -5256,7 +5334,7 @@ if(PC)$('rd').width=$('rd').height=540;const RS=$('rd').width/180,rc=$('rd').get
 function radar(){
   rc.setTransform(RS,0,0,RS,0,0);rc.clearRect(0,0,180,180);
   const sy=Math.sin(p.yaw),cy=Math.cos(p.yaw);
-  rc.fillStyle=agMode?'#ffe21a':'#fff';rc.strokeStyle='rgba(0,0,0,.75)';rc.lineWidth=1;rc.beginPath();rc.moveTo(90,80);rc.lineTo(84,96);rc.lineTo(96,96);rc.closePath();rc.fill();if(agMode)rc.stroke();
+  rc.fillStyle=co?'#2f8bff':agMode?'#ffe21a':'#fff';rc.strokeStyle='rgba(0,0,0,.75)';rc.lineWidth=1;rc.beginPath();rc.moveTo(90,80);rc.lineTo(84,96);rc.lineTo(96,96);rc.closePath();rc.fill();if(agMode)rc.stroke();
   const dot=(x0,z0,c,r)=>{const dx=x0-p.x,dz=z0-p.z,f=dx*-sy+dz*-cy,rr=dx*cy+dz*-sy,x=90+rr/90*80,y=90-f/90*80;if(Math.hypot(x-90,y-90)<84){rc.fillStyle=c;rc.beginPath();rc.arc(x,y,r,0,6.283);rc.fill()}};
   {const k=80/90;rc.save();rc.beginPath();rc.arc(90,90,84,0,6.283);rc.clip();rc.transform(k*cy,k*sy,-k*sy,k*cy,90,90);rc.translate(-p.x,-p.z);
    if(ROAD.length>2){rc.strokeStyle='rgba(150,95,45,.55)';rc.lineJoin='round';rc.lineWidth=6;rc.beginPath();ROAD.forEach((q,i)=>i?rc.lineTo(q[0],q[1]):rc.moveTo(q[0],q[1]));rc.stroke()}
@@ -5270,6 +5348,7 @@ function radar(){
    rc.globalAlpha=far?.65:1;rc.fillStyle='#e02828';rc.strokeStyle='rgba(255,255,255,.9)';rc.lineWidth=1;rc.beginPath();rc.moveTo(x-4.5,y-.5);rc.lineTo(x,y-5);rc.lineTo(x+4.5,y-.5);rc.lineTo(x+3.4,y-.5);rc.lineTo(x+3.4,y+3.5);rc.lineTo(x-3.4,y+3.5);rc.lineTo(x-3.4,y-.5);rc.closePath();rc.fill();rc.stroke();rc.fillStyle='#fff';rc.fillRect(x-1,y+1,2,2.5);rc.globalAlpha=1}
   for(const a of animals)dot(a.x,a.z,'#9a9a9a',2.2);
   for(const a of allies)if(a.alive&&a.type!=='neon'&&!(agMode&&a===agA)){const dx=a.x-p.x,dz=a.z-p.z,f=dx*-sy+dz*-cy,rr=dx*cy+dz*-sy,x=90+rr/90*80,y=90-f/90*80;if(Math.hypot(x-90,y-90)<84){const r=a.g.rotation.y,hx=Math.sin(r),hz=Math.cos(r);rc.save();rc.translate(x,y);rc.rotate(Math.atan2(hx*cy+hz*-sy,hx*-sy+hz*-cy));rc.fillStyle='#ffe21a';rc.strokeStyle='rgba(0,0,0,.75)';rc.lineWidth=1;rc.beginPath();rc.moveTo(0,-5);rc.lineTo(-4,4);rc.lineTo(4,4);rc.closePath();rc.fill();rc.stroke();rc.restore()}}
+  if(co&&co.mcAlive){const m=co.mc,dx=m.x-p.x,dz=m.z-p.z,f=dx*-sy+dz*-cy,rr=dx*cy+dz*-sy;let x=90+rr/90*80,y=90-f/90*80;const dd=Math.hypot(x-90,y-90),far=dd>76;if(far){x=90+(x-90)/dd*76;y=90+(y-90)/dd*76}const r=m.g.rotation.y,hx=Math.sin(r),hz=Math.cos(r);rc.save();rc.globalAlpha=far?.75:1;rc.translate(x,y);rc.rotate(Math.atan2(hx*cy+hz*-sy,hx*-sy+hz*-cy));rc.fillStyle='#fff';rc.strokeStyle='rgba(0,0,0,.85)';rc.lineWidth=1.2;rc.beginPath();rc.moveTo(0,-5.5);rc.lineTo(-4.5,4.5);rc.lineTo(4.5,4.5);rc.closePath();rc.fill();rc.stroke();rc.restore()}
   for(const e of wild)dot(e.x,e.z,'#ffd400',3);for(const c of crocs)dot(c.x,c.z,'#ffd400',3);
   for(const e of enemies)dot(e.x,e.z,e.boss?'#e01010':e.eco?'#ffd400':'#ff8c1a',e.boss?(e.sub?5:6.5):e.eco?3:4);
   for(const it of items){const dx=it.x-p.x,dz=it.z-p.z,f=dx*-sy+dz*-cy,rr=dx*cy+dz*-sy,x=90+rr/90*80,y=90-f/90*80;if(Math.hypot(x-90,y-90)<84)symItem(rc,it,x,y,1,Math.abs(it.y-p.y)>=2.5)}
@@ -5353,7 +5432,7 @@ applyGQ();
   if(rl>0){rl-=dt*bzF();if(rl<=0){rl=0;const t=AT[wi];if(t){const take=Math.min(MAG[wi]-AM[wi],RES[t]);AM[wi]+=take;RES[t]-=take}}}
   const hold=false;
   dmg=Math.max(0,dmg-dt);hmT=Math.max(0,hmT-dt);shake=Math.max(0,shake-dt*1.4);kick=Math.max(0,kick-dt*.25);
-  if(started){enemies.slice().forEach(e=>{curE=e;if(e.cine!==undefined)cineMinion(e,dt);else updE(e,dt*bzF());shopPush(e)});curE=null;updWild(dt);updEco(dt);if(co)coTick(dt);updSellers(dt);updShopState();updWorld(dt);updRR(dt);updVeg();updTeam(dt);allies.forEach(a=>{trkMiss=!!a.tk;if(a.tk&&TKR.indexOf(a.type)<0){a.cdA-=dt}else{const ag=agMode&&a===agA,mg=agMode&&agMerged(a);if(ag){agPre(a);agHud()}if(mg){agPre(a);agBoost=1.5}updAlly(a,dt*bzF());agBoost=1;if(ag)agPost(a);if(mg)agPost(a);if(agMode&&a.type==='gemini')agShellUpd(a,mg);atkUpd(a,dt)}trkMiss=false});animals.slice().forEach(a=>updAnimal(a,dt));updProjs(dt);crocs.slice().forEach(c=>updCroc(c,dt));updBarrels(dt);updPickups(dt);updItems(dt);foeTick(dt);secTick(dt);if(!over&&!foeMode){updBoss(dt);updEvents(dt);updMission(dt)}else if(!over&&co){updBoss(dt);updEvents(dt)}}
+  if(started){enemies.slice().forEach(e=>{curE=e;if(e.cine!==undefined)cineMinion(e,dt);else updE(e,dt*bzF());shopPush(e)});curE=null;updWild(dt);updEco(dt);if(co)coTick(dt);updSellers(dt);updShopState();updWorld(dt);updRR(dt);updVeg();updTeam(dt);allies.forEach(a=>{trkMiss=!!a.tk;if(a.tk&&TKR.indexOf(a.type)<0){a.cdA-=dt}else{const ag=agMode&&a===agA,mg=agMode&&agMerged(a);if(ag){agPre(a);agHud()}if(mg){agPre(a);agBoost=1.5}const sv=(co&&!ag&&!mg&&co.mcAlive&&a.type!=='gemini'&&a.type!=='neon')?coSw():null;updAlly(a,dt*bzF());if(sv)coRs(sv);agBoost=1;if(ag)agPost(a);if(mg)agPost(a);if(agMode&&a.type==='gemini')agShellUpd(a,mg);atkUpd(a,dt)}trkMiss=false});animals.slice().forEach(a=>updAnimal(a,dt));updProjs(dt);crocs.slice().forEach(c=>updCroc(c,dt));updBarrels(dt);updPickups(dt);updItems(dt);foeTick(dt);secTick(dt);if(!over&&!foeMode){updBoss(dt);updEvents(dt);updMission(dt)}else if(!over&&co){updBoss(dt);updEvents(dt)}}
   updTruck(dt);updFire(dt);updLFires(dt);updKBolts(dt);updJumat(dt);updSense(dt);
   updDying(dt);updParts(dt);updSmoke(dt);
   for(let i=gs.length-1;i>=0;i--){
@@ -5851,14 +5930,14 @@ function secOpen(){
 function secPick(o){
   $('sx').hidden=true;$('mn').hidden=false;
   if(started||over){over=false;reset()}
-  SEC={w:o[0]||50,k:o[1],c:o[2],end:!o[0],ag:o[0]<0,co:o[0]===-2};TSEL=o[1];ASEL=SEC.w>=30?2:1;
+  SEC={w:o[0]||50,k:o[1],c:o[2],end:!o[0],ag:o[0]<0,co:o[0]===-2};TSEL=SEC.co?3:o[1];ASEL=SEC.w>=30?2:1;coSt=null;
   mode=1;team.length=0;
   $('mnsec').textContent='Uji coba: '+(SEC.end?'Gelombang Tanpa Henti':'Gelombang '+SEC.w)+' · saldo '+SEC.c+' · maks '+TSEL+' rekan AI. '+(SEC.end?'Mulai pagi 06:00; 1 menit kemudian jam 18:00 mode tanpa henti dimulai (seperti setelah bos 50 kalah).':(SEC.w>=31?'Mulai pagi 06:00; 1 menit kemudian jam 18:00 gelombang itu dimulai.':'Mulai pagi 06:00; 2 menit kemudian (satu hari penuh) gelombang itu dimulai jam 06:00.'));$('mnsec').hidden=false;
   if(SEC.ag)$('mnsec').textContent='Uji coba: jadi agen. Pilih agen yang akan dimainkan, lalu MULAI. Mulai pagi 06:00, siklus 24 jam (1 menit pagi ke sore, 1 menit sore ke pagi), tanpa musuh, misi, bencana, dan senjata. Tahan tombol tembak untuk menyerang; hewan dan truk tersedia.';
   if(SEC.co)$('mnsec').textContent='Jadi agen pendamping karakter utama';
   syncMenu();
 }
-function secApply(){if(SEC.ag){coins=0;TMX=1;ANMAX=1;secT=0;agStart();return}coins=SEC.c;TMX=SEC.k;ANMAX=SEC.w>=30?2:1;const ev=SEC.end||SEC.w>=31;SEC.pre=ev?60:120;SEC.span=ev?.5:1;secT=SEC.pre;tod=.25;nextT=1e9;wInit=true;calm=true;banner(SEC.end?'Uji coba: dimulai pagi 06:00, tanpa henti dimulai sore 1 menit lagi':'Uji coba: dimulai pagi 06:00, gelombang '+SEC.w+' dimulai '+(ev?'jam 18:00 (1 menit lagi)':'jam 06:00 besok (2 menit lagi)'))}
+function secApply(){if(SEC.ag){coins=0;TMX=SEC.co?3:1;ANMAX=1;secT=0;agStart();return}coins=SEC.c;TMX=SEC.k;ANMAX=SEC.w>=30?2:1;const ev=SEC.end||SEC.w>=31;SEC.pre=ev?60:120;SEC.span=ev?.5:1;secT=SEC.pre;tod=.25;nextT=1e9;wInit=true;calm=true;banner(SEC.end?'Uji coba: dimulai pagi 06:00, tanpa henti dimulai sore 1 menit lagi':'Uji coba: dimulai pagi 06:00, gelombang '+SEC.w+' dimulai '+(ev?'jam 18:00 (1 menit lagi)':'jam 06:00 besok (2 menit lagi)'))}
 function secTick(dt){
   if(!SEC||secT<=0||!started||over||isPaused())return;
   secT-=dt;

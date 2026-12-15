@@ -5349,6 +5349,7 @@ function radar(){
   {const k=80/90;rc.save();rc.beginPath();rc.arc(90,90,84,0,6.283);rc.clip();rc.transform(k*cy,k*sy,-k*sy,k*cy,90,90);rc.translate(-p.x,-p.z);
    if(ROAD.length>2){rc.strokeStyle='rgba(150,95,45,.55)';rc.lineJoin='round';rc.lineWidth=6;rc.beginPath();ROAD.forEach((q,i)=>i?rc.lineTo(q[0],q[1]):rc.moveTo(q[0],q[1]));rc.stroke()}
    rc.fillStyle='rgba(120,255,120,.24)';for(const q of forestCells())if(Math.abs(q[0]+6-p.x)<130&&Math.abs(q[1]+6-p.z)<130)rc.fillRect(q[0]-.3,q[1]-.3,q[2]+.6,q[2]+.6);
+   for(const f of foot){if(f.tw||Math.abs((f.x0+f.x1)/2-p.x)>120||Math.abs((f.z0+f.z1)/2-p.z)>120)continue;const al=Math.min(.88,.1+.78*Math.min(1,(f.h||1)/12));rc.fillStyle='rgba(222,184,135,'+al+')';rc.fillRect(f.x0,f.z0,f.x1-f.x0,f.z1-f.z0)}
    rc.fillStyle='rgba(110,200,255,.5)';for(const L of lakes)if(Math.abs(L.x-p.x)<150&&Math.abs(L.z-p.z)<150){lakePath(rc,L);rc.fill()}
    rc.strokeStyle='rgba(110,200,255,.55)';rc.lineJoin='round';rc.lineWidth=6.5;rc.beginPath();RIV.forEach((q,i)=>i?rc.lineTo(q[0],q[1]):rc.moveTo(q[0],q[1]));rc.stroke();rc.lineWidth=3.5;rc.beginPath();STR.forEach((q,i)=>i?rc.lineTo(q[0],q[1]):rc.moveTo(q[0],q[1]));rc.stroke();rc.restore()}
   for(const H of hills)if(H.H>=5)dot(H.x,H.z,'rgba(170,140,95,.3)',H.r*.45);

@@ -521,7 +521,7 @@ function wbox(x0,y0,z0,x1,y1,z1,c,sol){WG.push(bxg(x1-x0,y1-y0,z1-z0,c,(x0+x1)/2
 function flatAt(x0,x1,z0,z1,m){for(let x=x0-m;x<=x1+m+.01;x+=2.5)for(let z=z0-m;z<=z1+m+.01;z+=2.5)if(Math.abs(terrH(x,z))>.07)return false;return true}
 function fits(x0,x1,z0,z1,gap){if(x0<-MH+10||x1>MH-10||z0<-MH+10||z1>MH-10)return false;for(const f of foot)if(x1+gap>f.x0&&x0-gap<f.x1&&z1+gap>f.z0&&z0-gap<f.z1)return false;return flatAt(x0,x1,z0,z1,Math.min(gap,2.5))}
 function free(x,z,m,noLake){for(const f of foot)if(x>f.x0-m&&x<f.x1+m&&z>f.z0-m&&z<f.z1+m)return false;if(!noLake){if(terrH(x,z)<-.08)return false;const k=Math.max(m,.6);if(terrH(x+k,z)<-.12||terrH(x-k,z)<-.12||terrH(x,z+k)<-.12||terrH(x,z-k)<-.12)return false}return true}
-function reg(x0,x1,z0,z1,h,tw){foot.push({x0,x1,z0,z1,h:h||1,tw:tw||0})}
+function reg(x0,x1,z0,z1,h,tw){const f={x0,x1,z0,z1,h:h||1,tw:tw||0};foot.push(f);return f}
 const WALLC=[0xd8cdb4,0xc9a98a,0xaeb4ba,0xd4c8ab,0xb9a79a,0xa9b7a0,0xd6b8b0,0xc8c2b0],ROOFC=[0x8a3b2c,0x4b4f58,0x6b4a35,0x2f5d50,0x6a3f4d];
 const FH=3.6,TH=.4,SWD=2.0,NST=8,TD=.5,SR=.4;
 /* bangunan bertingkat: tanpa pintu & tanpa jendela (pintu hanya lubang terbuka), tangga di dalam */
@@ -790,11 +790,13 @@ function gBox(){const g=[0x2f6a35,0x3a7a3c,0x2a5f30];return mg([spg(.62,g[0],0,.
 const treeM=fxm(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95}),true);
 function inst(geo,n,cast){const m=new THREE.InstancedMesh(geo,treeM,n);m.castShadow=false;m.receiveShadow=true;m.frustumCulled=false;m.matrixAutoUpdate=false;m.updateMatrix();S.add(m);return m}
 const blobPts=[],dm=new THREE.Object3D(),icol=new THREE.Color(),CH=110,vegCh=[];
+const vegRe=[];
+function stratGen(n){const g=Math.max(2,Math.ceil(Math.sqrt(n*1.4))),cells=[];for(let i=0;i<g*g;i++)cells.push(i);for(let i=cells.length-1;i>0;i--){const k=(Math.random()*(i+1))|0,t=cells[i];cells[i]=cells[k];cells[k]=t}let idx=0;const W=2*(MH-6)/g;return()=>{const c=cells[idx++%cells.length];return[-MH+6+((c%g)+Math.random())*W,-MH+6+(((c/g)|0)+Math.random())*W]}}
 function plantAll(geo,n,opt){
-  const bk=new Map();let c=0;n=Math.round(n*DN);
+  const bk=new Map();let c=0;n=Math.round(n*DN);const ST=opt.re&&!opt.lake?stratGen(n):null;
   for(let k=0;k<n*8&&c<n;k++){
     let x,z;
-    if(opt.lake){const L=pick(gLakes),th=rnd(0,6.283),d=lakeR(L,th)*rnd(.9,1.1);x=L.x+Math.cos(th)*d;z=L.z+Math.sin(th)*d}else{x=rnd(-MH+6,MH-6);z=rnd(-MH+6,MH-6)}
+    if(ST){const q=ST();x=q[0];z=q[1]}else if(opt.lake){const L=pick(gLakes),th=rnd(0,6.283),d=lakeR(L,th)*rnd(.9,1.1);x=L.x+Math.cos(th)*d;z=L.z+Math.sin(th)*d}else{x=rnd(-MH+6,MH-6);z=rnd(-MH+6,MH-6)}
     if(Math.abs(x)>MH-4||Math.abs(z)>MH-4||!free(x,z,opt.m,opt.lake))continue;
     const gh=terrH(x,z);if(opt.lake?(gh<-.25||gh>.6):gh<-.1)continue;
     if(Math.hypot(x,z)<(opt.rmin||8)&&!opt.lake)continue;
@@ -809,7 +811,18 @@ function plantAll(geo,n,opt){
     c++;
   }
   for(const [key,a] of bk){const im=inst(geo,a.length,opt.cast);im.userData.cast=opt.cast!==false;a.forEach((q,i)=>{im.setMatrixAt(i,q[0]);im.setColorAt(i,q[1])});im.count=a.length;im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;
-    const bx=Math.floor(key/64)*CH-MH,bz=(key%64)*CH-MH;im.userData.b=[bx,bx+CH,bz,bz+CH];im.userData.far=opt.far||(opt.small?95:205);vegCh.push(im)}
+    const bx=Math.floor(key/64)*CH-MH,bz=(key%64)*CH-MH;im.userData.b=[bx,bx+CH,bz,bz+CH];im.userData.far=opt.far||(opt.small?95:205);vegCh.push(im);if(opt.re)vegRe.push(im)}
+}
+function plantSmall(){
+  plantAll(gBushA(),150,{small:1,m:.7,s0:.9,s1:1.8,bush:1.0,cast:true,rmin:4,hue:1,re:1});
+  plantAll(gBushB(),110,{small:1,m:.7,s0:.9,s1:1.7,bush:.85,rmin:4,re:1});
+  plantAll(gFern(),90,{small:1,m:.6,s0:.9,s1:1.7,cast:false,rmin:3,hue:1,re:1});
+  plantAll(gFlower(),60,{small:1,m:.7,s0:.9,s1:1.5,bush:.8,rmin:4,re:1});
+  plantAll(gThorn(),40,{small:1,m:.6,s0:.9,s1:1.5,bush:.7,rmin:4,re:1});
+  plantAll(gBox(),40,{small:1,m:.7,s0:.9,s1:1.5,bush:.8,rmin:4,hue:1,re:1});
+  plantAll(gReed(),70,{small:1,m:.3,s0:.9,s1:1.6,cast:false,lake:1,re:1});
+  plantAll(gMush(),40,{small:1,m:.4,s0:.9,s1:1.6,cast:false,rmin:4,re:1});
+  plantAll(gGrass(),(MOB?500:900),{small:1,m:.4,s0:.8,s1:1.6,cast:false,rmin:2,hue:1,re:1});
 }
 let vegShOff=false,shR=48;
 const _vfr=new THREE.Frustum(),_vfm=new THREE.Matrix4(),_vfs=new THREE.Sphere();
@@ -835,10 +848,7 @@ plantAll(gPalm(),24,{m:1.2,s0:.9,s1:1.25,tr:.22,th:5,lake:1});plantAll(gDead(),2
 plantAll(gCherry(),26,{m:1.8,s0:.9,s1:1.3,tr:.3,th:3.5,hue:1});
 plantAll(gAcacia(),30,{m:2,s0:.9,s1:1.4,tr:.2,th:3.5,hue:1});plantAll(gBaobab(),8,{m:3,s0:.9,s1:1.3,tr:.9,th:4.5});plantAll(gWillow(),20,{m:2,s0:.9,s1:1.3,tr:.28,th:3.5,lake:1});
 plantAll(gSpruce(),34,{m:2,s0:.9,s1:1.4,tr:.3,th:6,rmin:30});plantAll(gBamboo(),16,{m:1.4,s0:.9,s1:1.3,tr:.25,th:5,lake:1});plantAll(gMaple(),28,{m:2.2,s0:.9,s1:1.4,tr:.35,th:4,hue:1});
-plantAll(gBushA(),150,{small:1,m:.7,s0:.9,s1:1.8,bush:1.0,cast:true,rmin:4,hue:1});plantAll(gBushB(),110,{small:1,m:.7,s0:.9,s1:1.7,bush:.85,rmin:4});
-plantAll(gFern(),90,{small:1,m:.6,s0:.9,s1:1.7,cast:false,rmin:3,hue:1});plantAll(gFlower(),60,{small:1,m:.7,s0:.9,s1:1.5,bush:.8,rmin:4});plantAll(gThorn(),40,{small:1,m:.6,s0:.9,s1:1.5,bush:.7,rmin:4});
-plantAll(gBox(),40,{small:1,m:.7,s0:.9,s1:1.5,bush:.8,rmin:4,hue:1});plantAll(gReed(),70,{small:1,m:.3,s0:.9,s1:1.6,cast:false,lake:1});plantAll(gMush(),40,{small:1,m:.4,s0:.9,s1:1.6,cast:false,rmin:4});
-plantAll(gGrass(),(MOB?500:900),{small:1,m:.4,s0:.8,s1:1.6,cast:false,rmin:2,hue:1});
+plantSmall();
 /* ================= MODEL 3D DETAIL ================= */
 function fing(out,x,y,z,L1,L2,w,a1,a2,c){
   const y1=-L1*Math.cos(a1),z1=L1*Math.sin(a1),a=a1+a2;
@@ -2417,15 +2427,22 @@ const barG=bGeo(),barM=fxm(new THREE.MeshStandardMaterial({vertexColors:true,rou
 function addBarrel(x,z){const m=new THREE.Mesh(barG,barM);m.position.set(x,0,z);m.castShadow=m.receiveShadow=true;S.add(m);barrels.push({x,z,m,box:addBox(x-.45,0,z-.45,x+.45,1.2,z+.45),hp:2,fuse:-1})}
 function placeBarrels(){
   let n=0;
-  for(let k=0;k<1500&&n<70;k++){
-    const x=rnd(-MH+10,MH-10),z=rnd(-MH+10,MH-10);if(Math.hypot(x,z)<8)continue;
+  const ST=stratGen(45);for(let k=0;k<1500&&n<70;k++){
+    const q=ST(),x=q[0],z=q[1];if(Math.abs(x)>MH-10||Math.abs(z)>MH-10||Math.hypot(x,z)<8)continue;
     if(!fits(x-1.2,x+1.2,z-1.2,z+1.2,1)||Math.hypot(x,z-6)<6||solidAt(x,.5,z))continue;
     const c=Math.random()<.4?1:Math.random()<.6?2:3;
     for(let i=0;i<c;i++){const bx=x+(i%2)*1.05,bz=z+(i>>1)*1.05;if(!solidAt(bx,.5,bz)){addBarrel(bx,bz);barPos.push([bx,bz]);n++}}
-    reg(x-.6,x+1.7,z-.6,z+1.7,1);
+    reg(x-.6,x+1.7,z-.6,z+1.7,1).bar=1;
   }
 }
 placeBarrels();
+function rerollWorld(){
+  barrels.forEach(q=>{S.remove(q.m);q.box.off=true});barrels.length=0;barPos.length=0;
+  for(let i=foot.length-1;i>=0;i--)if(foot[i].bar)foot.splice(i,1);
+  placeBarrels();
+  for(const im of vegRe){S.remove(im);const i=vegCh.indexOf(im);if(i>=0)vegCh.splice(i,1)}
+  vegRe.length=0;bushes.length=0;FOR=null;plantSmall();
+}
 function resetBarrels(){barrels.forEach(b=>{S.remove(b.m);b.box.off=true});barrels.length=0;barPos.forEach(q=>addBarrel(q[0],q[1]))}
 function hitBarrel(b,d){b.hp-=d;if(b.hp<=0){if(b.fuse<0)b.fuse=.1}else spray(V3(b.x,1.1,b.z),3,'smoke',1.5,.25,-1,.8)}
 function barrelAt(pt,d){for(const b of barrels)if(Math.abs(pt.x-b.x)<.7&&Math.abs(pt.z-b.z)<.7&&pt.y<1.4){hitBarrel(b,d);return true}return false}
@@ -2810,10 +2827,14 @@ function itemSpot(){
   }
   return{x:rnd(-30,30),z:rnd(-30,30)+20,y:0};
 }
+const WSL=[0,1,2,4,5,6],DFM=[1.5,1,.5];
+function wCombos(){const r=[];for(const s of WSL)for(let v=0;v<WV[s].length;v++)r.push([s,v]);return r}
+function wantN(k){const b=WANT[k];if(!b)return 0;if(k==='med')return b;let n=Math.max(1,Math.round(b*(DFM[typeof diff==='number'?diff:1]||1)));if(k==='wpn')n=Math.max(n,wCombos().length);return n}
+function pickWpn(){const cb=wCombos(),cnt=new Map();for(const q of items)if(q.k==='wpn')cnt.set(q.s+','+q.v,(cnt.get(q.s+','+q.v)||0)+1);let mn=1e9;for(const c of cb)mn=Math.min(mn,cnt.get(c[0]+','+c[1])||0);const cs=cb.filter(c=>(cnt.get(c[0]+','+c[1])||0)===mn);return pick(cs)}
 function addItem(kind,stag){
   const it={};
   if(kind==='med')it.k='med';
-  else if(kind==='wpn'){it.k='wpn';const s=pick([0,1,2,4,5,6]);it.s=s;it.v=(Math.random()*WV[s].length)|0}
+  else if(kind==='wpn'){it.k='wpn';const c=pickWpn();it.s=c[0];it.v=c[1]}
   else if(kind==='ammo'){it.k='ammo';it.t=pick(['pistol','ar','sniper','shotgun','mg'])}
   else if(kind==='gre'||kind==='grs'){it.k='gren';it.t=kind==='gre'?'e':'s'}
   else{it.k='arm';it.a=kind}
@@ -2823,7 +2844,7 @@ function addItem(kind,stag){
   it.g=g;it.m=m;it.x=sp.x;it.z=sp.z;it.y=sp.y;it.ph=rnd(0,6);it.life=rnd(70,150);it.age=stag?rnd(1,it.life*.7):0;g.scale.setScalar(.01);items.push(it);return it;
 }
 function countKind(k){let n=0;for(const q of items)if(q.kind===k)n++;return n}
-function fillItems(){for(const k in WANT)while(countKind(k)<WANT[k])addItem(k,1)}
+function fillItems(){for(const k in WANT)while(countKind(k)<wantN(k))addItem(k,1)}
 function clearItems(){items.forEach(q=>S.remove(q.g));items.length=0}
 function resetInv(){
   for(let s=0;s<8;s++)for(let v=0;v<WV[s].length;v++){have[s][v]=false;amv[s][v]=WV[s][v].mag||0}
@@ -2850,7 +2871,7 @@ function updItems(dt){
     q.age+=dt;{const rem=q.life-q.age;let sc=Math.min(1,q.age/.6);if(rem<2.5)sc=Math.min(sc,Math.max(.001,rem/2.5));q.g.scale.setScalar(Math.max(.001,sc));
       if(rem<=0){if(Math.hypot(p.x-q.x,p.z-q.z)<18)q.life+=12;else{const sp=itemSpot();q.x=sp.x;q.z=sp.z;q.y=sp.y;q.g.position.set(sp.x,sp.y+.3,sp.z);q.age=0;q.life=rnd(70,150);q.g.scale.setScalar(.001)}}}
     if(!over&&Math.hypot(p.x-q.x,p.z-q.z)<1.7&&Math.abs(p.y-q.y)<1.9){if(collect(q)){S.remove(q.g);items.splice(i,1)}}}
-  itT-=dt;if(itT<=0){itT=5;let n=0;for(const k in WANT)if(countKind(k)<WANT[k]&&n<2){addItem(k);n++}}
+  itT-=dt;if(itT<=0){itT=5;let n=0;for(const k in WANT)if(countKind(k)<wantN(k)&&n<2){addItem(k);n++}}
 }
 fillItems();
 /* ================= REKAN AI ================= */
@@ -5055,6 +5076,8 @@ TAE.onclick=()=>{TPE.hidden=!TPE.hidden;syncMenu()};
 MSB.onclick=()=>{
   if(mode===1&&!team.length)return;
   audioInit();started=true;$('mn').hidden=true;WMAX=mode===1&&team.includes('kuda')?10:5;
+  if(window.wStarted)rerollWorld();window.wStarted=true;
+  clearItems();fillItems();
   if(mode===1)team.forEach((t,i)=>mkAlly(t,i));
   if(SEC)secApply();
 };

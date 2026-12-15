@@ -4599,18 +4599,14 @@ function coStart(){
     mc:{g:h.g,h,x:p.x+3,y:0,z:p.z+3,vy:0,gr:true,tx:p.x,tz:p.z,wt:0,lx:0,lz:0,st:0,ro:0}};
   coins=100;mkc=0;
   const m=co.mc;m.y=terrH(m.x,m.z);h.g.position.set(m.x,m.y,m.z);S.add(h.g);
-  coMk('coh','left:6px;top:96px;background:#000a;padding:6px 9px;border-radius:10px;min-width:150px;pointer-events:none');
   coMk('cow','left:50%;top:22%;transform:translateX(-50%);font-size:30px;font-weight:800;color:#ff4a3a;text-shadow:0 0 8px #000;pointer-events:none;display:none');
-  const t=coMk('cot','right:6px;top:34%;display:flex;flex-direction:column;background:#0008;border-radius:10px;padding:4px');
-  t.innerHTML='<small style="text-align:center;opacity:.8">UJI</small>';
-  t.append(coBtn('Lukai agen −40',()=>{hp=Math.max(0,hp-40)}),coBtn('Lukai utama −40',()=>coMcHit(40)),coBtn('Bencana sekarang',()=>coDisaster()),coBtn('Gelombang 5 sekarang',()=>coSpawnW5()),coBtn('+50 koin agen',()=>{coins+=50}));
   if(!$('cosk')){const b=document.createElement('button');b.id='cosk';b.className='b gbt';b.type='button';b.style.display='none';$('gb').insertBefore(b,$('gb').firstChild);b.onpointerdown=e=>{e.preventDefault();coSkill()}}
   coSkUI();
 }
 function coEnd(keep){
   if(co){S.remove(co.mc.g);if(agA)agA.g.visible=true}
   co=null;if(keep)return;
-  for(const id of ['coh','cow','cot','cod','cop','cosh']){const e=$(id);if(e)e.remove()}
+  for(const id of ['cow','cod','cop','cosh']){const e=$(id);if(e)e.remove()}
   const b=$('cosk');if(b)b.remove();
 }
 function coSkUI(){const b=$('cosk');if(!b)return;const s=agA&&COSK[agA.type];b.style.display=s?'':'none';if(s){b.innerHTML=s.i+'<i id="cosn"></i>';b.title=s.n}}
@@ -4704,10 +4700,8 @@ function coTick(dt){
   if(co.heal>0){co.heal-=dt;if(co.mcAlive)co.mcHp=Math.min(100,co.mcHp+3*dt);if(!co.dead)hp=Math.min(100,hp+1.5*dt)}
   coSched(dt);coMcAI(dt);
   /* ping bantuan */
-  let hud='<b>MC</b> 🪙 '+co.mcCoins+' · ⭐ '+co.mcScore;
-  if(co.mcAlive&&co.mcHp<30){const dd=Math.round(Math.hypot(m.x-p.x,m.z-p.z));hud+='<br><span style="color:#ff6a5a">🆘 BUTUH BANTUAN · '+dd+' m</span>'}
-  hud=hud.replace('⭐ '+co.mcScore,'⭐ '+co.mcScore+' · 🩹 '+co.mcMed);hud+='<br><b>'+(agA?TT[agA.type].n:'AGEN')+'</b> 🪙 '+coins+' · ⭐ '+score+' · 🩹 '+mkc;
-  $('coh').innerHTML=hud;
+  /* ping bantuan */
+  {const w=$('cow');if(co.mcAlive&&co.mcHp<30){w.style.display='block';w.style.fontSize='18px';w.textContent='🆘 MC BUTUH BANTUAN · '+Math.round(Math.hypot(m.x-p.x,m.z-p.z))+' m'}else w.style.display='none'}
   /* agen mati / spectate / PEBBLE menempel */
   if(co.dead){
     co.deadT-=dt;if(agA)agA.g.visible=false;
@@ -5388,7 +5382,7 @@ applyGQ();
   if((hudT-=dt)<=0){hudT=.5;
   $('mkn').textContent=mkc;$('mkb').classList.toggle('off',mkc<=0);$('gen').textContent=gE;$('gsn').textContent=gS;$('geb').classList.toggle('off',gE<=0);$('gsb').classList.toggle('off',gS<=0);$('zmb').classList.toggle('off',!(wi===0||wi===5));for(const k of EQK){const el=EQE[k],v=eq[k];if(el._v!==v){el._v=v;el.classList.toggle('on',v>0);el.lastChild.textContent=v||''}}
   $('hd').textContent=rcT>0&&!over?'☁️ Berlindung dalam awan PEBBLE ('+Math.ceil(rcT)+' d). Hanya Medkit yang bisa dipakai':arT>0&&!over?'🤖 Armor AUTO ('+Math.ceil(arT)+' d): +50% damage, nyawa pulih, tidak bisa lari':K.br&&!over?(hp<100?'🧘 Bermeditasi… nyawa pulih (tidak bisa gerak/menembak)':'🧘 Nyawa penuh'):hidden?'🌿 Bersembunyi':nunHeal?'💚 MEDIKA menyembuhkan tim':'';
-  $('ck').textContent=started&&!over?'🕒'+String(Math.floor(tod*24)).padStart(2,'0')+':'+String(Math.floor((tod*24%1)*60)).padStart(2,'0'):'';$('wv').style.fontSize=started&&foeMode&&!agMode?'.68em':'';$('sc').textContent='Skor '+score;$('cn').textContent='Koin '+coins;{const hh=tod*24,hs=String(Math.floor(hh)).padStart(2,'0')+':'+String(Math.floor((hh%1)*60)).padStart(2,'0');$('wv').textContent=started&&foeMode&&!foeNoon&&!agMode?'Dunia kembali aman':started&&agMode?'Mode Coba Agen · '+(agA?TT[agA.type].n:'')+' · peluru tak terbatas':started&&foeMode?'Mode Agen Musuh · hidup '+enemies.filter(q=>q.fa&&!q.dead).length+' · tumbang '+foeKills+(foeIdx>=FOE_ORDER.length?' · semua agen datang':''):started?(wave?'Gelombang '+wave+(calm?' (tenang)':'')+' · '+DF().n:'Persiapan'):''}}
+  $('ck').textContent=started&&!over?'🕒'+String(Math.floor(tod*24)).padStart(2,'0')+':'+String(Math.floor((tod*24%1)*60)).padStart(2,'0'):'';$('wv').style.fontSize=started&&foeMode&&!agMode?'.68em':'';if(co){const nm=agA?TT[agA.type].n:'AGEN';$('sc').textContent='Skor  MC '+co.mcScore+'  ·  '+nm+' '+score;$('cn').textContent='Koin  MC '+co.mcCoins+'  ·  '+nm+' '+coins}else{$('sc').textContent='Skor '+score;$('cn').textContent='Koin '+coins}{const hh=tod*24,hs=String(Math.floor(hh)).padStart(2,'0')+':'+String(Math.floor((hh%1)*60)).padStart(2,'0');$('wv').textContent=started&&foeMode&&!foeNoon&&!agMode?'Dunia kembali aman':started&&agMode?'Mode Coba Agen · '+(agA?TT[agA.type].n:'')+' · peluru tak terbatas':started&&foeMode?'Mode Agen Musuh · hidup '+enemies.filter(q=>q.fa&&!q.dead).length+' · tumbang '+foeKills+(foeIdx>=FOE_ORDER.length?' · semua agen datang':''):started?(wave?'Gelombang '+wave+(calm?' (tenang)':'')+' · '+DF().n:'Persiapan'):''}}
   let nd=99;for(const e of enemies)if(ET[e.type].ghost){const q=Math.hypot(e.x-p.x,e.z-p.z);if(q<nd)nd=q}
   fear=Math.max(Math.max(0,1-nd/22),fearT);fearT=Math.max(0,fearT-dt);$('fr').style.opacity=Math.min(.85,fear*.9);
   const low=hp<35&&!over;if(low!==lowPrev){R.domElement.style.filter=low?'saturate(.55) contrast(1.1)':'';lowPrev=low}
@@ -5851,7 +5845,7 @@ function secOpen(){
   if(!$('ip').hidden)ipToggle();
   for(const id of ['mn','pm','sl','vc','cg'])$(id).hidden=true;
   const g=$('sxg');g.innerHTML='';
-  for(const o of SECO){const b=document.createElement('button');b.textContent=o[0]===-2?'Agen pendamping (karakter utama AI, kondisi tenang)':o[0]<0?'Jadi agen (uji skill dan serangan)':(o[0]?'Gelombang '+o[0]:'Gelombang Tanpa Henti')+' · '+o[1]+' rekan · saldo '+o[2];b.onclick=()=>secPick(o);g.appendChild(b)}
+  for(const o of SECO){const b=document.createElement('button');b.textContent=o[0]===-2?'Jadi agen pendamping karakter utama':o[0]<0?'Jadi agen (uji skill dan serangan)':(o[0]?'Gelombang '+o[0]:'Gelombang Tanpa Henti')+' · '+o[1]+' rekan · saldo '+o[2];b.onclick=()=>secPick(o);g.appendChild(b)}
   $('sx').hidden=false;
 }
 function secPick(o){
@@ -5861,7 +5855,7 @@ function secPick(o){
   mode=1;team.length=0;
   $('mnsec').textContent='Uji coba: '+(SEC.end?'Gelombang Tanpa Henti':'Gelombang '+SEC.w)+' · saldo '+SEC.c+' · maks '+TSEL+' rekan AI. '+(SEC.end?'Mulai pagi 06:00; 1 menit kemudian jam 18:00 mode tanpa henti dimulai (seperti setelah bos 50 kalah).':(SEC.w>=31?'Mulai pagi 06:00; 1 menit kemudian jam 18:00 gelombang itu dimulai.':'Mulai pagi 06:00; 2 menit kemudian (satu hari penuh) gelombang itu dimulai jam 06:00.'));$('mnsec').hidden=false;
   if(SEC.ag)$('mnsec').textContent='Uji coba: jadi agen. Pilih agen yang akan dimainkan, lalu MULAI. Mulai pagi 06:00, siklus 24 jam (1 menit pagi ke sore, 1 menit sore ke pagi), tanpa musuh, misi, bencana, dan senjata. Tahan tombol tembak untuk menyerang; hewan dan truk tersedia.';
-  if(SEC.co)$('mnsec').textContent='Uji coba: agen pendamping (kondisi tenang). Pilih agen, lalu MULAI. Karakter utama AI berkeliling; kamu jadi agennya. Tombol UJI di kanan layar mensimulasikan luka, bencana, dan akhir gelombang.';
+  if(SEC.co)$('mnsec').textContent='Jadi agen pendamping karakter utama';
   syncMenu();
 }
 function secApply(){if(SEC.ag){coins=0;TMX=1;ANMAX=1;secT=0;agStart();return}coins=SEC.c;TMX=SEC.k;ANMAX=SEC.w>=30?2:1;const ev=SEC.end||SEC.w>=31;SEC.pre=ev?60:120;SEC.span=ev?.5:1;secT=SEC.pre;tod=.25;nextT=1e9;wInit=true;calm=true;banner(SEC.end?'Uji coba: dimulai pagi 06:00, tanpa henti dimulai sore 1 menit lagi':'Uji coba: dimulai pagi 06:00, gelombang '+SEC.w+' dimulai '+(ev?'jam 18:00 (1 menit lagi)':'jam 06:00 besok (2 menit lagi)'))}

@@ -2895,7 +2895,7 @@ const TT={
  ,bunglo:{n:'BUNGLO',an:1,lsh:10,col:'#7ad04a',hp:.6,r:.45,h:.9,targ:1,spd:3.15,pri:-30,desc:'Bunglon lambat (70%), menyerang dengan lidah. Paling terakhir diincar. Skill: berubah jadi kamu 12 dtk memakai senjata dan pelurumu dengan statistik 120% (cooldown 120 dtk); saat itu paling diincar. Darah 60%.'},
  roboto:{n:'AUTO',lsh:12,col:'#6ad0ff',hp:1.5,r:.55,h:2.2,targ:1,spd:4.6,desc:'Robot humanoid, darah 150%, pukulan 5 damage/3 dtk. Saat nyawamu <20%, menyatu jadi armor 15 dtk: serangan melukai Auto, kamu pulih 1 HP/dtk, damage +50%, gerak 75%, tidak bisa lari. Cooldown 100 dtk.'},
  rocky:{n:'PEBBLE',lsh:3,col:'#b8bcc4',hp:1,r:.5,h:1,targ:0,spd:0,desc:'Awan abu-abu di atas kepalamu. Saat nyawamu <20%, tim dalam 12 m berlindung 15 dtk: serangan musuh tidak melukai. Detik 1 dipantulkan 100% ke penyerang, turun sampai 0% di detik 10, lalu hanya melindungi. Di dalam tidak bisa bergerak atau menyerang (hanya Medkit); bencana tetap melukai 66,6%. Cooldown 90 dtk.'},
- wilson:{n:'BOUNCE',lsh:14,col:'#f0f0f0',hp:.5,r:.4,h:.8,targ:1,spd:6.6,desc:'Bola hitam putih. Menembakkan dirinya seperti bola ke musuh sampai 13 m, 1,5/dtk, naik 10% tiap membunuh (maks 20 tumpukan). 35% menghindar (bukan serangan area dan bencana), 35% kritis (2x serang). Darah 50%.'},
+ wilson:{n:'BOUNCE',lsh:14,col:'#f0f0f0',hp:.5,r:.4,h:.8,targ:1,spd:6.6,desc:'Bola hitam putih. Melontarkan tubuhnya seperti bola yang melesat cepat ke musuh sampai 13 m lalu menggelinding kembali ke posisinya, 1,5/dtk, naik 10% tiap membunuh (maks 20 tumpukan). 35% menghindar (bukan serangan area dan bencana), 35% kritis (2x serang). Darah 50%.'},
  mafia:{n:'VITO',lsh:16,col:'#e0c050',hp:1,r:.5,h:1.9,targ:1,spd:5,desc:'Berjas hitam. Selama hidup: jual beli di mana saja, koin dan harga jual +50%. Pistol (damage 4, jeda 4 dtk); musuh <3 m ditusuk belati (damage 8, jeda 60 dtk). Darah 100%.'}
 ,
  sena:{n:'SENA',lsh:88,col:'#ffd23a',hp:.9,r:.5,h:1.9,targ:1,spd:4.5,desc:'Sniper wanita berbaju kuning. Damage 13, jeda 2 dtk, akurasi 85%, jangkauan 90 m (ideal 25–80 m). Mengincar bos, lalu musuh terkuat. Mundur jika musuh <12 m. Tanpa reload. Darah 90%.'},
@@ -2936,7 +2936,19 @@ function updRocky(a,dt){
 function wsHit(a,e,dm){const d=V3(Math.sin(a.g.rotation.y),0,Math.cos(a.g.rotation.y));const r=hitA(e,dm,false,true,V3(e.x,e.y+1.2,e.z),d);sndAt('W',a.x,a.z);return r}
 function ballFx(o,pt,cb,spd){const m=new THREE.Mesh(new THREE.SphereGeometry(.26,10,8),new THREE.MeshBasicMaterial({color:0xf4f4f4}));m.add(new THREE.Mesh(new THREE.SphereGeometry(.27,10,8,0,3.1416),new THREE.MeshBasicMaterial({color:0x111111})));m.position.set(o.x,o.y,o.z);S.add(m);const dist=Math.hypot(o.x-pt.x,o.y-pt.y,o.z-pt.z),T0=Math.max(.08,dist/(spd||24));let t=0;
   fx.push({o:m,t:T0,u:(f,dt)=>{t+=dt;const k=Math.min(1,t/T0);m.position.set(o.x+(pt.x-o.x)*k,o.y+(pt.y-o.y)*k+Math.sin(k*3.1416)*.5,o.z+(pt.z-o.z)*k);m.rotation.x+=dt*14;m.rotation.z+=dt*9;if(k>=1&&cb){const c=cb;cb=null;c()}}})}
-function wsThrow(a,e){const o=V3(a.x,a.y+.8,a.z),pt=V3(e.x,e.y+.8,e.z);ballFx(o,pt,()=>{if(!e.dead&&a.alive)wsStrike(a,e)});a.thr=.3;snd('W')}
+function wsThrow(a,e){a.dsh={t:0,e,x:e.x,y:e.y+.5,z:e.z,hit:false,pf:0};a.thr=.3;snd('W')}
+function wsDashVis(a,pt){a.dsh={t:0,e:null,x:pt.x,y:pt.y,z:pt.z,hit:true,pf:0};snd('W')}
+function wsDashUpd(a,dt){
+  const d=a.dsh;if(!d)return;d.t+=dt;const TO=.22,TB=.68;
+  if(d.e&&d.t<TO&&!d.e.dead){d.x=d.e.x;d.z=d.e.z;d.y=d.e.y+.5}
+  const dx=d.x-a.x,dz=d.z-a.z,L=Math.hypot(dx,dz)||1,rr=(d.e&&ET[d.e.type]?ET[d.e.type].r:.4)+.4,rl=Math.max(0,L-rr);
+  if(!d.hit&&d.t>=TO){d.hit=true;const e=d.e;if(e&&!e.dead&&a.alive){burst(V3(d.x,d.y,d.z),0xffffff,.45);wsStrike(a,e)}}
+  let f;if(d.t<TO){const u=d.t/TO;f=u*u*(3-2*u)}else if(d.t<TO+TB){const u=(d.t-TO)/TB;f=1-u*u*(3-2*u)}else{a.dsh=null;a.g.position.set(a.x,a.y,a.z);return}
+  const nx=a.x+dx/L*rl*f,nz=a.z+dz/L*rl*f,ar=Math.sin(Math.min(1,d.t/(TO+TB))*Math.PI)*.35,ny=a.y+(d.y-a.y-.4)*f*.5+ar;
+  a.g.position.set(nx,Math.max(ny,terrH(nx,nz)),nz);
+  a.ball.rotation.x+=dt*(d.t<TO?34:22);a.ball.rotation.z+=dt*8;
+  d.pf-=dt;if(d.pf<=0&&f>.05){d.pf=.07;burst(V3(nx,a.g.position.y+.3,nz),0xe8e8e8,.12)}
+}
 function wsStrike(a,e){const dm=1.5*Math.pow(1.1,wlS)*tdm(),n=Math.random()<.35?2:1;for(let i=0;i<n&&!e.dead;i++){if(wsHit(a,e,dm)&&wlS<20)wlS++}}
 function hurtT(t,n,raw,src,head){if(co&&t===co.mc){coMcHurt(n,raw,src,head);return}if(t===p||!t.tt)hurt(n,raw,src,head);else hurtAlly(t,n,src)}
 function hurtAlly(a,n,src){
@@ -3124,7 +3136,7 @@ function updAlly(a,dt){
       break}
     case 'wilson':{
       const f=findE(a,30,e=>!ET[e.type].fly||e.y-a.y<3.5);
-      if(f){eng=f;const reach=13+ET[f.e.type].r;
+      if(f){eng=f;const reach=13+ET[f.e.type].r;if(a.dsh){stop=99;faceTo(a,f.e.x,f.e.z,dt,10)}else
         if(f.d>reach){gx=f.e.x;gz=f.e.z;stop=reach*.7}else{stop=99;faceTo(a,f.e.x,f.e.z,dt,10);
           if(a.cdA<=0&&aLos(a,f.e)){a.cdA=1*LV[eq.helm];wsThrow(a,f.e)}}}
       break}
@@ -3336,7 +3348,7 @@ function updAlly(a,dt){
   else if(a.type==='parasit'){if(a.pf){a.fm.thr=a.thr;if(a.fm.fa){a.fm.g.position.y=mv?Math.abs(Math.sin(T*9))*.12:0}else if(ET[a.pf].quad)animQuad(a.fm,dt,mv,T,false);else if(ET[a.pf].snake)animSnake(a.fm,dt,mv,T);else animHum(a.fm,dt,mv,T);if(a.fm.mat)a.fm.mat.emissive.setRGB(a.fl*5,a.fl*1.4,a.fl*.8)}else animQuad(a,dt,mv,T,true)}
   else if(a.type==='landak'){a.ph+=dt*9*mv;a.legs.forEach((l,k)=>l.rotation.x=Math.sin(a.ph+(k%2?0:Math.PI))*.6*mv)}
   else if(a.type==='temonggo'){a.ph+=dt*11*mv;a.legs.forEach(l=>l.rotation.z=Math.sin(a.ph+l.k*1.6+(l.sx>0?0:Math.PI))*.28*mv)}
-  else if(a.type==='wilson'){a.ph+=dt*sp*mv/.4;a.ball.rotation.x=a.ph}
+  else if(a.type==='wilson'){a.ph+=dt*sp*mv/.4;if(!a.dsh)a.ball.rotation.x=a.ph;wsDashUpd(a,dt)}
   else animHum(a,dt,mv,T);
 }
 function bgPick(d){
@@ -4206,7 +4218,7 @@ function agShellUpd(tw,on){
 }
 
 /* info senjata agen + bidikan manual */
-const AGWN={caping:['Serangan terbang','Jarak 8 m · damage 6 · jeda 3 dtk · skill otomatis saat musuh berkumpul'],luna:['Terkaman','Jarak 6 m · damage 3 naik 2% tiap kena (maks 50) · jeda 3 dtk'],neon:['Lampu tembak','Hanya menembak musuh terbang · 1 damage/dtk (malam 2)'],monster:['Pukulan raksasa','Jarak 3,6 m · damage 2,8 · jeda 2,75 dtk'],kuda:['Tanpa serangan','Kuda pembawa barang · rekan lebih cepat'],disar:['Tanpa serangan','Robot anti bencana · damage bencana jadi 30%'],ninja:['Pedang merah','Jarak 3 m · damage 4,5 · jeda 0,65 dtk'],rosa:['Kapak','Jarak 3,3 m · damage 9 · jeda 1,5 dtk'],alap:['Cakar elang','Terbang bebas: maju + arahkan kamera naik/turun, tinggi maks 40 m · tombol lompat: mendarat di pohon/atap/tower terdekat, tekan lagi untuk terbang · cakar 3 m · pusaran angin'],nun:['Pisau','Jarak 3 m · damage 3,2 · jeda 0,8 dtk'],temonggo:['Jaring','Jarak 24 m · menjerat 3 dtk · jeda 4 dtk'],landak:['Duri','Damage 1,6 · jangkauan 20 m · jeda 2 dtk'],mbah:['Pukulan tongkat','Jarak 3 m · damage 2 · jeda 1,4 dtk'],matengga:['Pukulan gajah','Jarak 4 m · damage 2,4 · jeda 3 dtk'],wilson:['Bola tembak','Jarak 13 m · damage 1,5 · jeda 1 dtk'],parasit:['Tanpa serangan','Gunakan tombol skill untuk merasuki musuh'],bunglo:['Lidah','Serangan jarak dekat · skill berubah jadi pemain'],roboto:['Pukulan robot','Jarak dekat · damage 5 · skill armor'],rocky:['Tanpa serangan','Awan pelindung · tombol skill untuk berlindung'],hayha:['50 Cow','Akurat sampai 100 m · reload 10 dtk'],rambo:['Shotgun','Kuat jarak dekat–menengah · reload 2,4 dtk'],mafia:['Pistol Colt M1911','Jeda 4 dtk · reload 2 dtk'],sena:['Sniper energi','Damage 13 · jangkauan 90 m'],jagra:['Karabin otomatis','Damage 4,5 · jangkauan 38 m'],rumi:['Penembak energi','3 proyektil · jangkauan 70 m'],gemini:['Busur dan belati','Jarak dekat–menengah']};
+const AGWN={caping:['Serangan terbang','Jarak 8 m · damage 6 · jeda 3 dtk · skill otomatis saat musuh berkumpul'],luna:['Terkaman','Jarak 6 m · damage 3 naik 2% tiap kena (maks 50) · jeda 3 dtk'],neon:['Lampu tembak','Hanya menembak musuh terbang · 1 damage/dtk (malam 2)'],monster:['Pukulan raksasa','Jarak 3,6 m · damage 2,8 · jeda 2,75 dtk'],kuda:['Tanpa serangan','Kuda pembawa barang · rekan lebih cepat'],disar:['Tanpa serangan','Robot anti bencana · damage bencana jadi 30%'],ninja:['Pedang merah','Jarak 3 m · damage 4,5 · jeda 0,65 dtk'],rosa:['Kapak','Jarak 3,3 m · damage 9 · jeda 1,5 dtk'],alap:['Cakar elang','Terbang bebas: maju + arahkan kamera naik/turun, tinggi maks 40 m · tombol lompat: mendarat di pohon/atap/tower terdekat, tekan lagi untuk terbang · cakar 3 m · pusaran angin'],nun:['Pisau','Jarak 3 m · damage 3,2 · jeda 0,8 dtk'],temonggo:['Jaring','Jarak 24 m · menjerat 3 dtk · jeda 4 dtk'],landak:['Duri','Damage 1,6 · jangkauan 20 m · jeda 2 dtk'],mbah:['Pukulan tongkat','Jarak 3 m · damage 2 · jeda 1,4 dtk'],matengga:['Pukulan gajah','Jarak 4 m · damage 2,4 · jeda 3 dtk'],wilson:['Lontar tubuh','Melesat ke musuh sampai 13 m lalu menggelinding balik · damage 1,5 · jeda 1 dtk'],parasit:['Tanpa serangan','Gunakan tombol skill untuk merasuki musuh'],bunglo:['Lidah','Serangan jarak dekat · skill berubah jadi pemain'],roboto:['Pukulan robot','Jarak dekat · damage 5 · skill armor'],rocky:['Tanpa serangan','Awan pelindung · tombol skill untuk berlindung'],hayha:['50 Cow','Akurat sampai 100 m · reload 10 dtk'],rambo:['Shotgun','Kuat jarak dekat–menengah · reload 2,4 dtk'],mafia:['Pistol Colt M1911','Jeda 4 dtk · reload 2 dtk'],sena:['Sniper energi','Damage 13 · jangkauan 90 m'],jagra:['Karabin otomatis','Damage 4,5 · jangkauan 38 m'],rumi:['Penembak energi','3 proyektil · jangkauan 70 m'],gemini:['Busur dan belati','Jarak dekat–menengah']};
 const AGMAX={hayha:5,rambo:6,mafia:12};
 function agWeaponInfo(a){
   const t=a.type,w=t==='gemini'?(a.agw?['Belati','Jarak dekat · tekan 🔁 ganti senjata']:['Busur','Jarak dekat–menengah · tekan 🔁 ganti senjata']):(AGWN[t]||[TT[t].n,'Serangan khas karakter']),mx=AGMAX[t];
@@ -4291,7 +4303,7 @@ function agDry(a){
     if(S0.rg<=6)agNear(r,S0.rg);
     agPick(r,S0.rg);
     if(r.kind==='e'&&r.e.eco&&!r.e.prov)provoke(r.e);
-    if(M&&M.ball){ballFx(V3(p.x,p.y+1,p.z),r.end,null,26)}
+    if(M&&M.ball){if(a.type==='wilson')wsDashVis(a,r.end);else ballFx(V3(p.x,p.y+1,p.z),r.end,null,26)}
     if(D&&!D.melee){tracer(r.o.clone().add(V3(0,-.3,0)),r.end,pl>1?.04:.1,D.c);if(i===0)muzzle(r)}
     if(r.kind!=='none')burst(r.end,D?D.c:0xffcc66,D&&pl===1?.25:.12);
     let dm=S0.d*(a.type==='wilson'?Math.pow(1.1,wlS):a.type==='luna'?lnM():1)*tdm(),ok=true;if(a.type==='luna'&&(r.kind==='e'||r.kind==='a'||r.kind==='w'))lnS=Math.min(50,lnS+1);

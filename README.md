@@ -56,7 +56,7 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 | AXEL | Pegulat berkapak besar | Damage tim +15% (ke hantu −15%), damage diterima tim −10% | Serangan lambat, diincar setelah Bravo, darah 125% |
 | AUTO | Robot humanoid, darah 150% | Menyatu menjadi armor 15 detik saat nyawamu di bawah 20%: musuh melukai Auto, kamu pulih 1 HP per detik dan damage +50% | Kecepatan 75%, tidak bisa lari, cooldown 100 detik |
 | PEBBLE | Awan abu-abu di atas kepala | Saat nyawamu di bawah 20%, tim dalam 12 m berlindung 15 detik; serangan musuh dipantulkan 100% di detik 1, turun ke 0% di detik 10, lalu hanya melindungi | Tim tidak bisa menyerang atau disembuhkan di dalam, cooldown 90 detik |
-| BOUNCE | Bola hitam putih, darah 50% | Damage naik 10% berlipat tiap kill (20 tumpukan), menghindar 35%, kritis 35% | Jarak menengah (sampai 13 m), rapuh |
+| BOUNCE | Bola hitam putih yang melontarkan tubuhnya ke musuh lalu menggelinding balik, darah 50% | Damage naik 10% berlipat tiap kill (20 tumpukan), menghindar 35%, kritis 35% | Jarak menengah (sampai 13 m), rapuh |
 
   Musuh dan bencana menyerang rekan juga. Rekan yang gugur kembali setelah 40 sampai 60 detik. Peluru rekan tidak habis. Shoes, Vest, Helm, dan Glasses milikmu ikut menguat rekan (kecepatan, daya tahan, reload, akurasi).
 - **Musuh jarak menengah dan jauh:** Laser Robot dan Alien (siang-malam); Mecha Drone, UFO, dan Penyihir kini menjadi bos.

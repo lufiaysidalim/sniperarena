@@ -8,7 +8,19 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 
 1. Buka `index.html` di browser (Chrome disarankan). Butuh internet karena three.js dimuat dari CDN.
 2. Pilih **tingkat kesulitan** (Mudah / Normal / Susah) dan **mode**: **SOLO** atau **REKAN AI** (pilih sampai 3 rekan dengan tombol tambah, lalu tekan **MULAI**).
-3. Bertahan hidup. Kamu mulai hanya dengan **Pisau** dan **Busur** (panah tak terbatas). Cari senjata lain di peta atau beli di toko dengan koin.
+3. Di awal akan muncul pilihan **Peran Apa Yang Kamu Pilih?**: **Sebagai Karakter Utama** (permainan biasa) atau **Sebagai Agen Pendamping** (lihat bagian di bawah).
+4. Bertahan hidup. Kamu mulai hanya dengan **Pisau** dan **Busur** (panah tak terbatas). Cari senjata lain di peta atau beli di toko dengan koin.
+
+## Peran: Agen Pendamping
+
+Pada peran ini kamu memegang satu agen (garis merah di menu; rekan AI lain terisi otomatis, biru). Karakter utama (MC) digerakkan AI dan menjalani Gelombang 1 sampai 50 seperti biasa.
+
+- Musuh, gelombang, misi, dan bencana berpusat pada posisi MC; musuh mengincar MC dengan prioritas yang sama seperti pada permainan biasa.
+- MC mengerjakan misi, memungut senjata, peluru, granat dan perlengkapan yang lebih baik, berbelanja di toko, menghindari bencana, dan melawan bos dengan menjaga jarak serta melempar granat.
+- Koin dan skor dari bos dan misi dibagi dua (MC dan kamu). Kill musuh biasa memberi hadiah kepada yang membunuh. Misi membunuh dengan senjata tertentu dan menjual senjata tidak muncul pada peran ini.
+- Senjata, peluru dan granat di tanah hanya diambil MC. Medkit bisa diambil keduanya. Perlengkapan dipakai bersama (siapa pun yang mengambil menaikkan levelnya).
+- Jika MC tumbang: **LANJUTKAN** (boleh mengganti agen dengan koin) atau **MULAI DARI AWAL** (kembali ke gelombang 1).
+- Permainan pada peran ini bisa disimpan dan dimuat.
 
 ## Fitur
 

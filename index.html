@@ -159,7 +159,7 @@ html:not(.pc) #pad #r2{grid-template-columns:repeat(2,38px);gap:4px}html:not(.pc
 @media (orientation:portrait){#fw{margin-top:40px}}
 #rd{pointer-events:auto;cursor:pointer}
 #fm{position:fixed;inset:0;z-index:20;background:rgba(5,9,5,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}#fm[hidden]{display:none}#fmc{width:min(92vmin,760px);height:min(92vmin,760px);border-radius:8px;border:2px solid #cfd8c8}#fml{color:#e8efe0;font:600 12px system-ui;text-align:center}#fml span{margin:0 4px}
-#thm{width:min(440px,94vw);z-index:30}#thm h2{color:#ffd45a}#thm p{font-size:14px;line-height:1.4;margin:6px 0}#tsw{width:min(420px,94vw)}#twg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#twg b{display:block;font-size:12px}#twg button{padding:5px 2px}#twg .sel{outline:2px solid #ffd45a;background:rgba(255,212,90,.25)}.pc #twg,#twg.ls{grid-template-columns:repeat(4,1fr)}#gq button.on{outline:2px solid #ffd45a}
+#thm{width:min(440px,94vw);z-index:30}#thm h2{color:#ffd45a}#thm p{font-size:14px;line-height:1.4;margin:6px 0}#tsw{width:min(420px,94vw)}#twg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#twg b{display:block;font-size:12px}#twg button{padding:5px 2px}#twg .sel{outline:2px solid #ffd45a;background:rgba(255,212,90,.25)}.pc #twg,#twg.ls{grid-template-columns:repeat(4,1fr)}#gq button.on{background:#3b6a3a}
 
 /* ===== tampilan potret di HP: susunan ulang HUD agar tidak bertumpuk ===== */
 @media (orientation:portrait) and (max-width:700px){
@@ -4675,6 +4675,15 @@ function coAdj(st){
   st.au=keep.slice(0,Math.max(0,st.tsel-1));
   if(!st.my)return;
   const cur=st.cur||[],nNew=()=>st.au.filter(k=>!cur.includes(k)).length;
+  if(!st.cur){
+    const R=[['nun'],['monster','rosa','matengga','rambo'],['hayha','sena','jagra','rumi','rambo','wilson','alap','ninja','landak'],['disar','mbah','kuda','mafia','roboto','rocky','ninja','neon','caping','luna']];
+    const has=r=>[st.my,...st.au].some(k=>r.includes(k));
+    for(let guard=0;guard<12&&st.au.length<st.tsel-1;guard++){
+      let r=R.find(x=>!has(x));if(!r)r=R[2+Math.floor(Math.random()*2)];
+      const c=r.filter(k=>TT[k]&&k!==st.my&&!st.au.includes(k)&&(!an(k)||na<st.asel));
+      if(!c.length)continue;const k=c[Math.floor(Math.random()*c.length)];if(an(k))na++;st.au.push(k)
+    }
+  }
   let pool=TTK.filter(k=>k!==st.my&&!st.au.includes(k)&&k!=='gemini'&&k!=='parasit');
   pool.sort(()=>Math.random()-.5);if(st.cur)pool.sort((x,y)=>cur.includes(y)-cur.includes(x));
   for(const k of pool){
@@ -4689,6 +4698,7 @@ function coClick(st,k){
   if(k===st.my){st.my=null;if(!st.keep)st.au=[]}
   else if(st.au.includes(k)){st.au=st.au.filter(x=>x!==k);if(old)st.au.push(old);st.my=k}
   else st.my=k;
+  if(!st.cur)st.au=[];
   coAdj(st);
 }
 function coGrid(box,st,cb){
@@ -4696,14 +4706,14 @@ function coGrid(box,st,cb){
   for(const k of TTK){
     const b=document.createElement('button');b.type='button';b.dataset.t=k;b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+'</b>';
     if(k===st.my){b.classList.add('sel');b.style.cssText='border-color:#ff3b30;box-shadow:0 0 0 3px #ff3b30 inset;background:#4a1512'}
-    else if(st.au.includes(k)){b.classList.add('sel');b.style.cssText='border-color:#3a8dff;box-shadow:0 0 0 3px #3a8dff inset;background:#12284a'}
+    else if(st.au.includes(k)){b.classList.add('sel');b.style.cssText='border-color:#6ec8ff;box-shadow:0 0 0 2px #6ec8ff inset;background:#1f3a52'}
     b.onclick=()=>{coClick(st,k);cb()};box.appendChild(b);
   }
 }
 let coSt=null;
 function coMenu(){
   if(!coSt||coSt.sec!==SEC)coSt={sec:SEC,my:null,au:[],tsel:TSEL,asel:ASEL};
-  mode=1;TMEL.hidden=false;TMEL.style.visibility='visible';TLE.innerHTML='';TPE.hidden=false;TAE.disabled=true;
+  mode=1;MDE.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.m===1));TMEL.hidden=false;TMEL.style.visibility='visible';TLE.innerHTML='';TPE.hidden=false;TAE.disabled=true;
   TAE.textContent='Pilih agenmu (garis merah). Rekan AI terisi otomatis (garis biru) · '+(coSt.my?1+coSt.au.length:0)+'/'+TSEL;
   coGrid(TPE,coSt,coMenu);
   team.length=0;if(coSt.my)team.push(coSt.my,...coSt.au);

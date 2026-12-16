@@ -3891,21 +3891,22 @@ function genRoad(){
     for(const L of lakes)if(Math.hypot(x-L.x,z-L.z)<L.r*(1+L.e1+L.e2)+6)return false;
     for(let i=0;i<RIV.length;i+=2)if(Math.hypot(x-RIV[i][0],z-RIV[i][1])<10)return false;
     for(let i=0;i<STR.length;i++)if(Math.hypot(x-STR[i][0],z-STR[i][1])<7)return false;return true};
-  let BP=[];for(let at=0;at<8&&BP.length<330;at++){const P=walk(at*.785+.3);if(P.length>BP.length)BP=P}
+  let BP=[];for(let at=0;at<16&&BP.length<330;at++){const P=walk(at*.39+.3);if(P.length>BP.length)BP=P}
+  if(BP.length<150)for(let at=0;at<8;at++){const P=walk(at*.785+.3,1);if(P.length>BP.length)BP=P}
   const P=BP;
-  function walk(a0){let x=trk.sx,z=trk.sz,a=a0,s=0;const P=[[x,z]];
+  function walk(a0,wide){let x=trk.sx,z=trk.sz,a=a0,s=0;const P=[[x,z]];
   const nearOld=(X,Z)=>{for(let i=0;i<P.length-18;i++)if(Math.hypot(X-P[i][0],Z-P[i][1])<9)return true;return false};
   for(let n=0;n<700;n++){
-    const base=a+.5*Math.sin(s/38)+.35*Math.sin(s/14+1.3);let best=null,bs=1e9;
-    for(const dv of [0,.2,-.2,.4,-.4,.7,-.7,1,-1,1.4,-1.4,1.9,-1.9,2.5,-2.5,3.1]){const t=base+dv,nx=x+Math.cos(t)*3;const nz=z+Math.sin(t)*3;
+    const base=a+.12*Math.sin(s/70);let best=null,bs=1e9;
+    for(const dv of (wide?[0,.15,-.15,.3,-.3,.5,-.5,.75,-.75,1,-1,1.4,-1.4,1.9,-1.9,2.5,-2.5,3.1]:[0,.15,-.15,.3,-.3,.5,-.5,.75,-.75,1,-1])){const t=base+dv,nx=x+Math.cos(t)*3;const nz=z+Math.sin(t)*3;
       if(!okR(nx,nz)||nearOld(nx,nz))continue;let sc=Math.abs(dv);const x2=x+Math.cos(t)*10,z2=z+Math.sin(t)*10,x3=x+Math.cos(t)*18,z3=z+Math.sin(t)*18;
       if(!okR(x2,z2)||nearOld(x2,z2))sc+=2.5;if(!okR(x3,z3))sc+=1.2;if(Math.hypot(nx,nz)>MH-60&&Math.hypot(nx,nz)>Math.hypot(x,z))sc+=1.5;
       if(sc<bs){bs=sc;best=[t,nx,nz]}}
     if(!best)break;
-    a=a*.6+best[0]*.4;x=best[1];z=best[2];s+=3;P.push([x,z]);
+    a=a*.8+best[0]*.2;x=best[1];z=best[2];s+=3;P.push([x,z]);
   }
   return P}
-  for(let k=0;k<4;k++)for(let i=1;i<P.length-1;i++){P[i]=[(P[i-1][0]+P[i][0]*2+P[i+1][0])/4,(P[i-1][1]+P[i][1]*2+P[i+1][1])/4]}
+  for(let k=0;k<14;k++)for(let i=1;i<P.length-1;i++){P[i]=[(P[i-1][0]+P[i][0]*2+P[i+1][0])/4,(P[i-1][1]+P[i][1]*2+P[i+1][1])/4]}
   return P;
 }
 function mkRoadMesh(P){
@@ -5229,6 +5230,40 @@ function coMcMis(m){
   if(q.k==='hantu'||q.k==='mesin'){let b=null,bd=1e9;for(const e of enemies){if(e.dead||!MKT[q.k].includes(e.type))continue;const d=Math.hypot(e.x-m.x,e.z-m.z);if(d<bd){bd=d;b=e}}return b?[b.x,b.z,10]:null}
   return null;
 }
+/* ---- navigasi cerdas karakter utama: pintu/tangga bangunan + menghindari tembok ---- */
+function coLos(m,e){const o=V3(m.x,m.y+1.5,m.z),d=V3(e.x-m.x,(e.y||m.y)+1.2-(m.y+1.5),e.z-m.z),L=d.length();if(L<1.5)return true;d.normalize();return march(o,d,L-.5)===Infinity}
+function coNavPt(m,tx,tz,ty){
+  const RT=coInBld(tx,tz),cur=coInBld(m.x,m.z);
+  if(!RT&&!cur){m.Rn=null;return null}
+  let R,want;
+  if(cur&&cur!==RT){R=cur;want=0}else{R=RT||cur;const F=RT?Math.min(RT.fl,Math.max(0,Math.floor(((ty!==undefined?ty:terrH(tx,tz))+1)/RT.fh))):0;want=RT?(RT.tower?(F>=1?2:0):2+2*F):0}
+  if(!R||!R.nodes)return null;
+  const N=R.nodes;
+  if(m.Rn!==R){m.Rn=R;m.ni=(cur===R)?Math.max(0,Math.min(N.length-1,2+2*Math.min(R.fl,Math.max(0,Math.floor((m.y+1)/R.fh))))):0}
+  want=Math.min(want,N.length);
+  if(m.ni<want){let n=N[m.ni];if(R.tower&&m.ni===1&&n)n={x:n.x,z:n.z-.9,y:n.y,t:n.t};if(!n){m.ni=want;return null}if(Math.hypot(m.x-n.x,m.z-n.z)<1.1){if(R.tower&&n.t&&Math.abs(m.y-n.y)>.7)return n;if(n.t&&Math.abs(m.y-n.y)>1.6)m.ni=Math.max(0,m.ni-1);else m.ni++}else return n}
+  else if(m.ni>want){const n=N[m.ni-1];if(!n){m.ni=want;return null}if(Math.hypot(m.x-n.x,m.z-n.z)<1.1)m.ni--;else return n}
+  return null}
+function coFree(m,x,z){const y0=Math.max(m.y,terrH(m.x,m.z))+.85*Math.hypot(x-m.x,z-m.z);return !solidAt(x,y0+.4,z)&&!solidAt(x,y0+1.5,z)&&terrH(x,z)>-.3&&Math.abs(terrH(x,z)-terrH(m.x,m.z))<1.3}
+function coSteer(m,hd,dt){
+  if(m.esc>0){m.esc-=dt;return hd+m.escA}
+  const ok=h=>coFree(m,m.x+Math.sin(h)*1.4,m.z+Math.cos(h)*1.4)&&coFree(m,m.x+Math.sin(h)*2.8,m.z+Math.cos(h)*2.8);
+  if(m.sdT>0)m.sdT-=dt;
+  if(ok(hd)){if(m.sdT<=0)m.sd=0;return hd}
+  const sg=m.sd||(Math.random()<.5?1:-1);
+  for(const o of [.45,.9,1.35,1.8,2.4]){for(const k of [sg,-sg]){if(ok(hd+o*k)){m.sd=k;m.sdT=1.8;return hd+o*k}}}
+  return hd+sg*1.57}
+/* hindari proyektil musuh & zona skill: kembalikan vektor geser [x,z] atau null */
+function coDodge(m){
+  let bx=0,bz=0,hit=0;const cy=m.y+1;
+  for(const q of projs){if(!q||!q.m||!q.v)continue;const P=q.m.position,rx=P.x-m.x,ry=P.y-cy,rz=P.z-m.z,v=q.v,v2=v.x*v.x+v.y*v.y+v.z*v.z;
+    if(v2<4||Math.abs(rx)>45||Math.abs(rz)>45)continue;
+    const t=-(rx*v.x+ry*v.y+rz*v.z)/v2;if(t<.03||t>1.4)continue;
+    const cx=rx+v.x*t,cy2=ry+v.y*t,cz=rz+v.z*t,dd=Math.hypot(cx,cy2,cz),R=(q.spl?q.spl+1.2:1.5);if(dd>R)continue;
+    const hl=Math.hypot(v.x,v.z)||1;let px=-v.z/hl,pz=v.x/hl;const side=(cx*px+cz*pz)>0?-1:1;
+    const w=(1.6-t)*(q.spl?1.4:1);bx+=px*side*w;bz+=pz*side*w;hit++}
+  for(const z of zones){const d=Math.hypot(m.x-z.x,m.z-z.z);if(d<z.r+1.5){const k=(z.r+1.5-d)/(z.r+1.5)+.6,l=d||1;bx+=(m.x-z.x)/l*k*1.4;bz+=(m.z-z.z)/l*k*1.4;hit++}}
+  if(!hit)return null;const l=Math.hypot(bx,bz);if(l<.01)return null;return [bx/l,bz/l,Math.min(1,l)]}
 function coMcAI(dt){
   const m=co.mc,h=m.h;if(!co.mcAlive)return;
   if(fcCar&&(fcCar.ph!=='go')){m.h.inn.rotation.x=0;return}
@@ -5236,37 +5271,62 @@ function coMcAI(dt){
   co.mcShopT=Math.max(0,co.mcShopT-dt);co.mcBc=Math.max(0,co.mcBc-dt);co.mcGCd=Math.max(0,co.mcGCd-dt);
   if(co.mcWv!==wave){co.mcWv=wave;if(wave>0)for(const g of co.mcGun){const t=AT[g[0]];co.mcRes[t]=Math.min(ammoCap(t),(co.mcRes[t]||0)+Math.round(ATA[t]*.35))}}
   /* bencana */
+  let ty;
   const act=wfire.on||floodPh>0||Wc.tor>.3||Wc.st>.4||blizT>0;
-  if((dis||act)&&(co.mcWise||cmn)){
-    sp=5;
-    if(dis&&dis.k==='fire'||wfire.on){const fx=wfire.on?wfire.x:wfire.px,fz=wfire.on?wfire.z:wfire.pz,d=Math.hypot(m.x-fx,m.z-fz)||1;tx=m.x+(m.x-fx)/d*20;tz=m.z+(m.z-fz)/d*20}
-    else if(blizT>0||(dis&&dis.k==='blizzard')){}
-    else{const R=coNearBld(m);if(R){tx=R.cx;tz=R.cz}}
+  if(dis||act){
+    sp=5.6;const k=dis?dis.k:(wfire.on?'fire':Wc.tor>.3?'tornado':Wc.st>.4?'storm':floodPh>0?'flood':'blizzard');
+    if(k==='fire'){const fx=wfire.on?wfire.x:wfire.px,fz=wfire.on?wfire.z:wfire.pz,d=Math.hypot(m.x-fx,m.z-fz)||1;
+      if(d<(wfire.on?wfire.r+22:55)){tx=cl(m.x+(m.x-fx)/d*24,-MH+10,MH-10);tz=cl(m.z+(m.z-fz)/d*24,-MH+10,MH-10);sp=6}}
+    else if(k==='tornado'){
+      if(tAct||Wc.tor>.3){const d=Math.hypot(m.x-tX,m.z-tZ)||1,px=-(m.z-tZ)/d,pz=(m.x-tX)/d,sg=(co.mcTs=co.mcTs||(Math.random()<.5?1:-1));
+        let R=null,bd=1e9;for(const q of routes){if(q.tower||!q.nodes)continue;const dq=Math.hypot(q.cx-m.x,q.cz-m.z),dT=Math.hypot(q.cx-tX,q.cz-tZ);if(dT>22&&dq<bd&&dq<55){bd=dq;R=q}}
+        if(R&&d<75){tx=R.cx;tz=R.cz;stop=1.2;sp=6.6}
+        else if(d<70){tx=cl(m.x+(m.x-tX)/d*14+px*sg*14,-MH+10,MH-10);tz=cl(m.z+(m.z-tZ)/d*14+pz*sg*14,-MH+10,MH-10);sp=6.6}}
+      else{co.mcTs=0}}
+    else if(k==='flood'){
+      if(!(m.hi&&T<m.hi.t)){let b=null,bd=1e9;const base=terrH(m.x,m.z);
+        if(base>WL+2.4){b={x:m.x,z:m.z};bd=0}
+        else for(let r=12;r<=60&&!b;r+=12)for(let a=0;a<24;a++){const x=cl(m.x+Math.cos(a*.2618)*r,-MH+8,MH-8),z=cl(m.z+Math.sin(a*.2618)*r,-MH+8,MH-8);if(terrH(x,z)>WL+2.4&&!solidAt(x,.5,z)){b={x,z};break}}
+        m.hi=b?{x:b.x,z:b.z,t:T+3}:null}
+      if(m.hi&&Math.hypot(m.x-m.hi.x,m.z-m.hi.z)>1.5){tx=m.hi.x;tz=m.hi.z;stop=1.2}
+      else if(!m.hi){let R=null,bd=1e9;for(const q of routes){if(q.tower||!q.nodes||q.fl<1)continue;const d=Math.hypot(q.cx-m.x,q.cz-m.z);if(d<bd){bd=d;R=q}}
+        if(R&&bd<90){tx=R.cx;tz=R.cz;ty=R.fh+.5;stop=1.2}}}
+    else{/* storm / blizzard: berlindung di dalam bangunan terdekat dan bertahan di sana */
+      let R=null,bd=1e9;for(const q of routes){if(q.tower||!q.nodes)continue;const d=Math.hypot(q.cx-m.x,q.cz-m.z);if(d<bd){bd=d;R=q}}
+      if(R&&bd<130){tx=R.cx;tz=R.cz;stop=1.2}
+      else if(k==='blizzard'&&co.mcMed>0&&co.mcHp<60)co.mcUseMed=1}
   }
   /* musuh */
   let tg=null,ts=1e9,td=1e9,near=0;
-  for(const e of enemies){if(e.dead||e.fa==='kuda'||e.fa==='rocky'||(e.eco&&!e.prov))continue;const d=Math.hypot(e.x-m.x,e.z-m.z);if(d<14)near++;const sc=d-(e.boss?14:0);if(d<(e.boss?46:32)&&sc<ts){ts=sc;td=d;tg=e}}
+  for(const e of enemies){if(e.dead||e.fa==='kuda'||e.fa==='rocky'||(e.eco&&!e.prov))continue;const d=Math.hypot(e.x-m.x,e.z-m.z);if(d<14)near++;const sc=d-(e.boss?14:0)-(ET[e.type]&&ET[e.type].rng?4:0);if(d<(e.boss?60:42)&&sc<ts){ts=sc;td=d;tg=e}}
   const boss=tg&&tg.boss;
-  if(tg&&tx===null){
-    face=Math.atan2(tg.x-m.x,tg.z-m.z);
+  if(tg){
+    face=Math.atan2(tg.x-m.x,tg.z-m.z);const mvF=tx===null,los=coLos(m,tg);
     const g=coBest(td);coSetGun(g);const w=coWi(g),eD=Math.max(11,Math.min(34,w.rg*.4));
-    if(boss||near>=3){if(td<eD*.7){tx=m.x-(tg.x-m.x);tz=m.z-(tg.z-m.z);sp=5.2}else if(td>eD){tx=tg.x;tz=tg.z;sp=4.4}else{const a=face+1.57*(co.mcSd||1);tx=m.x+Math.sin(a)*4;tz=m.z+Math.cos(a)*4;sp=3.4}}
-    else{if(td>eD){tx=tg.x;tz=tg.z;sp=4}else if(td<eD*.5){tx=m.x-(tg.x-m.x);tz=m.z-(tg.z-m.z);sp=4.6}else{const a=face+1.57*(co.mcSd||1);tx=m.x+Math.sin(a)*4;tz=m.z+Math.cos(a)*4;sp=3}}
+    const ety=ET[tg.type]||{},melee=!ety.rng&&!ety.fix,fast=(ety.spd||2)>4.8;
+    if(mvF&&co.mcHp<40&&co.mcMed<=0&&ety.rng&&los&&!coInBld(m.x,m.z)){let R=null,bd=1e9;for(const q of routes){if(q.tower||!q.nodes)continue;const d=Math.hypot(q.cx-m.x,q.cz-m.z);if(d<bd){bd=d;R=q}}if(R&&bd<45){tx=R.cx;tz=R.cz;sp=5.6;stop=1.2}}
+    if(tx===null&&melee&&!fast&&td<(ety.md||6)+(boss?8:5)){tx=m.x-(tg.x-m.x);tz=m.z-(tg.z-m.z);sp=5.6;co.mcKite=1}
+    if(tx===null){if(mvF&&!los){tx=tg.x;tz=tg.z;sp=4.6;stop=3}
+    else if(mvF){if(boss||near>=3){if(td<eD*.7){tx=m.x-(tg.x-m.x);tz=m.z-(tg.z-m.z);sp=5.2}else if(td>eD){tx=tg.x;tz=tg.z;sp=4.4}else{const a=face+1.57*(co.mcSd||1);tx=m.x+Math.sin(a)*4;tz=m.z+Math.cos(a)*4;sp=3.4}}
+    else{if(td>eD){tx=tg.x;tz=tg.z;sp=4}else if(td<eD*.5){tx=m.x-(tg.x-m.x);tz=m.z-(tg.z-m.z);sp=4.6}else{const a=face+1.57*(co.mcSd||1);tx=m.x+Math.sin(a)*4;tz=m.z+Math.cos(a)*4;sp=3}}}}
     if(Math.random()<dt*.15)co.mcSd=-(co.mcSd||1);
     /* mundur kalau lemah */
-    if(co.mcHp<30&&co.mcMed<=0&&td<16){tx=m.x-(tg.x-m.x);tz=m.z-(tg.z-m.z);sp=5.4;if(co.mcGS>0&&co.mcHide<=0){co.mcGS--;co.mcHide=5;banner('Karakter utama melempar granat asap')}}
+    if(tx===null&&co.mcHp<30&&co.mcMed<=0&&td<16){tx=m.x-(tg.x-m.x);tz=m.z-(tg.z-m.z);sp=5.4;if(co.mcGS>0&&co.mcHide<=0){co.mcGS--;co.mcHide=5;banner('Karakter utama melempar granat asap')}}
     /* granat */
     if(co.mcGE>0&&co.mcGCd<=0&&td<22&&td>7&&(boss||near>=4||tg.hp>40)){co.mcGE--;co.mcGCd=6;coMcBoom(tg.x,tg.z,60,8)}
     co.mcCd-=dt;
     const res=co.mcRes[AT[g[0]]]||0;
     if(co.mcRl>0){co.mcRl-=dt;if(co.mcRl<=0)co.mcMag=Math.min(w.mag,res)}
     else if(res<=0){/* habis peluru: cari/ke toko */ }
-    else if(co.mcCd<=0&&td<w.rg&&td<60){co.mcCd=w.cd*(allies.some(q=>q.type==='kuda'&&q.alive)?.9:1);co.mcMag--;co.mcRes[AT[g[0]]]=Math.max(0,res-1);if(co.mcMag<=0)co.mcRl=w.rt*LV[eq.helm];
+    else if(co.mcCd<=0&&td<w.rg&&td<70&&los){co.mcCd=w.cd*(allies.some(q=>q.type==='kuda'&&q.alive)?.9:1);co.mcMag--;co.mcRes[AT[g[0]]]=Math.max(0,res-1);if(co.mcMag<=0)co.mcRl=w.rt*LV[eq.helm];
       if(Math.random()<.72){const c0=coins,s0=score,bs=!!tg.boss;co.mcK=true;hitE(tg,w.d*(1+.05*(eq.glass||0))*(co.mcAr>0?1.5:1),Math.random()<.1,true);co.mcK=false;let dc=coins-c0,ds=score-s0;if(bs&&cmn){const a=Math.ceil(dc/2),b2=Math.ceil(ds/2);coins=c0+a;score=s0+b2;dc-=a;ds-=b2;if(dc>0)co.mcCoins+=dc;if(ds>0)co.mcScore+=ds}else{if(dc>0){coins=c0;co.mcCoins+=dc}if(ds>0){score=s0;co.mcScore+=ds}}}}
   }
   /* efek bencana */
   if(act){const R=coInBld(m.x,m.z),sh=!!R;let dps=0;
-    if(Wc.tor>.3)dps=sh?.3:4;if(Wc.st>.4)dps=sh?.2:3;if(floodPh>0)dps=sh?.2:3;if(blizT>0)dps=1.5;
+    if(Wc.tor>.3){const dT=tAct?Math.hypot(m.x-tX,m.z-tZ):99;dps=sh?(dT<10?3:.3):(dT<15?8:dT<40?4:dT<75?1.5:0)}
+    if(Wc.st>.4)dps=sh?.2:3;
+    if(floodPh>0){const sub=WL+floodH-Math.max(terrH(m.x,m.z),m.y);dps=sub>.35?3:0}
+    if(blizT>0)dps=sh?.3:3;
     if(wfire.on&&Math.hypot(m.x-wfire.x,m.z-wfire.z)<(wfire.r||30))dps=3;
     const f=(co.sentOn>0?(dsLow?.2:.3):1)*(agA&&agA.type==='mbah'?.65:1)*(1-(eq.vest||0)*.1);
     if(dps>0&&co.mcShield<=0)co.mcHp=Math.max(0,co.mcHp-dps*f*dt);if(co.mcHp<=0)coMcDie()}
@@ -5275,20 +5335,27 @@ function coMcAI(dt){
   if(co.mcHp<(tg?50:60)&&co.mcMed>0){co.mcMed--;co.mcHp=Math.min(100,co.mcHp+50);banner('Karakter utama memakai medkit')}
   /* tugas saat aman */
   if(tx===null&&!tg){
-    let it=null,iv=0;for(const q of items){const v=coMcVal(q);if(v<=0)continue;const d=Math.hypot(q.x-m.x,q.z-m.z);if(d>70)continue;const sc=v/(1+d/22);if(sc>iv){iv=sc;it=q}}
-    if(it&&(iv>=2.2||!mis)){tx=it.x;tz=it.z;stop=.5;if(Math.hypot(it.x-m.x,it.z-m.z)<1.6)coMcTake(it)}
+    let it=null,iv=0;for(const q of items){const v=coMcVal(q);if(v<=0)continue;const d=Math.hypot(q.x-m.x,q.z-m.z);if(d>120)continue;const sc=v/(1+d/30);if(sc>iv){iv=sc;it=q}}
+    if(it){tx=it.x;tz=it.z;stop=.5;ty=it.y;if(Math.hypot(it.x-m.x,it.z-m.z)<1.6)coMcTake(it)}
     else if(coMcNeedShop()&&SHOPS.length){let sh=null,sd=1e9;for(const q of SHOPS){const d=Math.hypot(q.cx-m.x,q.cz-m.z);if(d<sd){sd=d;sh=q}}
       if(sh){tx=sh.cx;tz=sh.cz;if(sd<4)coMcBuy()}}
     else if(cmn&&mis){const t=coMcMis(m);if(t){tx=t[0];tz=t[1];stop=t[2];sp=4.2}}
   }
+  /* berburu: tidak ada tugas, ada musuh jauh -> dekati (bos diprioritaskan) */
+  if(tx===null&&!tg&&co.mcHp>45){let e0=null,sc0=1e9;for(const e of enemies){if(e.dead||e.fa==='kuda'||e.fa==='rocky'||(e.eco&&!e.prov))continue;const d=Math.hypot(e.x-m.x,e.z-m.z),sc=d-(e.boss?40:0);if(d<170&&sc<sc0){sc0=sc;e0=e}}
+    if(e0){tx=e0.x;tz=e0.z;stop=Math.max(14,(e0.boss?24:16));sp=4.4}}
   if(tx===null){
     /* dekat rekan: berkeliling dekat agen AI */
     m.wt-=dt;if(m.wt<=0||Math.hypot(m.tx-m.x,m.tz-m.z)<1){m.wt=rnd(5,10);const al=allies.filter(a=>a.alive&&a.type!=='gemini'&&a!==agA),c=al.length?al[Math.floor(Math.random()*al.length)]:null,bx=c&&Math.random()<.7?c.x:m.x,bz=c&&Math.random()<.7?c.z:m.z,a=rnd(0,6.28),r=rnd(6,22);m.tx=cl(bx+Math.cos(a)*r,-MH+10,MH-10);m.tz=cl(bz+Math.sin(a)*r,-MH+10,MH-10)}tx=m.tx;tz=m.tz}
   if(co.mcAr>0)sp*=.75;if(allies.some(q=>q.type==='kuda'&&q.alive))sp*=1.2;
-  const dx=tx-m.x,dz=tz-m.z,d=Math.hypot(dx,dz);
-  if(d>stop){m.x+=dx/d*sp*dt;m.z+=dz/d*sp*dt;mv=1;m.ro=Math.atan2(dx,dz)}
+  let gx=tx,gz=tz;{const nw=coNavPt(m,tx,tz,ty);if(nw){gx=nw.x;gz=nw.z}}
+  const dx=gx-m.x,dz=gz-m.z,d=Math.hypot(dx,dz),stp=(gx===tx&&gz===tz)?stop:.5;
+  if(d>stp){const hd=coSteer(m,Math.atan2(dx,dz),dt);m.x+=Math.sin(hd)*sp*dt;m.z+=Math.cos(hd)*sp*dt;mv=1;m.ro=hd}
+  {const dg=coDodge(m);if(dg){const k=6.8*dt*dg[2]+.2*dt;const nx=m.x+dg[0]*k,nz=m.z+dg[1]*k;if(coFree(m,nx,nz)){m.x=nx;m.z=nz;mv=1}else{const sx=m.x-dg[1]*k,sz=m.z+dg[0]*k;if(coFree(m,sx,sz)){m.x=sx;m.z=sz;mv=1}}}}
   const ox=m.x,oz=m.z;solveBody(m,.35,1.7,.5,dt);
   m.st=Math.hypot(m.x-m.lx,m.z-m.lz)<.15*dt*8?m.st+dt:0;m.lx=m.x;m.lz=m.z;if(m.st>1.5){m.wt=0;m.st=0}
+  if(mv&&Math.hypot(m.x-m.lx2,m.z-m.lz2)<.2){m.stk=(m.stk||0)+dt;if(m.stk>1.2){m.stk=0;m.esc=1.8;m.escA=(Math.random()<.5?1:-1)*(1.2+Math.random()*.8)}}else if(!mv)m.stk=0;
+  m.lt2=(m.lt2||0)+dt;if(m.lt2>.6){m.lt2=0;m.lx2=m.x;m.lz2=m.z}
   if(terrH(m.x,m.z)<-.4){m.x=ox;m.z=oz;m.wt=0}
   const ry=face!==null?face:m.ro;h.g.rotation.y+=((ry-h.g.rotation.y+9.4248)%6.2832-3.1416)*Math.min(1,dt*6);animHum(h,dt,mv,T);
   m.g.position.set(m.x,m.y,m.z);m.g.visible=co.mcHide<=0||Math.sin(T*20)>.6;
@@ -6216,7 +6283,7 @@ const SLIDES=[
   rw('','<span style="color:#b04dff;font-size:26px">●</span>','Misi','Ungu berkedip.')+
   dt('rgba(110,200,255,.9)','Danau dan sungai','Biru muda.')+
   dt('rgba(120,255,120,.9)','Hutan','Hijau terang, tempat pohon dan semak berkumpul.')+
-  dt('rgba(150,95,45,.9)','Jalan','Garis cokelat, jalan berkelok untuk truk.')+
+  dt('rgba(150,95,45,.9)','Jalan','Garis cokelat, jalan landai untuk truk.')+
   rw('','<span style="display:inline-block;width:24px;height:24px;background:rgba(222,184,135,.6);border:1px solid #96693a;color:#5a3a1c;font:bold 15px/24px system-ui;text-align:center">T</span>','Tower','Kotak coklat transparan dengan huruf T coklat gelap.')+rw('','<span style="display:inline-block;width:24px;height:24px;background:rgba(222,184,135,.5);border:1px solid #96693a"></span>','Bangunan','Kotak coklat muda transparan seukuran bangunan; makin tinggi makin pekat.')+
   rw('','<span style="color:#e02828;font-size:26px">⌂</span>','Toko','Rumah merah.')+
   rw('','<span style="font-size:26px">🚚</span>','Truk','Ikon mobil putih, ujung depan menunjuk arah truk.')}},

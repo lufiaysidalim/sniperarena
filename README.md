@@ -393,6 +393,9 @@ Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - Yang terbang hanya bisa diserang musuh terbang atau musuh berserangan jarak jauh.
 - Saat kamu memainkan LUNA, AURIX, atau FELOUR dan dekat karakter utama, tombol lompat jadi ⬆ (menyatu: LUNA/AURIX di bahu, FELOUR di punggung); lepas dengan klik ganda (AURIX/FELOUR langsung terbang, LUNA turun ke tanah).
 
+#### Warna peran di pemilihan agen
+- Hijau: penyembuh (MEDIKA, MYRIL, FELOUR). Biru: penahan (BRUTUS, AXEL, GAJARA, BRAVO, MR-WO). Merah: penyerang (HA-YHA, SENA, JAGRA, RUMI, BOUNCE, AURIX, KAGE, SPIKO, MYKRO, BUNGLO). Oranye: pendukung (SENTRA, MBAHAKA, MUSTANG, VITO, AUTO, PEBBLE, LUMIO, CAPING, LUNA, TWIN, WEBRA). BUNGLO dan WEBRA kini ikut dipertimbangkan saat rekan AI diisi otomatis menurut peran; TWIN dan MYKRO tidak diisi otomatis.
+
 #### Tombol Buka Permainan
 - Tombol **📂 Buka Permainan** ada di paling bawah pop-up pilihan peran, pop-up "Kamu kalah", pop-up kemenangan, serta pop-up "Karakter utama tumbang" dan pemilihan formasi agen. Tombol ini membuka daftar slot simpanan; pilih **Buka** pada slot yang diinginkan (🗑 menghapus slot).
 

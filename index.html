@@ -1287,7 +1287,7 @@ applyGLB();
 /* ================= MODEL REKAN AI & MUSUH BARU ================= */
 Object.assign(CF,{
  beast:{s:1.3,skin:0x6a4a8a,shirt:0x4b3560,pants:0x3a2a4a,boot:0x2a1f38,hair:0x1a1226,arm:-.35,cu:.85,iris:0xff5030,glow:0xff6a3a,mouth:0x4a0a0a},
- mrwo:{s:1,skin:0xe0b08c,shirt:0xc9a06a,pants:0xc9a06a,boot:0x5a4028,hair:0x8a8a8a,arm:-.15,cu:1,iris:0x3a2a1a},
+ mrwo:{s:1,skin:0xe0b08c,shirt:0x1a1a1a,pants:0x1a1a1a,boot:0x0a0a0a,hair:0x8a8a8a,arm:-.15,cu:1,iris:0x3a2a1a},
  mafia:{s:1,skin:0xe0b08c,shirt:0x151515,pants:0x1a1a1a,boot:0x0a0a0a,hair:0x2a1a10,gun:1,arm:-1.3,cu:1,iris:0x3a2a1a},
  seller:{s:1,skin:0xe0b08c,shirt:0xf4f4f4,pants:0xf4f4f4,boot:0xd8d8d8,hair:0x2a1a10,arm:-.15,cu:1,iris:0x3a2a1a},
  nun:{s:1,skin:0xeebfa0,shirt:0xf6f6f6,pants:0xf2f2f2,boot:0xf0f0f0,hair:0x5a3420,arm:-.15,cu:1,iris:0x3a6a9a},
@@ -1368,11 +1368,12 @@ function decorHuman(o,t){
     addMesh(o.armR,[cng(.03,.14,bn,-.05,-.72,.04,3.14,0,0,4),cng(.03,.14,bn,.05,-.72,.04,3.14,0,0,4)],M);
     addMesh(o.armL,[cng(.03,.14,bn,-.05,-.72,.04,3.14,0,0,4),cng(.03,.14,bn,.05,-.72,.04,3.14,0,0,4)],M);
   }else if(t==='mrwo'){
-    const J=0xc9a06a,Jd=0xa88050,K=0x3a2a1a;
+    const J=0x1a1a1a,Jd=0x2e2e2e,K=0x777777,P=0x0d0d0d;
     o.inn.scale.set(1.34,1.02,1.32);
     addMesh(o.inn,[spg(.33,J,0,1.02,.05,1,.82,.95,12,9),bxg(.5,.08,.3,Jd,0,1.3,0),bxg(.04,.5,.02,Jd,0,1.1,.2),spg(.025,K,0,1.25,.2,1,1,1,5,4),spg(.025,K,0,1.1,.21,1,1,1,5,4),spg(.025,K,0,.95,.21,1,1,1,5,4)],M);
+    addMesh(o.head,[cyg(.15,.17,.17,P,0,.36,0,0,0,0,14),cyg(.152,.152,.03,0x2a2a2a,0,.29,0,0,0,0,14)],M,true);
     addMesh(o.legR,[cyg(.11,.1,.42,0xe0b08c,0,-.7,0,0,0,0,8)],M);addMesh(o.legL,[cyg(.11,.1,.42,0xe0b08c,0,-.7,0,0,0,0,8)],M);
-    addMesh(o.armL,[cyg(.025,.025,1.0,K,0,-.9,.08,0,0,0,6),bxg(.12,.04,.05,K,0,-.4,.08)],M);
+    addMesh(o.armL,[cyg(.025,.025,1.0,0x3a2a1a,0,-.9,.08,0,0,0,6),bxg(.12,.04,.05,0x3a2a1a,0,-.4,.08)],M);
   }else if(t==='mafia'){
     const W=0xfafafa,K=0x111111;
     addMesh(o.inn,[bxg(.12,.56,.03,W,0,1.14,.17),bxg(.045,.34,.02,K,0,1.1,.185),bxg(.1,.1,.02,K,0,1.32,.18),bxg(.18,.6,.04,K,-.14,1.12,.17,0,0,.12),bxg(.18,.6,.04,K,.14,1.12,.17,0,0,-.12)],M);
@@ -2947,7 +2948,7 @@ const TT={
  rocky:{n:'PEBBLE',aio:1,sh:1,lsh:3,col:'#b8bcc4',hp:1,r:.5,h:1,targ:0,spd:0,desc:'[Khusus agen AI] Awan abu-abu di atas kepalamu. Saat nyawamu <20%, tim dalam 12 m berlindung 15 dtk: serangan musuh tidak melukai. Detik 1 dipantulkan 100% ke penyerang, turun sampai 0% di detik 10, lalu hanya melindungi. Di dalam tidak bisa bergerak atau menyerang (hanya Medkit); bencana tetap melukai 66,6%. Cooldown 90 dtk.'},
  wilson:{n:'BOUNCE',lsh:14,col:'#f0f0f0',hp:.5,r:.4,h:.8,targ:1,spd:6.6,desc:'Bola hitam putih. Melontarkan tubuhnya seperti bola yang melesat cepat ke musuh sampai 13 m lalu menggelinding kembali ke posisinya, 1,5/dtk, naik 10% tiap membunuh (maks 20 tumpukan). 35% menghindar (bukan serangan area dan bencana), 35% kritis (2x serang). Darah 50%.'},
  myril:{n:'MYRIL',an:1,lsh:12,col:'#8a2434',hp:.8,r:.5,h:1.1,targ:1,spd:7,desc:'Kera ekor sangat panjang berbulu merah maroon, bergerak melompat seperti anjing. Cakar damage 8 tiap 6 dtk. Skill (cooldown 60 dtk): meloncat ke punggung musuh darat/hewan buas berdarah terbanyak (bukan bos, hantu, atau mesin) dan menghisap 4 damage/dtk sampai habis; 50% hisapan dibagi rata untuk menyembuhkan MYRIL dan seluruh tim. Musuh yang digigit tidak bisa menyerang MYRIL; MYRIL lepas bila menerima 20 damage (luka itu ikut mengenai musuh tadi). Darah 80%.'},
- mrwo:{n:'MR-WO',lsh:10,col:'#c9a06a',hp:.3,r:.6,h:1.9,targ:1,spd:4.2,pri:18,desc:'Pria gemuk berjas dan celana pendek cokelat muda, bertumpu pada tongkat. Tank jarak pendek: damage 3 tiap 2 dtk, diincar musuh setara AXEL. Darah 30%, tetapi tiap kali gugur lalu kembali, darah dan damage naik 15% dari sebelumnya.'},
+ mrwo:{n:'MR-WO',lsh:10,col:'#9aa0aa',hp:.3,r:.6,h:1.9,targ:1,spd:4.2,pri:18,desc:'Pria gemuk berjas dan celana pendek hitam, berpeci hitam, bertumpu pada tongkat. Tank jarak pendek: damage 3 tiap 2 dtk, diincar musuh setara AXEL. Darah 30%, tetapi tiap kali gugur lalu kembali, darah dan damage naik 15% dari sebelumnya.'},
  felour:{n:'FELOUR',sh:1,lsh:3,col:'#ffb6d0',hp:.75,r:.4,h:.8,targ:1,spd:9,desc:'Sepasang sayap pink muda berbulu. Saat tenang menyatu di punggung karakter utama (sayap menutup); saat perang terbang sendiri menyerang (damage 4, jeda 2 dtk). Saat darah karakter utama <50%: terbang melingkar 8 dtk, menyembuhkan 5/dtk karakter utama dan tim dalam jangkauan serta melukai musuh 2/dtk (cooldown 90 dtk). Saat <15%: menyatu ke punggungnya dan membawanya terbang kabur 10 dtk. Dengan FELOUR di punggung, karakter utama bisa terbang (klik ganda lompat). Darah 75%.'},
  mafia:{n:'VITO',lsh:16,col:'#e0c050',hp:1,r:.5,h:1.9,targ:1,spd:5,desc:'Berjas hitam. Selama hidup: jual beli di mana saja, koin dan harga jual +50%. Pistol (damage 4, jeda 4 dtk); musuh <3 m ditusuk belati (damage 8, jeda 60 dtk). Darah 100%.'}
 ,
@@ -4096,6 +4097,10 @@ function myHurt(a,n){
   if(m.e&&!m.e.dead)hitA(m.e,n,false,true,V3(m.e.x,m.e.y+1,m.e.z),V3(0,0,1));
   if(m.acc>=20)myDet(a,'terluka parah');
 }
+
+/* warna tombol agen menurut peran dominan */
+const ROLEC={'#5fe06a':['nun','myril','felour'],'#5aa8ff':['monster','rosa','matengga','rambo','mrwo'],'#ff5a5a':['hayha','sena','jagra','rumi','wilson','alap','ninja','landak','parasit','bunglo'],'#ffa030':['disar','mbah','kuda','mafia','roboto','rocky','neon','caping','luna','gemini','temonggo']};
+for(const c in ROLEC)for(const k of ROLEC[c])if(TT[k])TT[k].rcol=c;
 /* ================= FELOUR: sayap pink pelindung + sistem terbang ================= */
 function mkFelour(){
   const mat=new THREE.MeshLambertMaterial({vertexColors:true}),g=new THREE.Group(),inn=new THREE.Group();inn.scale.setScalar(1.15);g.add(inn);
@@ -5009,11 +5014,11 @@ function coAdj(st){
   if(!st.my)return;
   const cur=st.cur||[],nNew=()=>st.au.filter(k=>!cur.includes(k)).length;
   if(!st.cur){
-    const R=[['nun','felour'],['monster','rosa','matengga','rambo','mrwo'],['hayha','sena','jagra','rumi','rambo','wilson','alap','ninja','landak'],['disar','mbah','kuda','mafia','roboto','rocky','ninja','neon','caping','luna','myril']];
+    const R=[['nun','felour'],['monster','rosa','matengga','rambo','mrwo'],['hayha','sena','jagra','rumi','rambo','wilson','alap','ninja','landak','bunglo'],['disar','mbah','kuda','mafia','roboto','rocky','ninja','neon','caping','luna','myril','temonggo']];
     const has=r=>[st.my,...st.au].some(k=>r.includes(k));
     for(let guard=0;guard<12&&st.au.length<st.tsel-1;guard++){
       let r=R.find(x=>!has(x));if(!r)r=R[2+Math.floor(Math.random()*2)];
-      const c=r.filter(k=>TT[k]&&k!==st.my&&!st.au.includes(k)&&(!an(k)||na<st.asel)&&!(TT[k].sh&&ns>=1));
+      const c=r.filter(k=>TT[k]&&k!=='gemini'&&k!=='parasit'&&k!==st.my&&!st.au.includes(k)&&(!an(k)||na<st.asel)&&!(TT[k].sh&&ns>=1));
       if(!c.length)continue;const k=c[Math.floor(Math.random()*c.length)];if(an(k))na++;if(TT[k].sh)ns++;st.au.push(k)
     }
   }
@@ -5038,7 +5043,7 @@ function coClick(st,k){
 function coGrid(box,st,cb){
   box.innerHTML='';
   for(const k of TTK){
-    const b=document.createElement('button');b.type='button';b.dataset.t=k;b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+tagIc(TT[k])+'</b>';
+    const b=document.createElement('button');b.type='button';b.dataset.t=k;b.innerHTML='<b style="color:'+(TT[k].rcol||TT[k].col)+'">'+TT[k].n+tagIc(TT[k])+'</b>';
     if(k===st.my){b.classList.add('sel');b.style.cssText='border-color:#ff3b30;box-shadow:0 0 0 3px #ff3b30 inset;background:#4a1512'}
     else if(st.au.includes(k)){b.classList.add('sel');b.style.cssText='border-color:#6ec8ff;box-shadow:0 0 0 2px #6ec8ff inset;background:#1f3a52'}
     b.onclick=()=>{coClick(st,k);cb()};box.appendChild(b);
@@ -5453,7 +5458,7 @@ let twSel=[];
 const twCost=()=>twBonus?0:twSel.filter(k=>!team.includes(k)).length*50*Math.max(1,wave);
 function twDraw(){const G=$('twg');G.innerHTML='';G.classList.toggle('ls',innerWidth>innerHeight);
   for(const k of TTK){const sel=twSel.includes(k),b=document.createElement('button');b.disabled=(twBonus&&team.includes(k))||!sel&&(twSel.length>=TMX||!!(TT[k].an&&twSel.filter(t=>TT[t].an).length>=ANMAX)||!!(TT[k].sh&&twSel.filter(t=>TT[t].sh).length>=1));if(sel)b.classList.add('sel');
-    b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+tagIc(TT[k])+'</b>';b.onclick=()=>{if(sel)twSel.splice(twSel.indexOf(k),1);else twSel.push(k);twDraw()};G.appendChild(b)}
+    b.innerHTML='<b style="color:'+(TT[k].rcol||TT[k].col)+'">'+TT[k].n+tagIc(TT[k])+'</b>';b.onclick=()=>{if(sel)twSel.splice(twSel.indexOf(k),1);else twSel.push(k);twDraw()};G.appendChild(b)}
   const c=twCost();$('twi').textContent=twBonus?'Hadiah mengalahkan bos: tim boleh bertambah 1 rekan AI (gratis). Maksimal tim sekarang '+TMX+'. 🐾 = hewan, hanya satu.':'Rekan baru: '+50*Math.max(1,wave)+' koin per rekan (50 x gelombang '+Math.max(1,wave)+'). Tanpa ganti = gratis. Koinmu: '+coins+(c>coins?' (kurang)':'')+'. 🐾 = hewan, hanya satu.';
   $('twok').disabled=c>coins||!twSel.length;$('twok').textContent=twBonus?(twSel.length>team.length?'TAMBAH REKAN':'LEWATI'):c?'GANTI & LANJUTKAN (-'+c+' koin)':'LANJUTKAN (tanpa ganti)'}
 $('twok').onclick=()=>{const c=twCost();if(c>coins||!twSel.length)return;coins-=c;
@@ -5485,7 +5490,7 @@ function syncMenu(){
   if(team.length>=TSEL)TPE.hidden=true;
   if(MGM()){TPE.hidden=false;TLE.innerHTML='';TAE.textContent=team.length>=TSEL?'Tim penuh (maks '+TSEL+')':'Pilih rekan AI ('+team.length+'/'+TSEL+')'}
   TPE.innerHTML='';
-  if(!TPE.hidden)for(const k of TTK){const b=document.createElement('button');b.dataset.t=k;const sel=team.includes(k);b.disabled=MGM()?(!sel&&(team.length>=TSEL||!!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL)||!!(TT[k].sh&&team.filter(t=>TT[t].sh).length>=1))):(sel||!!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL)||!!(TT[k].sh&&team.filter(t=>TT[t].sh).length>=1));if(MGM()&&sel)b.classList.add('sel');b.title=b.disabled&&!sel&&team.length<TSEL?'Batas rekan hewan tercapai':'';b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+tagIc(TT[k])+'</b>';b.onclick=()=>{if(MGM()&&team.includes(k)){team.splice(team.indexOf(k),1);syncMenu();return}if(team.length<TSEL&&!team.includes(k)&&!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL)&&!(TT[k].sh&&team.filter(t=>TT[t].sh).length>=1)){team.push(k);TPE.hidden=true;syncMenu()}};TPE.appendChild(b)}
+  if(!TPE.hidden)for(const k of TTK){const b=document.createElement('button');b.dataset.t=k;const sel=team.includes(k);b.disabled=MGM()?(!sel&&(team.length>=TSEL||!!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL)||!!(TT[k].sh&&team.filter(t=>TT[t].sh).length>=1))):(sel||!!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL)||!!(TT[k].sh&&team.filter(t=>TT[t].sh).length>=1));if(MGM()&&sel)b.classList.add('sel');b.title=b.disabled&&!sel&&team.length<TSEL?'Batas rekan hewan tercapai':'';b.innerHTML='<b style="color:'+(TT[k].rcol||TT[k].col)+'">'+TT[k].n+tagIc(TT[k])+'</b>';b.onclick=()=>{if(MGM()&&team.includes(k)){team.splice(team.indexOf(k),1);syncMenu();return}if(team.length<TSEL&&!team.includes(k)&&!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL)&&!(TT[k].sh&&team.filter(t=>TT[t].sh).length>=1)){team.push(k);TPE.hidden=true;syncMenu()}};TPE.appendChild(b)}
   MSB.disabled=mode===1&&!team.length;MSB.textContent=mode===1&&!team.length?'MULAI (pilih rekan dulu)':'MULAI';
   fitMenu();
 }
@@ -6170,7 +6175,7 @@ const SLIDES=[
  {t:'Perlengkapan',f:()=>tx('Tersebar di dunia (cahaya oranye). Ambil lagi untuk naik level 1–3. Berlaku juga untuk rekan AI. Hilang jika LANJUTKAN setelah kalah.')+
   [['boots','👢'],['vest','🦺'],['helm','⛑'],['glass','🕶']].map(q=>rw('',q[1],EQN[q[0]],[1,2,3].map(l=>'Lv'+l+': '+EQD[q[0]][l]).join('<br>'))).join('')},
  {t:'Tim AI',f:()=>tx('Pilih "REKAN AI" di menu awal: maks 3 rekan, tiap tipe sekali. Rekan gugur kembali dalam 40–60 detik.')+
-  TTK.map(t=>rw('a:'+t,'🙂',TT[t].n+tagIc(TT[t]),TT[t].desc.replace(/\s*\(rekan hewan[^)]*\)/,'')+'<br><i>'+(TT[t].lsh>3?'Jarak maks dari kamu: '+TT[t].lsh+' m':'Selalu di atasmu')+'</i>')).join('')+tx('🐾 = rekan hewan (1 ekor; 2 ekor setelah bos gel. 30).')+tx('Terbang (AURIX, FELOUR, dan karakter utama berFELOUR): klik ganda tombol lompat untuk terbang atau hinggap. Saat terbang, klik ganda membuat agen terbang otomatis ke tempat mendarat terdekat dan tombol berubah ⬇; tekan ⬇ sekali untuk langsung mendarat di bawah (terlalu tinggi = luka jatuh). Yang terbang hanya diserang musuh terbang atau berserangan jarak jauh. Di dekat karakter utama, LUNA, AURIX, dan FELOUR yang kamu mainkan mendapat tombol ⬆ untuk menyatu ke karakter utama; lepas dengan klik ganda.')+tx('🖥️ = khusus agen AI (tidak bisa kamu mainkan).')+tx('🛡️ = agen pertahanan (AUTO, PEBBLE, FELOUR): skillnya aktif saat nyawa karakter utama lemah, jadi hanya 1 agen pertahanan per tim.')},
+  TTK.map(t=>rw('a:'+t,'🙂',TT[t].n+tagIc(TT[t]),TT[t].desc.replace(/\s*\(rekan hewan[^)]*\)/,'')+'<br><i>'+(TT[t].lsh>3?'Jarak maks dari kamu: '+TT[t].lsh+' m':'Selalu di atasmu')+'</i>')).join('')+tx('🐾 = rekan hewan (1 ekor; 2 ekor setelah bos gel. 30).')+tx('Terbang (AURIX, FELOUR, dan karakter utama berFELOUR): klik ganda tombol lompat untuk terbang atau hinggap. Saat terbang, klik ganda membuat agen terbang otomatis ke tempat mendarat terdekat dan tombol berubah ⬇; tekan ⬇ sekali untuk langsung mendarat di bawah (terlalu tinggi = luka jatuh). Yang terbang hanya diserang musuh terbang atau berserangan jarak jauh. Di dekat karakter utama, LUNA, AURIX, dan FELOUR yang kamu mainkan mendapat tombol ⬆ untuk menyatu ke karakter utama; lepas dengan klik ganda.')+tx('Warna nama agen di pemilihan menurut peran: hijau = penyembuh (MEDIKA, MYRIL, FELOUR), biru = penahan (BRUTUS, AXEL, GAJARA, BRAVO, MR-WO), merah = penyerang (HA-YHA, SENA, JAGRA, RUMI, BOUNCE, AURIX, KAGE, SPIKO, MYKRO, BUNGLO), oranye = pendukung (SENTRA, MBAHAKA, MUSTANG, VITO, AUTO, PEBBLE, LUMIO, CAPING, LUNA, TWIN, WEBRA).')+tx('🖥️ = khusus agen AI (tidak bisa kamu mainkan).')+tx('🛡️ = agen pertahanan (AUTO, PEBBLE, FELOUR): skillnya aktif saat nyawa karakter utama lemah, jadi hanya 1 agen pertahanan per tim.')},
  {t:'Babak & Gelombang',f:()=>tx('5 babak × 10 gelombang, tiap babak punya tema musuh. Tiap gelombang = 1 hari (24 jam) selama 2 menit; gelombang berikut masuk tiap 2 menit walau musuh belum habis. Musuh makin kuat tiap babak dan gelombang (darah sampai ×2, damage sampai ×1,4 di gel. 50). Gel. 0 = satu hari tanpa musuh. Gel. 1–30 mulai 06.00, gel. 31–50 mulai 18.00. Setelah bos gel. 30 dan 40 kalah ada gelombang tenang.')+
   tx('Tim AI: tiap bos gel. 10, 20, 30, 40, 50 kalah, batas tim +1 (maks 8) dan kamu pilih 1 rekan gratis. Bos gel. 30 kalah: rekan hewan boleh 2 (tombol K untuk skill kedua). Bos gel. 50 kalah: game selesai.')+
   tx('Cuaca khusus: gel. 17 hujan, gel. 18 gerhana, gel. 28 dan 30 mendung, gel. 31–40 hujan, kabut, mendung di siang hari, babak 5 langit kemerahan. Bencana: maks sekali per gelombang, 20–35 detik.')+

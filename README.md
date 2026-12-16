@@ -24,6 +24,8 @@ Agen jarak dekat maju ke musuh, mengayun senjatanya sesuai jenisnya (kapak memba
 
 Kemampuan tambahan MC AI: menghindari peluru dan lingkaran skill musuh dengan menggeser badan ke samping, menjaga jarak dari musuh jarak dekat yang lambat, berlindung di bangunan bila HP rendah dan diserang musuh jarak jauh, menaiki menara dan tangga untuk mengambil item di atas, dan memburu musuh/bos yang jauh bila tidak ada tugas. Kerusakan bencana pada MC kini mengikuti situasi nyata: topan melemah menurut jarak, banjir hanya melukai bila MC terendam air, badai dan salju abadi melukai bila MC di luar bangunan.
 
+Kebiasaan MC AI saat suasana aman: tidak langsung memungut semua barang; setelah mengambil satu barang ia memberi jeda sekitar 20 sampai 50 detik (kecuali sangat perlu, misalnya tidak punya medkit saat darah rendah atau peluru hampir habis) dan hanya mengambil yang dibutuhkan. Ia ke toko untuk membeli dan juga menjual kelebihan (senjata yang jauh lebih lemah, medkit atau granat berlebih, peluru untuk senjata yang tidak dibawa). Di sela itu ia berkegiatan santai: jalan-jalan tanpa tujuan, naik ke bukit untuk melihat pemandangan, menembak burung, hewan, dan buaya, atau naik truk berkeliling. Semua kegiatan santai berhenti begitu ada musuh, bencana, atau darahnya turun.
+
 Pada peran ini kamu memegang satu agen (garis merah di menu; rekan AI lain terisi otomatis, biru). Karakter utama (MC) digerakkan AI dan menjalani Gelombang 1 sampai 50 seperti biasa.
 
 - Musuh, gelombang, misi, dan bencana berpusat pada posisi MC; musuh mengincar MC dengan prioritas yang sama seperti pada permainan biasa.
@@ -44,6 +46,8 @@ BRUTUS, MEDIKA, KAGE, AXEL, dan VITO memakai serangan khusus yang sama saat kamu
 - **Model senjata 3D:** 23 senjata (sniper, pistol, shotgun, rifle, senjata mesin, jarak dekat, granat, busur) memakai bentuk dari paket `SniperArena_Weapon_3D_Pack`, sudah dikonversi ke dalam kode game (tanpa file tambahan).
 - **Cuaca dan waktu:** siang-malam, hujan, badai petir, salju, kabut, dan malam Jumat (bulan merah, kabut tebal). **Tiap gelombang = 1 hari 24 jam (2 menit)**: gel. 1 sampai 30 mulai 06.00, gel. 31 sampai 50 mulai 18.00; gelombang 0 adalah hari persiapan tanpa musuh. Pada gelombang bos jam mengikuti darah bos, dan ada gelombang penenang setelah bos gel. 10, 20, 30, 40. Cuaca khusus: gel. 17 hujan, gel. 18 gerhana, gel. 28 dan 30 mendung, gel. 31 sampai 40 hujan-kabut siang, babak 5 langit merah. Waktu dan cuaca terkunci selama permainan.
 - **Bencana:** tornado, kebakaran hutan, banjir bandang, badai, dan badai salju abadi (paling banyak sekali per gelombang, berlangsung 20 sampai 35 detik; pada badai salju kecepatan gerak dan serangan semua turun 50% dan di luar bangunan kamu kehilangan 3 nyawa per detik). Ada peringatan 10 detik sebelumnya dan notifikasi saat akan berhenti. Berlindunglah di dalam bangunan.
+- **Dampak bencana:** semua bencana juga melukai musuh, bos, hewan liar, buaya, dan hewan lain (bukan hanya kamu dan rekan). Tornado mematikan yang terkena corongnya (bos hanya terluka 12 per 0,5 detik, tidak terdorong atau terbawa), kebakaran dan banjir melukai yang terkena, badai petir dan badai salju melukai pelan yang berada di luar bangunan. Rekan AI juga terkena badai petir dan badai salju di luar bangunan.
+- **Banjir bandang:** diawali hujan sangat deras (lebih lebat dari hujan biasa) mulai dari peringatan 10 detik; hujan deras ini bukan bencana, hanya tanda alam sebelum banjir, dan berlanjut selama banjir.
 - **Musuh:** 5 babak, tiap babak 10 gelombang dengan tema sendiri. Bos muncul tiap 5 gelombang. Musuh tiap babak naik bertahap dari yang paling lemah sampai bos terkuat.
   - Babak 1 Wabah Zombie: zombie, Zombie Tulang (melempar tulang), Kelinci/Rusa/Burung Zombie, Zombie Gajah, Zombie Penjagal. Bos: Cerberus, Oars.
   - Babak 2 Hutan Mutasi: monster (cepat, penyergap, racun, Monster Gajah) dan hewan mutasi (musuh gelombang, bukan ekosistem). Bos: Kebo Iwa, Minotaur.
@@ -55,6 +59,8 @@ BRUTUS, MEDIKA, KAGE, AXEL, dan VITO memakai serangan khusus yang sama saat kamu
 - **Rekan hewan kedua:** setelah bos gelombang 30 kalah, tim boleh berisi 2 rekan hewan. Skill hewan kedua punya tombol sendiri di kiri tombol skill hewan pertama (keyboard: B untuk pertama, K untuk kedua).
 - **Tamat:** setelah adegan kematian Raja Kiamat (bos gelombang 50) dan tulisan tumbang, muncul ucapan selamat mewah selama 3 detik, lalu popup dengan dua pilihan: **MULAI DARI AWAL** atau **PERTARUNGAN TANPA AKHIR**. Jika memilih pertarungan tanpa akhir, muncul pilihan rekan AI (tim bertambah 1 rekan seperti bos gelombang 10, 20, 30, 40, atau ganti formasi dengan biaya) sebelum pertarungan dimulai.
 - **Hewan (ekosistem):** hewan jinak (rusa, kelinci, bebek, burung, gagak) tidak menyerang. Hewan liar hidup di peta dan tampil di radar sebagai lingkaran kuning (siang: harimau, singa, beruang, ular, elang; malam: serigala, hyena, manusia serigala, kelelawar). Mereka tidak menyerang kecuali diserang, tetapi 25% bersifat agresif dan menyerang duluan. Siang: harimau, singa, beruang, ular, elang. Malam (nokturnal): serigala, hyena, manusia serigala, kelelawar. Buaya menjaga danau. Hewan mutasi di Babak 2 adalah musuh gelombang tersendiri.
+- **Sungai:** sungai kini terlihat jelas (sebelumnya permukaannya menghadap ke bawah sehingga tak tampak dari atas), dengan tepi berbusa dan arus bergaris. Ada 6 bebek dan 2 buaya yang tinggal di sungai (lebih jarang dari danau); buaya sungai tetap berada di alur sungai.
+- **Penanda lingkaran merah saat memainkan agen:** muncul hanya pada sasaran yang memang bisa diserang agen itu. Contoh: AXEL, BRUTUS, KAGE, MEDIKA, MR-WO, AUTO tidak menandai musuh terbang; CAPING hanya menandai musuh terbang; MYRIL hanya menandai musuh berdarah darat; hantu bisa ditandai oleh agen yang bisa menyerangnya, termasuk yang berada di balik tembok.
 - **Simbol peta (radar dan peta penuh):** kamu segitiga putih, rekan AI segitiga kuning. Hewan jinak lingkaran abu-abu, hewan buas lingkaran kuning, musuh lingkaran oranye, bos lingkaran merah. Senjata kotak penuh (sniper biru, pistol kuning, shotgun merah, machine gun hijau, rifle pink, jarak dekat abu-abu) dan peluru kotak kecil tepian saja dengan warna yang sama. Medkit tanda + merah, granat (ledak dan asap) tanda + kuning, perlengkapan tanda + oranye. Bencana lingkaran merah terang tepian saja, misi lingkaran ungu berkedip. Danau dan sungai area biru muda transparan, hutan area hijau terang transparan, bangunan kotak coklat muda transparan seukuran denahnya (makin tinggi makin pekat), tower kotak yang sama dengan huruf T coklat gelap, toko ikon rumah merah.
 - **Efek suara:** hewan jinak, hewan buas, musuh, bos, tembakan musuh, rekan AI, serangan yang mengenai pemain, dan bencana punya suara berbeda yang pendek dan pelan (tanpa dengung terus-menerus, dibatasi 5 suara sekaligus dan ada jeda per jenis). Tombol "Efek suara" di bawah tombol Suara menyalakan atau mematikannya (tersimpan).
 - **Menu dan simpan:** tombol jeda membuka Menu: Lanjutkan, Permainan baru, Simpan permainan (3 slot), Buka permainan, Pengaturan (Suara, Efek suara, Getar, Kualitas grafis), dan Informasi. Tombol ✕ di kanan atas menutup menu dan kembali ke game. "Buka permainan" juga ada di menu awal. Simpanan berisi gelombang, skor, koin, senjata, peluru, perlengkapan, tim, posisi, dan peta (peta dibuat dari benih, jadi sama persis saat dibuka; jika berbeda halaman dimuat ulang otomatis). Musuh dan barang di tanah dibuat ulang saat dibuka. Disimpan di penyimpanan browser perangkat ini.
@@ -415,6 +421,7 @@ Ada 29 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - Tombol **📂 Buka Permainan** ada di paling bawah pop-up pilihan peran, pop-up "Kamu kalah", pop-up kemenangan, serta pop-up "Karakter utama tumbang" dan pemilihan formasi agen. Tombol ini membuka daftar slot simpanan; pilih **Buka** pada slot yang diinginkan (🗑 menghapus slot).
 
 #### Agen yang tidak bisa dimainkan (khusus agen AI)
+- Saat kamu bermain sebagai agen (pendamping), amunisi, senjata, dan granat tidak muncul dan tidak bisa diambil, karena peluru agen tak terbatas. Dari item di lapangan dan jatuhan musuh, agen hanya bisa mengambil medkit (untuk dirinya sendiri) dan perlengkapan bersama (helm, vest, sepatu, kacamata). Item misi tetap bisa diambil.
 - Agen tanpa serangan dasar tidak bisa dipilih sebagai agenmu di pemilihan peran: **PEBBLE, MUSTANG, SENTRA, WEBRA, LUMIO, dan AUTO**. Di menu mereka bertanda 🤖. Mereka tetap bisa menjadi rekan AI dan terikat ke karakter utama.
 - **BUNGLO** justru bisa kamu pilih. Skill (tombol B, cooldown 120 detik) dijalankan manual: selama 12 detik kamu berubah menjadi karakter utama dengan senjata MC (statistik 120%, peluru tak terbatas, nyawa +40), tombol 🔁 mengganti senjata MC. Setelah itu kembali menjadi bunglon (serangan lidah, damage 2,4 tiap 1,5 detik), yang bisa kamu pakai untuk bersembunyi.
 
@@ -529,13 +536,14 @@ Ada 29 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - **Saat aman:** LUNA naik dan duduk di bahu kananmu (terlihat di POV tubuh), lalu turun begitu ada musuh.
 
 #### WEBRA (laba-laba, hewan)
-- **Jatuhkan Terbang:** jaring tunggalnya juga mengincar musuh terbang (bukan hantu); yang terjaring jatuh ke tanah dan tidak bisa terbang 8 detik (bos 3 detik). Jaring massal tetap hanya untuk musuh darat.
+- **Jatuhkan Terbang:** jaring tunggalnya juga mengincar musuh terbang (bukan hantu) dengan jangkauan lebih jauh (42 m untuk terbang, 30 m untuk darat); yang terjaring jatuh ke tanah, terluka 3 damage per meter ketinggian (damage akibat jatuh, bukan dari jaring), dan tidak bisa terbang 8 detik (bos 3 detik). Jaring massal tetap hanya untuk musuh darat.
 - **Darah:** 70%. **Gerak:** 6,0 m/s. Prioritas -10.
 - **Otomatis:** menembak jaring ke satu musuh darat dalam 24 m tiap 4 s, musuh terjerat dan diam 3 detik. Tidak ada damage. Menjaga jarak minimal 7 m.
 - **Skill manual:** jaring radius 20 m darimu, semua musuh darat terjerat **8 detik** (bos darat hanya **3 detik**), cooldown 120 s. Musuh terjerat tetap bisa dilukai oleh seranganmu.
 - **Kekurangan:** tidak berdamage, musuh terbang dan hantu tidak terjerat.
 
 #### BOUNCE (bola hitam putih)
+- **Inisiatif berburu:** di awal permainan, saat tidak ada musuh dalam 45 m dan tumpukannya masih di bawah 8, BOUNCE AI memburu hewan jinak (rusa, kelinci, bebek) agar cepat menumpuk damage. Tumpukan bertambah tiap membunuh siapa pun, termasuk hewan.
 - **Darah:** 50%. **Gerak:** 6,6 m/s (sedikit di bawah Kage).
 - **Serangan:** menembakkan dirinya seperti bola ke musuh sampai 13 m (jarak menengah), damage awal 1,7 per detik. Tiap membunuh musuh (last hit milik Bounce sendiri) damage naik 10% berlipat, sampai 20 tumpukan (1,7 jadi sekitar 11,4; dengan kritis rata-rata 15,4 per detik).
 - **Pasif:** menghindar 35% (tidak berlaku untuk serangan area dan bencana), kritis 35% (menyerang 2 kali sekaligus).
@@ -1031,7 +1039,7 @@ Menembak hewan jinak mengurangi skor 20 dan memunculkan peringatan.
 |---|---|---|---|---|
 | Rusa | 18 | Berkeliaran di hutan, lari saat kamu mendekat (8 m) | Rusa Zombie (gel. 3) | Ya (bentuk rusa) |
 | Kelinci | 26 | Melompat-lompat, lari saat kamu mendekat (4,5 m) | Kelinci Zombie (gel. 1) | Ya (bentuk kelinci) |
-| Bebek | 20 | Berenang di danau, berjalan di tepi kolam dan rumput untuk mencari makan lalu kembali ke air; malam hari tidur di semak dekat air | - | Tidak |
+| Bebek | 20 di danau, 6 di sungai | Berenang di danau dan sungai (lebih jarang di sungai), berjalan di tepi kolam dan rumput untuk mencari makan lalu kembali ke air; malam hari tidur di semak dekat air | - | Tidak |
 | Burung | 30 | Terbang berputar di siang hari | Burung Zombie (gel. 6) | Tidak |
 | Gagak | 8 | Terbang berputar mengikuti kamu di malam hari | - | Tidak |
 

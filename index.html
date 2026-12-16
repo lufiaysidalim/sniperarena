@@ -366,6 +366,8 @@ const WP={cloud:{rain:0,snow:0,oc:.95,st:0,wind:.2,tor:0,fog:0},rainfog:{rain:1,
 const WTN={clear:'Cerah',rain:'Hujan',storm:'Badai petir',snow:'Salju',tornado:'Angin topan',fog:'Kabut tebal'};
 let wk='clear',wAuto=true,wTimer=45,tod=.27,tAuto=true,wang=.7,lt=0,ltT=6,sunE=1,dayF=1;
 const Wc={rain:0,snow:0,oc:.05,st:0,wind:.25,tor:0,fog:0};
+
+function tagIc(t){const m=(t.an?'🐾':'')+(t.sh?'🛡️':'')+(t.aio?'🖥️':'');return m?' <span style="font-size:.4em;vertical-align:middle;letter-spacing:1px">'+m+'</span>':''}
 /* ================= MEDAN: bukit, jurang, danau, sungai, air terjun ================= */
 const MH=240,WL=-.25,GO=-262,GW=525,SLP=.9,HG=new Float32Array(GW*GW),WLG=new Float32Array(GW*GW).fill(WL);
 /* bukit: dataran tinggi (r) dengan tebing curam di arah ac dan lereng landai di arah sebaliknya */
@@ -5036,7 +5038,7 @@ function coClick(st,k){
 function coGrid(box,st,cb){
   box.innerHTML='';
   for(const k of TTK){
-    const b=document.createElement('button');b.type='button';b.dataset.t=k;b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+(TT[k].an?' 🐾':'')+(TT[k].sh?' 🛡️':'')+(TT[k].aio?' 🤖':'')+'</b>';
+    const b=document.createElement('button');b.type='button';b.dataset.t=k;b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+tagIc(TT[k])+'</b>';
     if(k===st.my){b.classList.add('sel');b.style.cssText='border-color:#ff3b30;box-shadow:0 0 0 3px #ff3b30 inset;background:#4a1512'}
     else if(st.au.includes(k)){b.classList.add('sel');b.style.cssText='border-color:#6ec8ff;box-shadow:0 0 0 2px #6ec8ff inset;background:#1f3a52'}
     b.onclick=()=>{coClick(st,k);cb()};box.appendChild(b);
@@ -5451,7 +5453,7 @@ let twSel=[];
 const twCost=()=>twBonus?0:twSel.filter(k=>!team.includes(k)).length*50*Math.max(1,wave);
 function twDraw(){const G=$('twg');G.innerHTML='';G.classList.toggle('ls',innerWidth>innerHeight);
   for(const k of TTK){const sel=twSel.includes(k),b=document.createElement('button');b.disabled=(twBonus&&team.includes(k))||!sel&&(twSel.length>=TMX||!!(TT[k].an&&twSel.filter(t=>TT[t].an).length>=ANMAX)||!!(TT[k].sh&&twSel.filter(t=>TT[t].sh).length>=1));if(sel)b.classList.add('sel');
-    b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+(TT[k].an?' 🐾':'')+(TT[k].sh?' 🛡️':'')+'</b>';b.onclick=()=>{if(sel)twSel.splice(twSel.indexOf(k),1);else twSel.push(k);twDraw()};G.appendChild(b)}
+    b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+tagIc(TT[k])+'</b>';b.onclick=()=>{if(sel)twSel.splice(twSel.indexOf(k),1);else twSel.push(k);twDraw()};G.appendChild(b)}
   const c=twCost();$('twi').textContent=twBonus?'Hadiah mengalahkan bos: tim boleh bertambah 1 rekan AI (gratis). Maksimal tim sekarang '+TMX+'. 🐾 = hewan, hanya satu.':'Rekan baru: '+50*Math.max(1,wave)+' koin per rekan (50 x gelombang '+Math.max(1,wave)+'). Tanpa ganti = gratis. Koinmu: '+coins+(c>coins?' (kurang)':'')+'. 🐾 = hewan, hanya satu.';
   $('twok').disabled=c>coins||!twSel.length;$('twok').textContent=twBonus?(twSel.length>team.length?'TAMBAH REKAN':'LEWATI'):c?'GANTI & LANJUTKAN (-'+c+' koin)':'LANJUTKAN (tanpa ganti)'}
 $('twok').onclick=()=>{const c=twCost();if(c>coins||!twSel.length)return;coins-=c;
@@ -5483,7 +5485,7 @@ function syncMenu(){
   if(team.length>=TSEL)TPE.hidden=true;
   if(MGM()){TPE.hidden=false;TLE.innerHTML='';TAE.textContent=team.length>=TSEL?'Tim penuh (maks '+TSEL+')':'Pilih rekan AI ('+team.length+'/'+TSEL+')'}
   TPE.innerHTML='';
-  if(!TPE.hidden)for(const k of TTK){const b=document.createElement('button');b.dataset.t=k;const sel=team.includes(k);b.disabled=MGM()?(!sel&&(team.length>=TSEL||!!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL)||!!(TT[k].sh&&team.filter(t=>TT[t].sh).length>=1))):(sel||!!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL)||!!(TT[k].sh&&team.filter(t=>TT[t].sh).length>=1));if(MGM()&&sel)b.classList.add('sel');b.title=b.disabled&&!sel&&team.length<TSEL?'Batas rekan hewan tercapai':'';b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+(TT[k].an?' 🐾':'')+(TT[k].sh?' 🛡️':'')+'</b>';b.onclick=()=>{if(MGM()&&team.includes(k)){team.splice(team.indexOf(k),1);syncMenu();return}if(team.length<TSEL&&!team.includes(k)&&!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL)&&!(TT[k].sh&&team.filter(t=>TT[t].sh).length>=1)){team.push(k);TPE.hidden=true;syncMenu()}};TPE.appendChild(b)}
+  if(!TPE.hidden)for(const k of TTK){const b=document.createElement('button');b.dataset.t=k;const sel=team.includes(k);b.disabled=MGM()?(!sel&&(team.length>=TSEL||!!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL)||!!(TT[k].sh&&team.filter(t=>TT[t].sh).length>=1))):(sel||!!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL)||!!(TT[k].sh&&team.filter(t=>TT[t].sh).length>=1));if(MGM()&&sel)b.classList.add('sel');b.title=b.disabled&&!sel&&team.length<TSEL?'Batas rekan hewan tercapai':'';b.innerHTML='<b style="color:'+TT[k].col+'">'+TT[k].n+tagIc(TT[k])+'</b>';b.onclick=()=>{if(MGM()&&team.includes(k)){team.splice(team.indexOf(k),1);syncMenu();return}if(team.length<TSEL&&!team.includes(k)&&!(TT[k].an&&team.filter(t=>TT[t].an).length>=ASEL)&&!(TT[k].sh&&team.filter(t=>TT[t].sh).length>=1)){team.push(k);TPE.hidden=true;syncMenu()}};TPE.appendChild(b)}
   MSB.disabled=mode===1&&!team.length;MSB.textContent=mode===1&&!team.length?'MULAI (pilih rekan dulu)':'MULAI';
   fitMenu();
 }
@@ -6168,7 +6170,7 @@ const SLIDES=[
  {t:'Perlengkapan',f:()=>tx('Tersebar di dunia (cahaya oranye). Ambil lagi untuk naik level 1–3. Berlaku juga untuk rekan AI. Hilang jika LANJUTKAN setelah kalah.')+
   [['boots','👢'],['vest','🦺'],['helm','⛑'],['glass','🕶']].map(q=>rw('',q[1],EQN[q[0]],[1,2,3].map(l=>'Lv'+l+': '+EQD[q[0]][l]).join('<br>'))).join('')},
  {t:'Tim AI',f:()=>tx('Pilih "REKAN AI" di menu awal: maks 3 rekan, tiap tipe sekali. Rekan gugur kembali dalam 40–60 detik.')+
-  TTK.map(t=>rw('a:'+t,'🙂',TT[t].n+(TT[t].an?' 🐾':'')+(TT[t].sh?' 🛡️':''),TT[t].desc.replace(/\s*\(rekan hewan[^)]*\)/,'')+'<br><i>'+(TT[t].lsh>3?'Jarak maks dari kamu: '+TT[t].lsh+' m':'Selalu di atasmu')+'</i>')).join('')+tx('🐾 = rekan hewan (1 ekor; 2 ekor setelah bos gel. 30).')+tx('Terbang (AURIX, FELOUR, dan karakter utama berFELOUR): klik ganda tombol lompat untuk terbang atau hinggap. Saat terbang, klik ganda membuat agen terbang otomatis ke tempat mendarat terdekat dan tombol berubah ⬇; tekan ⬇ sekali untuk langsung mendarat di bawah (terlalu tinggi = luka jatuh). Yang terbang hanya diserang musuh terbang atau berserangan jarak jauh. Di dekat karakter utama, LUNA, AURIX, dan FELOUR yang kamu mainkan mendapat tombol ⬆ untuk menyatu ke karakter utama; lepas dengan klik ganda.')+tx('🛡️ = agen pertahanan (AUTO, PEBBLE, FELOUR): skillnya aktif saat nyawa karakter utama lemah, jadi hanya 1 agen pertahanan per tim.')},
+  TTK.map(t=>rw('a:'+t,'🙂',TT[t].n+tagIc(TT[t]),TT[t].desc.replace(/\s*\(rekan hewan[^)]*\)/,'')+'<br><i>'+(TT[t].lsh>3?'Jarak maks dari kamu: '+TT[t].lsh+' m':'Selalu di atasmu')+'</i>')).join('')+tx('🐾 = rekan hewan (1 ekor; 2 ekor setelah bos gel. 30).')+tx('Terbang (AURIX, FELOUR, dan karakter utama berFELOUR): klik ganda tombol lompat untuk terbang atau hinggap. Saat terbang, klik ganda membuat agen terbang otomatis ke tempat mendarat terdekat dan tombol berubah ⬇; tekan ⬇ sekali untuk langsung mendarat di bawah (terlalu tinggi = luka jatuh). Yang terbang hanya diserang musuh terbang atau berserangan jarak jauh. Di dekat karakter utama, LUNA, AURIX, dan FELOUR yang kamu mainkan mendapat tombol ⬆ untuk menyatu ke karakter utama; lepas dengan klik ganda.')+tx('🖥️ = khusus agen AI (tidak bisa kamu mainkan).')+tx('🛡️ = agen pertahanan (AUTO, PEBBLE, FELOUR): skillnya aktif saat nyawa karakter utama lemah, jadi hanya 1 agen pertahanan per tim.')},
  {t:'Babak & Gelombang',f:()=>tx('5 babak × 10 gelombang, tiap babak punya tema musuh. Tiap gelombang = 1 hari (24 jam) selama 2 menit; gelombang berikut masuk tiap 2 menit walau musuh belum habis. Musuh makin kuat tiap babak dan gelombang (darah sampai ×2, damage sampai ×1,4 di gel. 50). Gel. 0 = satu hari tanpa musuh. Gel. 1–30 mulai 06.00, gel. 31–50 mulai 18.00. Setelah bos gel. 30 dan 40 kalah ada gelombang tenang.')+
   tx('Tim AI: tiap bos gel. 10, 20, 30, 40, 50 kalah, batas tim +1 (maks 8) dan kamu pilih 1 rekan gratis. Bos gel. 30 kalah: rekan hewan boleh 2 (tombol K untuk skill kedua). Bos gel. 50 kalah: game selesai.')+
   tx('Cuaca khusus: gel. 17 hujan, gel. 18 gerhana, gel. 28 dan 30 mendung, gel. 31–40 hujan, kabut, mendung di siang hari, babak 5 langit kemerahan. Bencana: maks sekali per gelombang, 20–35 detik.')+

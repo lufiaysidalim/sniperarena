@@ -11,6 +11,9 @@ Game tembak 3D bergelombang (wave survival) dalam **satu file HTML**. Dimainkan 
 3. Di awal akan muncul pilihan **Peran Apa Yang Kamu Pilih?**: **Sebagai Karakter Utama** (permainan biasa) atau **Sebagai Agen Pendamping** (lihat bagian di bawah).
 4. Bertahan hidup. Kamu mulai hanya dengan **Pisau** dan **Busur** (panah tak terbatas). Cari senjata lain di peta atau beli di toko dengan koin.
 
+## Gerakan Serangan Agen
+Agen jarak dekat maju ke musuh, mengayun senjatanya sesuai jenisnya (kapak membacok dari atas, pedang menebas menyamping, pisau menusuk, tinju memukul), lalu kembali ke posisinya. Badan maju sampai senjata benar-benar menjangkau musuh. Agen hewan menyerang dengan tubuh: MYRIL dan MYKRO (saat merasuki) menerkam, GAJARA menghentak, AURIX menukik, BUNGLO menjulurkan lidah, LUNA dan CAPING melesat ke musuh lalu kembali.
+
 ## Peran: Agen Pendamping
 
 **Karakter utama (MC) yang dikendalikan AI selalu cerdas di semua tingkat kesulitan:** menghindari tembok dan bangunan, masuk/keluar bangunan lewat pintu dan tangga, mengambil senjata, amunisi, perlengkapan, dan medkit dalam jarak jauh, menyelesaikan misi, serta menyerang musuh dan bos dengan memperhitungkan garis tembak. Setiap bencana ditanggapi berbeda:
@@ -75,9 +78,9 @@ BRUTUS, MEDIKA, KAGE, AXEL, dan VITO memakai serangan khusus yang sama saat kamu
 | MEDIKA | Perawat berpisau | Saat kamu diam (tidak bergerak/menyerang/terkena serangan) menyembuhkan kamu dan tim 1% per detik | Hanya jarak dekat, diincar setelah Bravo dan Axel, darah 60% |
 | MUSTANG | Hewan pembawa | Slot senjata 10, peluru x4, rekan lain +20% gerak dan jeda serang −10%, tidak bisa mati dan tidak diserang | Tidak menyerang |
 | HA-YHA | Sniper berpakaian hitam, 50 Cow, bersembunyi di semak saat musuh mendekat | Sangat akurat di jarak jauh | Reload lama, tidak bisa jarak dekat, darah 80% |
-| SENTRA | Robot anti bencana | Perahu banjir, pagar anti tornado, shield badai, anti petir, parasut otomatis; damage bencana tinggal 10% | Tidak bisa melawan musuh, darah 120% |
+| SENTRA | Robot anti bencana | Perahu banjir, pagar anti tornado, shield badai, anti petir, parasut otomatis; damage bencana berkurang 60% | Tidak bisa melawan musuh, darah 120% |
 | BRAVO | Tentara, Remington 870 dan pentungan | Ahli jarak dekat sampai menengah, darah 150% | Lemah di jarak jauh, paling diincar musuh |
-| KAGE | Pendekar pedang berpakaian merah | Tim menghilang 5 detik (cooldown 120 detik, berkurang oleh Helm) | Tidak bisa melawan musuh jarak jauh, darah 80% |
+| KAGE | Pendekar pedang berpakaian merah | Tim menghilang 5 detik (cooldown 120 detik, berkurang oleh Helm) | Pedang juga menyerang musuh bersenjata jarak jauh, tetapi harus mendekat dulu dan berisiko terkena tembakan lebih dulu; darah 80% |
 | AXEL | Pegulat berkapak besar | Damage tim +15% (ke hantu −15%), damage diterima tim −10% | Serangan lambat, diincar setelah Bravo, darah 125% |
 | AUTO | Robot humanoid, darah 150% | Menyatu menjadi armor 15 detik saat nyawamu di bawah 20%: musuh melukai Auto, kamu pulih 1 HP per detik dan damage +50% | Kecepatan 75%, tidak bisa lari, cooldown 100 detik |
 | PEBBLE | Awan abu-abu di atas kepala | Saat nyawamu di bawah 20%, tim dalam 12 m berlindung 15 detik; serangan musuh dipantulkan 100% di detik 1, turun ke 0% di detik 10, lalu hanya melindungi | Tim tidak bisa menyerang atau disembuhkan di dalam, cooldown 90 detik |
@@ -189,7 +192,7 @@ python3 -m http.server 8000
 Belum ditentukan. Tambahkan berkas `LICENSE` jika ingin membagikannya secara terbuka.
 
 
-**Semak:** hanya muat 1 orang (pemain atau 1 rekan AI). Jika HA-YHA sudah bersembunyi di semak, pemain tidak bisa masuk semak itu. SENTRA memakaikan mantol pelindung saat kebakaran hutan; damage kebakaran tetap ada tetapi tinggal 10%, sama seperti bencana lain.
+**Semak:** hanya muat 1 orang (pemain atau 1 rekan AI). Jika HA-YHA sudah bersembunyi di semak, pemain tidak bisa masuk semak itu. SENTRA memakaikan mantol pelindung saat kebakaran hutan; damage kebakaran tetap ada tetapi berkurang 60%, sama seperti bencana lain.
 
 **Tombol informasi (i):** tombol bulat kecil di kanan atas peta. Isinya 15 slide bergambar (geser dengan ◀ ▶): kontrol, senjata, peluru & item, perlengkapan, tim AI, musuh, bos, simbol peta, misi, bencana, dan lainnya. Gambar senjata, musuh, dan rekan AI dirender dari model 3D game. Saat panel terbuka, game berhenti. Di menu pilih rekan hanya tampil nama; penjelasan lengkap ada di tombol (i).
 
@@ -224,8 +227,8 @@ Rekan tidak mengejar musuh melewati batas ini; jika terlalu jauh mereka kembali 
 | BUNGLO | 60% | Bunglon, kecepatan 70% pemain, menyerang dengan lidah (damage pisau, jeda 1,5 detik), paling terakhir diincar musuh. Tombol bulat 🦎 di kiri granat ledak (muncul jika memilih BUNGLO, atau tekan B): berubah menjadi kamu 12 detik, memakai semua senjatamu dengan kecepatan, damage, jeda tembak, reload, dan darah 120%, memakai pelurumu (pindah senjata jika habis). Saat berubah dia paling diincar musuh (di atas Bravo), petir, dan tornado. Cooldown 120 detik. |
 | VITO | 100% | Berjas hitam. Pendapatan koin (musuh dan misi) dan harga jual barang naik 50% selama hidup, bisa jual beli di mana saja. Pistol Colt M1911 (damage 4, tembak tiap 4 detik) dan belati saat musuh terlalu dekat (damage 8, cooldown 60 detik). Jarak maks 16 m. |
 
-| MYRIL 🐾 | 80% | Kera ekor sangat panjang berbulu merah maroon, bergerak melompat seperti anjing. Cakar damage 8, jeda 6 detik. **Skill (cooldown 60 detik, tombol hewan B/K):** meloncat ke punggung musuh darat atau hewan buas yang darahnya paling banyak (bukan bos, hantu, robot, atau mesin) dan menghisap darah 4 damage per detik sampai habis. 50% darah yang terhisap dibagi rata untuk MYRIL dan semua anggota tim (karakter utama dan seluruh agen AI, termasuk agen yang kamu mainkan). Musuh yang digigit tidak bisa menyerang MYRIL (musuh lain bisa). MYRIL lepas jika menerima total 20 damage (akumulasi luka, bukan selisih darah); luka itu ikut mengenai musuh yang digigit. |
-| MR-WO | 30% | Pria gemuk berjas dan celana pendek cokelat muda, bertumpu pada tongkat. Tank jarak pendek: damage 3 tiap 2 detik, prioritas diincar musuh setara AXEL. Tiap kali gugur lalu kembali, darah dan damage naik 15% dari sebelumnya (bertumpuk). |
+| MYRIL 🐾 | 80% | Kera ekor sangat panjang berbulu merah maroon, bergerak melompat seperti anjing. Cakar damage 8, jeda 6 detik. **Skill (cooldown 60 detik, tombol hewan B/K):** meloncat ke punggung musuh darat atau hewan buas yang darahnya paling banyak yang punya darah (zombie, mutan, alien, monster; tidak bisa ke hantu, robot, atau drone) dan menghisap darah 4 damage per detik sampai habis. Ke bos juga bisa, tetapi menempel maksimal 20 detik lalu lepas sendiri. 50% darah yang terhisap dibagi rata untuk MYRIL dan semua anggota tim (karakter utama dan seluruh agen AI, termasuk agen yang kamu mainkan). Musuh yang digigit tidak bisa menyerang MYRIL (musuh lain bisa). MYRIL lepas jika menerima total 20 damage (akumulasi luka, bukan selisih darah); luka itu ikut mengenai musuh yang digigit. |
+| MR-WO | 40% | Pria gemuk berjas dan celana pendek hitam, berpeci hitam bentuk tabung, bertumpu pada tongkat. Tank jarak pendek: damage 2 per detik, prioritas diincar musuh setara AXEL. Tiap kali gugur lalu kembali, darah dan damage naik 20% dari sebelumnya (bertumpuk). |
 
 Jarak maks dari pemain: BUNGLO 10 m, VITO 16 m, MYRIL 12 m, MR-WO 10 m.
 
@@ -254,36 +257,39 @@ Peringkat ini penilaian saya dari angka di kode dan hasil simulasi: kontribusi d
 
 | No | Agen | Mengapa kuat atau lemah | Bisa naik ke | Bisa turun ke | Kesulitan |
 |---|---|---|---|---|---|
-| 1 | MUSTANG | Tidak bisa mati dan tidak diserang; slot senjata 10, peluru x4, rekan +20% gerak dan jeda serang −10%. Menguatkan seluruh tim tanpa risiko. | Tetap 1 | 3, jika kamu sudah punya senjata dan peluru melimpah | Mudah |
-| 2 | AXEL | Damage seluruh tim +15% dan damage yang diterima −10%, dan darah 125%. Efek ke semua orang. | 1, jika timmu berisi banyak penyerang | 5, saat musuh hantu mendominasi (damage ke hantu −15%) | Mudah |
-| 3 | AURIX | Pusaran angin 10 s mengurangi 5% darah tersisa per detik (sekitar 40% darah bos), dan khusus melukai hewan. Terbatas satu slot hewan. | 1–2 di gelombang bos atau hewan liar | 9, jika musuh banyak yang terbang jauh atau kamu butuh banyak slot hewan | Sedang |
-| 4 | BUNGLO | Berubah jadi kamu 12 s dan memakai semua senjatamu dengan damage x1,2. Kekuatannya mengikuti senjatamu. | 2, jika kamu membawa senjata kelas atas | 14, jika senjatamu lemah (pisau dan pistol); darah hanya 60% dan terbagi dua setelah kembali | Sulit |
-| 5 | SENTRA | Damage semua bencana tinggal 30% (peluang 25% tinggal 20%), perahu, pagar, shield petir, parasut. Tidak melawan musuh. | 3, di gelombang penuh bencana | 14, di gelombang bos tanpa bencana | Mudah |
-| 6 | PEBBLE | Tidak bisa mati; saat nyawamu di bawah 20%, tim berlindung 15 s dan serangan dipantulkan (100% turun ke 0%). Tim tidak bisa menyerang saat berlindung. | 3, di tingkat sulit | 12, di tingkat mudah (jarang terpakai) | Mudah |
-| 7 | HA-YHA | 18 damage per tembakan sampai 100 m (kepala x2,4), kini langsung isi ulang saat peluru kurang dari 2. Terbaik untuk bos jarak jauh. | 4, jika semak banyak dan musuh jarang mendekat | 13, jika musuh cepat menempel dan semak sedikit | Sedang |
-| 8 | KAGE | Pedang cepat (sekitar 6,9 damage per detik), gerak 7,4 m/s, tim menghilang 5 s dan +20% gerak. | 5, di gelombang musuh dekat yang ramai (menghilang memberi waktu tim) | 13, melawan musuh jarak jauh (tidak bisa melawan) | Mudah |
-| 9 | SENA | Sniper tanpa reload, damage 13 per 2 s, mengincar bos lebih dulu. Stabil di jarak 25–80 m. | 6, di gelombang bos | 15, jika musuh sering menempel | Mudah |
-| 10 | TWIN | Mengerjakan misi, koin misi +50%, peluang 40% senjata mahal. Kuat untuk ekonomi dan senjata. | 4, di gelombang awal sampai tengah | 18, di gelombang akhir saat misi sudah sedikit | Mudah |
-| 11 | BRAVO | Darah 150%, shotgun dekat–menengah (sekitar 6 damage per detik), paling sering diincar musuh sehingga melindungi pemain. | 7, di gelombang banyak musuh dekat | 19, melawan musuh jarak jauh | Mudah |
-| 12 | GAJARA | Getaran Tanah (10 damage area), pukulan 2x lebih cepat 8 s, damage hewan ke tim jadi 25%. Gerak lambat (70%). | 6, di gelombang hewan | 18, di gelombang non-hewan; sering kalah cepat dari musuh | Sedang |
-| 13 | MYKRO | Merasuki musuh terkuat: darah 500% dan damage 250% selama 11 s. Wujud kelinci rapuh (darah 5). | 8, jika ada musuh kuat nonbos | 22, jika tidak ada sasaran yang cocok | Sulit |
-| 14 | CAPING | Pusaran 20 s dengan damage 5% darah tersisa yang menurun ke 0% (sekitar 39% darah dalam satu pusaran), aktif saat 3 musuh berkumpul. Cooldown 100 s. | 8, saat musuh bergerombol | 20, melawan satu bos atau musuh tersebar | Sedang |
-| 15 | MEDIKA | Menyembuhkan tim 0,5% per detik (3% saat kamu diam), jarak dekat, darah 60%. | 9, di tingkat sulit | 21, jika tidak ada yang terluka | Mudah |
-| 16 | LUMIO | Malam: hantu dalam 18 m kehilangan 4% darah tersisa per detik; lampu menembak musuh terbang. Siang lemah. | 7, di gelombang hantu (malam) | 25, di siang hari tanpa musuh terbang | Mudah |
-| 17 | JAGRA | Karabin otomatis stabil (4 damage per detik, jarak 8–30 m). Tidak punya kelebihan khusus. | 14, jika kamu butuh damage tambahan | 21, jika ada penyerang lain yang lebih kuat | Mudah |
-| 18 | AUTO | Darah 150%; saat nyawamu di bawah 20% menyatu jadi armor 15 s (kamu pulih 1 HP per detik, damage +50%). Lambat (75%). | 10, di tingkat sulit | 23, saat nyawamu jarang rendah | Mudah |
-| 19 | RUMI | Tiga proyektil energi (9 damage jika semua kena) tiap 2,2 s, percikan 2 m, kena udara dan darat. | 14, melawan gerombolan | 22, melawan satu sasaran | Mudah |
-| 20 | BOUNCE | Damage naik 10% berlipat tiap kill (sampai 20 tumpukan), menghindar 35%, kritis 35%. Rapuh (darah 50%). | 10, di gelombang banyak musuh | 24, saat kill jarang | Sedang |
-| 21 | MBAHAKA | Hanya melawan hantu (2 damage per 1,4 s); peluang 25% membatalkan bencana dan damage bencana −35%. | 9, di gelombang hantu dengan bencana | 25, tanpa hantu dan bencana | Mudah |
-| 22 | BRUTUS | Darah 350% dan paling sering diincar, tetapi damage dan gerak hanya 40% (sekitar 1 damage per detik). Berguna sebagai penahan, bukan penyerang. | 14, jika kamu sering terjepit | 26, saat musuh jauh dan tidak ada yang diincar | Mudah |
-| 23 | VITO | Koin dan harga jual +50%, belanja di mana saja. Damage kecil (sekitar 1 per detik). | 12, jika kamu sering kekurangan koin | 25, jika koin sudah melimpah | Mudah |
-| 24 | SPIKO | Duri Badai 6 s (damage area), serangan biasa lemah. | 16, di gelombang gerombolan | 26, jika musuh tersebar | Sedang |
-| 25 | LUNA | Kucing kecil, damage 3 per 3 s dan naik 2% tiap kena (sampai 50); gerak lambat (2,7 m/s) dan darah 50%. | 18, jika sering kena beruntun | Tetap 25 | Mudah |
-| 26 | WEBRA | Tidak menyebabkan damage, hanya jaring yang memperlambat. Berguna untuk mengendalikan gerombolan. | 18, di gelombang gerombolan besar | Tetap 26 | Sedang |
+| 1 | MUSTANG | Tidak bisa mati dan tidak diserang; rekan +20% gerak dan jeda serang −10%, slot senjata 10, peluru x4. Menguatkan seluruh tim tanpa risiko apa pun (terlalu kuat). | Tetap 1 | 3, jika senjata dan pelurumu sudah melimpah | Mudah |
+| 2 | AXEL | Damage seluruh tim +15%, damage diterima tim −10%, darah 125%, pukul 6 damage/dtk. Efeknya ke semua orang sekaligus. | 1, jika timmu berisi banyak penyerang | 6, saat musuh hantu mendominasi (damage ke hantu −15%) | Mudah |
+| 3 | AURIX | Pusaran 10 dtk radius 13 m: 5% darah tersisa per detik ke semua musuh (sekitar 40% darah bos, termasuk hantu dan mesin). Persentase, jadi makin kuat melawan bos (cenderung terlalu kuat). | 1, di gelombang bos | 10, jika musuh banyak yang terbang jauh atau slot hewan terpakai | Sedang |
+| 4 | BUNGLO | Berubah jadi kamu 12 dtk dengan senjata dan peluru tanpa batas, statistik 120%. Kekuatannya ikut senjatamu. | 2, jika kamu membawa senjata kelas atas | 14, jika senjatamu lemah (darah hanya 60%) | Sulit |
+| 5 | HA-YHA | 18 damage per tembakan sampai 100 m (kepala x2,4), bersembunyi di semak. Pembunuh bos jarak jauh. | 3, jika semak banyak dan musuh jarang mendekat | 13, jika musuh cepat menempel dan semak sedikit | Sedang |
+| 6 | CAPING | Pusaran 20 dtk (kena semua musuh, bos, dan hewan sekitar): 5% darah tersisa yang menurun ke 0%, sekitar 39% darah per pusaran. Lempar diri hanya ke musuh udara, sehingga kuat bila ada pengatur musuh bergerombol. | 3, di gelombang bos dengan pasukan | 20, melawan satu sasaran tanpa kerumunan | Mudah |
+| 7 | SENTRA | Damage semua bencana berkurang 60% (25% kemungkinan berkurang 80%), perahu, pagar, shield petir, parasut. Tidak melawan musuh; tak tergantikan di gelombang bencana. | 3, di gelombang penuh bencana | 20, di gelombang bos tanpa bencana | Mudah |
+| 8 | PEBBLE | Tidak bisa mati; saat nyawamu <20%, tim berlindung 15 dtk dan serangan dipantulkan (100% turun ke 0%). Penyelamat terakhir. | 3, di tingkat sulit | 14, di tingkat mudah (jarang terpakai) | Mudah |
+| 9 | SENA | Sniper tanpa reload, 13 damage per 2 dtk, akurasi 85%, mengincar bos lebih dulu. Stabil di 25–80 m. | 6, di gelombang bos | 15, jika musuh sering menempel | Mudah |
+| 10 | KAGE | Pedang cepat (sekitar 6,9 damage/dtk) kini juga ke penembak jarak jauh; tim menghilang 5 dtk dan +20% gerak. | 6, di gelombang musuh dekat yang ramai | 16, melawan banyak penembak (harus mendekat dan terkena tembakan) | Mudah |
+| 11 | FELOUR | Sayap penyembuh: 5 HP/dtk tim 8 dtk, dan mengangkut karakter utama kabur saat nyawa <15%. Satu-satunya penyelamat MC dari dekat kematian. | 6, di peran Agen Pendamping (MC sering sekarat) | 19, jika MC jarang terluka | Mudah |
+| 12 | TWIN | Menyelesaikan misi, koin misi +50%, peluang 40% senjata mahal. Penghasil ekonomi terbaik. | 5, di gelombang awal sampai tengah | 18, di gelombang akhir saat misi sudah sedikit | Mudah |
+| 13 | MYRIL | Sedot darah 4 damage/dtk dari musuh berdarah (bos maksimal 20 dtk), 50% hisapan menyembuhkan seluruh tim. Penyembuh sekaligus penyerang. | 8, di gelombang bos atau musuh besar | 20, jika tidak ada musuh berdarah darat | Mudah |
+| 14 | BRAVO | Darah 150%, shotgun (sekitar 6 damage/dtk), paling sering diincar sehingga melindungi pemain. | 9, di gelombang banyak musuh dekat | 19, melawan musuh jarak jauh | Mudah |
+| 15 | GAJARA | Getaran Tanah 10 damage area, pukulan 2x lebih cepat 8 dtk, damage hewan musuh ke tim berkurang 40% (termasuk hewan zombie dan mutasi). Gerak lambat (70%). | 8, di gelombang hewan | 20, di gelombang tanpa hewan | Sedang |
+| 16 | MYKRO | Merasuki musuh berdarah terkuat (bukan bos): darah 500% dan damage 250% 11 dtk, hewan udara membuatnya terbang. Kelinci aslinya sangat rapuh. | 9, jika ada musuh kuat nonbos | 24, jika tidak ada sasaran yang cocok | Sulit |
+| 17 | MEDIKA | Menyembuhkan tim 0,5%/dtk (3% saat kamu diam), pisau 4 damage/dtk, darah 60%. Kini bersaing dengan FELOUR dan MYRIL. | 11, di tingkat sulit | 22, jika tidak ada yang terluka | Mudah |
+| 18 | VITO | Satu-satunya yang bisa jual beli di mana saja dan koin serta harga jual +50%. Damage kecil (sekitar 1/dtk) tetapi tak tergantikan untuk ekonomi. | 12, jika kamu sering kekurangan koin | 24, jika koin sudah melimpah | Mudah |
+| 19 | JAGRA | Karabin otomatis stabil (4 damage/dtk, 8–30 m). Tidak punya kelebihan khusus. | 14, jika kamu butuh damage tambahan | 22, jika ada penyerang lain yang lebih kuat | Mudah |
+| 20 | RUMI | Tiga proyektil energi (9 damage jika semua kena) tiap 2,2 dtk, percikan 2 m, kena udara dan darat. | 15, melawan gerombolan | 22, melawan satu sasaran | Mudah |
+| 21 | AUTO | Darah 150%; saat nyawamu <20% menyatu jadi armor 15 dtk (kamu pulih 1 HP/dtk, damage +50%). Lambat (75%). | 12, di tingkat sulit | 24, saat nyawamu jarang rendah | Mudah |
+| 22 | BOUNCE | Damage dasar 1,7/dtk, naik 10% berlipat tiap kill (sampai 20 tumpukan, bisa 6,7x), menghindar 35%. Rapuh (darah 50%). | 12, di gelombang banyak musuh | 25, saat kill jarang | Sedang |
+| 23 | LUMIO | Malam: hantu dalam 18 m kehilangan 4% darah tersisa/dtk; lampu menembak musuh terbang. Siang lemah. | 10, di gelombang hantu (malam) | 27, di siang hari tanpa musuh terbang | Mudah |
+| 24 | MR-WO | Tank pendek: darah 40%, pukul 2 damage/dtk, tiap gugur lalu kembali darah dan damage naik 20%. | 18, jika sering gugur di permainan panjang | 26, jika jarang gugur | Mudah |
+| 25 | BRUTUS | Darah 350% dan paling sering diincar, tetapi damage dan gerak hanya 40% (sekitar 1 damage/dtk). Tiap gugur lalu kembali, damage naik 1 tetapi darah turun 5%. Pasif Tameng Hidup: peluru musuh yang mengenai badannya (area +20%) terserap, satu-satunya pelindung tembakan. Penahan, bukan penyerang. | 16, jika kamu sering terjepit | 28, saat musuh jauh dan tidak ada yang diincar | Mudah |
+| 26 | MBAHAKA | Air suci ke semua musuh (hantu 100%, mesin 66,7%, lainnya 33,3%; sekitar 1,7 damage/dtk) dan 25% membatalkan bencana (−35% damage jika tetap terjadi). | 14, di gelombang hantu dengan bencana | 28, tanpa hantu dan bencana | Mudah |
+| 27 | SPIKO | Duri 1,5 damage/dtk dan Duri Badai 6 dtk (sekitar 21 damage per musuh). Serangan biasa lemah, 120 dtk cooldown. | 19, di gelombang gerombolan | 29, jika musuh tersebar | Sedang |
+| 28 | WEBRA | Tidak ada damage: jaring menahan musuh diam (bos 3 dtk), hantu hanya melambat 40%. Jatuhkan Terbang: musuh terbang yang terjaring jatuh ke tanah dan tidak bisa terbang 8 dtk (satu-satunya penjatuh musuh udara). | 21, di gelombang gerombolan besar | Tetap 28 | Sedang |
+| 29 | LUNA | Kucing kecil: 3 damage per 3 dtk (tiap kena damage naik 5% dan gerak 3% berlipat, maks 50 tumpukan), gerak 60%, darah 50%. Pasif Tanda Pemburu: musuh yang ditandai menerima +25% damage dari semua sumber (unik). | 20, jika sering kena beruntun | Tetap 29 | Mudah |
 
 ## Daftar Agen AI (lengkap)
 
-Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUSTANG, AURIX, BUNGLO, GAJARA, WEBRA, SPIKO, MYKRO) hanya boleh satu, dan tombol kemampuannya dipakai bersama (kiri granat ledak, atau tombol B).
+Ada 29 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUSTANG, AURIX, BUNGLO, GAJARA, WEBRA, SPIKO, MYKRO) hanya boleh satu, dan tombol kemampuannya dipakai bersama (kiri granat ledak, atau tombol B).
 
 ### Aturan umum
 
@@ -302,7 +308,7 @@ Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 | AURIX | 80% | 8 (178%), terbang | Pusaran angin | Manual | 10 s | 120 s | 10 m |
 | BUNGLO | 60% | 3,15 (70%) | Berubah jadi kamu | Manual | 12 s | 120 s (berkurang Helm) | 10 m |
 | BRUTUS | 350% | 2,08 (46%) | Tidak ada | - | - | - | 16 m |
-| SENTRA | 120% | 5,0 (111%) | Anti bencana (damage tinggal 30%, peluang 25% tinggal 20%) | Otomatis | Selama bencana | - | 8 m |
+| SENTRA | 120% | 5,0 (111%) | Anti bencana (damage berkurang 60%, peluang 25% berkurang 80%) | Otomatis | Selama bencana | - | 8 m |
 | TWIN | 100% | 5,0 (111%) | Misi dan antar barang (hanya busur dan belati); tiap misi selesai: koin bonus +50% dan peluang 40% senjata mahal | Otomatis | - | - | 26 m |
 | HA-YHA | 80% | 4,6 (102%) | Sembunyi di semak | Otomatis | maks 10 s | - | 72 m |
 | SENA | 90% | 4,5 (100%) | Sniper energi presisi | Otomatis | - | - | 88 m |
@@ -310,13 +316,13 @@ Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 | JAGRA | 110% | 4,8 (107%) | Karabin energi otomatis | Otomatis | - | - | 14 m |
 | MUSTANG | 100% (tidak bisa mati) | 6,8 (151%) | Slot senjata +5, peluru x4, rekan +20% gerak dan jeda serang −10% | Pasif | Selalu | - | 8 m |
 | VITO | 100% | 5,0 (111%) | Koin dan harga jual +50%, jual beli di mana saja | Pasif | Selalu | - | 16 m |
-| GAJARA | 150% | 3,15 (70%) | Getaran Tanah; damage hewan ke tim jadi 25% | Manual + pasif | 8 s (pukulan 2x lebih cepat) | 90 s | 12 m |
+| GAJARA | 150% | 3,15 (70%) | Getaran Tanah; damage hewan ke tim berkurang 40% | Manual + pasif | 8 s (pukulan 2x lebih cepat) | 90 s | 12 m |
 | MBAHAKA | 100% | 4,4 (98%) | Batalkan bencana 25% | Otomatis | Tiap bencana | - | 14 m |
 | LUMIO | 50% | Mengikuti kamu | Lampu malam, lukai hantu | Otomatis | Malam | - | 3 m (di atasmu) |
 | KAGE | 80% | 7,4 (164%) | Tim menghilang, seluruh tim +20% gerak | Otomatis | 5 s | 120 s | 18 m |
 | MEDIKA | 60% | 5,0 (111%) | Menyembuhkan 0,5% (bertarung) / 3% rekan, 1,5% kamu (diam) per detik | Otomatis | Selalu | - | 8 m |
 | MYKRO | 5 (kelinci), 100% musuh asal, 500% saat boost | 5,5 (122%) | Merasuki musuh | Manual | 11 s (boost), lalu permanen | 100 s | 12 m |
-| SPIKO | 120% | 4,5 (100%) | Duri Badai | Manual | 6 s | 120 s | 9 m |
+| SPIKO | 120% | 4,5 (100%) | Duri 1,5/dtk, Duri Badai | Manual | 6 s | 120 s | 9 m |
 | BRAVO | 150% | 5,0 (111%) | Tidak ada | - | - | - | 14 m |
 | AUTO | 150% | 4,6 (102%) | Armor Auto: menyatu denganmu saat nyawamu di bawah 20% | Otomatis | 15 s | 100 s (sejak aktif; berkurang Helm) | 12 m |
 | PEBBLE | tidak bisa mati | melayang di atas kepalamu | Berlindung dalam awan, serangan dipantulkan 100% turun ke 0% | Otomatis | 15 s | 90 s (berkurang Helm) | 3 m |
@@ -324,7 +330,7 @@ Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 | WEBRA | 70% | 6,0 (133%) | Jaring massal | Manual (+ otomatis) | 10 s | 120 s | 10 m |
 | BOUNCE | 50% | 6,6 (147%) | Tumpukan damage tiap kill, menghindar 35%, kritis 35% | Pasif | Selalu | - | 14 m |
 | CAPING | 70% | 7,0 (156%) | Melempar diri ke musuh; pusaran area saat musuh berkumpul | Otomatis | 20 s | 100 s (berkurang Helm) | 10 m |
-| LUNA | 50% | 2,7 (60%) naik 2% per tumpukan | Terkam musuh yang menyerangmu dan sasaran bertanda lingkaran merah | Otomatis | - | - | 6 m |
+| LUNA | 50% | 2,7 (60%) naik berlipat per tumpukan | Terkam musuh yang menyerangmu dan sasaran bertanda lingkaran merah | Otomatis | - | - | 6 m |
 
 ### Detail per agen
 
@@ -348,7 +354,7 @@ Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 
 #### SENTRA (robot anti bencana)
 - **Darah:** 120%. **Gerak:** 5,0 m/s. Tidak menyerang.
-- **Skill otomatis:** perahu saat banjir, pagar anti tornado, shield badai (anti petir), parasut otomatis saat jatuh, mantol saat kebakaran hutan. **Damage semua bencana ke tim tinggal 30%**, dan tiap bencana punya peluang **25%** tinggal **20%** (tim termasuk kamu).
+- **Skill otomatis:** perahu saat banjir, pagar anti tornado, shield badai (anti petir), parasut otomatis saat jatuh, mantol saat kebakaran hutan. **Damage semua bencana ke tim berkurang 60%**, dan tiap bencana punya peluang **25%** berkurang **80%** (tim termasuk kamu).
 - **Kekurangan:** tidak ikut bertarung.
 
 #### TWIN (kembaranmu)
@@ -393,7 +399,8 @@ Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - **Kekurangan:** tidak bertarung.
 
 #### BRUTUS: bonus kebangkitan
-- Tiap kali BRUTUS gugur lalu kembali, damage pukulan dan lemparan batunya naik 1 (kebangkitan ke-10 naik 10).
+- **Tameng Hidup:** peluru musuh (bukan ledakan) yang masuk ke area badan BRUTUS (diperluas 20%) terserap tanpa damage, jadi tim di belakangnya terlindung. Satu-satunya agen yang menyerap tembakan.
+- Tiap kali BRUTUS gugur lalu kembali, damage pukulan dan lemparan batunya naik 1, tetapi darahnya turun 5% dari darah sebelumnya (berlipat).
 
 #### FELOUR dan sistem terbang
 - **FELOUR** (🛡️, darah 75%): sepasang sayap pink muda berbulu. Tenang: menyatu menutup di punggung karakter utama. Saat perang: terbang mengitari dan menyerang (damage 4, jeda 2 detik). Darah karakter utama <50%: lingkaran penyembuh 8 detik (5/detik untuk karakter utama dan tim dalam 12 m, 2/detik untuk musuh sekitar; cooldown 90 detik; manual dengan tombol B saat kamu memainkannya). Darah <15%: menyatu ke punggung dan membawa karakter utama terbang kabur 10 detik (jika kamu yang memainkan FELOUR: terbang menjemput dulu, lalu kamu mengarahkan terbangnya 10 detik). Dengan FELOUR hidup di tim, karakter utama bisa terbang sendiri (klik ganda lompat).
@@ -475,7 +482,7 @@ Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 
 #### SPIKO (landak)
 - **Darah:** 120%. **Gerak:** 4,5 m/s. Prioritas 5.
-- **Serangan otomatis:** duri, damage 1,6 sekali serang, jeda 2 s (0,8 per detik), jangkauan 20 m, jarak optimal 5 sampai 14 m. Semua musuh, darat dan terbang, harus terlihat.
+- **Serangan otomatis:** duri, damage 1,5 per detik (tiap 1 detik), jangkauan 20 m, jarak optimal 5 sampai 14 m. Semua musuh, darat dan terbang, harus terlihat.
 - **Skill manual:** Duri Badai 6 detik, cooldown 120 s. Semua musuh dalam radius 20 m darinya terkena damage per detik yang makin tinggi jika makin dekat: 5 per detik di dekatnya, turun merata sampai 2 per detik di jarak 20 m (total 30 sampai 12 per musuh dalam 6 s), serentak.
 - **Kekurangan:** damage duri kecil, tidak sekuat serangan massal tanpa skill.
 
@@ -500,7 +507,7 @@ Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 
 #### AXEL (pegulat)
 - **Lemparan kapak:** melempar kapak ke musuh darat sejauh 5 sampai 14 m, damage 6 (lebih kecil dari kapak biasa 9), cooldown 40 s.
-- **Darah:** 125%. **Gerak:** 4,4 m/s. Prioritas diincar 18.
+- **Darah:** 125% hanya untuk dirinya sendiri (tidak menambah darah karakter utama dan rekan lain). **Gerak:** 4,4 m/s. Prioritas diincar 18.
 - **Serangan:** kapak, damage 9, jeda 1,5 s (6 per detik), jarak 2,2 m. Musuh darat dalam 28 m.
 - **Pasif:** semua damage ke musuh (kamu dan rekan) x1,15, tetapi ke hantu (Kuntilanak, Pocong, Tuyul, Bayangan Putih, Banaspati) x0,85. Damage yang diterima tim dikali 0,9 (berkurang 10%).
 - **Kekurangan:** serangan lambat, tidak bisa menyerang musuh terbang.
@@ -515,12 +522,14 @@ Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - **Skill otomatis:** jika 3 musuh atau lebih berkumpul dalam 5 m, CAPING berputar di atas mereka selama **20 detik** (radius 6,5 m, area mengikuti kerumunan). Damage per detik dimulai dari 5% darah musuh yang tersisa di detik pertama, lalu turun merata sampai 0% di detik terakhir. Cooldown 100 s (berkurang Helm).
 
 #### LUNA (kucing hitam)
+- **Tanda Pemburu (pasif):** selama LUNA hidup di tim, musuh yang ditandai (sasaran karakter utama, atau yang baru menyerang karakter utama) menerima +25% damage dari semua sumber. Tidak ada agen lain yang memberi pengali damage ke sasaran.
 - **Darah:** 50%. **Gerak awal:** 2,7 m/s (60% gerak pemain). Diincar musuh paling akhir.
 - **Serangan:** menyerang musuh yang menyerangmu dan sasaran yang kamu tandai dengan lingkaran merah (dalam 22 m darimu): mengejar, menerkam, lalu kembali. Damage 3, jeda 3 detik.
-- **Tumpukan:** tiap serangan yang kena menambah damage dan kecepatan gerak 2% (maks 50 tumpukan). Jika LUNA gugur, tumpukan berkurang 20.
+- **Tumpukan:** tiap serangan yang kena menambah damage 5% dan kecepatan gerak 3% secara eksponensial (berlipat, maks 50 tumpukan). Jika LUNA gugur, tumpukan berkurang 20.
 - **Saat aman:** LUNA naik dan duduk di bahu kananmu (terlihat di POV tubuh), lalu turun begitu ada musuh.
 
 #### WEBRA (laba-laba, hewan)
+- **Jatuhkan Terbang:** jaring tunggalnya juga mengincar musuh terbang (bukan hantu); yang terjaring jatuh ke tanah dan tidak bisa terbang 8 detik (bos 3 detik). Jaring massal tetap hanya untuk musuh darat.
 - **Darah:** 70%. **Gerak:** 6,0 m/s. Prioritas -10.
 - **Otomatis:** menembak jaring ke satu musuh darat dalam 24 m tiap 4 s, musuh terjerat dan diam 3 detik. Tidak ada damage. Menjaga jarak minimal 7 m.
 - **Skill manual:** jaring radius 20 m darimu, semua musuh darat terjerat **8 detik** (bos darat hanya **3 detik**), cooldown 120 s. Musuh terjerat tetap bisa dilukai oleh seranganmu.
@@ -528,7 +537,7 @@ Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 
 #### BOUNCE (bola hitam putih)
 - **Darah:** 50%. **Gerak:** 6,6 m/s (sedikit di bawah Kage).
-- **Serangan:** menembakkan dirinya seperti bola ke musuh sampai 13 m (jarak menengah), damage awal 1,5 per detik. Tiap membunuh musuh (last hit milik Bounce sendiri) damage naik 10% berlipat, sampai 20 tumpukan (1,5 jadi sekitar 10,1; dengan kritis rata-rata 13,6 per detik).
+- **Serangan:** menembakkan dirinya seperti bola ke musuh sampai 13 m (jarak menengah), damage awal 1,7 per detik. Tiap membunuh musuh (last hit milik Bounce sendiri) damage naik 10% berlipat, sampai 20 tumpukan (1,7 jadi sekitar 11,4; dengan kritis rata-rata 15,4 per detik).
 - **Pasif:** menghindar 35% (tidak berlaku untuk serangan area dan bencana), kritis 35% (menyerang 2 kali sekaligus).
 - **Jika gugur:** tumpukan berkurang 10, kembali 40 sampai 60 detik kemudian.
 - **Kekurangan:** darah kecil, jarak menengah saja, mudah mati oleh serangan area dan bos.
@@ -866,7 +875,7 @@ Darah bos (Normal) sama dengan angka di rancangan; bos tidak memakai pengali dar
 ### Cara melawan tiap golongan (ringkas)
 
 - **Hantu (Kuntilanak, Pocong, Bayangan Putih, Banaspati, Great Banaspati):** senter (nyalakan, arahkan), LUMIO, MBAHAKA. Tembus tembok.
-- **Hewan (Serigala, Harimau, Beruang, Elang, Buaya, Ular, Singa, Kelelawar):** AURIX, GAJARA (damage 7,5), GAJARA juga mengurangi damage mereka menjadi 25%.
+- **Hewan (Serigala, Harimau, Beruang, Elang, Buaya, Ular, Singa, Kelelawar):** AURIX, GAJARA (damage 7,5), GAJARA juga mengurangi damage mereka sebesar 40% (termasuk hewan zombie dan mutasi).
 - **Penembak jauh (Robot, Alien, Laser Robot, Mecha Robot, Drone, Tuyul, bos mesin):** berlindung, mendekat saat jeda, sniper dan HA-YHA.
 - **Terbang:** LUMIO, AURIX, SPIKO, shotgun.
 - **Bos besar:** WEBRA (jaring 3 detik), AURIX (pusaran angin, 5% darah tersisa per detik), BUNGLO (meniru kamu), MYKRO tidak bisa merasuki bos.

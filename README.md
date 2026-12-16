@@ -393,6 +393,9 @@ Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - Yang terbang hanya bisa diserang musuh terbang atau musuh berserangan jarak jauh.
 - Saat kamu memainkan LUNA, AURIX, atau FELOUR dan dekat karakter utama, tombol lompat jadi ⬆ (menyatu: LUNA/AURIX di bahu, FELOUR di punggung); lepas dengan klik ganda (AURIX/FELOUR langsung terbang, LUNA turun ke tanah).
 
+#### Tombol Buka Permainan
+- Tombol **📂 Buka Permainan** ada di paling bawah pop-up pilihan peran, pop-up "Kamu kalah", pop-up kemenangan, serta pop-up "Karakter utama tumbang" dan pemilihan formasi agen. Tombol ini membuka daftar slot simpanan; pilih **Buka** pada slot yang diinginkan (🗑 menghapus slot).
+
 #### Agen yang tidak bisa dimainkan (khusus agen AI)
 - Agen tanpa serangan dasar tidak bisa dipilih sebagai agenmu di pemilihan peran: **PEBBLE, MUSTANG, SENTRA, WEBRA, LUMIO, dan AUTO**. Di menu mereka bertanda 🤖. Mereka tetap bisa menjadi rekan AI dan terikat ke karakter utama.
 - **BUNGLO** justru bisa kamu pilih. Skill (tombol B, cooldown 120 detik) dijalankan manual: selama 12 detik kamu berubah menjadi karakter utama dengan senjata MC (statistik 120%, peluru tak terbatas, nyawa +40), tombol 🔁 mengganti senjata MC. Setelah itu kembali menjadi bunglon (serangan lidah, damage 2,4 tiap 1,5 detik), yang bisa kamu pakai untuk bersembunyi.

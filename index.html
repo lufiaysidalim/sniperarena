@@ -215,14 +215,14 @@ html:not(.pc) #pad #r2{grid-template-columns:repeat(2,38px);gap:4px}html:not(.pc
 <div id="sl" class="pn" hidden><button class="xb" id="slx" type="button" aria-label="Tutup">✕</button><h2 id="slh">Simpan permainan</h2><div id="slg" class="mg"></div><small id="slm"></small><button id="slb">← Kembali</button></div>
 <div id="tmh"></div>
 <div id="ng">👻 TIM MENGHILANG</div>
-<div id="go" hidden><h2>Kamu kalah</h2><p id="gs"></p><button id="ct">LANJUTKAN</button><button id="rs">MULAI DARI AWAL</button><small>Lanjutkan: tetap di tempat ini dengan nyawa penuh, tapi semua senjata api, peluru, Vest, Helm, Shoes &amp; Glasses hilang (pisau &amp; busur tetap). Semua rekan AI hidup lagi dan kamu boleh menggantinya: 50 koin x nomor gelombang untuk tiap rekan baru.</small></div>
+<div id="go" hidden><h2>Kamu kalah</h2><p id="gs"></p><button id="ct">LANJUTKAN</button><button id="rs">MULAI DARI AWAL</button> <button id="gld">📂 Buka Permainan</button><small>Lanjutkan: tetap di tempat ini dengan nyawa penuh, tapi semua senjata api, peluru, Vest, Helm, Shoes &amp; Glasses hilang (pisau &amp; busur tetap). Semua rekan AI hidup lagi dan kamu boleh menggantinya: 50 koin x nomor gelombang untuk tiap rekan baru.</small></div>
 <div id="mn" class="pn"><h2>Sniper Arena</h2><small id="mnsec" hidden></small><p>Tingkat kesulitan</p><div class="gr" id="df" style="grid-template-columns:1fr 1fr 1fr"><button data-d="0">MUDAH</button><button data-d="1" class="on">NORMAL</button><button data-d="2">SUSAH</button></div><p>Pilih mode</p><div class="gr" id="md" style="grid-template-columns:1fr 1fr"><button data-m="0" class="on">SOLO</button><button data-m="1">REKAN AI</button></div><div id="tm" hidden><div id="tl"></div><button id="ta">+ Tambah rekan AI (0/3)</button><div id="tp" hidden></div><small style="opacity:.75;font-size:11px">Kemampuan tiap rekan: lihat tombol ⓘ (kanan atas).</small></div><p>Kualitas grafis</p><div class="gr" id="gq" style="grid-template-columns:1fr 1fr 1fr"><button data-g="lo">RENDAH</button><button data-g="mid">SEDANG</button><button data-g="hi">TINGGI</button></div><button id="startbtn">MULAI</button><button id="mnld">📂 Buka permainan</button></div>
 <div id="sh" class="pn" hidden></div>
 <div id="thm" class="pn" hidden><h2 id="thn"></h2><small id="thr"></small><p id="tht"></p><small id="thb"></small><button id="thok">MULAI</button></div>
 <div id="tmr" style="display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 28px);left:50%;transform:translateX(-50%);width:min(180px,19.2vw);aspect-ratio:3/1;box-sizing:border-box;border:3px solid #14161a;border-radius:10px;box-shadow:0 0 0 2px #50565e,0 3px 8px #000;pointer-events:none;z-index:1"></div><div id="thp" style="display:none;position:fixed;left:50%;top:64%;transform:translateX(-50%);z-index:5;color:#fff;font:bold 15px system-ui;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none"></div>
 <button id="cskip" type="button" hidden>LANJUT ▶▶</button>
 <div id="cg" hidden><div id="cgc"></div><div id="cgb"><div class="cgs">★ ★ ★</div><h1>SELAMAT!</h1><h3>Raja Kiamat telah tumbang</h3><p>Kamu menaklukkan 50 gelombang dan menyelamatkan dunia. Kamu adalah legenda Sniper Arena.</p><div id="cgt"></div><button id="cgn" type="button">LANJUT</button></div></div>
-<div id="vc" class="pn" hidden><h2>🏆 SELAMAT, GAME SELESAI!</h2><small id="vcs"></small><p>Raja Kiamat telah dikalahkan dan dunia selamat.</p><button id="vcr">MULAI DARI AWAL</button> <button id="vcn">PERTARUNGAN TANPA AKHIR</button></div>
+<div id="vc" class="pn" hidden><h2>🏆 SELAMAT, GAME SELESAI!</h2><small id="vcs"></small><p>Raja Kiamat telah dikalahkan dan dunia selamat.</p><button id="vcr">MULAI DARI AWAL</button> <button id="vcn">PERTARUNGAN TANPA AKHIR</button> <button id="vld">📂 Buka Permainan</button></div>
 <div id="tsw" class="pn" hidden><h2>Ganti rekan AI?</h2><small id="twi"></small><div id="twg"></div><button id="twok">LANJUTKAN</button></div>
 <div id="wp" class="pn" hidden>
   <h2>Cuaca &amp; Waktu</h2>
@@ -4919,6 +4919,7 @@ const CO_DK=['tornado','fire','flood','storm','blizzard'];
 const CO_CSS='position:fixed;z-index:70;font:12px/1.35 system-ui,sans-serif;color:#fff;';
 function coMk(id,css,html){let e=$(id);if(!e){e=document.createElement('div');e.id=id;document.body.appendChild(e)}e.style.cssText=CO_CSS+css;if(html!==undefined)e.innerHTML=html;return e}
 function coPanel(id,w){const d=coMk(id,'left:50%;top:50%;transform:translate(-50%,-50%);width:min('+w+'px,calc(94vw/var(--s,1)));max-height:calc(92vh/var(--s,1));overflow:auto;display:grid;gap:8px;text-align:center;font-size:14px;line-height:1.35;box-sizing:border-box');d.className='pn';return d}
+const ldBtn=()=>{const b=coB2('📂 Buka Permainan',()=>slOpen('load','pop'));return b};
 function coB2(txt,fn,on){const b=document.createElement('button');b.type='button';b.textContent=txt;if(on)b.classList.add('on');b.onclick=fn;return b}
 function coBtn(txt,fn,css){const b=document.createElement('button');b.type='button';b.textContent=txt;b.style.cssText='font:inherit;font-weight:700;padding:7px 12px;margin:3px;border-radius:14px;border:1px solid #fff8;background:#000a;color:#fff;'+(css||'');b.onclick=fn;return b}
 function coStart(){
@@ -4991,7 +4992,7 @@ function coMcDie(){
   co.mcAlive=false;co.mc.g.visible=true;co.mc.h.inn.rotation.x=-1.4;co.mc.h.inn.position.y=.15;snd('hurt');
   const d=coPanel('cop',300);
   d.innerHTML='<h2 style="margin:0;font-size:20px;color:#ff6a5a">KARAKTER UTAMA TUMBANG</h2><div style="opacity:.9">Lanjutkan dengan mengatur agen lagi, atau mulai dari awal.</div><div id="copb" style="display:grid;gap:6px"></div>';
-  $('copb').append(coB2('LANJUTKAN',()=>{d.style.display='none';coPick(true)},1),coB2('MULAI DARI AWAL',()=>{d.style.display='none';if(cmn)cmnRestart();else coReset()}));
+  $('copb').append(coB2('LANJUTKAN',()=>{d.style.display='none';coPick(true)},1),coB2('MULAI DARI AWAL',()=>{d.style.display='none';if(cmn)cmnRestart();else coReset()}),ldBtn());
 }
 function coReset(){
   co.mcAlive=true;co.mcHp=100;co.mc.h.inn.rotation.x=0;co.mc.h.inn.position.y=0;co.mcCoins=500;co.mcScore=0;co.aScore=0;co.wv=0;co.deadN=0;coins=100;mkc=0;
@@ -5080,6 +5081,7 @@ function coPick(paid,bonus){
     },1);bt.disabled=!ok;
     $('copb').append(bt);
     if(paid)$('copb').append(coB2('MULAI DARI AWAL',()=>{d.style.display='none';coReset()}));
+    $('copb').append(ldBtn());
   };
   draw();
 }
@@ -5297,7 +5299,7 @@ function rolePop(){
   const b1=coB2('Sebagai Karakter Utama',()=>{rpEl.style.display='none';cmn=false;SEC=null;$('mnsec').hidden=true;$('mn').hidden=false;syncMenu()},1);
   const b2=coB2('Sebagai Agen Pendamping',()=>{rpEl.style.display='none';cmnBegin()});
   const t=document.createElement('p');t.style.cssText='font-size:12px;opacity:.75;line-height:1.35';t.textContent='Agen pendamping: kamu memegang satu agen, sedangkan karakter utama digerakkan AI.';
-  bx.append(b1,b2,t);rpEl.append(bx);if(!rpEl.parentNode)document.body.appendChild(rpEl);rpEl.style.display='flex';
+  bx.append(b1,b2,t,ldBtn());rpEl.append(bx);if(!rpEl.parentNode)document.body.appendChild(rpEl);rpEl.style.display='flex';
 }
 function cmnBegin(){
   window.noRP=1;secPick([-2,1,0]);window.noRP=0;cmn=true;if(SEC)SEC.main=true;
@@ -6345,9 +6347,10 @@ function applySave(sv){
     banner('Permainan dimuat: gelombang '+sv.wave)
   }catch(e){banner('Gagal memuat simpanan')}
 }
+function popClose(){if(typeof rpEl!=='undefined'&&rpEl)rpEl.style.display='none';for(const id of ['go','vc'])if($(id))$(id).hidden=true;const c=$('cop');if(c)c.style.display='none'}
 function loadSlot(i){
   const sv=slotGet(i);if(!sv)return;
-  if(sv.seed===WSEED){if(started||over){over=false;window.noRP=1;reset();window.noRP=0}applySave(sv);slClose()}
+  if(sv.seed===WSEED){popClose();if(started||over){over=false;window.noRP=1;reset();window.noRP=0}applySave(sv);slClose()}
   else{try{localStorage.setItem('sa_pend',String(i));location.reload()}catch(e){}}
 }
 const fmtD=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+' '+z(d.getHours())+':'+z(d.getMinutes())};
@@ -6375,7 +6378,7 @@ function slRender(){
   $('slm').textContent=slMsg;
   $('slb').style.display=slFrom==='pm'?'':'none';
 }
-function slOpen(mode,from){slMode=mode;slFrom=from;slMsg='';if(from==='pm'){pmEl.hidden=true}slRender();$('sl').hidden=false}
+function slOpen(mode,from){$('sl').style.zIndex=95;slMode=mode;slFrom=from;slMsg='';if(from==='pm'){pmEl.hidden=true}slRender();$('sl').hidden=false}
 function slClose(){$('sl').hidden=true;pmEl.hidden=true;if(started){try{if(AC)AC.resume()}catch(e){}}}
 function pmView(v){$('pmmain').hidden=v!=='main';$('pmse').hidden=v!=='set';if(v==='set')pmSync()}
 function pmSync(){
@@ -6390,6 +6393,7 @@ $('slb').onclick=()=>{$('sl').hidden=true;pmEl.hidden=false;pmView('main')};
 $('pmsv').onclick=()=>slOpen('save','pm');
 $('pmld').onclick=()=>slOpen('load','pm');
 $('mnld').onclick=()=>slOpen('load','mn');
+$('gld').onclick=()=>slOpen('load','pop');$('vld').onclick=()=>slOpen('load','pop');
 $('pmst').onclick=()=>pmView('set');
 $('pmbk').onclick=()=>pmView('main');
 $('pmin').onclick=()=>{pmEl.hidden=true;try{if(AC)AC.resume()}catch(e){}$('ib').click()};

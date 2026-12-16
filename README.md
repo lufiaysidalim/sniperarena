@@ -20,7 +20,12 @@ Pada peran ini kamu memegang satu agen (garis merah di menu; rekan AI lain teris
 - Koin dan skor dari bos dan misi dibagi dua (MC dan kamu). Kill musuh biasa memberi hadiah kepada yang membunuh. Misi membunuh dengan senjata tertentu dan menjual senjata tidak muncul pada peran ini.
 - Senjata, peluru dan granat di tanah hanya diambil MC. Medkit bisa diambil keduanya. Perlengkapan dipakai bersama (siapa pun yang mengambil menaikkan levelnya).
 - Jika MC tumbang: **LANJUTKAN** (boleh mengganti agen dengan koin) atau **MULAI DARI AWAL** (kembali ke gelombang 1).
+- Agen pendukung (MUSTANG, SENTRA, PEBBLE, LUMIO, AUTO) melekat pada karakter utama, bukan pada TWIN. Efek MUSTANG dan LUMIO berlaku di sekitar MC; SENTRA melindungi MC dari bencana; PEBBLE dan AUTO otomatis melindungi MC saat nyawanya di bawah 20%.
 - Permainan pada peran ini bisa disimpan dan dimuat.
+
+### Serangan khusus agen yang kamu mainkan
+
+BRUTUS, MEDIKA, KAGE, AXEL, dan VITO memakai serangan khusus yang sama saat kamu memainkannya: tiap jeda selesai, serangan pertama dengan tombol serang biasa otomatis menjadi serangan khusus (bidik musuh dalam jangkauan). Jedanya: BRUTUS lempar batu 15 dtk (damage 4, 18 m), MEDIKA suntikan 25 dtk (3,2, 16 m), KAGE shuriken 30 dtk (6, 18 m), AXEL kapak 40 dtk (6, 14 m), VITO tusuk belati 60 dtk (8, jarak 3 m). Sisa waktu jeda tampil di keterangan senjata.
 
 ## Fitur
 
@@ -44,7 +49,7 @@ Pada peran ini kamu memegang satu agen (garis merah di menu; rekan AI lain teris
 - **Menu dan simpan:** tombol jeda membuka Menu: Lanjutkan, Permainan baru, Simpan permainan (3 slot), Buka permainan, Pengaturan (Suara, Efek suara, Getar, Kualitas grafis), dan Informasi. Tombol ✕ di kanan atas menutup menu dan kembali ke game. "Buka permainan" juga ada di menu awal. Simpanan berisi gelombang, skor, koin, senjata, peluru, perlengkapan, tim, posisi, dan peta (peta dibuat dari benih, jadi sama persis saat dibuka; jika berbeda halaman dimuat ulang otomatis). Musuh dan barang di tanah dibuat ulang saat dibuka. Disimpan di penyimpanan browser perangkat ini.
 - **Rekan AI lebih cerdas:** di semua tingkat kesulitan, rekan AI memilih sasaran yang tepat (musuh yang mudah dihabisi dan yang sesuai jangkauan senjatanya lebih dulu), menghindari lingkaran api, api hutan, dan topan, berlindung di balik bangunan atau benda saat menembak dari jauh, mundur saat darahnya rendah, dan penembak berdarah kecil mundur sebentar setelah menyerang. Yang berdarah besar maju menarik serangan musuh, KAGE menyerang lalu lari, dan AURIX mengincar musuh utama lebih dulu. Penembak menjaga jarak di belakang tank, KAGE memakai skill saat musuh berkumpul, dan rekan berdarah rendah berlari ke MEDIKA. Rekan juga mencari, mengambil, dan memakai Medkit saat darahnya di bawah 50%. Saat terlalu jauh, rekan berlari kembali ke arahmu lewat pohon dan semak, tidak lagi menghilang lalu muncul di dekatmu.
 - **Suara senjata:** tiap senjata api punya letusan sendiri. Sniper keras dengan gema panjang (AWP paling berat, Kar98k tajam, M24 tipis), 50 Cow dan HMG M2 paling dalam, Desert Eagle berat, Glock dan USP kecil, shotgun lebar dan berat (Remington dan SPAS-12 ada bunyi pompa), rifle dibedakan nada (AK dalam, M4A1 sedang, FAMAS tinggi), MP5 pendek dan ringan.
-- **Truk:** ada 1 truk (ikon mobil di peta) di dekat titik awal, dan jalan berkelok cokelat transparan melintasi peta. Dekati truk: tombol tembak jadi ⬆ naik, di dalam jadi ⬇ turun. Pemain dan rekan AI (maks 4, bukan hewan) bisa naik. Kecepatan 120% kecepatan lari. Pemain tidak bisa memakai senjata di truk; hanya rekan jarak menengah-jauh (HA-YHA, SENA, RUMI, JAGRA, TWIN) yang menembak dengan akurasi -60%. Darah truk 80, hanya musuh jarak jauh yang melukai truk. Di POV Mata truk memakai bingkai besi di tepian layar (tanpa kaca yang menutupi) plus spion atas kecil yang menampilkan area belakang, dan menabrak tong merah meledakkannya (truk terkena damage tabrakan + ledakan). Truk juga bisa ditembak dari luar (dari jauh sekalipun) untuk meledakkannya dekat bos. Menabrak musuh atau hewan memberi damage 0 sampai 12 sesuai kecepatan dan truk ikut terluka sebesar itu; menabrak pohon atau bangunan hanya melukai truk. Saat darah truk 0, hitung mundur 5, 4, 3, 2, 1, 0 untuk turun dan menjauh sebelum meledak (damage 50 ke siapa pun dalam radius 10 m: pemain, rekan AI, hewan, musuh, dan bos, jadi bisa dipakai sebagai bom melawan bos); truk lalu muncul lagi 120 detik kemudian.
+- **Truk:** ada 1 truk (ikon mobil di peta) di dekat titik awal, dan jalan berkelok cokelat transparan melintasi peta. Dekati truk: tombol lompat jadi ⬆ naik, di dalam jadi ⬇ turun; di dalam truk senjata tidak bisa dipakai, serang lewat tabrakan. Pemain dan rekan AI (maks 4, bukan hewan) bisa naik. Kecepatan 120% kecepatan lari. Pemain tidak bisa memakai senjata di truk; hanya rekan jarak menengah-jauh (HA-YHA, SENA, RUMI, JAGRA, TWIN) yang menembak dengan akurasi -60%. Darah truk 80, hanya musuh jarak jauh yang melukai truk. Di POV Mata truk memakai bingkai besi di tepian layar (tanpa kaca yang menutupi) plus spion atas kecil yang menampilkan area belakang, dan menabrak tong merah meledakkannya (truk terkena damage tabrakan + ledakan). Truk juga bisa ditembak dari luar (dari jauh sekalipun) untuk meledakkannya dekat bos. Menabrak musuh atau hewan memberi damage 0 sampai 12 sesuai kecepatan dan truk ikut terluka sebesar itu; menabrak pohon atau bangunan hanya melukai truk. Saat darah truk 0, hitung mundur 5, 4, 3, 2, 1, 0 untuk turun dan menjauh sebelum meledak (damage 50 ke siapa pun dalam radius 10 m: pemain, rekan AI, hewan, musuh, dan bos, jadi bisa dipakai sebagai bom melawan bos); truk lalu muncul lagi 120 detik kemudian.
 - **Misi sampingan:** generator, jimat, tong meledak, buru hantu, dan buru mesin. Lokasinya ditandai di peta radar.
 - **Perlengkapan (4 jenis, level 1–3, tiap pungutan menaikkan 1 level):**
   - Shoes: kecepatan +10% / +25% / +50%.
@@ -211,7 +216,10 @@ Rekan tidak mengejar musuh melewati batas ini; jika terlalu jauh mereka kembali 
 | BUNGLO | 60% | Bunglon, kecepatan 70% pemain, menyerang dengan lidah (damage pisau, jeda 1,5 detik), paling terakhir diincar musuh. Tombol bulat 🦎 di kiri granat ledak (muncul jika memilih BUNGLO, atau tekan B): berubah menjadi kamu 12 detik, memakai semua senjatamu dengan kecepatan, damage, jeda tembak, reload, dan darah 120%, memakai pelurumu (pindah senjata jika habis). Saat berubah dia paling diincar musuh (di atas Bravo), petir, dan tornado. Cooldown 120 detik. |
 | VITO | 100% | Berjas hitam. Pendapatan koin (musuh dan misi) dan harga jual barang naik 50% selama hidup, bisa jual beli di mana saja. Pistol Colt M1911 (damage 4, tembak tiap 4 detik) dan belati saat musuh terlalu dekat (damage 8, cooldown 60 detik). Jarak maks 16 m. |
 
-Jarak maks dari pemain: BUNGLO 10 m, VITO 16 m.
+| MYRIL 🐾 | 80% | Kera ekor sangat panjang berbulu merah maroon, bergerak melompat seperti anjing. Cakar damage 8, jeda 6 detik. **Skill (cooldown 60 detik, tombol hewan B/K):** meloncat ke punggung musuh darat atau hewan buas yang darahnya paling banyak (bukan bos, hantu, robot, atau mesin) dan menghisap darah 4 damage per detik sampai habis. 50% darah yang terhisap dibagi rata untuk MYRIL dan semua anggota tim (karakter utama dan seluruh agen AI, termasuk agen yang kamu mainkan). Musuh yang digigit tidak bisa menyerang MYRIL (musuh lain bisa). MYRIL lepas jika menerima total 20 damage (akumulasi luka, bukan selisih darah); luka itu ikut mengenai musuh yang digigit. |
+| MR-WO | 30% | Pria gemuk berjas dan celana pendek cokelat muda, bertumpu pada tongkat. Tank jarak pendek: damage 3 tiap 2 detik, prioritas diincar musuh setara AXEL. Tiap kali gugur lalu kembali, darah dan damage naik 15% dari sebelumnya (bertumpuk). |
+
+Jarak maks dari pemain: BUNGLO 10 m, VITO 16 m, MYRIL 12 m, MR-WO 10 m.
 
 **Rekan hewan** (MUSTANG, AURIX, BUNGLO, WEBRA, SPIKO, MYKRO) hanya boleh dipilih satu. AURIX dan BUNGLO memakai satu tombol kemampuan yang sama (kiri granat ledak, atau tombol B); MUSTANG pasif tanpa tombol.
 
@@ -337,7 +345,7 @@ Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 
 #### TWIN (kembaranmu)
 - **Darah:** 100%. **Gerak:** 5,0 m/s. Prioritas 8.
-- **Serangan:** hanya memakai **busur** dan **belati**. Kecepatan serangan 120% dari pemain (jeda pemain dibagi 1,2). Busur: damage 2,6 (kepala x2,2, peluang kepala 18%), jeda 1,46 s (1,8 per detik), jangkauan 34 m, jarak optimal 8 sampai 34 m (mundur jika musuh lebih dekat dari 8 m). Belati: damage 2,4, jeda 0,375 s (6,4 per detik), jarak 3 m, dipakai otomatis jika musuh darat sudah menempel. Akurasi busur dasar 80%.
+- **Serangan:** hanya memakai **busur** dan **belati**. Damage 150% dan kecepatan serangan 150% dari pemain (jeda pemain dibagi 1,5). Busur: damage 3,9 (kepala x2,2, peluang kepala 18%), jeda 1,17 s (0,86 per detik), jangkauan 34 m, jarak optimal 8 sampai 34 m (mundur jika musuh lebih dekat dari 8 m). Belati: damage 3,6, jeda 0,3 s (12 per detik), jarak 3 m, dipakai otomatis jika musuh darat sudah menempel. Akurasi busur dasar 80%. TWIN kini juga penyerang, selain mengerjakan misi.
 - **Skill otomatis:** mengerjakan misi (berdiam di genset, ambil jimat, tembak tong meledak, ambil dan antar barang senjata atau perlengkapan) dalam 26 m.
 - **Bonus misi:** setiap misi selesai selagi TWIN hidup, hadiah koin misi bertambah **50%**, dan ada peluang **40%** mendapat **satu senjata mahal** (level tertinggi Sniper, Shotgun, Assault Rifle, atau Machine Gun yang belum kamu punya), asalkan slot senjata belum penuh.
 - **Misi tower:** jika kamu masuk ke dalam tower saat ada misi naik tower dan TWIN hidup, dia ikut menyelesaikan misinya setelah 4 detik, tanpa kamu harus sampai ke atap.
@@ -376,6 +384,28 @@ Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - **Saat kamu kalah:** MUSTANG langsung kabur ke tempat paling aman di peta (titik terjauh dari semua musuh), tidak dikejar dan tidak diserang, baik saat biasa maupun saat kabur. Jika kamu memilih LANJUTKAN, kamu muncul di dekat MUSTANG di tempat aman itu.
 - **Kekurangan:** tidak bertarung.
 
+#### BRUTUS: bonus kebangkitan
+- Tiap kali BRUTUS gugur lalu kembali, damage pukulan dan lemparan batunya naik 1 (kebangkitan ke-10 naik 10).
+
+#### FELOUR dan sistem terbang
+- **FELOUR** (🛡️, darah 75%): sepasang sayap pink muda berbulu. Tenang: menyatu menutup di punggung karakter utama. Saat perang: terbang mengitari dan menyerang (damage 4, jeda 2 detik). Darah karakter utama <50%: lingkaran penyembuh 8 detik (5/detik untuk karakter utama dan tim dalam 12 m, 2/detik untuk musuh sekitar; cooldown 90 detik; manual dengan tombol B saat kamu memainkannya). Darah <15%: menyatu ke punggung dan membawa karakter utama terbang kabur 10 detik (jika kamu yang memainkan FELOUR: terbang menjemput dulu, lalu kamu mengarahkan terbangnya 10 detik). Dengan FELOUR hidup di tim, karakter utama bisa terbang sendiri (klik ganda lompat).
+- **Kontrol terbang** (AURIX, FELOUR, karakter utama berFELOUR): klik ganda tombol lompat untuk terbang atau hinggap/lepas landas. Saat terbang, klik ganda lagi: terbang otomatis ke tempat mendarat terdekat, tombol berubah ⬇; tekan ⬇ sekali untuk langsung mendarat di bawah (di atas 8 m ada luka jatuh).
+- Yang terbang hanya bisa diserang musuh terbang atau musuh berserangan jarak jauh.
+- Saat kamu memainkan LUNA, AURIX, atau FELOUR dan dekat karakter utama, tombol lompat jadi ⬆ (menyatu: LUNA/AURIX di bahu, FELOUR di punggung); lepas dengan klik ganda (AURIX/FELOUR langsung terbang, LUNA turun ke tanah).
+
+#### Agen yang tidak bisa dimainkan (khusus agen AI)
+- Agen tanpa serangan dasar tidak bisa dipilih sebagai agenmu di pemilihan peran: **PEBBLE, MUSTANG, SENTRA, WEBRA, LUMIO, dan AUTO**. Di menu mereka bertanda 🤖. Mereka tetap bisa menjadi rekan AI dan terikat ke karakter utama.
+- **BUNGLO** justru bisa kamu pilih. Skill (tombol B, cooldown 120 detik) dijalankan manual: selama 12 detik kamu berubah menjadi karakter utama dengan senjata MC (statistik 120%, peluru tak terbatas, nyawa +40), tombol 🔁 mengganti senjata MC. Setelah itu kembali menjadi bunglon (serangan lidah, damage 2,4 tiap 1,5 detik), yang bisa kamu pakai untuk bersembunyi.
+
+#### TWIN sebagai agen yang kamu mainkan
+- TWIN yang kamu mainkan ikut mengerjakan misi: berdiri dekat generator, mengambil jimat, naik ke atap tower, dan mengantar item misi. Hadiah misi dibagi dua dengan karakter utama (koin dan skor), ditambah bonus misi TWIN.
+
+#### Truk
+- Tombol lompat berubah menjadi tombol naik (⬆) saat dekat truk dan turun (⬇) saat di dalam. Di dalam truk senjata tidak bisa dipakai; serangan hanya lewat tabrakan truk.
+
+#### Agen pertahanan 🛡️
+- AUTO, PEBBLE, dan FELOUR bertanda 🛡️ di menu informasi dan pemilihan tim. Skill mereka aktif saat karakter utama lemah, sehingga tim hanya boleh berisi **satu** agen pertahanan, sama seperti aturan rekan hewan.
+
 #### VITO (berjas hitam)
 - **Darah:** 100%. **Gerak:** 5,0 m/s.
 - **Serangan:** pistol Colt M1911 (pistol khusus VITO), damage 4 (kepala x2, peluang 12%), jeda 4 s (1,0 per detik di akurasi penuh), magasin 12, reload 1,96 s. Jarak optimal 7 sampai 16 m, jangkauan 34 m. Akurasi dasar 78%.
@@ -413,7 +443,7 @@ Ada 26 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 #### MEDIKA (perawat)
 - **Lemparan suntikan:** melempar suntikan ke musuh darat sejauh 5 sampai 16 m, damage 3,2, cooldown 25 s.
 - **Darah:** 60%. **Gerak:** 5,0 m/s. Prioritas diincar 12.
-- **Serangan:** pisau, damage 3,2, jeda 0,8 s (4 per detik), jarak 1,9 m. Musuh darat dalam 14 m.
+- **Serangan:** pisau bedah, damage 3,2, jeda 0,8 s (4 per detik), jarak 1,9 m. Musuh darat dalam 14 m.
 - **Pasif:** menyembuhkan kamu dan tim **0,5% per detik** terus-menerus, termasuk saat bertarung. Jika kamu diam (tidak bergerak, tidak menembak, tidak reload, tidak terkena serangan 2,5 detik) menjadi **3% per detik** untuk rekan dan **1,5% per detik** untuk kamu (dari darah maksimal masing-masing).
 - **Kekurangan:** rapuh, hanya jarak dekat.
 
@@ -614,7 +644,7 @@ Hadiah koin sama dengan hewan aslinya. Hewan mutasi bisa dirasuki MYKRO seperti 
 | 8 | Banaspati Biru | gel. 40, malam | 15,2 | 3,6 | Bola api 11,2, sentuh 11,2 | 25 | api biru |
 | 9 | Hantu Kabut | gel. 40, malam | 18 | 3,7 | Sentuh 13, jeda 1,4 s | 25 | kabut lebar, ekor menjuntai, lengan panjang bercakar |
 | 10 | Wewe Gombel | gel. 37 sampai 40, malam | 20,4 | 2,8 | Jeritan 15, jeda 3 s | 20 | biru pucat |
-| 11 | Pocong Merah | gel. 37 sampai 40, malam | 20,4 | 4,8 | Tubrukan 15,6, jeda 1,5 s | 20 | hitam |
+| 11 | Pocong Merah | gel. 37 sampai 40, malam | 20,4 | 4,8 | Tubrukan 15,6, jeda 1,5 s | 20 | hitam, bermahkota duri, ukuran lebih besar |
 | 12 | Kuntilanak Merah | gel. 38 sampai 39, malam | 26,4 | 2,1 | Jeritan 18, jeda 3 s | 20 | merah darah |
 
 **Bos babak ini:**
@@ -639,7 +669,7 @@ Hadiah koin sama dengan hewan aslinya. Hewan mutasi bisa dirasuki MYKRO seperti 
 | 9 | Mecha Robot | gel. 44 sampai 50, malam | 24 | 1,5 | 3 tembakan 8 | 25 | - |
 | 10 | Zombie Penjagal | gel. 47 sampai 48, malam | 23,4 | 1,4 | Gigit 10,2, jeda 1 s | 5 | zombie besar kemerahan, ukuran x1,45 |
 | 11 | Monster Gajah | gel. 46 sampai 50, siang dan malam | 19,8 | 3,2 | Gigit 15,3, terkam 25,5 | 10 | abu, berbelalai dan bergading, ukuran x1,35 |
-| 12 | Kuntilanak Hitam | gel. 46, siang | 31,2 | 2,8 | Jeritan 21,6, jeda 3 s | 20 | serba hitam |
+| 12 | Ratu Kuntilanak Hitam | gel. 46, siang | 31,2 | 2,8 | Jeritan 21,6, jeda 3 s | 20 | serba hitam, bermahkota duri dan bertanduk, mata merah menyala, cakar panjang, jubah compang-camping dan rantai |
 
 #### Ekosistem Kiamat: makhluk berdarah di seluruh peta
 
@@ -719,7 +749,7 @@ Semua angka **Normal**. "Dasar" adalah damage sebelum pengali kesulitan (Mudah x
 | Banaspati | 34 sampai 50 | 8 (4), terbang | Bola api 8 (jeda 1 s), sentuh 8 (jeda 1,5 s) | bola api 3 sampai 24 m, sentuh 2,2 m | 8 |
 | Gundul Pringis / Kuntilanak Merah / Wewe Gombel / Pocong Merah / Kuyang / Hantu Kabut / Banaspati Biru | 36 sampai 40 | sekitar x1,7 sampai x2 dari biasa | x1,25 sampai x1,4 dari biasa | sama | - |
 | Robot Gigant Tank | 10 sampai 50 | 28,8 | Meriam 18 (ledakan 3 m), jeda 2,8 s | 24 m | 6,5 |
-| Kuntilanak Hitam | 46 sampai 50 | 31,2 | Jeritan 21,6, jeda 3 s | 2,6 m | 7,2 |
+| Ratu Kuntilanak Hitam | 46 sampai 50 | 31,2 | Jeritan 21,6, jeda 3 s | 2,6 m | 7,2 |
 | UFO Raksasa (bos, gel. 30) | - | 800 (400) | Laser ledak area radius 7 m: 20 (jeda 5 s), sinar cahaya di bawah UFO 9 per 1 s | 76 m, sinar radius 4 m | 4 |
 | Dracula (bos, gel. 35) | - | 880 (440) | Sambaran gigit 34 (menyembuhkan 2% darahnya), jeritan sonik area 16 (tiap 9 s) | sambar sampai 56 m, jeritan 32 m | 10 |
 | Gendruwo (bos, gel. 40) | - | 1200 (600) | Bantingan area radius 16 m (maks 63, jeda 2 s), rekan dalam 16 m terkena 29 | area 16 m | 12,5 |
@@ -812,7 +842,7 @@ Darah bos (Normal) sama dengan angka di rancangan; bos tidak memakai pengali dar
 - **B6 UFO Raksasa (gel. 30, malam):** 5 kali drone biasa, dengan cahaya terang di bawahnya (melukai pemain yang berdiri di bawahnya); laser area radius 7 m; memanggil 2 Drone Pemburu tiap 14 s.
 - **B7 Dracula (gel. 35, malam):** kelelawar raksasa 5 kali kelelawar biasa. Menyambar dari udara dan menghisap darah (menyembuhkan dirinya), menjerit sonik berarea tiap 9 s; memanggil 3 kelelawar tiap 12 s.
 - **B8 Gendruwo Penguasa Hutan (gel. 40, malam):** makhluk berambut tebal 3,4 kali Brutus; bantingan area radius 16 m; memanggil 2 hantu tiap 14 s.
-- **B9 Penjaga Neraka (gel. 45, siang):** raksasa neraka bertanduk, gerak 2,4 m/s. Serangan: (1) bantingan area radius 9 m; (2) lautan api, tiap 9 detik membuat 3 zona api radius 12 m di sekitarmu selama 9 detik, 14 damage per detik; (3) bola api, 3 sekaligus tiap 3,6 detik, 20 damage dengan ledakan radius 5,5 m; (4) ledakan neraka tiap 13 detik, radius 14 m (damage sampai 34 jika dekat) dan meninggalkan api 7 detik, 18 damage per detik. Memanggil 3 musuh (Banaspati, Kuntilanak Hitam, Banaspati Biru) tiap 13 detik. Saat darah di bawah 30% semua serangan 30% lebih cepat.
+- **B9 Penjaga Neraka (gel. 45, siang):** raksasa neraka bertanduk, gerak 2,4 m/s. Serangan: (1) bantingan area radius 9 m; (2) lautan api, tiap 9 detik membuat 3 zona api radius 12 m di sekitarmu selama 9 detik, 14 damage per detik; (3) bola api, 3 sekaligus tiap 3,6 detik, 20 damage dengan ledakan radius 5,5 m; (4) ledakan neraka tiap 13 detik, radius 14 m (damage sampai 34 jika dekat) dan meninggalkan api 7 detik, 18 damage per detik. Memanggil 3 musuh (Banaspati, Ratu Kuntilanak Hitam, Banaspati Biru) tiap 13 detik. Saat darah di bawah 30% semua serangan 30% lebih cepat.
 - **B10 Raja Kiamat (gel. 50, malam):** malaikat berjubah putih bermuka datar, bersayap burung, dikelilingi api putih; terbang melayang dan menerangi malam di sekitarnya. 3 fase (100% sampai 65%, 65% sampai 30%, di bawah 30% mengamuk). Memanggil 3 musuh dari **semua babak (siang maupun malam)** tiap 12 detik. Serangan: lautan api putih (3 zona radius 11 m, tiap 9 detik), kilat biru-putih (1 sampai 3 sambaran, damage 18, ditandai lingkaran biru 0,85 detik sebelumnya), ledakan api putih jarak dekat (di bawah 9 m), dan terbang 6 detik lalu menghantam tanah (dentuman radius 13 m). Pohon, semak, dan bangunan dalam 26 m darinya terbakar api putih; hewan dalam 26 m berubah menjadi zombie api putih (maksimal 14); bulan merah menjadi putih.
 
 **Aturan darah 10%:**
@@ -923,7 +953,7 @@ Varian babak ini (12): Kuntilanak, Bayangan Putih, Pocong, Tuyul, Banaspati, Kuy
 
 ### Babak 5: Kiamat dan Penguasa Dunia (41-50)
 
-Varian babak ini (12): Zombie, Monster, Robot, Kuntilanak, Mecha Robot, Banaspati, Pocong, Kuntilanak Hitam, Alien Gemuk, Zombie Pelempar, Monster Gajah, Zombie Penjagal.
+Varian babak ini (12): Zombie, Monster, Robot, Kuntilanak, Mecha Robot, Banaspati, Pocong, Ratu Kuntilanak Hitam, Alien Gemuk, Zombie Pelempar, Monster Gajah, Zombie Penjagal.
 
 | Gel. | Waktu | Jumlah varian | Jumlah musuh (Mudah / Normal / Susah) | Jenis musuh | Bos |
 |---|---|---|---|---|---|
@@ -932,7 +962,7 @@ Varian babak ini (12): Zombie, Monster, Robot, Kuntilanak, Mecha Robot, Banaspat
 | 43 | Mulai 18.00, langit merah | 3 | 60 / 80 / 104 | Monster, Robot, Kuntilanak | - |
 | 44 | Mulai 18.00, langit merah | 4 | 63 / 84 / 109 | Robot, Mecha Robot, Banaspati, Monster | - |
 | 45 | Mulai 18.00, langit merah | 5 | 66 / 88 / 114 | Zombie, Monster, Robot, Kuntilanak, Pocong | PENJAGA NERAKA (darah 1200, Siang) |
-| 46 | Mulai 18.00, langit merah | 5 | 63 / 84 / 109 | Kuntilanak Hitam, Monster, Alien Gemuk, Zombie Pelempar, Monster Gajah | - |
+| 46 | Mulai 18.00, langit merah | 5 | 63 / 84 / 109 | Ratu Kuntilanak Hitam, Monster, Alien Gemuk, Zombie Pelempar, Monster Gajah | - |
 | 47 | Mulai 18.00, langit merah | 6 | 66 / 88 / 114 | Kuntilanak, Pocong, Banaspati, Zombie Pelempar, Alien Gemuk, Zombie Penjagal | - |
 | 48 | Mulai 18.00, langit merah | 7 | 69 / 92 / 120 | Zombie, Monster, Robot, Mecha Robot, Kuntilanak, Pocong, Zombie Penjagal | - |
 | 49 | Mulai 18.00, langit merah | 8 | 72 / 96 / 125 | Zombie, Zombie Pelempar, Monster, Monster Gajah, Robot, Alien Gemuk, Kuntilanak, Pocong | - |
@@ -960,7 +990,7 @@ Musuh berikut punya nama, warna, dan ukuran sendiri, dan muncul di gelombang akh
 | Kuyang | Tuyul | 12 | x1,3 dari dasar | x1 | x1,2 | merah muda, usus menjuntai |
 | Hantu Kabut | Bayangan Putih | 18 | x1,3 dari dasar | x1,1 | x1,1 | biru pucat |
 | Banaspati Biru | Banaspati | 15,2 | x1,4 dari dasar | x1 | x1,2 | api biru |
-| Kuntilanak Hitam | Kuntilanak | 31,2 | x1,8 dari dasar | x1,2 | x1,2 | hitam |
+| Ratu Kuntilanak Hitam | Kuntilanak | 31,2 | x1,8 dari dasar | x1,2 | x1,2 | hitam |
 
 ## Detail musuh
 

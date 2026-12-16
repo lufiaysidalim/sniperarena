@@ -5299,7 +5299,8 @@ function rolePop(){
   const b1=coB2('Sebagai Karakter Utama',()=>{rpEl.style.display='none';cmn=false;SEC=null;$('mnsec').hidden=true;$('mn').hidden=false;syncMenu()},1);
   const b2=coB2('Sebagai Agen Pendamping',()=>{rpEl.style.display='none';cmnBegin()});
   const t=document.createElement('p');t.style.cssText='font-size:12px;opacity:.75;line-height:1.35';t.textContent='Agen pendamping: kamu memegang satu agen, sedangkan karakter utama digerakkan AI.';
-  bx.append(b1,b2,t,ldBtn());rpEl.append(bx);if(!rpEl.parentNode)document.body.appendChild(rpEl);rpEl.style.display='flex';
+  const t2=document.createElement('p');t2.style.cssText='font-size:13px;opacity:.85;margin:6px 0 2px';t2.textContent='atau membuka permainan yang tersimpan sebelumnya';
+  bx.append(b1,b2,t,t2,ldBtn());rpEl.append(bx);if(!rpEl.parentNode)document.body.appendChild(rpEl);rpEl.style.display='flex';
 }
 function cmnBegin(){
   window.noRP=1;secPick([-2,1,0]);window.noRP=0;cmn=true;if(SEC)SEC.main=true;

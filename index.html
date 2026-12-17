@@ -1621,6 +1621,36 @@ function decorVar(o,k){
     addMesh(o.head,[bxg(.34,.5,.1,0x2a1010,0,-.1,-.22)],M,true);
   }
 }
+
+/* CABBAGE: kubis kecil berkaki pelontar, berubah jadi kubis raksasa berlengan kekar */
+function mkCabbage(){
+  const mat=new THREE.MeshLambertMaterial({vertexColors:true}),g=new THREE.Group(),sm=new THREE.Group(),bg=new THREE.Group();g.add(sm);g.add(bg);bg.scale.setScalar(6);bg.visible=false;
+  const add=(L,par)=>{const m=new THREE.Mesh(mg(L),mat);m.castShadow=true;(par||sm).add(m);return m};
+  const cols=[0x86cc52,0xa6dc78,0xc8eaa4,0xe6f6d4,0xfbfff2];
+  /* kepala kubis: daun luar hijau muda di bawah, makin ke atas makin putih */
+  function head(P){
+    const B=[spg(.15,0xf4faea,0,.34,0,1,1.05,1,12,9)];
+    for(let r=0;r<4;r++)for(let i=0;i<7;i++){const a=i/7*Math.PI*2+r*.45,d=.1+r*.012;B.push(spg(.085-r*.008,cols[r],Math.sin(a)*d,.24+r*.045,Math.cos(a)*d,1,.9,.7,8,6))}
+    B.push(spg(.09,cols[4],0,.46,0,1,.7,1,8,6),spg(.025,0x111111,-.06,.36,.14,1,1,1,6,5),spg(.025,0x111111,.06,.36,.14,1,1,1,6,5));
+    add(B,P)}
+  head(sm);
+  /* pelontar kobis kecil di atas */
+  add([cyg(.055,.07,.2,0x4c5058,0,.55,.03,.55,0,0,8),cyg(.075,.075,.04,0x2e3036,0,.5,0,0,0,0,8),spg(.05,0x8ed05a,0,.65,.1,1,1,1,8,6)],sm);
+  const sl=[];
+  for(const x of [-.07,.07]){const lg=new THREE.Group();lg.position.set(x,.17,0);sm.add(lg);add([cyg(.03,.025,.17,0xd8e8b0,0,-.085,0,0,0,0,6),bxg(.08,.03,.11,0x8a6a40,0,-.17,.02)],lg);sl.push(lg)}
+  /* bentuk besar: kepala sama, kaki besar, lengan berotot kiri-kanan */
+  head(bg);
+  const bl=[];
+  for(const x of [-.09,.09]){const lg=new THREE.Group();lg.position.set(x,.17,0);bg.add(lg);add([cyg(.045,.04,.17,0xd0e2a0,0,-.085,0,0,0,0,7),bxg(.1,.035,.14,0x7a5a34,0,-.17,.025)],lg);bl.push(lg)}
+  const arms=[],balls=[];
+  for(const s of [-1,1]){
+    const ar=new THREE.Group();ar.position.set(s*.2,.38,0);bg.add(ar);
+    add([spg(.065,0xb4d27c,0,0,0,1,1,1,8,6),spg(.075,0xa4c46c,s*.015,-.08,.01,1.1,1.35,1.1,8,6),cyg(.05,.058,.13,0xb4d27c,s*.02,-.18,0,0,0,0,7),spg(.06,0x9cbc64,s*.02,-.27,0,1,1,1,8,6)],ar);
+    const b=new THREE.Mesh(mg([spg(.075,0x8ed05a,0,0,0,1,1,1,8,6),spg(.06,0xf2fae6,0,.02,0,1,.7,1,8,6)]),mat);b.position.set(s*.02,-.31,.05);ar.add(b);
+    ar.rotation.z=s*.12;arms.push(ar);balls.push(b)}
+  add([bxg(.07,.015,.03,0x1a2a10,-.06,.405,.15,0,0,.35),bxg(.07,.015,.03,0x1a2a10,.06,.405,.15,0,0,-.35)],bg);
+  return{g,inn:sm,sm,bg,legs:sl,sl,bl,arms,balls,mat,ph:Math.random()*6};
+}
 /* ================= MODEL BARU: ular, banaspati, gajah, jamur, parasit ================= */
 function mkSnake(){
   const mat=new THREE.MeshLambertMaterial({color:0x6a9a2a}),g=new THREE.Group(),inn=new THREE.Group();g.add(inn);
@@ -1769,7 +1799,7 @@ function hurt(n,raw,src,head){if(curE)curE.hitP=T;if(over)return;if(co&&(co.dead
   if(trk.in){if(curE&&!(ET[curE.type].rng>0))return;truckHit(n);return}
   if(rcT>0){if(rkDis(src))n=Math.max(1,Math.round(n*.667));else{rkRef(n);shake=Math.max(shake,.12);return}}
   if(arT>0&&arAbsorb(n,src))return;
-  hp-=n;if(agMode&&agA&&agA.my)myHurt(agA,n);if(agMode&&hp<=0){if(co){hp=0;coAgDie();return}hp=100;banner('Agen tumbang, pulih penuh')}dmg=.6;dlog(src||'Luka',n);if(hp<=0)lastSrc=src||'Luka';snd('hurt');vibHit(n);splat(1+Math.floor(n/9));rgn=0;shake=Math.max(shake,Math.min(.5,n*.02));if(hp<=0){hp=0;over=true;$('gs').textContent='Skor '+score+', sampai gelombang '+wave+(lastSrc?' · gugur karena: '+lastSrc:'');$('go').hidden=false}}
+  hp-=n;if(agMode&&agA&&agA.my)myHurt(agA,n);if(agMode&&hp<=0&&agA&&agA.type==='cabbage'&&cabDie(agA,src)){hp=100;dmg=.6;return}if(agMode&&hp<=0){if(agA&&agA.type==='cabbage')cabReset(agA);if(co){hp=0;coAgDie();return}hp=100;banner('Agen tumbang, pulih penuh')}dmg=.6;dlog(src||'Luka',n);if(hp<=0)lastSrc=src||'Luka';snd('hurt');vibHit(n);splat(1+Math.floor(n/9));rgn=0;shake=Math.max(shake,Math.min(.5,n*.02));if(hp<=0){hp=0;over=true;$('gs').textContent='Skor '+score+', sampai gelombang '+wave+(lastSrc?' · gugur karena: '+lastSrc:'');$('go').hidden=false}}
 /* konteks bangunan tempat pemain berada, untuk navigasi musuh lewat pintu & tangga */
 function ctx(){pb=null;for(const RT of routes){
   if(RT.tower){if(p.y>2.5&&p.x>-3.8&&p.x<5.8&&p.z>-3.8&&p.z<7){pb={R:RT,ti:2,sh:false}}continue}
@@ -2411,6 +2441,7 @@ V('ag_rumi',.12,.3,60,()=>{for(let i=0;i<3;i++)tn(900,450,.09,.04,'triangle',i*.
 V('ag_jagra',.1,.08,50,()=>{tn(1100,600,.05,.035,'square')});
 V('ag_hayha',.12,.35,80,()=>{bn(.3,2800,200,.16);tn(140,50,.2,.1)});
 V('ag_gemini',.12,.2,50,()=>{tn(260,90,.14,.1,'triangle');bn(.1,3000,900,.05)});
+V('ag_cabbage',.12,.1,50,()=>{tn(520,300,.05,.07,'sine')});
 V('ag_landak',.12,.1,45,()=>{tn(2000,1500,.04,.035,'sine')});
 V('ag_mbah',.12,.2,50,()=>{tn(600,1000,.14,.045,'sine');bn(.12,2500,800,.025)});
 V('ag_neon',.12,.1,40,()=>{tn(2500,1800,.06,.02,'sine')});
@@ -2987,6 +3018,7 @@ const TT={
  nun:{n:'MEDIKA',lsh:8,col:'#ffffff',hp:.6,r:.5,h:1.9,targ:1,spd:5,pri:12,desc:'Perawat berpisau, jarak dekat. Menyembuhkan tim 0,5%/dtk saat bertarung; saat kamu diam, rekan 3%/dtk dan kamu 1,5%/dtk. Melempar suntikan 5–16 m (damage 3,2, jeda 25 dtk). Darah 60%.'}
  ,temonggo:{n:'WEBRA',aio:1,an:1,lsh:10,col:'#d8a0ff',hp:.7,r:.5,h:.8,targ:1,spd:6,pri:-10,desc:'[Khusus agen AI] Laba-laba. Jaring ke satu musuh tiap 4 dtk (jangkauan 36 m untuk musuh terbang, 24 m untuk darat) (terjerat 3 dtk: diam di tempat; hantu tetap bergerak tetapi 40% lebih lambat). Jatuhkan Terbang: musuh terbang (bukan hantu) yang terjaring jatuh ke tanah, terluka akibat jatuh dari ketinggian (bukan dari jaring), dan tidak bisa terbang 8 dtk (bos 3 dtk); satu-satunya yang menjatuhkan musuh udara. Skill: jaring semua musuh darat radius 20 m, terjerat 8 dtk (bos 3 dtk), cooldown 120 dtk. Darah 70%.'}
  ,landak:{n:'SPIKO',an:1,lsh:9,col:'#e0a86a',hp:1.2,r:.5,h:.7,targ:1,spd:4.5,pri:5,desc:'Landak berduri. Otomatis menembak duri sejauh 20 m (damage 1,5/dtk). Skill: Duri Badai 6 dtk ke semua musuh radius 20 m (2–5 damage/dtk), cooldown 120 dtk. Darah 120%.'}
+ ,cabbage:{n:'CABBAGE',lsh:9,col:'#9bd86a',hp:.4,r:.4,h:.6,targ:1,spd:4,pri:24,desc:'Tank penahan: kubis kecil berkaki (sebesar kelinci) dengan pelontar kobis di atasnya. Menyerang musuh/hewan darat dan udara sejauh 20 m (damage 3 tiap 3 dtk), darah 40. Saat mati ia langsung berubah menjadi kobis raksasa 30 detik; jika waktunya habis ia kembali kecil tanpa jeda, gugur sungguhan hanya bila darah raksasa habis (darah 160, lempar kobis besar bergantian tangan kiri-kanan sejauh 38 m, damage 6 tiap 1,5 dtk, paling diincar musuh). Tiap kali kobis kecil mati, darah dasarnya turun 10% (maks. sampai 4), sehingga makin sering berubah jadi kobis raksasa.'}
  ,mbah:{n:'MBAHAKA',lsh:14,col:'#d8a868',hp:1,r:.5,h:1.9,targ:1,spd:4.4,desc:'Orang tua bercaping. Pasif bencana: tiap bencana 25% dibatalkan; jika tetap terjadi, damage bencana ke tim −35% (bertumpuk dengan SENTRA). Melempar air suci ke semua musuh sejauh 20 m (damage 2, bos hantu 3, Banaspati 6): ke hantu damage penuh 100%, ke mesin/robot 66,7%, ke musuh lainnya 33,3%. Darah 100%.'}
  ,matengga:{n:'GAJARA',an:1,lsh:12,col:'#a9aeb8',hp:1.5,r:1.2,h:2.9,targ:1,spd:3.15,pri:45,desc:'Gajah raksasa. Memukul tiap 3 dtk: hewan 7,5, musuh lain 2,4. Skill Getaran Tanah radius 16 m (10 damage darat, 5 udara), lalu 8 dtk pukulan 2x lebih cepat (cooldown 90 dtk). Damage hewan musuh ke tim berkurang 40% (termasuk hewan zombie dan hewan mutasi). Tidak terbawa tornado. Lambat (70%). Darah 150%.'}
  ,parasit:{n:'MYKRO',an:1,lsh:12,col:'#b8bcc8',hp:.05,r:.3,h:.5,targ:1,spd:5.5,pri:-30,desc:'Kelinci berjamur, sangat rapuh dan tidak diincar. Skill: merasuki musuh atau hewan liar terkuat dalam 30 m yang punya darah, darat atau udara (zombie, mutan, alien, monster; bukan bos, hantu, robot, drone). Merasuki hewan udara: terbang dan hinggap seperti AURIX; 11 dtk darah 500% dan damage 250%, lalu jadi 100% dan lemah. Gugur → kembali jadi kelinci 40–60 dtk. Cooldown 100 dtk.'}
@@ -3064,6 +3096,7 @@ function hurtAlly(a,n,src){
   if(a.hp<=0)killAlly(a,src);
 }
 function killAlly(a,src){
+  if(a.type==='cabbage'){if(cabDie(a,src))return;cabReset(a)}
   if(a.type==='neon'){lumMk=null;if(lumMkM)lumMkM.visible=false}if(a.aar>0){a.aar=0;if(a.aarM)a.aarM.visible=false}
   if(a.type==='monster')a.dc=(a.dc||0)+1;if(a.type==='mrwo'){a.gw=(a.gw||1)*1.2;a.hpMax=40*a.gw}if(a.type==='monster'){a.hmul=(a.hmul||1)*.95;a.hpMax=100*a.tt.hp*a.hmul}if(a.type==='myril'&&a.my)myDet(a);if(a.type==='felour'&&fcCar)felCarryEnd(a);
   a.alive=false;a.hp=0;a.respT=Math.round(rnd(40,60));a.rk=false;if(a.arm){a.arm=false;arT=0}if(a.type==='wilson')wlS=Math.max(0,wlS-10);if(a.type==='luna'){lnS=Math.max(0,lnS-20);a.sh=false;a.g.scale.setScalar(1)}if(a.type==='caping')cpT=0;if(a.type==='roboto'&&co)co.mcAr=0;a.g.visible=false;if(a.type==='gemini'&&a.carry&&a.carry.length&&mis&&mis.items){for(const c of a.carry)misAddItem(a.x+rnd(-1,1),a.z+rnd(-1,1),c);a.carry=[]}if(a.type==='bunglo'&&a.tf>0)bgRevert(a);if(a.type==='ninja')ninjaT=0;if(a.type==='alap')whT=0;if(a.type==='hayha')relBush(a);
@@ -3075,6 +3108,17 @@ function respawnAlly(a){
   if(a.type==='parasit')psReset(a);
   a.alive=true;a.hp=a.hpMax;if(a.type==='bunglo'){a.tf=0;a.hpMax=60;a.hp=60;a.pri=undefined;a.gC.visible=true;a.gH.visible=false}{const sh=pb&&pb.sh;a.x=p.x+(sh?rnd(-1,1):rnd(-3,3));a.z=p.z+(sh?rnd(-1,1):rnd(2,4));a.y=sh?p.y:terrH(a.x,a.z)}a.vy=0;a.hcd=1.5;a.g.visible=true;a.g.position.set(a.x,a.y,a.z);
   burst(V3(a.x,a.y+1,a.z),0x80ffa0,.8);banner(a.tt.n+' kembali bertempur!');
+}
+/* CABBAGE: mati -> kobis raksasa 30 dtk; darah dasar kecil turun 10% tiap mati */
+function cabDie(a,src){
+  if(a.big)return false;
+  a.sHp=Math.max(4,(a.sHp||40)*.9);a.big=true;a.bt=30;a.hpMax=160;a.hp=160;a.hcd=1.2;a.pri=50;a.cdA=.6;a.cth=0;a.cs2=0;
+  a.sm.visible=false;a.bg.visible=true;a.legs=a.bl;a.rk=false;
+  burst(V3(a.x,a.y+1,a.z),0x9ee860,1.2);spray(V3(a.x,a.y+1,a.z),14,'smoke',2,.6,-1,1.4);sndAt('boom',a.x,a.z);
+  banner('CABBAGE berubah menjadi kobis raksasa 30 detik! (darah dasar kecil kini '+Math.round(a.sHp*10)/10+')');return true;
+}
+function cabReset(a){
+  a.big=false;a.bt=0;a.hpMax=a.sHp||40;a.pri=undefined;a.sm.visible=true;a.bg.visible=false;a.legs=a.sl;a.g.scale.setScalar(1);
 }
 /* pilih sasaran musuh: pemain atau rekan; tim menghilang = tidak ada sasaran */
 function pickT(e){
@@ -3090,7 +3134,7 @@ for(const a of allies)if(a.alive&&a.tt.targ&&!a.arm&&!(a.type==='parasit'&&!a.pf
 }
 function mkAllyObj(type){
   let o;
-  if(type==='kuda')o=mkHorse();else if(type==='myril')o=mkMyril();else if(type==='felour')o=mkFelour();else if(type==='disar')o=mkDisar();else if(type==='alap')o=mkAlap();else if(type==='neon')o=mkNeon();else if(type==='temonggo')o=mkTemonggo();else if(type==='landak')o=mkPurco();else if(type==='matengga')o=mkElephant();else if(type==='rocky')o=mkRocky();else if(type==='wilson')o=mkWilson();else if(type==='caping')o=mkCaping();else if(type==='luna')o=mkLuna();else if(type==='parasit'){const q=mkParasit(),G=new THREE.Group();G.add(q.g);o=q;o.rb=q.g;o.g=G;o.fm=null;o.pf='';o.pt=0;o.dm=1}else if(type==='bunglo'){const b=mkBunglo(),h=mkHuman('gemini'),G=new THREE.Group();G.add(b.g);h.g.visible=false;G.add(h.g);o=b;o.gC=b.g;o.gH=h.g;o.h=h;o.g=G;o.tf=0;o.bm={}}else{o=mkHuman(type);decorHuman(o,type)}
+  if(type==='kuda')o=mkHorse();else if(type==='myril')o=mkMyril();else if(type==='felour')o=mkFelour();else if(type==='disar')o=mkDisar();else if(type==='alap')o=mkAlap();else if(type==='neon')o=mkNeon();else if(type==='temonggo')o=mkTemonggo();else if(type==='landak')o=mkPurco();else if(type==='cabbage')o=mkCabbage();else if(type==='matengga')o=mkElephant();else if(type==='rocky')o=mkRocky();else if(type==='wilson')o=mkWilson();else if(type==='caping')o=mkCaping();else if(type==='luna')o=mkLuna();else if(type==='parasit'){const q=mkParasit(),G=new THREE.Group();G.add(q.g);o=q;o.rb=q.g;o.g=G;o.fm=null;o.pf='';o.pt=0;o.dm=1}else if(type==='bunglo'){const b=mkBunglo(),h=mkHuman('gemini'),G=new THREE.Group();G.add(b.g);h.g.visible=false;G.add(h.g);o=b;o.gC=b.g;o.gH=h.g;o.h=h;o.g=G;o.tf=0;o.bm={}}else{o=mkHuman(type);decorHuman(o,type)}
   return o;
 }
 function mkAlly(type,i){
@@ -3109,8 +3153,8 @@ function findE(a,rng,f){if(agMode&&a===agA)return(agCfg(a)||AGMEL[a.type])?null:
     if(s<bs){bs=s;bd=d;b=e}}
   if(b&&a)a.tgt=b;return b?{e:b,d:bd}:null}
 /* kecerdasan rekan AI: hindari bahaya, berlindung, tank agresif, serang-lari, mundur saat darah rendah */
-const SMART=new Set(['felour','myril','mrwo','gemini','monster','rosa','ninja','nun','hayha','rambo','jagra','rumi','sena','mafia','wilson','mbah','matengga','landak','temonggo','bunglo','roboto','parasit']),
-  TANK=new Set(['mrwo','matengga','monster','rosa','roboto','rambo']),RANGEDS=new Set(['jagra','rumi','sena','gemini','mafia','landak','mbah']),SMALLH=new Set(['jagra','rumi','mafia','gemini','nun']);
+const SMART=new Set(['felour','myril','mrwo','gemini','monster','rosa','ninja','nun','hayha','rambo','jagra','rumi','sena','mafia','wilson','mbah','matengga','landak','temonggo','bunglo','roboto','parasit','cabbage']),
+  TANK=new Set(['cabbage','mrwo','matengga','monster','rosa','roboto','rambo']),RANGEDS=new Set(['jagra','rumi','sena','gemini','mafia','landak','mbah']),SMALLH=new Set(['jagra','rumi','mafia','gemini','nun']);
 function aiMed(a,eng,sp0){
   if(!a.hpMax||a.hp/a.hpMax>=.5)return null;
   const lim=eng&&eng.d<8?12:35;let b=null,bd=lim,bi=-1;
@@ -3229,6 +3273,7 @@ function updAlly(a,dt){
   const tt=a.tt;a.hcd=Math.max(0,a.hcd-dt);a.thr=Math.max(0,a.thr-dt);a.fl=Math.max(0,a.fl-dt);
   if(!a.alive){a.respT-=dt;if(a.respT<=0)respawnAlly(a);return}
   if(a.aar>0){a.aar-=dt;a.hp=Math.min(a.hpMax,a.hp+a.hpMax*.01*dt);if(!a.aarM){a.aarM=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),new THREE.MeshBasicMaterial({color:0x40e8ff,transparent:true,opacity:.26,depthWrite:false}));a.g.add(a.aarM)}a.aarM.visible=a.aar>0;a.aarM.scale.setScalar(Math.max(.6,a.tt.h*.62));a.aarM.position.y=a.tt.h*.5}
+  if(a.type==='cabbage'&&a.big){a.bt-=dt;if(a.bt<=0){cabReset(a);a.hp=a.hpMax;a.hcd=1;if(agMode&&a===agA)hp=100;burst(V3(a.x,a.y+1,a.z),0x9ee860,.9);banner('CABBAGE kembali menjadi kobis kecil')}}
   if(a.carrier&&agMode){a.x=p.x;a.z=p.z;a.y=p.y;a.g.position.set(p.x,p.y,p.z);a.g.rotation.y=p.yaw+Math.PI;a.g.visible=!!tps&&!zm;return}
   const kf=a.type!=='kuda'&&allies.some(q=>q.type==='kuda')?1/.9:1;a.kf=kf;a.cdA-=dt*kf;a.rlT=Math.max(0,a.rlT-dt*kf);
   a.dz-=dt;if(a.dz<=0){a.dz=.6;if(tt.targ)allyDisaster(a)}
@@ -3437,6 +3482,13 @@ function updAlly(a,dt){
         if(f.d>14){gx=e.x;gz=e.z;stop=12}else if(f.d<5){gx=a.x-(e.x-a.x);gz=a.z-(e.z-a.z);stop=0;sp=sp0*.9}else stop=99;
         if(a.cdA<=0&&aLos(a,e)){a.cdA=1*LV[eq.helm];const o=V3(a.x,a.y+.6,a.z),pt=V3(e.x,e.y+1,e.z);tracer(o,pt,.12,0xe8c890);agS(a);hitA(e,1.5*tdm(),false,true,pt,V3(0,0,1))}}
       break}
+    case 'cabbage':{
+      const R=a.big?38:20,D=a.big?6:3,C=a.big?1.5:3;
+      const f=findE(a,R);
+      if(f){eng=f;const e=f.e;faceTo(a,e.x,e.z,dt,10);
+        if(f.d>R*.55){gx=e.x;gz=e.z;stop=R*.4}else stop=99;
+        if(a.cdA<=0&&aLos(a,e)){a.cdA=C*LV[eq.helm];a.cth=.45;a.cs2=1-(a.cs2||0);const o=V3(a.x,a.y+(a.big?3.2:.62),a.z),pt=V3(e.x,e.y+1,e.z);tracer(o,pt,a.big?.2:.12,0x9ee860);agS(a);hitA(e,D*tdm(),false,true,pt,V3(0,0,1))}}
+      break}
     case 'mbah':{
       const f=findE(a,20,e=>GHN.indexOf(e.type)>=0||ET[e.type].ghost)||findE(a,20);
       if(f){eng=f;const e=f.e;faceTo(a,e.x,e.z,dt,10);
@@ -3502,6 +3554,9 @@ function updAlly(a,dt){
   else if(a.type==='matengga'){a.ph+=dt*6*mv;a.legs.forEach((l,k)=>l.rotation.x=Math.sin(a.ph+(k%2?0:Math.PI)+(k>1?Math.PI:0))*.4*mv);a.inn.position.y=Math.abs(Math.sin(a.ph))*.05*mv;a.inn.rotation.z=Math.sin(a.ph*.5)*.03*mv}
   else if(a.type==='parasit'){if(a.pf){a.fm.thr=a.thr;if(a.flyF&&a.fm.wl){const f=Math.sin(T*(a.vy>2?14:10)+a.ph)*(a.vy<-4?.2:.75);a.fm.wl.rotation.z=f;a.fm.wr.rotation.z=-f;if(a.fm.mat)a.fm.mat.emissive.setRGB(a.fl*5,a.fl*1.4,a.fl*.8)}else if(a.fm.fa){a.fm.g.position.y=mv?Math.abs(Math.sin(T*9))*.12:0}else if(ET[a.pf].quad)animQuad(a.fm,dt,mv,T,false);else if(ET[a.pf].snake)animSnake(a.fm,dt,mv,T);else animHum(a.fm,dt,mv,T);if(a.fm.mat)a.fm.mat.emissive.setRGB(a.fl*5,a.fl*1.4,a.fl*.8)}else animQuad(a,dt,mv,T,true)}
   else if(a.type==='myril'){a.ph+=dt*11*mv;a.legs.forEach((l,k)=>l.rotation.x=Math.sin(a.ph+(k<2?0:Math.PI*.5))*.9*mv);a.inn.position.y=Math.abs(Math.sin(a.ph*.5))*.16*mv;a.inn.rotation.x=Math.sin(a.ph)*.08*mv;a.tail.rotation.y=Math.sin(T*2.5+a.ph)*.3}
+  else if(a.type==='cabbage'){a.ph+=dt*(a.big?5:10)*mv;a.legs.forEach((l,k)=>l.rotation.x=Math.sin(a.ph+(k%2?0:Math.PI))*.6*mv);a.cth=Math.max(0,(a.cth||0)-dt);
+    if(a.big){const sw=a.cth>0?Math.sin((1-a.cth/.45)*Math.PI):0;a.arms.forEach((ar,k)=>{const me=k===a.cs2;ar.rotation.x=me?-2.3*sw:Math.sin(a.ph+k*3)*.3*mv;a.balls[k].visible=!(me&&a.cth>.2)});a.bg.scale.setScalar(6)}
+    else a.sm.rotation.z=Math.sin(a.ph)*.05*mv}
   else if(a.type==='landak'){a.ph+=dt*9*mv;a.legs.forEach((l,k)=>l.rotation.x=Math.sin(a.ph+(k%2?0:Math.PI))*.6*mv)}
   else if(a.type==='temonggo'){a.ph+=dt*11*mv;a.legs.forEach(l=>l.rotation.z=Math.sin(a.ph+l.k*1.6+(l.sx>0?0:Math.PI))*.28*mv)}
   else if(a.type==='wilson'){a.ph+=dt*sp*mv/.4;if(!a.dsh)a.ball.rotation.x=a.ph;wsDashUpd(a,dt)}
@@ -3521,7 +3576,7 @@ function alapStart(){
   whT=10;whCD=120*LV[eq.helm];banner('AURIX: pusaran angin 10 detik!');snd('pick');
 }
 let lumMk=null,lumMkM=null;
-const IDEAL={jagra:18,rumi:24,sena:60,hayha:50,gemini:14,mafia:10,landak:12,mbah:12};
+const IDEAL={cabbage:10,jagra:18,rumi:24,sena:60,hayha:50,gemini:14,mafia:10,landak:12,mbah:12};
 function critAlly(frac,rng,self){for(const q of allies){if(q===self||!q.alive||q.arm||q.rk||!q.hpMax)continue;if(q.hp/q.hpMax<frac&&Math.hypot(q.x-p.x,q.z-p.z)<rng)return q}return null}
 const BND=['rocky','neon','kuda','disar','roboto','mafia'],freeW=a=>foeMode&&!agMode&&!BND.includes(a.type);
 const abAn=()=>agMode&&agA&&AGM.includes(agA.type)?[agA]:team.map(t=>allies.find(a=>a.type===t)).filter(a=>a&&a.tt.an&&a.type!=='kuda');
@@ -3707,6 +3762,7 @@ function updTeam(dt){
     if(a.type==='alap'&&a.alive)st+='<span>🌪'+(whT>0?Math.ceil(whT)+'s':whCD>0?Math.ceil(whCD)+'s':'siap')+'</span>';
     if(a.type==='neon'&&a.alive)st+='<span>💡'+(a.lv>.5?'ON':'off')+'</span>';
     if(a.type==='myril'&&a.alive)st+='<span>🐒'+(a.my?'isap':a.mcd>0?Math.ceil(a.mcd)+'s':'siap')+'</span>';
+    if(a.type==='cabbage'&&a.alive)st+='<span>🥬'+(a.big?'raksasa '+Math.ceil(a.bt)+'s':'kecil')+'</span>';
     if(a.type==='landak'&&a.alive)st+='<span>🦔'+(lkT>0?Math.ceil(lkT)+'s':lkCD>0?Math.ceil(lkCD)+'s':'siap')+'</span>';
     if(a.type==='parasit'&&a.alive)st+='<span>🍄'+(a.pt>0?Math.ceil(a.pt)+'s':a.pf?'👥':psCD>0?Math.ceil(psCD)+'s':'siap')+'</span>';
     if(a.type==='temonggo'&&a.alive)st+='<span>🕸'+(tmT>0?Math.ceil(tmT)+'s':tmCD>0?Math.ceil(tmCD)+'s':'siap')+'</span>';
@@ -4194,7 +4250,7 @@ function myHurt(a,n){
 }
 
 /* warna tombol agen menurut peran dominan */
-const ROLEC={'#5fe06a':['nun','myril','felour'],'#5aa8ff':['monster','rosa','matengga','rambo','mrwo'],'#ff5a5a':['hayha','sena','jagra','rumi','wilson','alap','ninja','landak','parasit','bunglo'],'#ffa030':['disar','mbah','kuda','mafia','roboto','rocky','neon','caping','luna','gemini','temonggo']};
+const ROLEC={'#5fe06a':['nun','myril','felour'],'#5aa8ff':['monster','rosa','matengga','rambo','mrwo','cabbage'],'#ff5a5a':['hayha','sena','jagra','rumi','wilson','alap','ninja','landak','parasit','bunglo'],'#ffa030':['disar','mbah','kuda','mafia','roboto','rocky','neon','caping','luna','gemini','temonggo']};
 for(const c in ROLEC)for(const k of ROLEC[c])if(TT[k])TT[k].rcol=c;
 /* ================= FELOUR: sayap pink pelindung + sistem terbang ================= */
 function mkFelour(){
@@ -4329,7 +4385,7 @@ function flUpd(dt){
 /* Setelah tamat: pagi tenang, jam berhenti pukul 12, siang cerah, tanpa bencana dan musuh biasa.
    Agen AI musuh muncul tiap 30 detik (dari yang terlemah sampai AXEL), mati -> hidup lagi 30 detik kemudian (+10% darah dan damage). */
 let foePh=3,foePT=0,foeNarrI=-1,foeBirdT=0,foeNotif=0,agBoost=1,agShell=null,agMode=false,cmn=false,agA=null,agW0=null,foeNoon=false,foeWebT=0,foeMode=false,foeNext=30,foeIdx=0,foeRev=[],foeT=0,foeKills=0;
-const FOE_ORDER=['gemini','kuda','rocky','mafia','neon','disar','mbah','nun','temonggo','landak','alap','parasit','rumi','jagra','wilson','monster','matengga','hayha','ninja','sena','roboto','rambo','bunglo','rosa'];
+const FOE_ORDER=['gemini','kuda','rocky','mafia','neon','disar','mbah','nun','temonggo','landak','cabbage','alap','parasit','rumi','jagra','wilson','monster','matengga','hayha','ninja','sena','roboto','rambo','bunglo','rosa'];
 const FOE_GRP=['gemini','kuda','rocky'];
 /* hp: pengali darah; md/mc/mr: damage/jeda/jangkauan pukul; gd/gc/gr/gm: damage/jeda/jarak/jarak minimal tembak; gs: kecepatan peluru; gn: jumlah peluru; ga: sebaran; sn: suara; fly: tinggi melayang; sk/skc: kemampuan otomatis dan jedanya */
 const FA={
@@ -4342,6 +4398,7 @@ const FA={
  mbah:{},
  nun:{md:3.2,mc:.8,mr:1.9,gd:3.2,gc:25,gr:16,gm:5,gs:30,gcol:0xffffff,sn:'M',ga:.4,sk:'heal'},
  temonggo:{sk:'web'},
+ cabbage:{gd:3,gc:3,gr:20,gm:3,gs:26,gcol:0x9ee860,sn:'M',ga:.4},
  landak:{gd:1.6,gc:2,gr:20,gm:5,gs:30,gcol:0xe0a86a,sn:'M',ga:.5,sk:'storm'},
  alap:{md:2,mc:1.5,mr:2.6,fly:2.4,sk:'whirl'},
  parasit:{sk:'possess'},
@@ -4590,7 +4647,7 @@ function agShellUpd(tw,on){
 }
 
 /* info senjata agen + bidikan manual */
-const AGWN={felour:['Serangan sayap','Jarak 16 m · damage 4 · jeda 2 dtk · tombol skill (B): lingkaran penyembuh 8 dtk (5/dtk tim, 2/dtk musuh), cooldown 90 dtk · saat karakter utama <15% menjemput dan membawanya terbang 10 dtk'],myril:['Cakar & hisap darah','Cakar jarak 3 m · damage 8 · jeda 6 dtk · tombol skill (B): loncat ke punggung musuh berdarah terbanyak, hisap 4 damage/dtk, cooldown 60 dtk'],mrwo:['Pukulan tongkat','Jarak 2,8 m · damage 2 · jeda 1 dtk'],caping:['Serangan terbang','Jarak 8 m · damage 6 · jeda 3 dtk · skill otomatis saat musuh berkumpul'],luna:['Terkaman','Jarak 6 m · damage 3 naik 2% tiap kena (maks 50) · jeda 3 dtk'],neon:['Lampu tembak','Hanya menembak musuh terbang · 1 damage/dtk (malam 2)'],monster:['Pukulan raksasa','Jarak 3,6 m · damage 2,8 · jeda 2,75 dtk'],kuda:['Tanpa serangan','Kuda pembawa barang · rekan lebih cepat'],disar:['Tanpa serangan','Robot anti bencana · damage bencana jadi 30%'],ninja:['Pedang merah','Jarak 3 m · damage 4,5 · jeda 0,65 dtk'],rosa:['Kapak','Jarak 3,3 m · damage 9 · jeda 1,5 dtk'],alap:['Cakar elang','Terbang bebas: maju + arahkan kamera naik/turun, tinggi maks 40 m · tombol lompat: mendarat di pohon/atap/tower terdekat, tekan lagi untuk terbang · cakar 3 m · pusaran angin'],nun:['Pisau','Jarak 3 m · damage 3,2 · jeda 0,8 dtk'],temonggo:['Jaring','Jarak 24 m · menjerat 3 dtk · jeda 4 dtk'],landak:['Duri','Damage 1,5 · jangkauan 20 m · jeda 1 dtk'],mbah:['Pukulan tongkat','Jarak 3 m · damage 2 · jeda 1,4 dtk'],matengga:['Pukulan gajah','Jarak 4 m · damage 2,4 · jeda 3 dtk'],wilson:['Lontar tubuh','Melesat ke musuh sampai 13 m lalu menggelinding balik · damage 1,7 · jeda 1 dtk'],parasit:['Tanpa serangan','Gunakan tombol skill untuk merasuki musuh'],bunglo:['Lidah','Serangan jarak dekat · skill berubah jadi pemain'],roboto:['Pukulan robot','Jarak dekat · damage 5 · skill armor'],rocky:['Tanpa serangan','Awan pelindung · tombol skill untuk berlindung'],hayha:['50 Cow','Akurat sampai 100 m · reload 10 dtk'],rambo:['Shotgun','Kuat jarak dekat–menengah · reload 2,4 dtk'],mafia:['Pistol Colt M1911','Jeda 4 dtk · reload 2 dtk'],sena:['Sniper energi','Damage 13 · jangkauan 90 m'],jagra:['Karabin otomatis','Damage 4,5 · jangkauan 38 m'],rumi:['Penembak energi','3 proyektil · jangkauan 70 m'],gemini:['Busur dan belati','Busur damage 3,9 jeda 1,17 dtk · belati damage 3,6 jeda 0,3 dtk · jarak dekat–menengah']};
+const AGWN={felour:['Serangan sayap','Jarak 16 m · damage 4 · jeda 2 dtk · tombol skill (B): lingkaran penyembuh 8 dtk (5/dtk tim, 2/dtk musuh), cooldown 90 dtk · saat karakter utama <15% menjemput dan membawanya terbang 10 dtk'],myril:['Cakar & hisap darah','Cakar jarak 3 m · damage 8 · jeda 6 dtk · tombol skill (B): loncat ke punggung musuh berdarah terbanyak, hisap 4 damage/dtk, cooldown 60 dtk'],mrwo:['Pukulan tongkat','Jarak 2,8 m · damage 2 · jeda 1 dtk'],caping:['Serangan terbang','Jarak 8 m · damage 6 · jeda 3 dtk · skill otomatis saat musuh berkumpul'],luna:['Terkaman','Jarak 6 m · damage 3 naik 2% tiap kena (maks 50) · jeda 3 dtk'],neon:['Lampu tembak','Hanya menembak musuh terbang · 1 damage/dtk (malam 2)'],monster:['Pukulan raksasa','Jarak 3,6 m · damage 2,8 · jeda 2,75 dtk'],kuda:['Tanpa serangan','Kuda pembawa barang · rekan lebih cepat'],disar:['Tanpa serangan','Robot anti bencana · damage bencana jadi 30%'],ninja:['Pedang merah','Jarak 3 m · damage 4,5 · jeda 0,65 dtk'],rosa:['Kapak','Jarak 3,3 m · damage 9 · jeda 1,5 dtk'],alap:['Cakar elang','Terbang bebas: maju + arahkan kamera naik/turun, tinggi maks 40 m · tombol lompat: mendarat di pohon/atap/tower terdekat, tekan lagi untuk terbang · cakar 3 m · pusaran angin'],nun:['Pisau','Jarak 3 m · damage 3,2 · jeda 0,8 dtk'],temonggo:['Jaring','Jarak 24 m · menjerat 3 dtk · jeda 4 dtk'],cabbage:['Lontar kobis','Kecil: damage 3 · 20 m · jeda 3 dtk · darah 40. Saat darah habis jadi kobis raksasa 30 dtk: damage 6 · 38 m · jeda 1,5 dtk · darah 160 (tangan kiri-kanan bergantian)'],landak:['Duri','Damage 1,5 · jangkauan 20 m · jeda 1 dtk'],mbah:['Pukulan tongkat','Jarak 3 m · damage 2 · jeda 1,4 dtk'],matengga:['Pukulan gajah','Jarak 4 m · damage 2,4 · jeda 3 dtk'],wilson:['Lontar tubuh','Melesat ke musuh sampai 13 m lalu menggelinding balik · damage 1,7 · jeda 1 dtk'],parasit:['Tanpa serangan','Gunakan tombol skill untuk merasuki musuh'],bunglo:['Lidah','Serangan jarak dekat · skill berubah jadi pemain'],roboto:['Pukulan robot','Jarak dekat · damage 5 · skill armor'],rocky:['Tanpa serangan','Awan pelindung · tombol skill untuk berlindung'],hayha:['50 Cow','Akurat sampai 100 m · reload 10 dtk'],rambo:['Shotgun','Kuat jarak dekat–menengah · reload 2,4 dtk'],mafia:['Pistol Colt M1911','Jeda 4 dtk · reload 2 dtk'],sena:['Sniper energi','Damage 13 · jangkauan 90 m'],jagra:['Karabin otomatis','Damage 4,5 · jangkauan 38 m'],rumi:['Penembak energi','3 proyektil · jangkauan 70 m'],gemini:['Busur dan belati','Busur damage 3,9 jeda 1,17 dtk · belati damage 3,6 jeda 0,3 dtk · jarak dekat–menengah']};
 const AGMAX={hayha:5,rambo:6,mafia:12};
 function agWeaponInfo(a){
   const t=a.type,w=t==='gemini'?(a.agw?['Belati','Jarak dekat · tekan 🔁 ganti senjata']:['Busur','Jarak dekat–menengah · tekan 🔁 ganti senjata']):(AGWN[t]||[TT[t].n,'Serangan khas karakter']),mx=AGMAX[t];
@@ -4615,13 +4672,15 @@ function agAimT(a,rng,f){
 
 /* tembak bebas: agen yang kita mainkan menembak / menyerang apa saja di arah bidik (seperti senjata pemain) */
 const AGD={hayha:{cd:1.5,mag:5,rl:10,c:0xffe080,rg:100,d:18,hm:2.4,pl:1,sp:0,acc:.78,hc:.28},rambo:{cd:1.05,mag:6,rl:2.4,c:0xffd070,rg:19,d:0,hm:1,pl:1,sp:.03,acc:.7,hc:0,shot:1},mafia:{cd:4,mag:12,rl:1.96,c:0xffe8a0,rg:34,d:4,hm:2,pl:1,sp:0,acc:.78,hc:.12},sena:{cd:2,mag:0,rl:0,c:0xffe060,rg:90,d:13,hm:1,pl:1,sp:0,acc:.85,hc:0},jagra:{cd:.9,mag:0,rl:0,c:0xa0ff80,rg:38,d:4.5,hm:1,pl:1,sp:0,acc:.8,hc:0},rumi:{cd:2.2,mag:0,rl:0,c:0xff90e0,rg:70,d:3,hm:1,pl:3,sp:.02,acc:.75,hc:0}};
+AGD.cabbage={cd:3,mag:0,rl:0,c:0x9ee860,rg:20,d:3,hm:1,pl:1,sp:.01,acc:1,hc:0};
+AGD.cabbageB={cd:1.5,mag:0,rl:0,c:0x9ee860,rg:38,d:6,hm:1,pl:1,sp:.01,acc:1,hc:0};
 AGD.landak={cd:1,mag:0,rl:0,c:0xe8c890,rg:20,d:1.5,hm:1,pl:1,sp:.01,acc:1,hc:0};
 AGD.gemini={cd:1.1667,mag:0,rl:0,c:0xd8b070,rg:40,d:3.9,hm:2,pl:1,sp:0,acc:.8,hc:.18};
 function bgCfg(a){
   const L=(co&&co.mcGun||[]).filter(g=>g[0]!==3),n=L.length||1;a.bgw=(a.bgw||0)%n;const g=L[a.bgw]||[5,0],w=WV[g[0]][g[1]];
   if(g[0]===2)return{cd:w.cd/1.2,mag:0,rl:0,c:0xd8b070,rg:w.rg,d:w.d*1.2,hm:1,pl:1,sp:0,acc:1,hc:0,melee:1};
   return{cd:(w.cs||w.cd)/1.2,mag:0,rl:0,c:0xffe0a0,rg:Math.min(w.rg,260),d:w.d*1.2,hm:w.hm||2,pl:w.pl||1,sp:w.sp||0,acc:.95,hc:.2}}
-function agCfg(a){if(a.type==='bunglo')return a.tf>0?bgCfg(a):null;if(a.type!=='gemini')return AGD[a.type];return a.agw?{cd:.3,mag:0,rl:0,c:0xd8b070,rg:3,d:WV[2][0].d*1.5,hm:1,pl:1,sp:0,acc:1,hc:0,melee:1}:{cd:1.1667,mag:0,rl:0,c:0xd8b070,rg:40,d:WV[7][0].d*1.5,hm:WV[7][0].hm,pl:1,sp:0,acc:.8,hc:.18}}
+function agCfg(a){if(a.type==='cabbage')return a.big?AGD.cabbageB:AGD.cabbage;if(a.type==='bunglo')return a.tf>0?bgCfg(a):null;if(a.type!=='gemini')return AGD[a.type];return a.agw?{cd:.3,mag:0,rl:0,c:0xd8b070,rg:3,d:WV[2][0].d*1.5,hm:1,pl:1,sp:0,acc:1,hc:0,melee:1}:{cd:1.1667,mag:0,rl:0,c:0xd8b070,rg:40,d:WV[7][0].d*1.5,hm:WV[7][0].hm,pl:1,sp:0,acc:.8,hc:.18}}
 const AGMEL={bunglo:{cd:1.5,rg:3.4,d:2.4},felour:{cd:2,rg:16,d:4},myril:{cd:6,rg:3,d:8},mrwo:{cd:1,rg:2.8,d:2},alap:{cd:1.5,rg:3,d:2},caping:{cd:3,rg:8,d:6,ball:1},luna:{cd:3,rg:6,d:3},temonggo:{cd:4,rg:36,d:0,web:3},rosa:{cd:1.5,rg:3.3,d:9},monster:{cd:2.75,rg:3.6,d:2.8},ninja:{cd:.65,rg:3,d:4.5},matengga:{cd:3,rg:4,d:2.4},wilson:{cd:1,rg:13,d:1.7,ball:1},nun:{cd:.8,rg:3,d:3.2},mbah:{cd:1.4,rg:3,d:2},rumi0:{}};
 function agNear(r,rg){
   const fx=-Math.sin(p.yaw),fz=-Math.cos(p.yaw);let b=null,bd=rg+1,bk='';
@@ -5132,7 +5191,7 @@ function coAdj(st){
   if(!st.my)return;
   const cur=st.cur||[],nNew=()=>st.au.filter(k=>!cur.includes(k)).length;
   if(!st.cur){
-    const R=[['nun','felour'],['monster','rosa','matengga','rambo','mrwo'],['hayha','sena','jagra','rumi','rambo','wilson','alap','ninja','landak','bunglo'],['disar','mbah','kuda','mafia','roboto','rocky','ninja','neon','caping','luna','myril','temonggo']];
+    const R=[['nun','felour'],['monster','rosa','matengga','rambo','mrwo','cabbage'],['hayha','sena','jagra','rumi','rambo','wilson','alap','ninja','landak','bunglo'],['disar','mbah','kuda','mafia','roboto','rocky','ninja','neon','caping','luna','myril','temonggo']];
     const has=r=>[st.my,...st.au].some(k=>r.includes(k));
     for(let guard=0;guard<12&&st.au.length<st.tsel-1;guard++){
       let r=R.find(x=>!has(x));if(!r)r=R[2+Math.floor(Math.random()*2)];
@@ -6286,7 +6345,7 @@ function thumb(key,make,side){
 }
 function mkAllyModel(t){
   if(t==='caping')return mkCaping().g;if(t==='luna')return mkLuna().g;if(t==='rocky')return mkRocky().g;if(t==='wilson')return mkWilson().g;
-  if(t==='myril')return mkMyril().g;if(t==='felour')return mkFelour().g;if(t==='bunglo')return mkBunglo().g;if(t==='kuda')return mkHorse().g;if(t==='disar')return mkDisar().g;if(t==='alap')return mkAlap().g;if(t==='neon')return mkNeon().g;if(t==='landak')return mkPurco().g;if(t==='temonggo')return mkTemonggo().g;if(t==='matengga')return mkElephant().g;if(t==='parasit')return mkParasit().g;
+  if(t==='myril')return mkMyril().g;if(t==='felour')return mkFelour().g;if(t==='bunglo')return mkBunglo().g;if(t==='kuda')return mkHorse().g;if(t==='disar')return mkDisar().g;if(t==='alap')return mkAlap().g;if(t==='neon')return mkNeon().g;if(t==='cabbage')return mkCabbage().g;if(t==='landak')return mkPurco().g;if(t==='temonggo')return mkTemonggo().g;if(t==='matengga')return mkElephant().g;if(t==='parasit')return mkParasit().g;
   const o=mkHuman(t);decorHuman(o,t);return o.g;
 }
 function thMake(k){

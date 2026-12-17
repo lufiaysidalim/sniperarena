@@ -293,10 +293,11 @@ Peringkat ini penilaian saya dari angka di kode dan hasil simulasi: kontribusi d
 | 27 | SPIKO | Duri 1,5 damage/dtk dan Duri Badai 6 dtk (sekitar 21 damage per musuh). Serangan biasa lemah, 120 dtk cooldown. | 19, di gelombang gerombolan | 29, jika musuh tersebar | Sedang |
 | 28 | WEBRA | Tidak ada damage: jaring menahan musuh diam (bos 3 dtk), hantu hanya melambat 40%. Jatuhkan Terbang: musuh terbang yang terjaring jatuh ke tanah dan tidak bisa terbang 8 dtk (satu-satunya penjatuh musuh udara). | 21, di gelombang gerombolan besar | Tetap 28 | Sedang |
 | 29 | LUNA | Kucing kecil: 3 damage per 3 dtk (tiap kena damage naik 5% dan gerak 3% berlipat, maks 50 tumpukan), gerak 60%, darah 50%. Pasif Tanda Pemburu: musuh yang ditandai menerima +25% damage dari semua sumber (unik). | 20, jika sering kena beruntun | Tetap 29 | Mudah |
+| 30 | CABBAGE | Tank penahan: kubis kecil 3 damage per 3 dtk (20 m, darah 40). Saat mati berubah jadi kobis raksasa 30 dtk (6 damage per 1,5 dtk, 38 m, darah 160); waktu habis = kembali kecil seketika, gugur sungguhan hanya jika darah raksasa habis. Darah dasar kecil turun 10% tiap mati. | 21, jika sering jadi raksasa | Tetap 30 | Sedang |
 
 ## Daftar Agen AI (lengkap)
 
-Ada 29 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUSTANG, AURIX, BUNGLO, GAJARA, WEBRA, SPIKO, MYKRO) hanya boleh satu, dan tombol kemampuannya dipakai bersama (kiri granat ledak, atau tombol B).
+Ada 30 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUSTANG, AURIX, BUNGLO, GAJARA, WEBRA, SPIKO, MYKRO) hanya boleh satu, dan tombol kemampuannya dipakai bersama (kiri granat ledak, atau tombol B).
 
 ### Aturan umum
 
@@ -338,6 +339,7 @@ Ada 29 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 | BOUNCE | 50% | 6,6 (147%) | Tumpukan damage tiap kill, menghindar 35%, kritis 35% | Pasif | Selalu | - | 14 m |
 | CAPING | 70% | 7,0 (156%) | Melempar diri ke musuh; pusaran area saat musuh berkumpul | Otomatis | 20 s | 100 s (berkurang Helm) | 10 m |
 | LUNA | 50% | 2,7 (60%) naik berlipat per tumpukan | Terkam musuh yang menyerangmu dan sasaran bertanda lingkaran merah | Otomatis | - | - | 6 m |
+| CABBAGE | 40% (raksasa 160%) | 4,0 (90%) | Lontar kobis 3/3 dtk, raksasa 6/1,5 dtk | Otomatis (transformasi saat mati) | 30 s | - | 10 m |
 
 ### Detail per agen
 
@@ -416,7 +418,7 @@ Ada 29 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - Saat kamu memainkan LUNA, AURIX, atau FELOUR dan dekat karakter utama, tombol lompat jadi ⬆ (menyatu: LUNA/AURIX di bahu, FELOUR di punggung); lepas dengan klik ganda (AURIX/FELOUR langsung terbang, LUNA turun ke tanah).
 
 #### Warna peran di pemilihan agen
-- Hijau: penyembuh (MEDIKA, MYRIL, FELOUR). Biru: penahan (BRUTUS, AXEL, GAJARA, BRAVO, MR-WO). Merah: penyerang (HA-YHA, SENA, JAGRA, RUMI, BOUNCE, AURIX, KAGE, SPIKO, MYKRO, BUNGLO). Oranye: pendukung (SENTRA, MBAHAKA, MUSTANG, VITO, AUTO, PEBBLE, LUMIO, CAPING, LUNA, TWIN, WEBRA). BUNGLO dan WEBRA kini ikut dipertimbangkan saat rekan AI diisi otomatis menurut peran; TWIN dan MYKRO tidak diisi otomatis.
+- Hijau: penyembuh (MEDIKA, MYRIL, FELOUR). Biru: penahan (BRUTUS, AXEL, GAJARA, BRAVO, MR-WO, CABBAGE). Merah: penyerang (HA-YHA, SENA, JAGRA, RUMI, BOUNCE, AURIX, KAGE, SPIKO, MYKRO, BUNGLO). Oranye: pendukung (SENTRA, MBAHAKA, MUSTANG, VITO, AUTO, PEBBLE, LUMIO, CAPING, LUNA, TWIN, WEBRA). BUNGLO dan WEBRA kini ikut dipertimbangkan saat rekan AI diisi otomatis menurut peran; TWIN dan MYKRO tidak diisi otomatis.
 
 #### Tombol Buka Permainan
 - Tombol **📂 Buka Permainan** ada di paling bawah pop-up pilihan peran, pop-up "Kamu kalah", pop-up kemenangan, serta pop-up "Karakter utama tumbang" dan pemilihan formasi agen. Tombol ini membuka daftar slot simpanan; pilih **Buka** pada slot yang diinginkan (🗑 menghapus slot).
@@ -535,6 +537,15 @@ Ada 29 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - **Serangan:** menyerang musuh yang menyerangmu dan sasaran yang kamu tandai dengan lingkaran merah (dalam 22 m darimu): mengejar, menerkam, lalu kembali. Damage 3, jeda 3 detik.
 - **Tumpukan:** tiap serangan yang kena menambah damage 5% dan kecepatan gerak 3% secara eksponensial (berlipat, maks 50 tumpukan). Jika LUNA gugur, tumpukan berkurang 20.
 - **Saat aman:** LUNA naik dan duduk di bahu kananmu (terlihat di POV tubuh), lalu turun begitu ada musuh.
+
+#### CABBAGE (kubis, penahan)
+- **Wujud kecil:** kubis sebesar kelinci, hijau muda memutih ke atas, berkaki sepasang, pelontar kobis kecil di atasnya. Menyerang musuh dan hewan di darat maupun udara sejauh **20 m**, damage **3 tiap 3 dtk**. Darah **40** (40%). Gerak 4,0 m/s. Prioritas diincar 24.
+- **Berubah saat mati:** begitu darah kecil habis ia tidak gugur, melainkan langsung menjadi **kobis raksasa** (sekitar 6 kali ukuran, sebesar beruang) selama **30 detik**: berkaki sepasang, lengan berotot kiri dan kanan yang bergantian melempar kobis besar sejauh **38 m** (darat dan udara), damage **6 tiap 1,5 dtk**, darah **160**, prioritas diincar 50.
+- **Kembali kecil:** jika 30 detik berakhir sementara darah raksasa masih ada, CABBAGE langsung menjadi kobis kecil lagi tanpa jeda 40 sampai 60 detik (darah kecil penuh sesuai darah dasarnya).
+- **Gugur sungguhan:** hanya terjadi saat darah raksasa habis; ia kembali sebagai kobis kecil setelah 40 sampai 60 detik.
+- **Darah dasar menurun:** tiap kali kobis kecil mati, darah dasarnya turun **10%** dari sebelumnya (40, 36, 32,4, … sampai paling rendah 4). Makin sering mati, makin sedikit lawan yang perlu dilewati sebelum ia berubah menjadi raksasa.
+- **Kamu memainkannya:** tembak untuk melempar kobis (jangkauan dan damage mengikuti wujudnya). Saat darahmu habis kamu berubah menjadi raksasa 30 detik dengan darah penuh; setelah waktunya habis kamu langsung kembali kecil dengan darah penuh; hanya jika darah raksasa habis berlaku aturan tumbang agen seperti biasa.
+- Tidak memakai tombol kemampuan, tidak termasuk agen hewan (boleh bersama agen hewan lain).
 
 #### WEBRA (laba-laba, hewan)
 - **Jatuhkan Terbang:** jaring tunggalnya juga mengincar musuh terbang (bukan hantu) dengan jangkauan 24 m untuk musuh darat dan 36 m untuk musuh terbang; yang terjaring jatuh ke tanah, terluka akibat jatuh dari ketinggian (bukan dari jaring), dan tidak bisa terbang 8 detik (bos 3 detik). Jaring massal tetap hanya untuk musuh darat.
@@ -1140,7 +1151,7 @@ Bagian ini hanya catatan perilaku. Hewan liar hidup di peta sebagai ekosistem (p
 Berdasarkan angka terbaru. Aturan pilihan: maksimal 3 agen per permainan; hewan (MUSTANG, AURIX, BUNGLO, GAJARA, WEBRA, SPIKO, MYKRO) hanya boleh satu. "Counter" di sini berarti dua hal: musuh atau situasi yang paling mengalahkan agen itu, dan cara menutup kelemahannya.
 
 Catatan umum:
-- Musuh memilih sasaran berdasarkan jarak dikurangi prioritas. Prioritas tertinggi: BRUTUS dan GAJARA (45), BRAVO (30), AXEL (18), MEDIKA (12), MYKRO saat boost (40), TWIN (8), SPIKO (5), kamu (3), WEBRA (−10), BUNGLO dan MYKRO setelah boost (−30); kelinci MYKRO tidak diincar sama sekali.
+- Musuh memilih sasaran berdasarkan jarak dikurangi prioritas. Prioritas tertinggi: BRUTUS dan GAJARA (45), BRAVO (30), CABBAGE (24; 50 saat raksasa), AXEL (18), MEDIKA (12), MYKRO saat boost (40), TWIN (8), SPIKO (5), kamu (3), WEBRA (−10), BUNGLO dan MYKRO setelah boost (−30); kelinci MYKRO tidak diincar sama sekali.
 - Kamu hanya bisa terluka satu kali per detik. Tameng yang menarik serangan melindungi kamu.
 - Pengali damage musuh naik sampai x3 di gelombang 26, jadi agen berdarah kecil cepat gugur di gelombang tinggi.
 

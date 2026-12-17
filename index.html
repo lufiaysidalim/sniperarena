@@ -3238,7 +3238,7 @@ function allyDisaster(a){
     if(nr<1.8)hurtAlly(a,8,'Terbakar api hutan');else if(pd<wfire.r*.85)hurtAlly(a,3,'Panas kebakaran hutan')}
   if(floodH>.02){const sub=WL+floodH-Math.max(terrH(a.x,a.z),a.y);if(sub>1.05){a.fz=!a.fz;if(a.fz)hurtAlly(a,4,'Tenggelam di banjir')}}
   if(Wc.tor>.5&&tAct&&Math.hypot(a.x-tX,a.z-tZ)<3.5&&!allySh(a))hurtAlly(a,12,'Terhantam angin topan');
-  if((Wc.st>.4||blizT>0)&&!allySh(a)&&a.y<9){a.dsT=(a.dsT||0)-dt;if(a.dsT<=0){a.dsT=.5;hurtAlly(a,1.5,Wc.st>.4?'Hujan badai petir':'Badai salju abadi')}}
+  if((Wc.st>.4||blizT>0)&&!allySh(a)&&a.y<9){a.dsT=(a.dsT||0)-.6;if(a.dsT<=0){a.dsT=.5;hurtAlly(a,1.5,Wc.st>.4?'Hujan badai petir':'Badai salju abadi')}}
 }
 /* bencana juga melukai musuh, bos, hewan liar, buaya, dan hewan lain (bos tidak terbawa tornado) */
 let dsAc=0;

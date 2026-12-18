@@ -327,6 +327,8 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 - **Nyawa tim bersama (opsional, dipilih host saat membuat room):** kuota tim = 2 + 2 × jumlah pemain, tiap tumbang memakai 1 kuota dan bangkit 15 detik. Saat kuota habis, pemain yang tumbang berikutnya menonton rekan. Kuota tampil di panel tim.
 - **Serangan area musuh** (sinar UFO, jeritan Dracula, bantingan bos) kini mengenai semua pemain dalam jangkauan; bencana alam berjalan di tiap pemain.
 - **Host keluar atau terputus:** pemain lain mendapat layar "Permainan online berakhir" dengan skor dan gelombang terakhir, lalu bisa memulai permainan offline.
+- **Jaringan lambat:** ping dikirim ke host; bila ping pemain di atas 300 ms, host memperlambat kiriman musuh (×1,6, atau ×2,5 di atas 600 ms) dan pemain tersebut mengirim data lebih jarang. Batas putus koneksi dalam permainan dilonggarkan menjadi 30 detik, dengan peringatan "Koneksi ke host lemah" setelah 6 detik. Indikator ping berwarna hijau/kuning/merah.
+- **Info rekan:** banner saat rekan tumbang, gugur, atau bangkit; panel tim menampilkan jarak ke tiap rekan. Layar "Menyambung kembali" punya tombol BATAL dan MULAI TANPA YANG BELUM TERSAMBUNG.
 - **Belum ada:** migrasi host (host keluar = permainan berakhir) dan masuk kembali ke permainan yang sedang berjalan setelah halaman dimuat ulang.
 - **Pengaturan server:** jalankan `supabase_setup.sql` di Supabase, lalu isi `SB_URL` dan `SB_KEY` di kode game.
 

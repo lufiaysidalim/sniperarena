@@ -6946,18 +6946,20 @@ function launch(lob){
   setTimeout(()=>{try{banner('ONLINE tahap 1: aturan room dipakai, dunia belum tersinkron antar pemain')}catch(e){}},900);
 }
 /* ---------- layar ---------- */
+const EYE={hpn:0,hcd:0};
+const pw=(id,ph,mx)=>'<div class="g2" style="grid-template-columns:1fr auto"><input id="'+id+'" type="'+(EYE[id]?'text':'password')+'" inputmode="numeric" autocomplete="off" maxlength="'+mx+'" placeholder="'+ph+'"><button type="button" data-a="eye" data-t="'+id+'" aria-label="Tampilkan atau sembunyikan">'+(EYE[id]?'🙈':'👁')+'</button></div>';
 function ctl(opts,cur,attr){return opts.map(o=>'<button data-'+attr+'="'+o[0]+'" class="'+(String(cur)===String(o[0])?'on':'')+'">'+o[1]+'</button>').join('')}
 function render(){
   const s=S.scr;let h='';
   if(s==='home'){
     h='<h2>Sniper Arena</h2><p><small>Pilih cara bermain</small></p><button class="big" data-a="off">OFFLINE</button><button class="big" data-a="on">ONLINE</button><small>OFFLINE: bermain sendiri seperti biasa. ONLINE: bermain bersama pemain lain di room.</small>'}
   else if(s==='pin'){
-    h='<h2>ONLINE</h2><p><small>Masukkan PIN untuk masuk dan nama pemainmu</small></p><input id="hnm" maxlength="14" placeholder="Nama pemain" value="'+esc(S.name)+'"><input id="hpn" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" value="">'+
+    h='<h2>ONLINE</h2><p><small>Masukkan PIN untuk masuk dan nama pemainmu</small></p><input id="hnm" maxlength="14" placeholder="Nama pemain" value="'+esc(S.name)+'">'+pw('hpn','PIN',8)+''+
     '<div class="msg">'+esc(S.msg)+'</div><button data-a="pinok">MASUK</button><button data-a="home">KEMBALI</button>'}
   else if(s==='rooms'){
     h='<h2>Daftar Room</h2><p><small>Halo, '+esc(S.name)+'</small></p>';
     if(!S.rooms.length)h+='<small>Belum ada room. Buat room baru!</small>';
-    for(const r of S.rooms)h+='<div class="rm"><b>'+(r.locked?'🔒 ':'')+esc(r.name)+'</b><button data-a="join" data-id="'+esc(r.id)+'">GABUNG</button><small>Host '+esc(r.host)+' · '+DIFN[r.diff]+' · '+(MODN[r.mode]||r.mode)+' · '+r.players+'/'+r.maxp+'</small><span></span></div>'+(S.sel===r.id?'<div class="g2"><input id="hcd" inputmode="numeric" maxlength="6" placeholder="Kode room"><button data-a="joinok" data-id="'+esc(r.id)+'">MASUK</button></div>':'');
+    for(const r of S.rooms)h+='<div class="rm"><b>'+(r.locked?'🔒 ':'')+esc(r.name)+'</b><button data-a="join" data-id="'+esc(r.id)+'">GABUNG</button><small>Host '+esc(r.host)+' · '+DIFN[r.diff]+' · '+(MODN[r.mode]||r.mode)+' · '+r.players+'/'+r.maxp+'</small><span></span></div>'+(S.sel===r.id?'<div class="g2">'+pw('hcd','Kode room',6)+'<button data-a="joinok" data-id="'+esc(r.id)+'">MASUK</button></div>':'');
     h+='<div class="msg">'+esc(S.msg)+'</div><div class="g2"><button data-a="ref">🔄 Muat ulang</button><button data-a="mk">+ BUAT ROOM</button></div><button data-a="home">KEMBALI</button>'}
   else if(s==='create'){
     const c=S.cfgNew;
@@ -6999,6 +7001,7 @@ H.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disab
   else if(d.mr){sendMe({role:d.mr,ag:[]})}
   else if(d.a)act(d.a,d)});
 async function act(a,d){
+  if(a==='eye'){const i=H.querySelector('#'+d.t);if(i){EYE[d.t]=EYE[d.t]?0:1;i.type=EYE[d.t]?'text':'password';const b=H.querySelector('[data-a=eye][data-t='+d.t+']');if(b)b.textContent=EYE[d.t]?'🙈':'👁';i.focus()}return}
   if(busy)return;
   if(a==='off'){hub.hidden=true;return}
   if(a==='on'){go('pin');return}

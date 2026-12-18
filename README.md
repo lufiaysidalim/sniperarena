@@ -308,7 +308,11 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 - **Setelah kalah atau mengulang:** kamu kembali ke lobi room (menu awal permainan tidak muncul). Jika host menutup room saat bermain, permainan jalan terus dan perlengkapan kembali normal.
 - **Dunia bersama (tahap 2A):** saat host menekan Mulai, semua pemain memuat ulang halaman dengan benih dunia yang sama lalu tersambung kembali ke room secara otomatis. Peta, pohon, dan bangunan jadi sama bagi semua pemain. Game dimulai setelah semua pemain tersambung kembali (maksimal 25 detik, pemain yang tidak kembali dikeluarkan).
 - **Pemain saling terlihat:** posisi dan arah tiap pemain dikirim 5 kali per detik (1 kali per detik bila diam). Pemain lain tampil sebagai model MC atau agen yang dipilihnya, lengkap dengan nama di atas kepala. Bila tidak ada kabar 12 detik, avatar hilang dan muncul pesan "terputus".
-- **Batas tahap 2A:** musuh, gelombang, dan tembakan masih berjalan sendiri-sendiri di tiap pemain; sinkronisasi musuh menyusul di tahap 2B.
+- **Musuh bersama (tahap 2B):** hanya host yang menjalankan gelombang, musuh, bos, dan bencana alam; pemain lain melihat salinan musuh (diperbarui 5 kali per detik). Tembakan pemain lain mengurangi darah musuh di host, koin dan skor kill diberikan ke pemain yang menembak. Serangan musuh ke pemain lain dikirim host ke pemain tersebut. Hewan liar dan item tetap lokal tiap pemain.
+- **Skala musuh:** jumlah musuh per gelombang ×1,5 (2 pemain), ×1,75 (3 pemain), ×3 (4 pemain). Bos tetap 1 ekor dengan darah ×1,25 / ×1,5 / ×2.
+- **Nyawa MC:** tiap pemain MC punya 3 nyawa. Setelah tumbang menunggu 15 detik, lalu 25 detik, lalu 40 detik untuk bangkit; setelah nyawa ketiga habis pemain menonton rekan. Tim kalah jika semua MC kehabisan nyawa. Agen pendamping bebas gugur seperti biasa selama MC hidup.
+- **Pop-up tema gelombang** dimatikan di mode online agar tidak menjeda host.
+- **Belum ada:** hidupkan kembali oleh rekan, penanganan khusus MC yang terputus (saat ini avatar hilang setelah 12 detik), migrasi host, dan pembagian koin tim.
 - **Pengaturan server:** jalankan `supabase_setup.sql` di Supabase, lalu isi `SB_URL` dan `SB_KEY` di kode game.
 
 ## Daftar Agen AI (lengkap)

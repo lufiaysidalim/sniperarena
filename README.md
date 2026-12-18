@@ -311,7 +311,9 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 - **Musuh bersama (tahap 2B):** hanya host yang menjalankan gelombang, musuh, bos, dan bencana alam; pemain lain melihat salinan musuh (diperbarui 5 kali per detik). Tembakan pemain lain mengurangi darah musuh di host, koin dan skor kill diberikan ke pemain yang menembak. Serangan musuh ke pemain lain dikirim host ke pemain tersebut. Hewan liar dan item tetap lokal tiap pemain.
 - **Skala musuh:** jumlah musuh per gelombang ×1,5 (2 pemain), ×1,75 (3 pemain), ×3 (4 pemain). Bos tetap 1 ekor dengan darah ×1,25 / ×1,5 / ×2.
 - **Nyawa MC:** tiap pemain MC punya 3 nyawa. Setelah tumbang menunggu 15 detik, lalu 25 detik, lalu 40 detik untuk bangkit; setelah nyawa ketiga habis pemain menonton rekan. Tim kalah jika semua MC kehabisan nyawa. Agen pendamping bebas gugur seperti biasa selama MC hidup.
-- **Pop-up tema gelombang** dimatikan di mode online agar tidak menjeda host.
+- **Lobi:** nama dan PIN selalu diminta setiap menekan ONLINE. Pilih peran dan agen (boleh diganti), lalu tekan KUNCI PILIHAN; setelah semua pemain mengunci, permainan mulai otomatis dalam hitung mundur 5 detik (batal jika ada yang membuka kunci). Host boleh menekan MULAI kapan saja tanpa menunggu kunci; tetap ada hitung mundur 5 detik (bisa dibatalkan host). Obrolan terbaca semua pemain.
+- **Tema gelombang** di mode online hanya berupa notifikasi (tanpa pop-up dan tanpa menjeda host).
+- **Sasaran musuh dan bos:** semua pemain beserta agen-agennya (bukan hanya host). Bantingan area bos juga mengenai semua pemain di jangkauan.
 - **Belum ada:** hidupkan kembali oleh rekan, penanganan khusus MC yang terputus (saat ini avatar hilang setelah 12 detik), migrasi host, dan pembagian koin tim.
 - **Pengaturan server:** jalankan `supabase_setup.sql` di Supabase, lalu isi `SB_URL` dan `SB_KEY` di kode game.
 

@@ -2698,6 +2698,7 @@ function slam(e,pd){
   const ty=ET[e.type],R=ty.sr||9,D=ty.sdm||26,nm=ty.sn||(e.type==='hellg'?'Bantingan Penjaga Neraka':'Bantingan Gendruwo');
   const c=V3(e.x,e.y+.2,e.z);spray(c,ty.sr?32:18,'dust',9,.5,1,1);decal(e.x,e.z,ty.sr?R*.35:2.2,0x2a2018,e.y);snd('boom');shake=ty.sr?1.3:.9;
   if(pd<R&&Math.abs(TG.y-e.y)<(ty.sr?6:3))hurtT(TG,Math.round(D*(1-pd/(R+1)))+Math.round(D*.3),0,nm);for(const a of allies){if(a.alive&&a.tt.targ&&a!==TG&&Math.hypot(a.x-e.x,a.z-e.z)<R)hurtAlly(a,Math.round(D*.6),nm)}
+  if(window.netHost&&netHost())for(const r of netTargets()){if(r!==TG&&r.alive){const d=Math.hypot(r.x-e.x,r.z-e.z);if(d<R&&Math.abs(r.y-e.y)<(ty.sr?6:3))netHurt(r,Math.round(D*(1-d/(R+1)))+Math.round(D*.3),nm)}}
 }
 /* ---------- buaya penunggu danau ---------- */
 function mkCroc(L){
@@ -3140,7 +3141,7 @@ function pickT(e){
   const sc=(c,pr)=>{const d=Math.hypot(c.x-e.x,c.z-e.z);if(c.hid&&d>8)return;let s=d;if(pr&&d<48)s-=pr;if(s<bs){bs=s;b=c}};
   const et=ET[e.type],airOk=et.fly||et.rng>0;
   if(!over&&!co&&!window.NETD&&!(mcFly&&hiAir(p.x,p.y,p.z)&&!airOk))sc(p,-3);
-  if(window.netHost&&netHost())for(const r of netTargets())if(r.alive)sc(r,-3);
+  if(window.netHost&&netHost())for(const r of netTargets())if(r.alive)sc(r,r.ai===undefined?-3:0);
   if(co&&co.mcAlive&&co.mcHide<=0&&!(fcCar&&hiAir(co.mc.x,co.mc.y,co.mc.z)&&!airOk))sc(co.mc,-3);
 for(const a of allies)if(a.alive&&a.tt.targ&&!a.arm&&!(a.type==='parasit'&&!a.pf)&&!((a.type==='alap'||a.type==='caping')&&!et.rng&&!et.fly)&&!(a.type==='neon'&&!et.fly)&&!(a.type==='felour'&&!airOk)&&!(a.my&&a.my.e===e)){if(co&&a===agA){if(co.dead||over||co.inv>0||flBind||(flyOn()&&hiAir(p.x,p.y,p.z)&&!airOk))continue;sc(p,a.pri!==undefined?a.pri:(a.tt.pri||0))}else sc(a,a.pri!==undefined?a.pri:(a.tt.pri||0))}
   e.tgt=b;e.tgN=T+.6;return b;
@@ -5651,6 +5652,7 @@ function coMcAI(dt){
 /* ===== peran awal: karakter utama / agen pendamping ===== */
 let rpEl=null;window.noRP=0;
 function rolePop(){
+  if(window.netOn&&netOn()){if(window.hubOnline&&hubOnline.back)hubOnline.back();return}
   if(window.noRP||(rpEl&&rpEl.style.display==='flex'))return;
   $('mn').hidden=true;
   if(!rpEl){rpEl=document.createElement('div');rpEl.id='rp';rpEl.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;font-family:inherit'}
@@ -5991,7 +5993,8 @@ $('vb').onclick=toggleVib;
 /* ---------- popup tema babak ---------- */
 let thmFor=0,wantT='';
 function showTheme(th,w){const bi=Math.floor(((w-1)%50)/10);$('thn').textContent='BABAK '+(bi+1)+': '+th.n;$('thr').textContent=th.r+' · siang '+th.day+'% / malam '+(100-th.day)+'%';$('tht').textContent=th.txt;$('thb').textContent='Bos: '+th.bos;$('thm').hidden=false;snd('chime')}
-function themeGate(w){if(window.netOn&&netOn())return false;if(!$("thm").hidden)return true;const th=themeAt(w);if(!th||thmFor===w)return false;thmFor=w;nextT=0;showTheme(th,w);return true}
+function themeNote(w){const th=themeAt(w);if(!th)return;const bi=Math.floor(((w-1)%50)/10);try{banner("BABAK "+(bi+1)+": "+th.n+" · "+th.r+" · Bos: "+th.bos)}catch(e){}}
+function themeGate(w){if(window.netOn&&netOn()){if(netHost()&&thmFor!==w&&themeAt(w)){thmFor=w;themeNote(w)}return false}if(!$("thm").hidden)return true;const th=themeAt(w);if(!th||thmFor===w)return false;thmFor=w;nextT=0;showTheme(th,w);return true}
 $('thok').onclick=()=>{$('thm').hidden=true};
 /* ---------- jeda ---------- */
 const pmEl=$('pm');
@@ -6814,7 +6817,7 @@ function cgShow(){
 }
 $('cgn').onclick=()=>{$('cg').hidden=true;$('cgc').innerHTML='';$('vc').hidden=false;snd('chime')};
 
-rolePop();
+{let _r=null;try{_r=sessionStorage.getItem('sa_rs')}catch(e){}if(!_r)rolePop()}
 /* ===== ONLINE (tahap 1): layar awal, PIN, daftar room, kode join, lobi ===== */
 const SB_URL='https://eficdnenuhdbvjuecvtf.supabase.co',SB_KEY='sb_publishable_v3d54ow_H3Xj8m3jd7B3IA_c_aXsmtk';/* isi dari Supabase: Project URL dan anon/publishable key */
 const SCN=S;/* adegan 3D game (di dalam blok online, S dipakai untuk status lobi) */
@@ -6861,11 +6864,11 @@ st.textContent='#hub{position:fixed;inset:0;z-index:60;background:#0a0d08;displa
 '#hub .big{font-size:20px;padding:16px}#hub .rm{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;background:#1c2226;border-radius:8px;padding:8px}#hub .rm b{font-size:15px}'+
 '#hub .pl{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;text-align:left;background:#1c2226;border-radius:8px;padding:6px 8px;font-size:14px}#hub .pl i{font-style:normal;font-size:12px;opacity:.85}'+
 '#hub .code{font-size:26px;letter-spacing:4px;font-weight:bold;color:#ffd24a;background:#161b12;border-radius:8px;padding:6px}#hub .msg{min-height:18px;color:#ffb070;font-size:13px}'+
-'#hub .chat{height:96px;overflow:auto;text-align:left;background:#161b12;border-radius:8px;padding:6px;font-size:13px}#hub .chip.x{background:#5a2a2a}#hub .ag button{text-align:center}';
+'#hub .chat{height:150px;overflow:auto;text-align:left;background:#161b12;border-radius:8px;padding:6px;font-size:13px}#hub .chip.x{background:#5a2a2a}#hub .ag button{text-align:center}';
 document.head.appendChild(st);
 const hub=document.createElement('div');hub.id='hub';document.body.appendChild(hub);
 const H=document.createElement('div');H.className='hp';hub.appendChild(H);
-const S={pin:ssG('sa_pin')||'',name:lsG('sa_name')||'',msg:'',scr:'home',rooms:[],room:null,lob:null,me:null,host:false,code:'',ch:null,tm:[],chat:[],last:0,sel:null};
+const S={pin:'',name:'',msg:'',scr:'home',rooms:[],room:null,lob:null,me:null,host:false,code:'',ch:null,tm:[],chat:[],last:0,sel:null};
 let busy=false;
 function setMsg(t){S.msg=t;const m=H.querySelector('.msg');if(m)m.textContent=t}
 function go(s){S.scr=s;S.msg='';render()}
@@ -6874,7 +6877,7 @@ function leaveRoom(notify){
   stopT();
   if(S.ch){try{if(S.host)S.ch.send({t:'close'});else if(notify)S.ch.send({t:'bye',pid:S.me.pid})}catch(e){}try{S.ch.close()}catch(e){}S.ch=null}
   if(S.host&&S.room){N().close(S.pin,S.room.id).catch(()=>{})}
-  S.room=null;S.lob=null;S.host=false;S.chat=[];S.sel=null;window.NET=null;clearRemotes();clearReps();window.NETD=0}
+  if(S.cdt){clearInterval(S.cdt);S.cdt=null}S.cdn=0;S.room=null;S.lob=null;S.host=false;S.chat=[];S.sel=null;window.NET=null;clearRemotes();clearReps();window.NETD=0}
 /* ---------- aturan lobi (dijalankan oleh host) ---------- */
 function normalize(l){
   const c=l.cfg,ids=Object.keys(l.pl);let mcSeen=false;const used=new Set();
@@ -6889,18 +6892,29 @@ function normalize(l){
 function readyCheck(l){
   const ids=Object.keys(l.pl),mc=ids.filter(i=>l.pl[i].role==='mc').length,msgs=[];
   if(ids.length<1)msgs.push('Belum ada pemain');
-  for(const i of ids){const q=l.pl[i];if(q.role==='ag'&&!q.ag.length)msgs.push(q.n+' belum memilih agen');if(!q.host&&!q.rd)msgs.push(q.n+' belum siap')}
+  for(const i of ids){const q=l.pl[i];if(q.role==='ag'&&!q.ag.length)msgs.push(q.n+' belum memilih agen');}
   if(l.cfg.mode==='onemc'&&mc!==1)msgs.push('Harus ada tepat 1 MC (sekarang '+mc+')');
   return msgs}
 function pCount(){return Object.keys(S.lob.pl).length}
 function pubRoom(){const c=S.lob.cfg;return{id:S.room.id,name:c.name,host:S.me.n,diff:c.diff,mode:c.mode,players:pCount(),maxp:c.maxp,locked:!c.open}}
-function hostPush(){normalize(S.lob);S.ch.send({t:'st',lob:S.lob});render()}
+function allLocked(l){const ids=Object.keys(l.pl);return ids.length>0&&ids.every(i=>l.pl[i].rd)}
+function cdCheck(){
+  if(!S.host||!S.lob||window.NET&&NET.started)return;
+  const ok=allLocked(S.lob)&&!readyCheck(S.lob).length;
+  if(ok&&!S.cdt)cdBegin(false);
+  else if(!ok&&S.cdt&&!S.cdF)cdStop()}
+function cdBegin(force){
+  if(S.cdt||!S.host)return;S.cdF=!!force;S.cdn=5;
+  S.cdt=setInterval(()=>{if(readyCheck(S.lob).length||(!S.cdF&&!allLocked(S.lob))){cdStop();return}S.cdn--;S.ch.send({t:'cd',n:S.cdn});if(S.cdn<=0){cdStop();act('start',{go:1});return}render()},1000);
+  S.ch.send({t:'cd',n:5});render()}
+function cdStop(){if(S.cdt){clearInterval(S.cdt);S.cdt=null}S.cdF=false;S.cdn=0;try{S.ch.send({t:'cd',n:0})}catch(e){}if(!hub.hidden)render()}
+function hostPush(){normalize(S.lob);S.ch.send({t:'st',lob:S.lob});render();cdCheck()}
 function chName(id,code){return 'r.'+id+'.'+code}
 /* ---------- host ---------- */
 async function createRoom(cfg){
   const id=uid(),code=cfg.open?'':String(100000+Math.floor(Math.random()*900000));
   S.me={pid:rid(8),n:S.name};S.host=true;S.code=code;S.room={id};
-  S.lob={cfg,pl:{}};S.lob.pl[S.me.pid]={n:S.name,role:cfg.mode==='allmc'?'mc':'mc',ag:[],rd:1,host:1,seen:Date.now()};
+  S.lob={cfg,pl:{}};S.lob.pl[S.me.pid]={n:S.name,role:cfg.mode==='allmc'?'mc':'mc',ag:[],rd:0,host:1,seen:Date.now()};
   normalize(S.lob);
   S.ch=await N().chan(chName(id,code),onMsg);
   await N().upsert(S.pin,pubRoom());
@@ -6948,6 +6962,7 @@ function onMsg(m){
     else if(m.t==='kick'&&m.pid===S.me.pid){bye('Kamu dikeluarkan oleh host')}
     else if(m.t==='close'){bye('Host menutup room')}
     else if(m.t==='start'){launch(m.lob)}
+    else if(m.t==='cd'){S.cdn=m.n|0;if(S.scr==='lobby'&&!hub.hidden)render()}
     else if(m.t==='chat')addChat(m)}
 }
 function addChat(m){S.chat.push({n:m.n,x:String(m.x).slice(0,120)});if(S.chat.length>40)S.chat.shift();const c=H.querySelector('.chat');if(c){c.innerHTML=chatHtml();c.scrollTop=1e9}}
@@ -6958,7 +6973,7 @@ function sendMe(patch){/* ubah pilihan sendiri */
 /* ---------- mulai permainan (tahap 1: tiap pemain memulai dunianya sendiri dengan aturan room) ---------- */
 function launch(lob){
   const me=lob.pl[S.me.pid];if(!me)return;
-  const c=lob.cfg;if(window.NET){window.NET.n=Object.keys(lob.pl).length;window.NET.started=true}window.NETD=0;deaths=0;startT=T;clearReps();hub.hidden=true;
+  const c=lob.cfg;if(window.NET){window.NET.n=Object.keys(lob.pl).length;window.NET.started=true}window.NETD=0;deaths=0;startT=T;clearReps();hub.hidden=true;{const rp=$('rp');if(rp)rp.style.display='none'}
   diff=c.diff;document.querySelectorAll('#df button').forEach(x=>x.classList.toggle('on',+x.dataset.d===diff));
   if(me.role==='mc'){mode=me.ag.length?1:0;team.length=0;me.ag.forEach(k=>team.push(k));syncMenu();MSB.click()}
   else{secOpen();secPick(SECO[12]);const b=TPE.querySelector('[data-t='+me.ag[0]+']');if(b)b.click();MSB.click()}
@@ -7005,11 +7020,12 @@ function render(){
     if(c.mode==='free')h+='<div class="g2">'+ctl([['mc','Jadi MC'],['ag','Jadi Agen']],me.role,'mr')+'</div>';
     else h+='<small>Peran: '+(me.role==='mc'?'MC':'Agen pendamping')+(c.mode==='onemc'&&me.role==='ag'?' (tekan "Jadi MC" bila slot MC kosong)':'')+'</small>'+(c.mode==='onemc'?'<div class="g2">'+ctl([['mc','Jadi MC'],['ag','Jadi Agen']],me.role,'mr')+'</div>':'');
     const cap=me.role==='mc'?Math.min(3,c.maxAg):1,taken=new Set();for(const id of ids)if(id!==S.me.pid)l.pl[id].ag.forEach(k=>taken.add(k));
-    h+='<small>'+(me.role==='mc'?'Rekan AI yang kamu bawa ('+mine.length+'/'+cap+')':'Agen yang kamu mainkan ('+mine.length+'/1)')+'</small><div class="g4 ag">'+AGL().map(k=>{const on=mine.includes(k),dis=!on&&(c.ban.includes(k)||taken.has(k)||mine.length>=cap);return '<button data-a="pick" data-k="'+k+'" class="'+(on?'on':'')+'"'+(dis?' disabled':'')+'>'+TT[k].n+'</button>'}).join('')+'</div>';
-    if(!S.host)h+='<button data-a="rd" class="'+(me.rd?'on':'')+'">'+(me.rd?'✅ SIAP (ketuk untuk batal)':'⌛ TANDAI SIAP')+'</button>';
+    h+='<small>'+(me.role==='mc'?'Rekan AI yang kamu bawa ('+mine.length+'/'+cap+')':'Agen yang kamu mainkan ('+mine.length+'/1)')+'</small><div class="g4 ag">'+AGL().map(k=>{const on=mine.includes(k),dis=me.rd||(!on&&(c.ban.includes(k)||taken.has(k)||mine.length>=cap));return '<button data-a="pick" data-k="'+k+'" class="'+(on?'on':'')+'"'+(dis?' disabled':'')+'>'+TT[k].n+'</button>'}).join('')+'</div>';
+    h+='<button data-a="rd" class="'+(me.rd?'on':'')+'">'+(me.rd?'🔒 TERKUNCI (ketuk untuk membuka)':'🔓 KUNCI PILIHAN')+'</button><small>Setelah semua pemain mengunci, permainan mulai otomatis dalam 5 detik.</small>';
+    if(S.cdn>0)h+='<div class="code">Mulai dalam '+S.cdn+'…</div>';
     h+='<div class="chat">'+chatHtml()+'</div><div class="g2" style="grid-template-columns:1fr auto"><input id="hch" maxlength="120" placeholder="Obrolan"><button data-a="say">Kirim</button></div>';
     const need=S.host?readyCheck(l):[];
-    if(S.host)h+='<small>'+(need.length?esc(need[0]):'Semua siap')+'</small><button data-a="start"'+(need.length?' disabled':'')+'>MULAI PERMAINAN</button>';else h+='<small>Menunggu host memulai…</small>';
+    if(S.host)h+='<small>'+(need.length?esc(need[0]):(allLocked(l)?'Semua terkunci':'Host boleh menekan mulai (hitung mundur 5 detik)'))+'</small><button data-a="start"'+(need.length?' disabled':'')+'>'+(S.cdn>0?'BATALKAN HITUNG MUNDUR':'MULAI PERMAINAN')+'</button>';else h+='<small>Menunggu host memulai…</small>';
     h+='<div class="msg">'+esc(S.msg)+'</div><button data-a="leave">KELUAR ROOM</button>'}
   const kf=H.querySelector('#hch'),kv=kf?kf.value:'',kfoc=kf&&document.activeElement===kf,hcd=H.querySelector('#hcd'),hv=hcd?hcd.value:'',hfoc=hcd&&document.activeElement===hcd,hrn=H.querySelector('#hrn'),rv=hrn?hrn.value:'',rf=hrn&&document.activeElement===hrn;
   H.innerHTML=h;
@@ -7020,13 +7036,13 @@ H.addEventListener('keydown',e=>{if(e.key==='Enter'){const t=e.target.id;if(t===
 H.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
   if(d.cd!==undefined){S.cfgNew.diff=+d.cd;render()}else if(d.cm){S.cfgNew.mode=d.cm;render()}else if(d.cg){S.cfgNew.maxAg=+d.cg;render()}else if(d.cp){S.cfgNew.maxp=+d.cp;render()}else if(d.cc){S.cfgNew.coin=d.cc;render()}else if(d.co!==undefined){S.cfgNew.open=+d.co===1;render()}else if(d.cb){const bl=S.cfgNew.ban,i=bl.indexOf(d.cb);if(i>=0)bl.splice(i,1);else bl.push(d.cb);render()}
   else if(d.ld!==undefined){S.lob.cfg.diff=+d.ld;hostPush()}else if(d.lm){S.lob.cfg.mode=d.lm;hostPush()}else if(d.lg){S.lob.cfg.maxAg=+d.lg;hostPush()}else if(d.lc){S.lob.cfg.coin=d.lc;hostPush()}
-  else if(d.mr){sendMe({role:d.mr,ag:[]})}
+  else if(d.mr){if(S.lob.pl[S.me.pid].rd)return;sendMe({role:d.mr,ag:[]})}
   else if(d.a)act(d.a,d)});
 async function act(a,d){
   if(a==='eye'){const i=H.querySelector('#'+d.t);if(i){EYE[d.t]=EYE[d.t]?0:1;i.type=EYE[d.t]?'text':'password';const b=H.querySelector('[data-a=eye][data-t='+d.t+']');if(b)b.textContent=EYE[d.t]?'🙈':'👁';i.focus()}return}
   if(busy)return;
   if(a==='off'){hub.hidden=true;return}
-  if(a==='on'){if(S.pin&&S.name){busy=true;setMsg('');try{if(await N().pin(S.pin)){busy=false;await refresh();stopT();S.tm.push(setInterval(()=>{if(S.scr==='rooms')refresh()},5000));go('rooms');return}}catch(e){}busy=false}go('pin');return}
+  if(a==='on'){S.pin='';S.name='';S.msg='';go('pin');return}
   if(a==='home'){go('home');return}
   if(a==='pinok'){const nm=(H.querySelector('#hnm').value||'').trim(),pn=(H.querySelector('#hpn').value||'').trim();
     if(nm.length<2){setMsg('Nama minimal 2 huruf');return}if(!pn){setMsg('Masukkan PIN');return}
@@ -7043,10 +7059,11 @@ async function act(a,d){
   if(a==='cfg'){S.showCfg=!S.showCfg;render();return}
   if(a==='kick'){S.ch.send({t:'kick',pid:d.id});delete S.lob.pl[d.id];hostPush();return}
   if(a==='ban'){const c=S.lob.cfg,i=c.ban.indexOf(d.k);if(i>=0)c.ban.splice(i,1);else c.ban.push(d.k);hostPush();return}
-  if(a==='pick'){const m=S.lob.pl[S.me.pid],cap=m.role==='mc'?Math.min(3,S.lob.cfg.maxAg):1,ag=m.ag.slice(),i=ag.indexOf(d.k);
+  if(a==='pick'){const m=S.lob.pl[S.me.pid];if(m.rd)return;const cap=m.role==='mc'?Math.min(3,S.lob.cfg.maxAg):1,ag=m.ag.slice(),i=ag.indexOf(d.k);
     if(i>=0)ag.splice(i,1);else{if(cap===1)ag.length=0;ag.push(d.k)}sendMe({ag});return}
   if(a==='rd'){const m=S.lob.pl[S.me.pid];sendMe({rd:m.rd?0:1});return}
   if(a==='say'){const i=H.querySelector('#hch'),x=(i.value||'').trim();if(!x)return;i.value='';const m={t:'chat',n:S.me.n,x};S.ch.send(m);addChat(m);return}
+  if(a==='start'&&!d.go){if(S.cdt){cdStop();return}if(!readyCheck(S.lob).length)cdBegin(true);return}
   if(a==='start'){if(readyCheck(S.lob).length)return;normalize(S.lob);busy=true;setMsg('Menyiapkan dunia bersama…');
     const seed=(window.crypto&&crypto.getRandomValues)?crypto.getRandomValues(new Uint32Array(1))[0]:(Date.now()>>>0);
     S.ch.send({t:'st',lob:S.lob});S.ch.send({t:'prep',seed});await new Promise(r=>setTimeout(r,900));saveRS();ssS('sa_oseed',String(seed));location.reload();return}
@@ -7104,11 +7121,16 @@ window.netHost=()=>netOn()&&!!window.NET.host;
 window.olN=()=>netOn()?Math.max(1,window.NET.n||1):1;
 window.olCnt=()=>{const n=olN();return n>=4?3:n===3?1.75:n===2?1.5:1};
 window.olBoss=()=>{const n=olN();return n>=4?2:n===3?1.5:n===2?1.25:1};
-window.NETD=0;let deaths=0,startT=0,sAcc=0,wAcc=0,sq=0,oAcc=0,dFl=0;const REP=new Map(),DB=new Map();
+window.NETD=0;let alT=0,deaths=0,startT=0,sAcc=0,wAcc=0,sq=0,oAcc=0,dFl=0;const REP=new Map(),DB=new Map();
 const ndEl=document.createElement('div');ndEl.style.cssText='position:fixed;left:0;right:0;top:26%;text-align:center;z-index:55;pointer-events:none;color:#fff;font:bold 22px sans-serif;text-shadow:0 2px 6px #000;display:none';document.body.appendChild(ndEl);
 const myD=()=>window.NETD>0?1:window.NETD<0?2:0;
-window.netTargets=()=>Object.values(RM).map(r=>r.t).filter(Boolean);
-window.netHurt=(t,n,src)=>{if(S.ch)S.ch.send({t:'ph',pid:t.pid,n:Math.round(n),src:src||'Serangan musuh'})};
+const PX=new Map();
+window.netTargets=()=>{const o=[],now=Date.now();for(const r of Object.values(RM))if(r.t)o.push(r.t);
+  for(const [k,x] of PX){if(now-x.seen>1500||!RM[x.pid]){x.alive=false;PX.delete(k);continue}if(x.alive)o.push(x)}return o};
+function onAl(m){const now=Date.now(),have=new Set();
+  for(const a of m.L){const k=m.pid+':'+a[0];have.add(k);let x=PX.get(k);if(!x){x={rp:1,pid:m.pid,ai:a[0],alive:true,hid:false,x:0,y:0,z:0,seen:now};PX.set(k,x)}x.x=a[1];x.y=a[2];x.z=a[3];x.seen=now;x.alive=true}
+  for(const [k,x] of PX)if(x.pid===m.pid&&!have.has(k)){x.alive=false;PX.delete(k)}}
+window.netHurt=(t,n,src)=>{if(S.ch)S.ch.send({t:'ph',pid:t.pid,ai:t.ai,n:Math.round(n),src:src||'Serangan musuh'})};
 window.netDis=k=>{if(S.ch)S.ch.send({t:'dis',k})};
 window.netKill=e=>{if(S.ch)S.ch.send({t:'ek',id:e.nid})};
 window.netDmg=(e,d,head)=>{const q=DB.get(e.nid)||{n:0,h:0};q.n+=d;if(head)q.h=1;DB.set(e.nid,q);e.fl=.12};
@@ -7142,7 +7164,7 @@ function clearReps(){for(const [id,e] of REP){try{SCN.remove(e.g)}catch(er){}con
 window.clearReps=clearReps;
 function onWv(m){
   const w0=wave;wave=m.w;nextT=m.nt;calm=!!m.c;tod=m.tod;if(m.wk&&wk!==m.wk)wk=m.wk;
-  if(m.w>w0&&m.w>0){if(w0>0){for(let s=0;s<8;s++)if(AT[s]&&own[s]){AM[s]=MAG[s];addRes(AT[s],Math.round(ATA[AT[s]]*.35))}rl=0}banner('Gelombang '+m.w)}}
+  if(m.w>w0&&m.w>0){if(w0>0){for(let s=0;s<8;s++)if(AT[s]&&own[s]){AM[s]=MAG[s];addRes(AT[s],Math.round(ATA[AT[s]]*.35))}rl=0}banner('Gelombang '+m.w);try{themeNote(m.w)}catch(e){}}}
 function hostDmg(m){
   for(const a of m.L){const e=enemies.find(q=>q.nid===a[0]&&!q.dead&&!q.nrep);if(!e)continue;
     const c0=coins,s0=score;hitE(e,a[1],!!a[2],true);
@@ -7156,12 +7178,13 @@ function gameMsg(m){
     case 'ek':if(!S.host)repKill(m.id);break;
     case 'wv':if(!S.host)onWv(m);break;
     case 'dis':if(!S.host&&!dis)startWarn(m.k);break;
-    case 'ph':if(m.pid===S.me.pid&&!window.NETD&&!over)hurt(m.n,0,m.src);break;
+    case 'ph':if(m.pid===S.me.pid&&!over){if(m.ai===undefined||m.ai===null){if(!window.NETD)hurt(m.n,0,m.src)}else if(m.ai===-1){if(co&&co.mcAlive)coMcHurt(m.n,0,m.src)}else{const a=allies[m.ai];if(a&&a.alive)hurtAlly(a,m.n,m.src)}}break;
+    case 'al':if(S.host)onAl(m);break;
     case 'rew':if(m.pid===S.me.pid){coins+=m.c|0;score+=m.s|0}break;
     case 'over':teamOver(m);break;
     case 'dm':if(S.host)hostDmg(m);break}
   }catch(e){}}
-const GM=new Set(['es','ek','wv','dis','ph','rew','over','dm']);
+const GM=new Set(['al','es','ek','wv','dis','ph','rew','over','dm']);
 const _netTick0=window.netTick;
 window.netTick=function(dt){
   _netTick0(dt);
@@ -7183,13 +7206,15 @@ window.netTick=function(dt){
           if(tot>0&&alv===0){const msg='Tim gugur di gelombang '+wave+', skor '+score;S.ch.send({t:'over',msg});teamOver({msg})}}}}
     else{
       /* kirim damage ke host tiap 0.1 dtk */
+      alT=(alT||0)+dt;if(alT>=.35){alT=0;const L=[];allies.forEach((q,i)=>{if(q.alive&&q.tt.targ&&!q.arm)L.push([i,+q.x.toFixed(1),+q.y.toFixed(1),+q.z.toFixed(1)])});if(co&&co.mcAlive&&co.mcHide<=0)L.push([-1,+co.mc.x.toFixed(1),+co.mc.y.toFixed(1),+co.mc.z.toFixed(1)]);S.ch.send({t:'al',pid:S.me.pid,L})}
       dFl+=dt;if(dFl>=.1&&DB.size){dFl=0;const L=[];for(const [id,q] of DB)L.push([id,+q.n.toFixed(1),q.h]);DB.clear();S.ch.send({t:'dm',pid:S.me.pid,L})}
       const now=Date.now();for(const [id,e] of REP)if(now-e.rs>2500){REP.delete(id);try{SCN.remove(e.g)}catch(er){}const i=enemies.indexOf(e);if(i>=0)enemies.splice(i,1)}}
   }catch(e){}
 };
 /* setelah kalah/ulang, menu awal permainan tidak boleh muncul: kembali ke lobi room */
-new MutationObserver(()=>{const mn=$('mn');if(mn&&!mn.hidden&&window.NET&&window.NET.started&&S.lob){window.NET.started=false;clearReps();window.NETD=0;mn.hidden=true;hub.hidden=false;S.scr='lobby';S.msg='';render()}}).observe($('mn'),{attributes:true,attributeFilter:['hidden']});
-window.hubOnline={S,render,act,leaveRoom,remotes:()=>Object.values(RM)};
+new MutationObserver(()=>{const mn=$('mn');if(mn&&!mn.hidden)backLobby()}).observe($('mn'),{attributes:true,attributeFilter:['hidden']});
+function backLobby(){const mn=$('mn');if(window.NET&&window.NET.started&&S.lob){window.NET.started=false;clearReps();window.NETD=0;if(mn)mn.hidden=true;const rp=$('rp');if(rp)rp.style.display='none';hub.hidden=false;S.scr='lobby';S.msg='';S.cdn=0;if(S.host){for(const k of Object.keys(S.lob.pl))S.lob.pl[k].rd=0;hostPush()}else render()}}
+window.hubOnline={S,render,act,leaveRoom,back:backLobby,remotes:()=>Object.values(RM)};
 render();
 {let R=null;try{R=JSON.parse(ssG('sa_rs')||'null')}catch(e){}if(R){ssS('sa_rs','');resume(R)}}
 })();

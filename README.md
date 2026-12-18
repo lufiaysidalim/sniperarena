@@ -304,7 +304,11 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 - **Buat room (pengaturan host):** tingkat kesulitan, aturan peran (Bebas, Semua MC, atau 1 MC + agen pendamping), jumlah rekan/agen per pemain (1–3), maksimal pemain (2–4), koin bersama atau pribadi, serta daftar agen yang dilarang. Pengaturan bisa diubah host selama di lobi.
 - **Lobi:** daftar pemain dengan peran dan agen pilihannya, tanda siap, obrolan teks, dan tombol keluarkan pemain untuk host. Satu agen hanya boleh dipilih satu pemain dalam satu room. Pemain peran agen memainkan satu agen; pemain MC membawa rekan AI sebanyak batas room.
 - **Mulai:** host bisa memulai bila semua siap dan aturan terpenuhi (mode 1 MC + agen butuh tepat 1 MC).
-- **Batas tahap 1:** setelah mulai, tiap pemain menjalankan dunianya sendiri dengan aturan room. Dunia, musuh, dan tembakan belum tersinkron antar pemain; itu tahap berikutnya.
+- **Perlengkapan online:** di permainan room, senjata, amunisi, granat, medkit, dan perlengkapan yang beredar serta peluang jatuh dari musuh hanya 50% dari permainan biasa.
+- **Setelah kalah atau mengulang:** kamu kembali ke lobi room (menu awal permainan tidak muncul). Jika host menutup room saat bermain, permainan jalan terus dan perlengkapan kembali normal.
+- **Dunia bersama (tahap 2A):** saat host menekan Mulai, semua pemain memuat ulang halaman dengan benih dunia yang sama lalu tersambung kembali ke room secara otomatis. Peta, pohon, dan bangunan jadi sama bagi semua pemain. Game dimulai setelah semua pemain tersambung kembali (maksimal 25 detik, pemain yang tidak kembali dikeluarkan).
+- **Pemain saling terlihat:** posisi dan arah tiap pemain dikirim 5 kali per detik (1 kali per detik bila diam). Pemain lain tampil sebagai model MC atau agen yang dipilihnya, lengkap dengan nama di atas kepala. Bila tidak ada kabar 12 detik, avatar hilang dan muncul pesan "terputus".
+- **Batas tahap 2A:** musuh, gelombang, dan tembakan masih berjalan sendiri-sendiri di tiap pemain; sinkronisasi musuh menyusul di tahap 2B.
 - **Pengaturan server:** jalankan `supabase_setup.sql` di Supabase, lalu isi `SB_URL` dan `SB_KEY` di kode game.
 
 ## Daftar Agen AI (lengkap)

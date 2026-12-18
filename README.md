@@ -324,7 +324,10 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 - **Lobi:** tiap agen diberi ikon peran (🛡 tank, ✚ penyembuh, ⚔ penyerang, ✦ dukungan) dan ada ringkasan komposisi tim dengan peringatan bila belum ada penyembuh atau tank.
 - **Ringan:** host hanya mengirim musuh dalam radius 200 m dari pemain mana pun, dengan laju adaptif (5 / 3 / 2,5 kali per detik menurut jumlah musuh) dan angka dipadatkan. Salinan musuh jauh dianimasikan lebih jarang dan disembunyikan di atas 210 m. Pesan jaringan dikurangi agar aman di batas gratis Supabase. Panel tim menampilkan ping (📶 ms).
 - **Seru:** bonus koin tim tiap gelombang baru (15 + 2 × nomor gelombang), bonus tiap kelipatan 25 kill tim, +50 koin dan +100 skor untuk yang menghidupkan rekan, chat dalam game (tekan Enter, Esc untuk batal), dan 🏆 untuk pemain terbaik di papan skor.
-- **Belum ada:** migrasi host, kuota nyawa tim bersama, dan masuk kembali ke permainan yang sedang berjalan setelah halaman dimuat ulang.
+- **Nyawa tim bersama (opsional, dipilih host saat membuat room):** kuota tim = 2 + 2 × jumlah pemain, tiap tumbang memakai 1 kuota dan bangkit 15 detik. Saat kuota habis, pemain yang tumbang berikutnya menonton rekan. Kuota tampil di panel tim.
+- **Serangan area musuh** (sinar UFO, jeritan Dracula, bantingan bos) kini mengenai semua pemain dalam jangkauan; bencana alam berjalan di tiap pemain.
+- **Host keluar atau terputus:** pemain lain mendapat layar "Permainan online berakhir" dengan skor dan gelombang terakhir, lalu bisa memulai permainan offline.
+- **Belum ada:** migrasi host (host keluar = permainan berakhir) dan masuk kembali ke permainan yang sedang berjalan setelah halaman dimuat ulang.
 - **Pengaturan server:** jalankan `supabase_setup.sql` di Supabase, lalu isi `SB_URL` dan `SB_KEY` di kode game.
 
 ## Daftar Agen AI (lengkap)

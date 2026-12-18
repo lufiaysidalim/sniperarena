@@ -2141,10 +2141,11 @@ function updE(e,dt){
     e.orb+=dt*.5*e.od;const gx=tg.x+Math.cos(e.orb)*(ty.orb||13),gz=tg.z+Math.sin(e.orb)*(ty.orb||13);stepE(e,gx,gz,ty.spd,dt);mv=1;faceTo(e,tg.x,tg.z,dt,6);
     const wy=terrH(e.x,e.z)+Math.max(ty.alt||5,tg.y+(ty.alt?ty.alt-.5:4.5))+Math.sin(T*2+e.ph)*.5;e.y+=(wy-e.y)*Math.min(1,dt*2);
     e.cd-=dt;if(e.cd<=0&&e.los&&pd<ty.rng){shootAt(e,ty);e.cd=ty.cd*(ty.fix?1:rnd(.8,1.3))}
+    if(e.beam&&window.netHost&&netHost()){e.btn=(e.btn||0)-dt;if(e.btn<=0){e.btn=.5;for(const r of netTargets())if(r.alive&&Math.hypot(e.x-r.x,e.z-r.z)<4.2&&r.y<e.y-1)netHurt(r,9,'Sinar UFO')}}
     if(e.beam){e.beam.material.opacity=.22+.08*Math.sin(T*6);if(!over&&Math.hypot(e.x-p.x,e.z-p.z)<4.2&&p.y<e.y-1){e.btk=(e.btk||0)-dt;if(e.btk<=0){e.btk=.5;hurt(9,0,'Sinar UFO')}}}
   }else if(e.type==='eagle'||e.type==='bat'||e.type==='zbird'||e.type==='dracula'){
     const zb=e.type==='zbird',dr=e.type==='dracula',bt=e.type==='bat'||zb||dr,RR=dr?18:bt?9:14;
-    if(dr){e.scr=(e.scr===undefined?6:e.scr)-dt;if(e.scr<=0&&pd<45&&!over){e.scr=9;snd('screech');shake=Math.max(shake,.7);spray(V3(e.x,e.y,e.z),20,'dust',9,.5,1,1);if(pd<32)hurtT(tg,16,0,'Jeritan Sonik Dracula')}}e.orb+=dt*(bt?1.1:.6)*e.od;mv=1;
+    if(dr){e.scr=(e.scr===undefined?6:e.scr)-dt;if(e.scr<=0&&pd<45&&!over){e.scr=9;snd('screech');shake=Math.max(shake,.7);spray(V3(e.x,e.y,e.z),20,'dust',9,.5,1,1);if(pd<32)hurtT(tg,16,0,'Jeritan Sonik Dracula');if(window.netHost&&netHost())for(const r of netTargets())if(r!==tg&&r.alive&&Math.hypot(e.x-r.x,e.z-r.z)<32)netHurt(r,16,'Jeritan Sonik Dracula')}}e.orb+=dt*(bt?1.1:.6)*e.od;mv=1;
     if(!e.dive){const gx=tg.x+Math.cos(e.orb)*RR,gz=tg.z+Math.sin(e.orb)*RR;stepE(e,gx,gz,ty.spd,dt);faceTo(e,gx,gz,dt,6);const wy=terrH(e.x,e.z)+(dr?11:bt?4.5:13)+Math.sin(T*(bt?3:1.5)+e.ph)*(bt?1.2:1.5);e.y+=(wy-e.y)*Math.min(1,dt*1.5);e.cd-=dt;if(e.cd<=0&&pd<(dr?70:bt?30:45)){e.dive=1;snd('screech')}}
     else{const dy=tg.y+1.2-e.y,d3=Math.hypot(dx,dz,dy)||1,dv=dr?19:bt?13:17;e.x+=dx/d3*dv*dt;e.z+=dz/d3*dv*dt;e.y+=dy/d3*dv*dt;faceTo(e,tg.x,tg.z,dt,10);
       if(d3<(dr?5.5:1.7)){hurtT(tg,dr?34:zb?8:bt?12:15,0,dr?'Gigitan Dracula':zb?'Patukan Burung Zombie':bt?'Gigitan Kelelawar':'Cakaran elang',Math.random()<.25);shake=dr?.8:bt?.3:.5;if(dr){e.hp=Math.min(e.hpMax,e.hp+e.hpMax*.02);spray(V3(tg.x,tg.y+1.2,tg.z),10,'blood',5,.07,16,1)}e.dive=0;e.cd=dr?3.4:bt?3:4}else if(e.y<terrH(e.x,e.z)+.3){e.dive=0;e.cd=bt?3:4}}
@@ -6938,7 +6939,7 @@ function startTimers(){
     S.tm.push(setInterval(()=>{const now=Date.now();let ch=0;for(const k of Object.keys(S.lob.pl)){const q=S.lob.pl[k];if(!q.host&&!S.noCd&&now-q.seen>12000){delete S.lob.pl[k];ch=1}}if(ch&&!hub.hidden)render();S.ch.send({t:'st',lob:S.lob})},2500));
     S.tm.push(setInterval(()=>{N().upsert(S.pin,pubRoom()).catch(()=>{})},10000))}
   else S.tm.push(setInterval(()=>{const m=S.lob&&S.lob.pl[S.me.pid];S.ch.send({t:'upd',pid:S.me.pid,n:S.me.n,role:m?m.role:'mc',ag:m?m.ag:[],rd:m?m.rd:0});if(Date.now()-S.last>12000)bye('Terputus dari host')},3000))}
-function bye(msg){leaveRoom(false);if(hub.hidden){try{banner(msg)}catch(e){}}else{go('rooms');setMsg(msg);stopT();S.tm.push(setInterval(()=>{if(S.scr==='rooms')refresh()},5000));refresh()}}
+function bye(msg){const was=window.NET&&window.NET.started&&hub.hidden;const sc=score;leaveRoom(false);if(hub.hidden){try{banner(msg)}catch(e){}if(was&&!over){over=true;hp=0;try{$('gs').textContent=msg+'. Permainan online berakhir · skor '+sc+' · gelombang '+wave;$('go').hidden=false}catch(e){}}}else{go('rooms');setMsg(msg);stopT();S.tm.push(setInterval(()=>{if(S.scr==='rooms')refresh()},5000));refresh()}}
 function toast(t){S.msg=t}
 function onMsg(m){
   if(!m||!m.t)return;
@@ -6974,7 +6975,7 @@ function sendMe(patch){/* ubah pilihan sendiri */
 /* ---------- mulai permainan (tahap 1: tiap pemain memulai dunianya sendiri dengan aturan room) ---------- */
 function launch(lob){
   const me=lob.pl[S.me.pid];if(!me)return;
-  S.noCd=0;const c=lob.cfg;if(window.NET){window.NET.n=Object.keys(lob.pl).length;window.NET.started=true}window.NETD=0;deaths=0;ST.k=0;ST.rv=0;for(const k in SB)delete SB[k];startT=T;clearReps();hub.hidden=true;{const rp=$('rp');if(rp)rp.style.display='none'}
+  S.noCd=0;const c=lob.cfg;if(window.NET){window.NET.n=Object.keys(lob.pl).length;window.NET.lp=2+2*window.NET.n;window.NET.started=true}window.NETD=0;deaths=0;ST.k=0;ST.rv=0;for(const k in SB)delete SB[k];startT=T;clearReps();hub.hidden=true;{const rp=$('rp');if(rp)rp.style.display='none'}
   diff=c.diff;document.querySelectorAll('#df button').forEach(x=>x.classList.toggle('on',+x.dataset.d===diff));
   if(me.role==='mc'){mode=me.ag.length?1:0;team.length=0;me.ag.forEach(k=>team.push(k));syncMenu();MSB.click()}
   else{cmnBegin();const b=TPE.querySelector('[data-t='+me.ag[0]+']');if(b)b.click();MSB.click()}
@@ -7004,18 +7005,19 @@ function render(){
     '<h3>Rekan/agen yang boleh dibawa per pemain</h3><div class="g3">'+ctl([[1,'1'],[2,'2'],[3,'3']],c.maxAg,'cg')+'</div>'+
     '<h3>Maksimal pemain</h3><div class="g3">'+ctl([[2,'2'],[3,'3'],[4,'4']],c.maxp,'cp')+'</div>'+
     '<h3>Koin</h3><div class="g2">'+ctl([['team','Bersama tim'],['own','Pribadi']],c.coin,'cc')+'</div>'+
+    '<h3>Nyawa</h3><div class="g2">'+ctl([['own','Tiap pemain 3 nyawa'],['team','Nyawa tim bersama']],c.lives||'own','cl')+'</div><small>'+((c.lives||'own')==='team'?'Kuota tim = 2 + 2 × jumlah pemain; tiap tumbang memakai 1, bangkit 15 detik.':'Tiap MC tumbang menunggu 15, 25, lalu 40 detik; nyawa ke-3 habis = menonton.')+'</small>'+
     '<h3>Akses</h3><div class="g2">'+ctl([[0,'🔒 Pakai kode'],[1,'Terbuka']],c.open?1:0,'co')+'</div>'+
     '<h3>Agen yang dilarang (opsional)</h3><div class="g4 ag">'+AGL().map(k=>'<button data-cb="'+k+'" class="'+(c.ban.includes(k)?'on':'')+'" style="'+(c.ban.includes(k)?'background:#7a2a2a':'')+'">'+TT[k].n+'</button>').join('')+'</div>'+
     '<div class="msg">'+esc(S.msg)+'</div><button data-a="mkok">BUAT</button><button data-a="rooms">BATAL</button>'}
   else if(s==='lobby'){
     const l=S.lob,c=l.cfg,me=l.pl[S.me.pid],ids=Object.keys(l.pl),mine=me.ag||[];
     h='<h2>'+esc(c.name)+'</h2>'+(S.code?'<div class="code">'+S.code+'</div><small>Kode join · bagikan ke temanmu</small>':'<small>Room terbuka (tanpa kode)</small>')+
-    '<small>'+DIFN[c.diff]+' · '+MODN[c.mode]+' · maks '+c.maxAg+' rekan/pemain · koin '+(c.coin==='team'?'bersama':'pribadi')+' · '+ids.length+'/'+c.maxp+' pemain</small>';
+    '<small>'+DIFN[c.diff]+' · '+MODN[c.mode]+' · maks '+c.maxAg+' rekan/pemain · koin '+(c.coin==='team'?'bersama':'pribadi')+' · '+(c.lives==='team'?'nyawa tim':'nyawa pribadi')+' · '+ids.length+'/'+c.maxp+' pemain</small>';
     for(const id of ids){const q=l.pl[id];h+='<div class="pl"><b>'+(q.host?'👑':q.rd?'✅':'⌛')+'</b><span>'+esc(q.n)+' <i>· '+(q.role==='mc'?'MC':'Agen')+(q.ag.length?' · '+q.ag.map(k=>TT[k].n).join(', '):'')+'</i></span>'+(S.host&&!q.host?'<button class="chip x" data-a="kick" data-id="'+id+'">✕</button>':'<span></span>')+'</div>'}
     if(S.host){
       h+='<button data-a="cfg" style="font-size:12px;padding:5px">'+(S.showCfg?'▲ Tutup pengaturan room':'⚙ Ubah pengaturan room')+'</button>';
       if(S.showCfg){h+='<div class="g3">'+ctl([[0,'MUDAH'],[1,'NORMAL'],[2,'SUSAH']],c.diff,'ld')+'</div><div class="g3">'+ctl([['free','Bebas'],['allmc','Semua MC'],['onemc','1 MC + agen']],c.mode,'lm')+'</div>'+
-      '<div class="g3">'+ctl([[1,'Rekan 1'],[2,'Rekan 2'],[3,'Rekan 3']],c.maxAg,'lg')+'</div><div class="g2">'+ctl([['team','Koin bersama'],['own','Koin pribadi']],c.coin,'lc')+'</div>'+
+      '<div class="g3">'+ctl([[1,'Rekan 1'],[2,'Rekan 2'],[3,'Rekan 3']],c.maxAg,'lg')+'</div><div class="g2">'+ctl([['team','Koin bersama'],['own','Koin pribadi']],c.coin,'lc')+'</div><div class="g2">'+ctl([['own','3 nyawa/pemain'],['team','Nyawa tim']],c.lives||'own','ll')+'</div>'+
       '<small>Agen dilarang:</small><div class="g4 ag">'+AGL().map(k=>'<button data-a="ban" data-k="'+k+'" class="'+(c.ban.includes(k)?'on':'')+'" style="'+(c.ban.includes(k)?'background:#7a2a2a':'')+'">'+TT[k].n+'</button>').join('')+'</div>'}}
     h+='<h3>Pilihanmu</h3>';
     if(c.mode==='free')h+='<div class="g2">'+ctl([['mc','Jadi MC'],['ag','Jadi Agen']],me.role,'mr')+'</div>';
@@ -7035,8 +7037,8 @@ function render(){
 async function refresh(){try{S.rooms=await N().list(S.pin);if(S.scr==='rooms')render()}catch(e){setMsg(e.message)}}
 H.addEventListener('keydown',e=>{if(e.key==='Enter'){const t=e.target.id;if(t==='hch')act('say',{});else if(t==='hpn')act('pinok',{});else if(t==='hcd')act('joinok',{id:S.sel})}});
 H.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
-  if(d.cd!==undefined){S.cfgNew.diff=+d.cd;render()}else if(d.cm){S.cfgNew.mode=d.cm;render()}else if(d.cg){S.cfgNew.maxAg=+d.cg;render()}else if(d.cp){S.cfgNew.maxp=+d.cp;render()}else if(d.cc){S.cfgNew.coin=d.cc;render()}else if(d.co!==undefined){S.cfgNew.open=+d.co===1;render()}else if(d.cb){const bl=S.cfgNew.ban,i=bl.indexOf(d.cb);if(i>=0)bl.splice(i,1);else bl.push(d.cb);render()}
-  else if(d.ld!==undefined){S.lob.cfg.diff=+d.ld;hostPush()}else if(d.lm){S.lob.cfg.mode=d.lm;hostPush()}else if(d.lg){S.lob.cfg.maxAg=+d.lg;hostPush()}else if(d.lc){S.lob.cfg.coin=d.lc;hostPush()}
+  if(d.cd!==undefined){S.cfgNew.diff=+d.cd;render()}else if(d.cm){S.cfgNew.mode=d.cm;render()}else if(d.cg){S.cfgNew.maxAg=+d.cg;render()}else if(d.cp){S.cfgNew.maxp=+d.cp;render()}else if(d.cc){S.cfgNew.coin=d.cc;render()}else if(d.cl){S.cfgNew.lives=d.cl;render()}else if(d.co!==undefined){S.cfgNew.open=+d.co===1;render()}else if(d.cb){const bl=S.cfgNew.ban,i=bl.indexOf(d.cb);if(i>=0)bl.splice(i,1);else bl.push(d.cb);render()}
+  else if(d.ld!==undefined){S.lob.cfg.diff=+d.ld;hostPush()}else if(d.lm){S.lob.cfg.mode=d.lm;hostPush()}else if(d.lg){S.lob.cfg.maxAg=+d.lg;hostPush()}else if(d.lc){S.lob.cfg.coin=d.lc;hostPush()}else if(d.ll){S.lob.cfg.lives=d.ll;hostPush()}
   else if(d.mr){if(S.lob.pl[S.me.pid].rd)return;sendMe({role:d.mr,ag:[]})}
   else if(d.a)act(d.a,d)});
 async function act(a,d){
@@ -7050,7 +7052,7 @@ async function act(a,d){
     busy=true;setMsg('Memeriksa…');try{if(await N().pin(pn)){S.pin=pn;S.name=nm;ssS('sa_pin',pn);lsS('sa_name',nm);busy=false;await refresh();go('rooms');S.tm.push(setInterval(()=>{if(S.scr==='rooms')refresh()},5000))}else setMsg('PIN salah')}catch(e){setMsg(e.message)}busy=false;return}
   if(a==='ref'){setMsg('Memuat…');await refresh();setMsg('');return}
   if(a==='rooms'){stopT();S.tm.push(setInterval(()=>{if(S.scr==='rooms')refresh()},5000));await refresh();go('rooms');return}
-  if(a==='mk'){S.cfgNew={name:S.name+' room',diff:1,mode:'free',maxAg:3,maxp:4,coin:'team',open:false,ban:[]};go('create');return}
+  if(a==='mk'){S.cfgNew={name:S.name+' room',diff:1,mode:'free',maxAg:3,maxp:4,coin:'team',lives:'own',open:false,ban:[]};go('create');return}
   if(a==='mkok'){const c=Object.assign({},S.cfgNew);c.name=(H.querySelector('#hrn').value||'').trim()||(S.name+' room');c.ban=c.ban.slice();
     busy=true;setMsg('Membuat room…');stopT();try{await createRoom(c)}catch(e){setMsg(e.message)}busy=false;return}
   if(a==='join'){const r=S.rooms.find(x=>x.id===d.id);if(!r)return;
@@ -7123,6 +7125,8 @@ window.netHost=()=>netOn()&&!!window.NET.host;
 window.olN=()=>netOn()?Math.max(1,Math.min(window.NET.n||1,window.NET.alive||window.NET.n||1)):1;
 window.olCnt=()=>{const n=olN();return n>=4?3:n===3?1.75:n===2?1.5:1};
 window.olBoss=()=>{const n=olN();return n>=4?2:n===3?1.5:n===2?1.25:1};
+const teamLives=()=>!!(S.lob&&S.lob.cfg&&S.lob.cfg.lives==='team');
+function hostDown(pid){const n=window.NET;n.lp=(n.lp==null?0:n.lp)-1;let out=false;if(n.lp<0){n.lp=0;out=true}S.ch.send({t:'lp',v:n.lp});if(out){if(pid===S.me.pid){window.NETD=-1;banner('Kuota nyawa tim habis. Kamu menonton rekan')}else S.ch.send({t:'out',pid})}}
 window.NETD=0;const ST={k:0,rv:0},SB={};let snapEvery=.2,lastW=0,TK=0,lpT=0,msTK=0,alT=0,deaths=0,startT=0,sAcc=0,wAcc=0,sq=0,oAcc=0,dFl=0;const REP=new Map(),DB=new Map();
 const ndEl=document.createElement('div');ndEl.style.cssText='position:fixed;left:0;right:0;top:26%;text-align:center;z-index:55;pointer-events:none;color:#fff;font:bold 22px sans-serif;text-shadow:0 2px 6px #000;display:none';document.body.appendChild(ndEl);
 const myD=()=>window.NETD>0?1:window.NETD<0?2:0;
@@ -7139,7 +7143,8 @@ window.netDmg=(e,d,head)=>{const q=DB.get(e.nid)||{n:0,h:0};q.n+=d;if(head)q.h=1
 window.netPHit=(P,q)=>{for(const r of netTargets()){if(!r.alive)continue;if(Math.abs(P.x-r.x)<.6&&Math.abs(P.z-r.z)<.6&&P.y>r.y-.1&&P.y<r.y+1.95){if(!q.spl&&!q.zone)netHurt(r,q.dmg,q.src||'Tembakan musuh');return true}}return false};
 window.netSplash=(P,q)=>{for(const r of netTargets()){if(!r.alive)continue;const d=Math.hypot(P.x-r.x,P.y-(r.y+1),P.z-r.z);if(d<q.spl)netHurt(r,q.flat?q.dmg:Math.round(q.dmg*(1-d/q.spl)+6),q.src||'Ledakan')}};
 window.netDown=()=>{
-  deaths++;const w=[15,25,40][deaths-1];
+  deaths++;
+  if(teamLives()){hp=0;window.NETD=15;if(S.host)hostDown(S.me.pid);else S.ch.send({t:'dn',pid:S.me.pid});banner('Kamu tumbang! Kuota nyawa tim berkurang');try{snd('hurt')}catch(e){}return}const w=[15,25,40][deaths-1];
   if(w){window.NETD=w;banner('Kamu tumbang! Bangkit dalam '+w+' detik');}
   else{window.NETD=-1;banner('Nyawamu habis. Kamu menonton rekan')}
   hp=0;try{snd('hurt')}catch(e){}};
@@ -7178,6 +7183,9 @@ function teamOver(m){
 function gameMsg(m){
   try{switch(m.t){
     case 'rv':if(m.to===S.me.pid&&window.NETD>0){window.NETD=0;hp=60;hurtCD=3;ndEl.style.display='none';banner(m.n+' menghidupkan kamu!')}break;
+    case 'dn':if(S.host)hostDown(m.pid);break;
+    case 'out':if(m.pid===S.me.pid){window.NETD=-1;banner('Kuota nyawa tim habis. Kamu menonton rekan')}break;
+    case 'lp':if(window.NET)window.NET.lp=m.v;break;
     case 'pg':addPing(m);break;
     case 'pi':if(S.host&&S.ch)S.ch.send({t:'po',to:m.pid,ts:m.ts});break;
     case 'po':if(m.to===S.me.pid)window.NETP=Math.round(performance.now()-m.ts);break;
@@ -7196,7 +7204,7 @@ function gameMsg(m){
     case 'over':teamOver(m);break;
     case 'dm':if(S.host)hostDmg(m);break}
   }catch(e){window.__gmErr=(m&&m.t)+': '+(e&&e.stack||e)}}
-const GM=new Set(['pi','po','ms','ct','rv','pg','gift','sb','board','al','es','ek','wv','dis','ph','rew','over','dm']);
+const GM=new Set(['dn','out','lp','pi','po','ms','ct','rv','pg','gift','sb','board','al','es','ek','wv','dis','ph','rew','over','dm']);
 const _netTick0=window.netTick;
 window.netTick=function(dt){
   _netTick0(dt);
@@ -7279,6 +7287,7 @@ function featTick(dt){
   h+=row(mine.n,mine.h,mine.d,0,null);
   for(const id in RM){const r=RM[id];h+=row(r.n,r.h,r.d,r.lost,id)}
   if(rvPid&&RM[rvPid])h+='<div style="color:#e8c070;align-self:center">Menghidupkan '+esc(RM[rvPid].n)+'… '+Math.round((rvT[rvPid]||0)/4*100)+'%</div>';
+  if(teamLives())h+='<div style="align-self:center">❤ Nyawa tim: '+Math.max(0,window.NET.lp||0)+'</div>';
   h+='<div style="align-self:center;opacity:.8">'+(S.host?'📶 host':'📶 '+(window.NETP||'…')+' ms')+'</div>';
   if(h!==hudH){hudH=h;hud.innerHTML=h}hud.style.display='flex'}
 const _nt2=window.netTick;window.netTick=function(dt){_nt2(dt);try{featTick(dt)}catch(e){}};

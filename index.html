@@ -2864,7 +2864,7 @@ function blizHurt(dt){
 const DW={tornado:'🌪 ANGIN TOPAN',fire:'🔥 KEBAKARAN HUTAN',flood:'🌊 BANJIR BANDANG',storm:'⛈ HUJAN BADAI PETIR',blizzard:'❄ BADAI SALJU ABADI'},DH={tornado:'Berlindung di dalam bangunan!',fire:'Menjauh dari hutan, menuju area terbuka!',flood:'Naik ke lantai atas bangunan!',storm:'Jauhi tempat terbuka dan menara!',blizzard:'Gerak dan serangan semua melambat 50%!'};
 function busy(){return wfire.on||floodPh>0||Wc.tor>.3||Wc.st>.4||dis||blizT>0}
 let disWave=-1;const canDis=()=>(!co||cmn)&&started&&!over&&wave>0&&disWave!==wave&&!busy();
-function startWarn(k){if(dis)return;if(window.netHost&&netHost())netDis(k);disWave=wave;dis={k,t:10,ls:-1};if(k==='flood'){wk='deluge';wTimer=16}if(k==='fire'){const sv=cmn&&co?coSw():null;const q=pickSpot(38,65);if(sv)coRs(sv);wfire.px=q[0];wfire.pz=q[1]}}
+function startWarn(k){if(dis)return;disWave=wave;dis={k,t:10,ls:-1};if(k==='flood'){wk='deluge';wTimer=16}if(k==='fire'){const sv=cmn&&co?coSw():null;const q=pickSpot(38,65);if(sv)coRs(sv);wfire.px=q[0];wfire.pz=q[1]}if(window.netHost&&netHost())netDis(k)}
 function updWarn(dt){
   if(!dis)return;dis.t-=dt;const sc=Math.ceil(dis.t),e=$('ev');
   if(sc!==dis.ls&&sc>=0){dis.ls=sc;e.innerHTML='⚠ '+DW[dis.k]+' dalam '+sc+' dtk<br><small style="font-size:.55em;color:#fff">'+DH[dis.k]+'</small>';e.style.opacity=1;if(sc===10||sc===7||sc===4||sc===1)snd('siren')}
@@ -4961,7 +4961,7 @@ function atkUpd(a,dt){
 
 /* ===== adegan kematian bos: slow motion, bos tersungkur, pasukan ikut mati ===== */
 let cineR=0,cineAfter=null,cineName='',cineBn=0;const CINE_LEN=10.4;
-function cineK(){if(cineR<=0)return 1;const el=CINE_LEN-cineR;return el<.4?1-.75*(el/.4):.25}
+function cineK(){if(cineR<=0||(window.netOn&&netOn()))return 1;const el=CINE_LEN-cineR;return el<.4?1-.75*(el/.4):.25}
 function cineTick(rdt){
   cineR-=Math.min(rdt,100)/1000;const el=CINE_LEN-cineR;
   if(!cineBn&&el>=8){cineBn=1;banner('BOS\n'+cineName+'\nTELAH TUMBANG');bt=2*.25}
@@ -6222,10 +6222,10 @@ $('sf').onpointerdown=e=>e.stopPropagation();$('sf').onclick=()=>{fxOn=!fxOn;try
 $('sd').onclick=()=>{toggleMute();$('sd').textContent=mute?'🔇 Suara: Mati':'🔊 Suara: Nyala';$('pmm').textContent=mute?'Suara: Mati':'Suara: Nyala'};
 applyGQ();
 (function loop(t){
-  t=t||performance.now();const need=isPaused()?FRPAUSE:!started?FRMENU:(batt&&!MOB?28:FRMIN);if(t-lastRT<need-1){requestAnimationFrame(loop);return}
+  t=t||performance.now();const need=(isPaused()&&!(window.netOn&&netOn()))?FRPAUSE:!started?FRMENU:(batt&&!MOB?28:FRMIN);if(t-lastRT<need-1){requestAnimationFrame(loop);return}
   const rdt=t-lastRT;lastRT=t;
   if(gq==='auto'&&started&&T>8&&!isPaused()&&rdt<250){fsum+=rdt;fcnt++;if(fcnt>=120){const av=fsum/fcnt;fsum=fcnt=0;if(av>28&&qLv<3){qLv++;goodN=0;setQ(qLv)}else if(av<18.5&&qLv>0&&upN<3){if(++goodN>=4){goodN=0;upN++;qLv--;setQ(qLv)}}else goodN=0}}
-  const paused=isPaused();if(cineR>0&&!paused&&started)cineTick(rdt);
+  const paused=isPaused()&&!(window.netOn&&netOn());if(cineR>0&&!paused&&started)cineTick(rdt);
   const dt=!paused&&started?Math.min((t-t0)/1000,.05)*cineK():0;t0=t;T+=dt;
   pollPad(dt);
   if(started)ctx();shK=lp(shK,pb&&pb.sh?1:0,Math.min(1,dt*3));
@@ -6899,12 +6899,12 @@ function pCount(){return Object.keys(S.lob.pl).length}
 function pubRoom(){const c=S.lob.cfg;return{id:S.room.id,name:c.name,host:S.me.n,diff:c.diff,mode:c.mode,players:pCount(),maxp:c.maxp,locked:!c.open}}
 function allLocked(l){const ids=Object.keys(l.pl);return ids.length>0&&ids.every(i=>l.pl[i].rd)}
 function cdCheck(){
-  if(!S.host||!S.lob||window.NET&&NET.started)return;
+  if(!S.host||!S.lob||S.noCd||window.NET&&NET.started)return;
   const ok=allLocked(S.lob)&&!readyCheck(S.lob).length;
   if(ok&&!S.cdt)cdBegin(false);
   else if(!ok&&S.cdt&&!S.cdF)cdStop()}
 function cdBegin(force){
-  if(S.cdt||!S.host)return;S.cdF=!!force;S.cdn=5;
+  if(S.cdt||!S.host||S.noCd)return;S.cdF=!!force;S.cdn=5;
   S.cdt=setInterval(()=>{if(readyCheck(S.lob).length||(!S.cdF&&!allLocked(S.lob))){cdStop();return}S.cdn--;S.ch.send({t:'cd',n:S.cdn});if(S.cdn<=0){cdStop();act('start',{go:1});return}render()},1000);
   S.ch.send({t:'cd',n:5});render()}
 function cdStop(){if(S.cdt){clearInterval(S.cdt);S.cdt=null}S.cdF=false;S.cdn=0;try{S.ch.send({t:'cd',n:0})}catch(e){}if(!hub.hidden)render()}
@@ -6935,26 +6935,27 @@ async function joinRoom(r,code,pid,patient){
 function startTimers(){
   stopT();
   if(S.host){
-    S.tm.push(setInterval(()=>{const now=Date.now();let ch=0;for(const k of Object.keys(S.lob.pl)){const q=S.lob.pl[k];if(!q.host&&now-q.seen>12000){delete S.lob.pl[k];ch=1}}if(ch&&!hub.hidden)render();S.ch.send({t:'st',lob:S.lob})},2500));
+    S.tm.push(setInterval(()=>{const now=Date.now();let ch=0;for(const k of Object.keys(S.lob.pl)){const q=S.lob.pl[k];if(!q.host&&!S.noCd&&now-q.seen>12000){delete S.lob.pl[k];ch=1}}if(ch&&!hub.hidden)render();S.ch.send({t:'st',lob:S.lob})},2500));
     S.tm.push(setInterval(()=>{N().upsert(S.pin,pubRoom()).catch(()=>{})},10000))}
   else S.tm.push(setInterval(()=>{const m=S.lob&&S.lob.pl[S.me.pid];S.ch.send({t:'upd',pid:S.me.pid,n:S.me.n,role:m?m.role:'mc',ag:m?m.ag:[],rd:m?m.rd:0});if(Date.now()-S.last>12000)bye('Terputus dari host')},3000))}
 function bye(msg){leaveRoom(false);if(hub.hidden){try{banner(msg)}catch(e){}}else{go('rooms');setMsg(msg);stopT();S.tm.push(setInterval(()=>{if(S.scr==='rooms')refresh()},5000));refresh()}}
 function toast(t){S.msg=t}
 function onMsg(m){
   if(!m||!m.t)return;
-  if(m.t==='pos'){remotePos(m);return}
+  if(m.t==='pos'){if(S.host&&S.lob&&S.lob.pl[m.pid])S.lob.pl[m.pid].re=1;remotePos(m);return}
   if(GM.has(m.t)){gameMsg(m);return}
-  if(!S.host&&m.t==='prep'){saveRS();ssS('sa_oseed',String(m.seed));setTimeout(()=>location.reload(),250);return}
+  if(!S.host&&m.t==='prep'){S.ch.send({t:'pa',pid:S.me.pid});if(S.prepd)return;S.prepd=1;saveRS();ssS('sa_oseed',String(m.seed));setTimeout(()=>location.reload(),250);return}
   if(S.host){
     const l=S.lob;if(!l)return;
     if(m.t==='join'){
       if(!l.pl[m.pid]&&pCount()>=l.cfg.maxp){S.ch.send({t:'full',pid:m.pid});return}
       if(!l.pl[m.pid])l.pl[m.pid]={n:String(m.n).slice(0,14),role:l.cfg.mode==='allmc'?'mc':(l.cfg.mode==='onemc'?'ag':'mc'),ag:[],rd:0,seen:Date.now()};
       l.pl[m.pid].seen=Date.now();l.pl[m.pid].re=1;hostPush()}
-    else if(m.t==='upd'){const q=l.pl[m.pid];if(!q)return;q.seen=Date.now();
+    else if(m.t==='upd'){const q=l.pl[m.pid];if(!q)return;q.seen=Date.now();q.re=1;
       const chg=q.role!==m.role||q.rd!==m.rd||JSON.stringify(q.ag)!==JSON.stringify(m.ag);
       if(chg){if(m.role==='mc'||m.role==='ag')q.role=m.role;q.ag=Array.isArray(m.ag)?m.ag.slice(0,3):[];q.rd=m.rd?1:0;hostPush()}}
     else if(m.t==='bye'){if(l.pl[m.pid]){delete l.pl[m.pid];hostPush()}}
+    else if(m.t==='pa'){if(S.acks)S.acks.add(m.pid)}
     else if(m.t==='chat')addChat(m)
   }else{
     if(m.t==='st'){S.last=Date.now();if(m.lob.pl[S.me.pid]){S.lob=m.lob;if(window.NET)window.NET.lob=S.lob;if(S.scr==='lobby')render()}else if(S.lob){bye('Kamu dikeluarkan dari room')}}
@@ -6973,12 +6974,12 @@ function sendMe(patch){/* ubah pilihan sendiri */
 /* ---------- mulai permainan (tahap 1: tiap pemain memulai dunianya sendiri dengan aturan room) ---------- */
 function launch(lob){
   const me=lob.pl[S.me.pid];if(!me)return;
-  const c=lob.cfg;if(window.NET){window.NET.n=Object.keys(lob.pl).length;window.NET.started=true}window.NETD=0;deaths=0;startT=T;clearReps();hub.hidden=true;{const rp=$('rp');if(rp)rp.style.display='none'}
+  S.noCd=0;const c=lob.cfg;if(window.NET){window.NET.n=Object.keys(lob.pl).length;window.NET.started=true}window.NETD=0;deaths=0;startT=T;clearReps();hub.hidden=true;{const rp=$('rp');if(rp)rp.style.display='none'}
   diff=c.diff;document.querySelectorAll('#df button').forEach(x=>x.classList.toggle('on',+x.dataset.d===diff));
   if(me.role==='mc'){mode=me.ag.length?1:0;team.length=0;me.ag.forEach(k=>team.push(k));syncMenu();MSB.click()}
-  else{secOpen();secPick(SECO[12]);const b=TPE.querySelector('[data-t='+me.ag[0]+']');if(b)b.click();MSB.click()}
+  else{cmnBegin();const b=TPE.querySelector('[data-t='+me.ag[0]+']');if(b)b.click();MSB.click()}
   if(netCli()){wAuto=false;tAuto=false;wk='clear'}
-  setTimeout(()=>{try{banner('ONLINE tahap 1: aturan room dipakai, dunia belum tersinkron antar pemain')}catch(e){}},900);
+  setTimeout(()=>{try{banner('ONLINE: '+Object.values(lob.pl).map(q=>q.n).join(', ')+' tersambung')}catch(e){}},900);
 }
 /* ---------- layar ---------- */
 const EYE={hpn:0,hcd:0};
@@ -7061,12 +7062,12 @@ async function act(a,d){
   if(a==='ban'){const c=S.lob.cfg,i=c.ban.indexOf(d.k);if(i>=0)c.ban.splice(i,1);else c.ban.push(d.k);hostPush();return}
   if(a==='pick'){const m=S.lob.pl[S.me.pid];if(m.rd)return;const cap=m.role==='mc'?Math.min(3,S.lob.cfg.maxAg):1,ag=m.ag.slice(),i=ag.indexOf(d.k);
     if(i>=0)ag.splice(i,1);else{if(cap===1)ag.length=0;ag.push(d.k)}sendMe({ag});return}
-  if(a==='rd'){const m=S.lob.pl[S.me.pid];sendMe({rd:m.rd?0:1});return}
+  if(a==='rd'){const m=S.lob.pl[S.me.pid];if(!m.rd&&m.role==='ag'&&!m.ag.length){S.msg='Pilih agen dulu sebelum mengunci';render();return}S.msg='';sendMe({rd:m.rd?0:1});return}
   if(a==='say'){const i=H.querySelector('#hch'),x=(i.value||'').trim();if(!x)return;i.value='';const m={t:'chat',n:S.me.n,x};S.ch.send(m);addChat(m);return}
   if(a==='start'&&!d.go){if(S.cdt){cdStop();return}if(!readyCheck(S.lob).length)cdBegin(true);return}
   if(a==='start'){if(readyCheck(S.lob).length)return;normalize(S.lob);busy=true;setMsg('Menyiapkan dunia bersama…');
     const seed=(window.crypto&&crypto.getRandomValues)?crypto.getRandomValues(new Uint32Array(1))[0]:(Date.now()>>>0);
-    S.ch.send({t:'st',lob:S.lob});S.ch.send({t:'prep',seed});await new Promise(r=>setTimeout(r,900));saveRS();ssS('sa_oseed',String(seed));location.reload();return}
+    S.acks=new Set();S.ch.send({t:'st',lob:S.lob});S.ch.send({t:'prep',seed});{const need=Object.keys(S.lob.pl).filter(i=>i!==S.me.pid).length,t0=Date.now();let rs=0;const rp=setInterval(()=>{if(S.acks.size<need)S.ch.send({t:'prep',seed});if(++rs>40)clearInterval(rp)},400);while(S.acks.size<need&&Date.now()-t0<12000)await new Promise(r=>setTimeout(r,150));clearInterval(rp)}await new Promise(r=>setTimeout(r,600));saveRS();ssS('sa_oseed',String(seed));location.reload();return}
   if(a==='leave'){leaveRoom(true);await refresh();stopT();S.tm.push(setInterval(()=>{if(S.scr==='rooms')refresh()},5000));go('rooms');return}
 }
 async function doJoin(r,code){busy=true;setMsg('Menghubungkan…');S.denied=null;stopT();try{await joinRoom(r,code)}catch(e){leaveRoom(false);S.sel=null;await refresh();S.tm.push(setInterval(()=>{if(S.scr==='rooms')refresh()},5000));go('rooms');setMsg(e.message)}busy=false}
@@ -7076,11 +7077,11 @@ async function resume(R){
   try{
     if(R.host){
       S.me={pid:R.pid,n:S.name};S.host=true;S.code=R.code;S.room={id:R.id};S.lob=R.lob;
-      for(const k in S.lob.pl){const q=S.lob.pl[k];q.seen=Date.now();q.re=q.host?1:0}
+      S.noCd=1;for(const k in S.lob.pl){const q=S.lob.pl[k];q.seen=Date.now();q.re=q.host?1:0;q.rd=0}
       S.ch=await N().chan(chName(R.id,R.code),onMsg);await N().upsert(S.pin,pubRoom());
       window.NET={room:S.room,me:S.me,host:true,lob:S.lob,ch:S.ch};startTimers();
-      const t0=Date.now(),iv=setInterval(()=>{const ids=Object.keys(S.lob.pl),all=ids.every(i=>S.lob.pl[i].re);
-        if(all||Date.now()-t0>25000){clearInterval(iv);for(const i of ids)if(!S.lob.pl[i].re)delete S.lob.pl[i];normalize(S.lob);S.ch.send({t:'start',lob:S.lob});launch(S.lob)}},500)}
+      const t0=Date.now(),iv=setInterval(()=>{const ids=Object.keys(S.lob.pl),all=ids.every(i=>S.lob.pl[i].re);if(!hub.hidden)H.innerHTML='<h2>Menyambung kembali…</h2><small>Memuat dunia bersama</small><div>'+ids.map(i=>'<div class="pl"><b>'+(S.lob.pl[i].re?'✅':'⌛')+'</b><span>'+esc(S.lob.pl[i].n)+'</span><span></span></div>').join('')+'</div><small>Menunggu semua pemain tersambung (maks 40 detik)</small>';
+        if(all||Date.now()-t0>40000){clearInterval(iv);for(const i of ids)if(!S.lob.pl[i].re)delete S.lob.pl[i];normalize(S.lob);S.ch.send({t:'start',lob:S.lob});launch(S.lob)}},500)}
     else{await joinRoom({id:R.id,locked:!!R.code},R.code,R.pid,true);H.innerHTML='<h2>Menyambung kembali…</h2><small>Menunggu semua pemain siap</small>'}
   }catch(e){go('rooms');setMsg('Gagal menyambung kembali: '+e.message)}
 }
@@ -7131,7 +7132,7 @@ function onAl(m){const now=Date.now(),have=new Set();
   for(const a of m.L){const k=m.pid+':'+a[0];have.add(k);let x=PX.get(k);if(!x){x={rp:1,pid:m.pid,ai:a[0],alive:true,hid:false,x:0,y:0,z:0,seen:now};PX.set(k,x)}x.x=a[1];x.y=a[2];x.z=a[3];x.seen=now;x.alive=true}
   for(const [k,x] of PX)if(x.pid===m.pid&&!have.has(k)){x.alive=false;PX.delete(k)}}
 window.netHurt=(t,n,src)=>{if(S.ch)S.ch.send({t:'ph',pid:t.pid,ai:t.ai,n:Math.round(n),src:src||'Serangan musuh'})};
-window.netDis=k=>{if(S.ch)S.ch.send({t:'dis',k})};
+window.netDis=k=>{if(S.ch)S.ch.send({t:'dis',k,px:k==='fire'?wfire.px:undefined,pz:k==='fire'?wfire.pz:undefined})};
 window.netKill=e=>{if(S.ch)S.ch.send({t:'ek',id:e.nid})};
 window.netDmg=(e,d,head)=>{const q=DB.get(e.nid)||{n:0,h:0};q.n+=d;if(head)q.h=1;DB.set(e.nid,q);e.fl=.12};
 window.netPHit=(P,q)=>{for(const r of netTargets()){if(!r.alive)continue;if(Math.abs(P.x-r.x)<.6&&Math.abs(P.z-r.z)<.6&&P.y>r.y-.1&&P.y<r.y+1.95){if(!q.spl&&!q.zone)netHurt(r,q.dmg,q.src||'Tembakan musuh');return true}}return false};
@@ -7177,13 +7178,13 @@ function gameMsg(m){
     case 'es':if(!S.host)onSnap(m);break;
     case 'ek':if(!S.host)repKill(m.id);break;
     case 'wv':if(!S.host)onWv(m);break;
-    case 'dis':if(!S.host&&!dis)startWarn(m.k);break;
+    case 'dis':if(!S.host&&!dis){startWarn(m.k);if(m.px!==undefined){wfire.px=m.px;wfire.pz=m.pz}}break;
     case 'ph':if(m.pid===S.me.pid&&!over){if(m.ai===undefined||m.ai===null){if(!window.NETD)hurt(m.n,0,m.src)}else if(m.ai===-1){if(co&&co.mcAlive)coMcHurt(m.n,0,m.src)}else{const a=allies[m.ai];if(a&&a.alive)hurtAlly(a,m.n,m.src)}}break;
     case 'al':if(S.host)onAl(m);break;
     case 'rew':if(m.pid===S.me.pid){coins+=m.c|0;score+=m.s|0}break;
     case 'over':teamOver(m);break;
     case 'dm':if(S.host)hostDmg(m);break}
-  }catch(e){}}
+  }catch(e){window.__gmErr=(m&&m.t)+': '+(e&&e.stack||e)}}
 const GM=new Set(['al','es','ek','wv','dis','ph','rew','over','dm']);
 const _netTick0=window.netTick;
 window.netTick=function(dt){

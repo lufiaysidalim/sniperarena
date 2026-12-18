@@ -322,6 +322,8 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 - **Terputus:** karakter pemain yang terputus ditahan 60 detik (tidak bisa diserang, tidak dihitung dalam skala musuh); jika tersambung kembali ia lanjut, jika tidak dikeluarkan.
 - **Papan skor** pemain muncul di akhir permainan (kill, skor, koin, jumlah menghidupkan rekan, jumlah tumbang).
 - **Lobi:** tiap agen diberi ikon peran (🛡 tank, ✚ penyembuh, ⚔ penyerang, ✦ dukungan) dan ada ringkasan komposisi tim dengan peringatan bila belum ada penyembuh atau tank.
+- **Ringan:** host hanya mengirim musuh dalam radius 200 m dari pemain mana pun, dengan laju adaptif (5 / 3 / 2,5 kali per detik menurut jumlah musuh) dan angka dipadatkan. Salinan musuh jauh dianimasikan lebih jarang dan disembunyikan di atas 210 m. Pesan jaringan dikurangi agar aman di batas gratis Supabase. Panel tim menampilkan ping (📶 ms).
+- **Seru:** bonus koin tim tiap gelombang baru (15 + 2 × nomor gelombang), bonus tiap kelipatan 25 kill tim, +50 koin dan +100 skor untuk yang menghidupkan rekan, chat dalam game (tekan Enter, Esc untuk batal), dan 🏆 untuk pemain terbaik di papan skor.
 - **Belum ada:** migrasi host, kuota nyawa tim bersama, dan masuk kembali ke permainan yang sedang berjalan setelah halaman dimuat ulang.
 - **Pengaturan server:** jalankan `supabase_setup.sql` di Supabase, lalu isi `SB_URL` dan `SB_KEY` di kode game.
 

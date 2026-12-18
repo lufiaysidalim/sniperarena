@@ -7123,7 +7123,7 @@ window.netHost=()=>netOn()&&!!window.NET.host;
 window.olN=()=>netOn()?Math.max(1,Math.min(window.NET.n||1,window.NET.alive||window.NET.n||1)):1;
 window.olCnt=()=>{const n=olN();return n>=4?3:n===3?1.75:n===2?1.5:1};
 window.olBoss=()=>{const n=olN();return n>=4?2:n===3?1.5:n===2?1.25:1};
-window.NETD=0;const ST={k:0,rv:0},SB={};let alT=0,deaths=0,startT=0,sAcc=0,wAcc=0,sq=0,oAcc=0,dFl=0;const REP=new Map(),DB=new Map();
+window.NETD=0;const ST={k:0,rv:0},SB={};let snapEvery=.2,lastW=0,TK=0,lpT=0,msTK=0,alT=0,deaths=0,startT=0,sAcc=0,wAcc=0,sq=0,oAcc=0,dFl=0;const REP=new Map(),DB=new Map();
 const ndEl=document.createElement('div');ndEl.style.cssText='position:fixed;left:0;right:0;top:26%;text-align:center;z-index:55;pointer-events:none;color:#fff;font:bold 22px sans-serif;text-shadow:0 2px 6px #000;display:none';document.body.appendChild(ndEl);
 const myD=()=>window.NETD>0?1:window.NETD<0?2:0;
 const PX=new Map();
@@ -7134,7 +7134,7 @@ function onAl(m){const now=Date.now(),have=new Set();
   for(const [k,x] of PX)if(x.pid===m.pid&&!have.has(k)){x.alive=false;PX.delete(k)}}
 window.netHurt=(t,n,src)=>{if(S.ch)S.ch.send({t:'ph',pid:t.pid,ai:t.ai,n:Math.round(n),src:src||'Serangan musuh'})};
 window.netDis=k=>{if(S.ch)S.ch.send({t:'dis',k,px:k==='fire'?wfire.px:undefined,pz:k==='fire'?wfire.pz:undefined})};
-let credPid=null;window.netKill=e=>{if(S.ch)S.ch.send({t:'ek',id:e.nid});if(!credPid)ST.k++};
+let credPid=null;window.netKill=e=>{if(S.ch)S.ch.send({t:'ek',id:e.nid});if(!credPid)ST.k++;TK++;if(TK-msTK>=25){msTK=TK-TK%25;const m={t:'ms',k:msTK,c:20+Math.min(60,olN()*10)};S.ch.send(m);coins+=m.c;banner('🔥 Tim '+m.k+' kill! Bonus '+m.c+' koin')}};
 window.netDmg=(e,d,head)=>{const q=DB.get(e.nid)||{n:0,h:0};q.n+=d;if(head)q.h=1;DB.set(e.nid,q);e.fl=.12};
 window.netPHit=(P,q)=>{for(const r of netTargets()){if(!r.alive)continue;if(Math.abs(P.x-r.x)<.6&&Math.abs(P.z-r.z)<.6&&P.y>r.y-.1&&P.y<r.y+1.95){if(!q.spl&&!q.zone)netHurt(r,q.dmg,q.src||'Tembakan musuh');return true}}return false};
 window.netSplash=(P,q)=>{for(const r of netTargets()){if(!r.alive)continue;const d=Math.hypot(P.x-r.x,P.y-(r.y+1),P.z-r.z);if(d<q.spl)netHurt(r,q.flat?q.dmg:Math.round(q.dmg*(1-d/q.spl)+6),q.src||'Ledakan')}};
@@ -7148,16 +7148,16 @@ function repUpd(e,dt){
   e.x+=(e.tx-e.x)*k;e.y+=(e.ty-e.y)*k;e.z+=(e.tz-e.z)*k;let dw=e.tw-e.g.rotation.y;dw=Math.atan2(Math.sin(dw),Math.cos(dw));e.g.rotation.y+=dw*k;
   e.g.position.set(e.x,e.y,e.z);if(e.hpMax)e.hp=Math.max(1,e.hpMax*e.hpf);e.fl=Math.max(0,(e.fl||0)-dt);
   if(e.mat&&e.mat.emissive)e.mat.emissive.setRGB(e.fl*5,e.fl*1.4,e.fl*.8);
-  const mv=Math.min(1,Math.hypot(e.x-ox,e.z-oz)/Math.max(dt,.001)/4);try{animE(e,ET[e.type],mv,dt)}catch(er){}}
+  e.g.visible=true;const dd=Math.hypot(e.x-p.x,e.z-p.z);if(dd>210){e.g.visible=false;return}e.af=(e.af||0)+1;if(dd>70&&(e.af&3))return;const mv=Math.min(1,Math.hypot(e.x-ox,e.z-oz)/Math.max(dt,.001)/4);try{animE(e,ET[e.type],mv,dt*(dd>70?4:1))}catch(er){}}
 window.repUpd=repUpd;
 function mkRep(a){
-  const [id,tk,x,y,z,w,hr,b,bw,sub,el]=a;let e=null;
+  let [id,tk,x,y,z,w,hr,b,bw,sub,el]=a;let e=null;
   try{if(b){e=mkBossE(BOSSW[cwv(bw)],bw,1,sub?1:0)}else e=spawnTok(tk,!!el&&!((VAR[tk]||[0,{}])[1].el))}catch(er){e=null}
   if(!e)return null;
-  e.nrep=1;e.nid=id;e.x=x;e.y=y;e.z=z;e.tx=x;e.ty=y;e.tz=z;e.tw=w;e.hpf=hr/1000;e.g.position.set(x,y,z);e.g.rotation.y=w;e.rs=Date.now();e.aw=0;REP.set(id,e);return e}
+  x/=10;y/=10;z/=10;w/=100;e.nrep=1;e.nid=id;e.x=x;e.y=y;e.z=z;e.tx=x;e.ty=y;e.tz=z;e.tw=w;e.hpf=hr/1000;e.g.position.set(x,y,z);e.g.rotation.y=w;e.rs=Date.now();e.aw=0;REP.set(id,e);return e}
 function onSnap(m){
   for(const a of m.L){let e=REP.get(a[0]);if(!e){e=mkRep(a);if(!e)continue}
-    e.tx=a[2];e.ty=a[3];e.tz=a[4];e.tw=a[5];e.hpf=a[6]/1000;e.rs=Date.now()}}
+    e.tx=a[2]/10;e.ty=a[3]/10;e.tz=a[4]/10;e.tw=a[5]/100;e.hpf=a[6]/1000;e.rs=Date.now()}}
 function repKill(id){
   const e=REP.get(id);if(!e)return;REP.delete(id);e.dead=1;
   let i=enemies.indexOf(e);if(i>=0)enemies.splice(i,1);
@@ -7179,6 +7179,10 @@ function gameMsg(m){
   try{switch(m.t){
     case 'rv':if(m.to===S.me.pid&&window.NETD>0){window.NETD=0;hp=60;hurtCD=3;ndEl.style.display='none';banner(m.n+' menghidupkan kamu!')}break;
     case 'pg':addPing(m);break;
+    case 'pi':if(S.host&&S.ch)S.ch.send({t:'po',to:m.pid,ts:m.ts});break;
+    case 'po':if(m.to===S.me.pid)window.NETP=Math.round(performance.now()-m.ts);break;
+    case 'ms':coins+=m.c|0;banner('🔥 Tim '+m.k+' kill! Bonus '+m.c+' koin');break;
+    case 'ct':feed(m.n,m.x);break;
     case 'gift':if(m.to===S.me.pid){coins+=m.c|0;banner(m.n+' mengirim '+m.c+' koin')}break;
     case 'sb':if(S.host)SB[m.pid]=m;break;
     case 'board':showBoard(m.L);break;
@@ -7192,7 +7196,7 @@ function gameMsg(m){
     case 'over':teamOver(m);break;
     case 'dm':if(S.host)hostDmg(m);break}
   }catch(e){window.__gmErr=(m&&m.t)+': '+(e&&e.stack||e)}}
-const GM=new Set(['rv','pg','gift','sb','board','al','es','ek','wv','dis','ph','rew','over','dm']);
+const GM=new Set(['pi','po','ms','ct','rv','pg','gift','sb','board','al','es','ek','wv','dis','ph','rew','over','dm']);
 const _netTick0=window.netTick;
 window.netTick=function(dt){
   _netTick0(dt);
@@ -7205,8 +7209,11 @@ window.netTick=function(dt){
       const al=Object.values(RM).find(r=>r.d===0);if(al){p.x=al.x+2;p.z=al.z+2;p.y=al.y+.5}}
     else ndEl.style.display='none';
     if(S.host){
-      sAcc+=dt;if(sAcc>=.2){sAcc=0;const L=[];
-        for(const e of enemies){if(e.dead||e.eco||e.fa||e.nrep||!e.nid)continue;L.push([e.nid,e.tok||e.type,+e.x.toFixed(1),+e.y.toFixed(1),+e.z.toFixed(1),+e.g.rotation.y.toFixed(2),Math.round(1000*Math.max(0,e.hp)/(e.hpMax||e.hp||1)),e.boss?1:0,e.bw||0,e.sub?1:0,e.el?1:0])}
+      sAcc+=dt;if(sAcc>=snapEvery){sAcc=0;const L=[],cx=[p,...Object.values(RM).filter(r=>!r.lost)];
+        for(const e of enemies){if(e.dead||e.eco||e.fa||e.nrep||!e.nid)continue;
+          if(!e.boss){let nr=false;for(const c of cx)if(Math.abs(c.x-e.x)<200&&Math.abs(c.z-e.z)<200){nr=true;break}if(!nr)continue}
+          L.push([e.nid,e.tok||e.type,Math.round(e.x*10),Math.round(e.y*10),Math.round(e.z*10),Math.round(e.g.rotation.y*100),Math.round(1000*Math.max(0,e.hp)/(e.hpMax||e.hp||1)),e.boss?1:0,e.bw||0,e.sub?1:0,e.el?1:0])}
+        snapEvery=L.length>120?.4:L.length>60?.3:.2;
         S.ch.send({t:'es',q:++sq,L})}
       wAcc+=dt;if(wAcc>=1){wAcc=0;S.ch.send({t:'wv',w:wave,nt:Math.round(nextT),c:calm?1:0,tod:+tod.toFixed(3),wk});
         oAcc++;if(oAcc>=1&&T-startT>12&&!over){const mcs=Object.keys(S.lob.pl).filter(i=>S.lob.pl[i].role==='mc');let tot=0,alv=0;
@@ -7214,8 +7221,8 @@ window.netTick=function(dt){
           if(tot>0&&alv===0){const msg='Tim gugur di gelombang '+wave+', skor '+score;S.ch.send({t:'over',msg});teamOver({msg})}}}}
     else{
       /* kirim damage ke host tiap 0.1 dtk */
-      alT=(alT||0)+dt;if(alT>=.35){alT=0;const L=[];allies.forEach((q,i)=>{if(q.alive&&q.tt.targ&&!q.arm)L.push([i,+q.x.toFixed(1),+q.y.toFixed(1),+q.z.toFixed(1)])});if(co&&co.mcAlive&&co.mcHide<=0)L.push([-1,+co.mc.x.toFixed(1),+co.mc.y.toFixed(1),+co.mc.z.toFixed(1)]);S.ch.send({t:'al',pid:S.me.pid,L})}
-      dFl+=dt;if(dFl>=.1&&DB.size){dFl=0;const L=[];for(const [id,q] of DB)L.push([id,+q.n.toFixed(1),q.h]);DB.clear();S.ch.send({t:'dm',pid:S.me.pid,L})}
+      alT=(alT||0)+dt;if(alT>=.5){alT=0;const L=[];allies.forEach((q,i)=>{if(q.alive&&q.tt.targ&&!q.arm)L.push([i,+q.x.toFixed(1),+q.y.toFixed(1),+q.z.toFixed(1)])});if(co&&co.mcAlive&&co.mcHide<=0)L.push([-1,+co.mc.x.toFixed(1),+co.mc.y.toFixed(1),+co.mc.z.toFixed(1)]);S.ch.send({t:'al',pid:S.me.pid,L})}
+      dFl+=dt;if(dFl>=.2&&DB.size){dFl=0;const L=[];for(const [id,q] of DB)L.push([id,+q.n.toFixed(1),q.h]);DB.clear();S.ch.send({t:'dm',pid:S.me.pid,L})}
       const now=Date.now();for(const [id,e] of REP)if(now-e.rs>2500){REP.delete(id);try{SCN.remove(e.g)}catch(er){}const i=enemies.indexOf(e);if(i>=0)enemies.splice(i,1)}}
   }catch(e){}
 };
@@ -7225,6 +7232,12 @@ window.roleIc=k=>ROLE[k]||'⚔';
 function compHtml(l){const c={'🛡':0,'✚':0,'⚔':0,'✦':0};for(const id in l.pl)for(const k of l.pl[id].ag||[])c[roleIc(k)]++;
   const tot=c['🛡']+c['✚']+c['⚔']+c['✦'];
   return '<small>Komposisi tim: 🛡 tank '+c['🛡']+' · ✚ penyembuh '+c['✚']+' · ⚔ penyerang '+c['⚔']+' · ✦ dukungan '+c['✦']+'</small>'+(tot>0&&!c['✚']?'<small style="color:#e8c070">⚠ Belum ada penyembuh (MEDIKA atau MBAHAKA)</small>':'')+(tot>0&&!c['🛡']?'<small style="color:#e8c070">⚠ Belum ada tank penahan</small>':'')}
+const cf=document.createElement('div');cf.style.cssText='position:fixed;left:8px;bottom:150px;z-index:31;font:13px sans-serif;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none;max-width:40vw';document.body.appendChild(cf);
+const ci=document.createElement('input');ci.maxLength=100;ci.placeholder='Pesan tim (Enter kirim, Esc batal)';ci.style.cssText='position:fixed;left:8px;bottom:120px;z-index:72;width:min(320px,60vw);display:none;padding:6px;border-radius:6px;border:1px solid #555;background:#101810;color:#fff';document.body.appendChild(ci);
+function feed(n,x){const d=document.createElement('div');d.textContent=n+': '+x;d.style.cssText='background:rgba(0,0,0,.45);padding:2px 6px;border-radius:4px;margin-top:2px';cf.appendChild(d);while(cf.children.length>5)cf.removeChild(cf.firstChild);setTimeout(()=>{try{cf.removeChild(d)}catch(e){}},9000)}
+addEventListener('keydown',e=>{if(!netOn()||!started||over)return;
+  if(e.target===ci){if(e.key==='Enter'){const x=ci.value.trim();ci.value='';ci.style.display='none';ci.blur();if(x){S.ch.send({t:'ct',n:S.me.n,x});feed(S.me.n,x)}}else if(e.key==='Escape'){ci.value='';ci.style.display='none';ci.blur()}e.stopPropagation();return}
+  if(e.key==='Enter'&&!typing(e)){e.preventDefault();try{document.exitPointerLock()}catch(er){}ci.style.display='block';ci.focus()}},true);
 const PCOL=[0x40ff80,0x40c0ff,0xffd040,0xff60c0];
 const PNG=[];
 function addPing(m){
@@ -7237,7 +7250,7 @@ window.netPing=()=>{if(!netOn()||!S.ch||over)return;const d=34,x=p.x-Math.sin(p.
 window.netGift=pid=>{if(!netOn()||!S.ch||coins<100)return;coins-=100;S.ch.send({t:'gift',to:pid,n:S.me.n,c:100});banner('Kamu mengirim 100 koin')};
 function showBoard(L){
   try{let h='<table style="margin:8px auto;border-collapse:collapse;font-size:14px"><tr><th style="padding:2px 8px;text-align:left">Pemain</th><th>Kill</th><th>Skor</th><th>Koin</th><th>Hidupkan</th><th>Tumbang</th></tr>';
-    for(const q of L)h+='<tr><td style="padding:2px 8px;text-align:left">'+esc(q.n)+'</td><td>'+q.k+'</td><td>'+q.s+'</td><td>'+q.c+'</td><td>'+q.rv+'</td><td>'+q.dn+'</td></tr>';
+    for(const q of L)h+='<tr><td style="padding:2px 8px;text-align:left">'+(q===L[0]?'🏆 ':'')+esc(q.n)+'</td><td>'+q.k+'</td><td>'+q.s+'</td><td>'+q.c+'</td><td>'+q.rv+'</td><td>'+q.dn+'</td></tr>';
     h+='</table>';let b=$('onb');if(!b){b=document.createElement('div');b.id='onb';b.style.cssText='position:fixed;left:50%;bottom:6%;transform:translateX(-50%);z-index:70;background:rgba(10,14,8,.92);border:2px solid #3a4a2a;border-radius:8px;padding:8px 12px;color:#fff;text-align:center;font:14px sans-serif;max-width:92vw';document.body.appendChild(b)}
     b.innerHTML='<b>Papan Skor Tim</b>'+h;b.style.display='block'}catch(e){}}
 /* HUD tim */
@@ -7245,7 +7258,7 @@ const hud=document.createElement('div');hud.id='onh';hud.style.cssText='position
 const hbtn='background:#222a30;border:1px solid #555;border-radius:6px;color:#fff;padding:3px 6px;font-size:12px;cursor:pointer';
 hud.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ping)netPing();else if(b.dataset.gift)netGift(b.dataset.gift)});
 addEventListener('keydown',e=>{if(typeof typing==='function'&&typing(e))return;if(e.code==='KeyN'&&netOn()&&started&&!over)netPing()});
-let hAcc=0,rvT={},rvPid=null;
+let hAcc=0,rvT={},rvPid=null,hudH='';
 function featTick(dt){
   const on=window.NET&&NET.started&&S.ch&&!over;
   if(!on){hud.style.display='none';const b=$('onb');if(b&&!over)b.style.display='none';
@@ -7256,7 +7269,9 @@ function featTick(dt){
   if(S.host){let a=0;const pl=S.lob.pl;for(const id in pl){const q=pl[id];if(id===S.me.pid){if(q.role==='ag'||window.NETD>=0)a++}else{const r=RM[id];if(!r||!r.lost&&(q.role==='ag'||r.d!==2))a++}}window.NET.alive=Math.max(1,a)}
   /* hidupkan rekan yang tumbang */
   let near=null;if(window.NETD===0&&hp>0)for(const id in RM){const r=RM[id];if(r.d===1&&!r.lost&&Math.hypot(r.x-p.x,r.z-p.z)<3&&Math.abs(r.y-p.y)<3){near=id;break}}
-  if(near){rvT[near]=(rvT[near]||0)+dt;rvPid=near;if(rvT[near]>=4){rvT[near]=0;ST.rv++;S.ch.send({t:'rv',to:near,n:S.me.n});banner('Kamu menghidupkan '+RM[near].n)}}else{rvT={};rvPid=null}
+  if(near){rvT[near]=(rvT[near]||0)+dt;rvPid=near;if(rvT[near]>=4){rvT[near]=0;ST.rv++;coins+=50;score+=100;S.ch.send({t:'rv',to:near,n:S.me.n});banner('Kamu menghidupkan '+RM[near].n+' (+50 koin)')}}else{rvT={};rvPid=null}
+  if(wave>lastW){if(lastW>0){const c=15+wave*2;coins+=c;banner('Gelombang '+wave+' · bonus tim +'+c+' koin')}lastW=wave}
+  lpT+=dt;if(lpT>=3){lpT=0;if(!S.host)S.ch.send({t:'pi',pid:S.me.pid,ts:performance.now()})}
   hAcc+=dt;if(hAcc<.25)return;hAcc=0;
   let h='<button data-ping="1" style="'+hbtn+'">📍 Ping (N)</button>';
   const mine={n:S.me.n,h:Math.round(hp),d:myD(),me:1};
@@ -7264,7 +7279,8 @@ function featTick(dt){
   h+=row(mine.n,mine.h,mine.d,0,null);
   for(const id in RM){const r=RM[id];h+=row(r.n,r.h,r.d,r.lost,id)}
   if(rvPid&&RM[rvPid])h+='<div style="color:#e8c070;align-self:center">Menghidupkan '+esc(RM[rvPid].n)+'… '+Math.round((rvT[rvPid]||0)/4*100)+'%</div>';
-  hud.innerHTML=h;hud.style.display='flex'}
+  h+='<div style="align-self:center;opacity:.8">'+(S.host?'📶 host':'📶 '+(window.NETP||'…')+' ms')+'</div>';
+  if(h!==hudH){hudH=h;hud.innerHTML=h}hud.style.display='flex'}
 const _nt2=window.netTick;window.netTick=function(dt){_nt2(dt);try{featTick(dt)}catch(e){}};
 /* setelah kalah/ulang, menu awal permainan tidak boleh muncul: kembali ke lobi room */
 new MutationObserver(()=>{const mn=$('mn');if(mn&&!mn.hidden)backLobby()}).observe($('mn'),{attributes:true,attributeFilter:['hidden']});

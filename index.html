@@ -246,6 +246,8 @@ html:not(.pc) #pad #r2{grid-template-columns:repeat(2,38px);gap:4px}html:not(.pc
 <div id="ip" class="pn" hidden><div id="iph"><button id="ipp" type="button" aria-label="Sebelumnya">◀</button><div id="ipm"><h2 id="ipt"></h2><small id="ipd"></small></div><button id="ipn" type="button" aria-label="Berikutnya">▶</button><button id="ipx" type="button" aria-label="Tutup">✕</button></div><div id="ipb"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+/* sedang mengetik di kolom isian: tombol game tidak diproses, huruf biasa */
+const typing=e=>{const t=e.target;return !!t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)};
 /* benih dunia: peta dibuat dari benih supaya simpanan permainan bisa memuat peta yang sama */
 const ORND=Math.random;let WSEED=0,PEND=null;
 try{const q=localStorage.getItem('sa_pend');if(q){localStorage.removeItem('sa_pend');PEND=JSON.parse(localStorage.getItem('sa_slot'+q)||'null');if(PEND&&PEND.seed)WSEED=PEND.seed>>>0}}catch(e){}
@@ -3656,7 +3658,7 @@ function bgRevert(a){
   a.tf=0;a.hpMax=60;a.hp=Math.max(a.alive?1:0,a.hp/2);a.pri=undefined;a.gC.visible=true;a.gH.visible=false;
   if(a.alive){burst(V3(a.x,a.y+1,a.z),0x9aff80,.8);banner('BUNGLO kembali menjadi bunglon')}
 }
-addEventListener('keydown',e=>{if((e.code==='KeyB'||e.code==='KeyK')&&typeof started!=='undefined'&&started)abStart(e.code==='KeyK'?1:0)});
+addEventListener('keydown',e=>{if(typing(e))return;if((e.code==='KeyB'||e.code==='KeyK')&&typeof started!=='undefined'&&started)abStart(e.code==='KeyK'?1:0)});
 
 const ALT=['wolf','tiger','bear','eagle','croc','were','snake','lion','bat'],ANM=['wolf','tiger','bear','eagle','croc','snake','lion','bat'],GHN=['kunti','pocong','shade','gendruwo','gendboss','banaspati','gbana'];
 function alapWh(dt){
@@ -5333,7 +5335,7 @@ function coTick(dt){
   }else if(agA&&agA.type==='rocky'){p.x=lp(p.x,m.x+1.2,Math.min(1,dt*4));p.z=lp(p.z,m.z+1.2,Math.min(1,dt*4));p.y=m.y+1.2;p.vy=0}
   const b=$('cosk');if(b&&agA&&COSK[agA.type]){const n=$('cosn');let cd=co.skCD;if(agA.type==='roboto')cd=co.mcAr>0?0:arCD;if(n)n.textContent=cd>0?Math.ceil(cd):'';b.style.opacity=cd>0?.5:1;b.style.outline=(((agA.type==='mbah'&&dis&&!co.mbPress)||(agA.type==='disar'&&busy())))?'3px solid #ff4a3a':''}
 }
-addEventListener('keydown',e=>{if(co&&e.code==='KeyK')coSkill()});
+addEventListener('keydown',e=>{if(typing(e))return;if(co&&e.code==='KeyK')coSkill()});
 
 /* ===== jadwal gelombang 5 (tiap 4 mnt) dan bencana (tiap 4 mnt, selang 2 mnt) ===== */
 function coEn(){return enemies.some(e=>!e.dead&&!e.eco)}
@@ -5885,7 +5887,7 @@ let tpDP=0,tpDY=0,tps=false,mvN=0,amC='',sitK=0,runLock=false;$('am').onclick=to
 function togglePOV(){tps=!tps;$('pv').textContent=tps?'🧍 POV: Tubuh':'👁 POV: Mata';banner(tps?'POV tubuh (3rd person)':'POV mata')}
 $('pv').onclick=e=>{e.preventDefault();togglePOV()};$('pv').onpointerdown=e=>e.stopPropagation();
 addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(typing(e)||e.ctrlKey||e.metaKey||e.altKey)return;
   const c=e.code;
   if(c in KM){K[KM[c]]=1;e.preventDefault();hint.style.opacity=0;return}
   if(c==='Space'){e.preventDefault();hint.style.opacity=0;if(!e.repeat){K.fire=1;shoot()}return}
@@ -6607,7 +6609,7 @@ function ipShow(i){
 }
 function ipToggle(){IP.hidden=!IP.hidden;if(!IP.hidden){ipShow(ipI);try{JS.reset()}catch(e){}}}
 $('ib').onclick=ipToggle;$('ipx').onclick=ipToggle;$('ipp').onclick=()=>ipShow(ipI-1);$('ipn').onclick=()=>ipShow(ipI+1);
-addEventListener('keydown',e=>{if(IP.hidden)return;if(e.key==='ArrowRight')ipShow(ipI+1);else if(e.key==='ArrowLeft')ipShow(ipI-1);else if(e.key==='Escape')ipToggle()});
+addEventListener('keydown',e=>{if(typing(e)||IP.hidden)return;if(e.key==='ArrowRight')ipShow(ipI+1);else if(e.key==='ArrowLeft')ipShow(ipI-1);else if(e.key==='Escape')ipToggle()});
 
 /* ================= PETA PENUH (ketuk bagian tengah radar) ================= */
 const FM=$('fm'),FC=$('fmc'),fmx=FC.getContext('2d');let fmBase=null;
@@ -6656,7 +6658,7 @@ function fmToggle(){
 }
 $('rd').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;if(Math.hypot(dx,dy)<.34)fmToggle()});
 FM.addEventListener('click',fmToggle);
-addEventListener('keydown',e=>{if(e.code==='KeyN'&&started)fmToggle();else if(e.code==='Escape'&&!FM.hidden)FM.hidden=true});
+addEventListener('keydown',e=>{if(typing(e))return;if(e.code==='KeyN'&&started)fmToggle();else if(e.code==='Escape'&&!FM.hidden)FM.hidden=true});
 /* ================= MENU, SIMPAN & BUKA PERMAINAN ================= */
 const NSLOT=3,SLKEY=i=>'sa_slot'+i;
 function slotGet(i){try{return JSON.parse(localStorage.getItem(SLKEY(i))||'null')}catch(e){return null}}

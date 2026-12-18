@@ -315,7 +315,14 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 - **Toko, info, dan menu jeda tidak menjeda game di mode online:** dunia terus berjalan walau host (atau pemain mana pun) membuka menu; slow-motion sinematik juga dimatikan.
 - **Tema gelombang** di mode online hanya berupa notifikasi (tanpa pop-up dan tanpa menjeda host).
 - **Sasaran musuh dan bos:** semua pemain beserta agen-agennya (bukan hanya host). Bantingan area bos juga mengenai semua pemain di jangkauan.
-- **Belum ada:** hidupkan kembali oleh rekan, penanganan khusus MC yang terputus (saat ini avatar hilang setelah 12 detik), migrasi host, dan pembagian koin tim.
+- **Hidupkan kembali:** rekan yang berdiri dalam jarak 3 m dari pemain tumbang selama 4 detik akan menghidupkannya (darah 60%), tanpa menunggu waktu tumbang habis. Nyawa yang sudah terpakai tidak kembali.
+- **Skala musuh mengikuti pemain yang masih hidup:** pemain yang gugur permanen atau terputus tidak dihitung, sehingga gelombang berikutnya menyesuaikan.
+- **Ping:** tekan N atau tombol 📍 di panel tim untuk menandai lokasi (tiang berwarna dan nama selama 10 detik, terlihat semua pemain).
+- **Panel tim:** menampilkan nama, darah, dan status (⬇ tumbang, ☠ gugur, 📡 terputus) tiap pemain, plus tombol 🪙100 untuk mengirim 100 koin ke rekan (koin tetap pribadi).
+- **Terputus:** karakter pemain yang terputus ditahan 60 detik (tidak bisa diserang, tidak dihitung dalam skala musuh); jika tersambung kembali ia lanjut, jika tidak dikeluarkan.
+- **Papan skor** pemain muncul di akhir permainan (kill, skor, koin, jumlah menghidupkan rekan, jumlah tumbang).
+- **Lobi:** tiap agen diberi ikon peran (🛡 tank, ✚ penyembuh, ⚔ penyerang, ✦ dukungan) dan ada ringkasan komposisi tim dengan peringatan bila belum ada penyembuh atau tank.
+- **Belum ada:** migrasi host, kuota nyawa tim bersama, dan masuk kembali ke permainan yang sedang berjalan setelah halaman dimuat ulang.
 - **Pengaturan server:** jalankan `supabase_setup.sql` di Supabase, lalu isi `SB_URL` dan `SB_KEY` di kode game.
 
 ## Daftar Agen AI (lengkap)

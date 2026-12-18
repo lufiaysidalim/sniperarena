@@ -6802,6 +6802,230 @@ function cgShow(){
 $('cgn').onclick=()=>{$('cg').hidden=true;$('cgc').innerHTML='';$('vc').hidden=false;snd('chime')};
 
 rolePop();
+/* ===== ONLINE (tahap 1): layar awal, PIN, daftar room, kode join, lobi ===== */
+const SB_URL='https://eficdnenuhdbvjuecvtf.supabase.co',SB_KEY='sb_publishable_v3d54ow_H3Xj8m3jd7B3IA_c_aXsmtk';/* isi dari Supabase: Project URL dan anon/publishable key */
+(function(){
+const DIFN=['Mudah','Normal','Susah'],MODN={free:'Bebas',allmc:'Semua MC',onemc:'1 MC + agen'},MODD={free:'Tiap pemain bebas memilih MC atau agen',allmc:'Semua pemain jadi MC dengan rekan AI sendiri',onemc:'Satu pemain jadi MC, pemain lain memerankan agen pendamping'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid=n=>{let s='';const c='abcdefghjkmnpqrstuvwxyz23456789';for(let i=0;i<n;i++)s+=c[Math.floor(Math.random()*c.length)];return s};
+const uid=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():rid(8)+'-'+rid(4)+'-'+rid(4)+'-'+rid(12);
+const lsG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const ssG=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},ssS=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
+const AGL=()=>TTK.filter(k=>!TT[k].aio);
+/* ---------- penghubung jaringan (Supabase, atau tiruan lokal untuk uji) ---------- */
+let sb=null;
+const NS={
+  async init(){if(sb)return;if(!SB_URL||!SB_KEY)throw new Error('Server online belum diatur');
+    if(!window.supabase)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=()=>no(new Error('Gagal memuat pustaka Supabase'));document.head.appendChild(s)});
+    sb=window.supabase.createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:20}}})},
+  async pin(p){await this.init();const r=await sb.rpc('check_pin',{p});if(r.error)throw new Error(r.error.message);return r.data===true},
+  async list(p){await this.init();const r=await sb.rpc('list_rooms',{p});if(r.error)throw new Error(r.error.message);return r.data||[]},
+  async upsert(p,o){await this.init();const r=await sb.rpc('upsert_room',{p,r_id:o.id,r_name:o.name,r_host:o.host,r_diff:o.diff,r_mode:o.mode,r_players:o.players,r_maxp:o.maxp,r_locked:o.locked});if(r.error)throw new Error(r.error.message)},
+  async close(p,id){await this.init();await sb.rpc('close_room',{p,r_id:id})},
+  async chan(name,on){await this.init();const c=sb.channel(name,{config:{broadcast:{self:false}}});c.on('broadcast',{event:'m'},m=>on(m.payload));
+    await new Promise((ok,no)=>{let d=0;c.subscribe(s=>{if(d)return;if(s==='SUBSCRIBED'){d=1;ok()}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'||s==='CLOSED'){d=1;no(new Error('Gagal terhubung ke channel room'))}})});
+    return{send:o=>c.send({type:'broadcast',event:'m',payload:o}),close:()=>{try{sb.removeChannel(c)}catch(e){}}}}
+};
+const NM={ /* tiruan lokal: antar halaman di browser yang sama (untuk uji) */
+  async pin(p){return p==='1234'},
+  _g(){try{return JSON.parse(lsG('mock_rooms')||'{}')}catch(e){return{}}},
+  async list(p){if(p!=='1234')throw new Error('PIN salah');const g=this._g(),o=[];for(const k in g)if(Date.now()-g[k].upd<30000)o.push(g[k]);return o},
+  async upsert(p,o){const g=this._g();g[o.id]=Object.assign({},o,{upd:Date.now()});lsS('mock_rooms',JSON.stringify(g))},
+  async close(p,id){const g=this._g();delete g[id];lsS('mock_rooms',JSON.stringify(g))},
+  async chan(name,on){const c=new BroadcastChannel('mk:'+name);c.onmessage=e=>on(e.data);return{send:o=>c.postMessage(o),close:()=>c.close()}}
+};
+const N=()=>window.NET_MOCK?NM:NS;
+/* ---------- tampilan ---------- */
+const st=document.createElement('style');
+st.textContent='#hub{position:fixed;inset:0;z-index:60;background:#0a0d08;display:grid;place-items:center;overflow:auto;color:var(--ink,#e8ecd8);font-family:inherit}#hub[hidden]{display:none}'+
+'#hub .hp{width:min(600px,94vw);max-height:94vh;overflow:auto;box-sizing:border-box;background:rgba(14,18,12,.96);border:3px solid var(--edge,#3a4a2a);border-radius:10px;padding:14px;display:grid;gap:8px;text-align:center}'+
+'#hub h2{margin:0;font-size:22px}#hub h3{margin:4px 0 0;font-size:15px;text-align:left}#hub small{opacity:.8}#hub p{margin:0}'+
+'#hub button,#hub input,#hub select{font:inherit;color:var(--ink,#e8ecd8);background:#262d33;border:2px solid var(--edge,#3a4a2a);border-radius:8px;padding:9px;box-sizing:border-box}'+
+'#hub button.on{background:#3b6a3a}#hub button:disabled{opacity:.4}#hub input{width:100%;text-align:center;background:#161b12}'+
+'#hub .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}#hub .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#hub .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#hub .g4 button,#hub .g3 button,#hub .g2 button{font-size:13px;padding:7px 3px}'+
+'#hub .big{font-size:20px;padding:16px}#hub .rm{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;background:#1c2226;border-radius:8px;padding:8px}#hub .rm b{font-size:15px}'+
+'#hub .pl{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;text-align:left;background:#1c2226;border-radius:8px;padding:6px 8px;font-size:14px}#hub .pl i{font-style:normal;font-size:12px;opacity:.85}'+
+'#hub .code{font-size:26px;letter-spacing:4px;font-weight:bold;color:#ffd24a;background:#161b12;border-radius:8px;padding:6px}#hub .msg{min-height:18px;color:#ffb070;font-size:13px}'+
+'#hub .chat{height:96px;overflow:auto;text-align:left;background:#161b12;border-radius:8px;padding:6px;font-size:13px}#hub .chip.x{background:#5a2a2a}#hub .ag button{text-align:center}';
+document.head.appendChild(st);
+const hub=document.createElement('div');hub.id='hub';document.body.appendChild(hub);
+const H=document.createElement('div');H.className='hp';hub.appendChild(H);
+const S={pin:ssG('sa_pin')||'',name:lsG('sa_name')||'',msg:'',scr:'home',rooms:[],room:null,lob:null,me:null,host:false,code:'',ch:null,tm:[],chat:[],last:0,sel:null};
+let busy=false;
+function setMsg(t){S.msg=t;const m=H.querySelector('.msg');if(m)m.textContent=t}
+function go(s){S.scr=s;S.msg='';render()}
+function stopT(){S.tm.forEach(clearInterval);S.tm=[]}
+function leaveRoom(notify){
+  stopT();
+  if(S.ch){try{if(S.host)S.ch.send({t:'close'});else if(notify)S.ch.send({t:'bye',pid:S.me.pid})}catch(e){}try{S.ch.close()}catch(e){}S.ch=null}
+  if(S.host&&S.room){N().close(S.pin,S.room.id).catch(()=>{})}
+  S.room=null;S.lob=null;S.host=false;S.chat=[];S.sel=null;window.NET=null}
+/* ---------- aturan lobi (dijalankan oleh host) ---------- */
+function normalize(l){
+  const c=l.cfg,ids=Object.keys(l.pl);let mcSeen=false;const used=new Set();
+  for(const id of ids){const q=l.pl[id];
+    if(c.mode==='allmc')q.role='mc';
+    else if(c.mode==='onemc'){if(q.role==='mc'){if(mcSeen)q.role='ag';else mcSeen=true}}
+    else if(q.role!=='mc')q.role='ag';
+    const cap=q.role==='mc'?Math.min(3,c.maxAg):1,keep=[];
+    for(const k of (q.ag||[])){if(!TT[k]||TT[k].aio||c.ban.includes(k)||used.has(k)||keep.length>=cap)continue;used.add(k);keep.push(k)}
+    q.ag=keep}
+  return l}
+function readyCheck(l){
+  const ids=Object.keys(l.pl),mc=ids.filter(i=>l.pl[i].role==='mc').length,msgs=[];
+  if(ids.length<1)msgs.push('Belum ada pemain');
+  for(const i of ids){const q=l.pl[i];if(q.role==='ag'&&!q.ag.length)msgs.push(q.n+' belum memilih agen');if(!q.host&&!q.rd)msgs.push(q.n+' belum siap')}
+  if(l.cfg.mode==='onemc'&&mc!==1)msgs.push('Harus ada tepat 1 MC (sekarang '+mc+')');
+  return msgs}
+function pCount(){return Object.keys(S.lob.pl).length}
+function pubRoom(){const c=S.lob.cfg;return{id:S.room.id,name:c.name,host:S.me.n,diff:c.diff,mode:c.mode,players:pCount(),maxp:c.maxp,locked:!c.open}}
+function hostPush(){normalize(S.lob);S.ch.send({t:'st',lob:S.lob});render()}
+function chName(id,code){return 'r.'+id+'.'+code}
+/* ---------- host ---------- */
+async function createRoom(cfg){
+  const id=uid(),code=cfg.open?'':String(100000+Math.floor(Math.random()*900000));
+  S.me={pid:rid(8),n:S.name};S.host=true;S.code=code;S.room={id};
+  S.lob={cfg,pl:{}};S.lob.pl[S.me.pid]={n:S.name,role:cfg.mode==='allmc'?'mc':'mc',ag:[],rd:1,host:1,seen:Date.now()};
+  normalize(S.lob);
+  S.ch=await N().chan(chName(id,code),onMsg);
+  await N().upsert(S.pin,pubRoom());
+  S.tm.push(setInterval(()=>{const now=Date.now();let ch=0;for(const k of Object.keys(S.lob.pl)){const q=S.lob.pl[k];if(!q.host&&now-q.seen>12000){delete S.lob.pl[k];ch=1}}if(ch)render();S.ch.send({t:'st',lob:S.lob})},2500));
+  S.tm.push(setInterval(()=>{N().upsert(S.pin,pubRoom()).catch(()=>{})},10000));
+  window.NET={room:S.room,me:S.me,host:true,lob:S.lob,ch:S.ch};
+  go('lobby')}
+/* ---------- pemain ---------- */
+async function joinRoom(r,code){
+  S.me={pid:rid(8),n:S.name};S.host=false;S.code=code;S.room={id:r.id};S.lob=null;
+  S.ch=await N().chan(chName(r.id,code),onMsg);
+  let tries=0;S.last=Date.now();
+  await new Promise((ok,no)=>{
+    const iv=setInterval(()=>{if(S.lob){clearInterval(iv);ok();return}if(S.denied){clearInterval(iv);no(new Error(S.denied));return}
+      if(++tries>7){clearInterval(iv);no(new Error(r.locked?'Kode salah, atau host sudah tidak aktif':'Host tidak menjawab'));return}
+      S.ch.send({t:'join',pid:S.me.pid,n:S.me.n})},900);
+    S.ch.send({t:'join',pid:S.me.pid,n:S.me.n})});
+  S.tm.push(setInterval(()=>{const m=S.lob&&S.lob.pl[S.me.pid];S.ch.send({t:'upd',pid:S.me.pid,n:S.me.n,role:m?m.role:'mc',ag:m?m.ag:[],rd:m?m.rd:0});if(Date.now()-S.last>12000){toast('Terputus dari host');leaveRoom(false);go('rooms')}},3000));
+  window.NET={room:S.room,me:S.me,host:false,lob:S.lob,ch:S.ch};
+  go('lobby')}
+function toast(t){S.msg=t}
+function onMsg(m){
+  if(!m||!m.t)return;
+  if(S.host){
+    const l=S.lob;if(!l)return;
+    if(m.t==='join'){
+      if(!l.pl[m.pid]&&pCount()>=l.cfg.maxp){S.ch.send({t:'full',pid:m.pid});return}
+      if(!l.pl[m.pid])l.pl[m.pid]={n:String(m.n).slice(0,14),role:l.cfg.mode==='allmc'?'mc':(l.cfg.mode==='onemc'?'ag':'mc'),ag:[],rd:0,seen:Date.now()};
+      l.pl[m.pid].seen=Date.now();hostPush()}
+    else if(m.t==='upd'){const q=l.pl[m.pid];if(!q)return;q.seen=Date.now();
+      const chg=q.role!==m.role||q.rd!==m.rd||JSON.stringify(q.ag)!==JSON.stringify(m.ag);
+      if(chg){if(m.role==='mc'||m.role==='ag')q.role=m.role;q.ag=Array.isArray(m.ag)?m.ag.slice(0,3):[];q.rd=m.rd?1:0;hostPush()}}
+    else if(m.t==='bye'){if(l.pl[m.pid]){delete l.pl[m.pid];hostPush()}}
+    else if(m.t==='chat')addChat(m)
+  }else{
+    if(m.t==='st'){S.last=Date.now();if(m.lob.pl[S.me.pid]){S.lob=m.lob;if(window.NET)window.NET.lob=S.lob;if(S.scr==='lobby')render()}else if(S.lob){toast('Kamu dikeluarkan dari room');leaveRoom(false);go('rooms')}}
+    else if(m.t==='full'&&m.pid===S.me.pid)S.denied='Room sudah penuh';
+    else if(m.t==='kick'&&m.pid===S.me.pid){toast('Kamu dikeluarkan oleh host');leaveRoom(false);go('rooms')}
+    else if(m.t==='close'){toast('Host menutup room');leaveRoom(false);go('rooms')}
+    else if(m.t==='start'){launch(m.lob)}
+    else if(m.t==='chat')addChat(m)}
+}
+function addChat(m){S.chat.push({n:m.n,x:String(m.x).slice(0,120)});if(S.chat.length>40)S.chat.shift();const c=H.querySelector('.chat');if(c){c.innerHTML=chatHtml();c.scrollTop=1e9}}
+const chatHtml=()=>S.chat.map(c=>'<div><b>'+esc(c.n)+':</b> '+esc(c.x)+'</div>').join('');
+function sendMe(patch){/* ubah pilihan sendiri */
+  const m=S.lob.pl[S.me.pid];Object.assign(m,patch);
+  if(S.host)hostPush();else{S.ch.send({t:'upd',pid:S.me.pid,n:S.me.n,role:m.role,ag:m.ag,rd:m.rd});render()}}
+/* ---------- mulai permainan (tahap 1: tiap pemain memulai dunianya sendiri dengan aturan room) ---------- */
+function launch(lob){
+  const me=lob.pl[S.me.pid];if(!me)return;
+  const c=lob.cfg;stopT();hub.hidden=true;
+  diff=c.diff;document.querySelectorAll('#df button').forEach(x=>x.classList.toggle('on',+x.dataset.d===diff));
+  if(me.role==='mc'){mode=me.ag.length?1:0;team.length=0;me.ag.forEach(k=>team.push(k));syncMenu();MSB.click()}
+  else{secOpen();secPick(SECO[12]);const b=TPE.querySelector('[data-t='+me.ag[0]+']');if(b)b.click();MSB.click()}
+  window.NET&&(window.NET.started=true);
+  setTimeout(()=>{try{banner('ONLINE tahap 1: aturan room dipakai, dunia belum tersinkron antar pemain')}catch(e){}},900);
+}
+/* ---------- layar ---------- */
+function ctl(opts,cur,attr){return opts.map(o=>'<button data-'+attr+'="'+o[0]+'" class="'+(String(cur)===String(o[0])?'on':'')+'">'+o[1]+'</button>').join('')}
+function render(){
+  const s=S.scr;let h='';
+  if(s==='home'){
+    h='<h2>Sniper Arena</h2><p><small>Pilih cara bermain</small></p><button class="big" data-a="off">OFFLINE</button><button class="big" data-a="on">ONLINE</button><small>OFFLINE: bermain sendiri seperti biasa. ONLINE: bermain bersama pemain lain di room.</small>'}
+  else if(s==='pin'){
+    h='<h2>ONLINE</h2><p><small>Masukkan PIN untuk masuk dan nama pemainmu</small></p><input id="hnm" maxlength="14" placeholder="Nama pemain" value="'+esc(S.name)+'"><input id="hpn" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" value="">'+
+    '<div class="msg">'+esc(S.msg)+'</div><button data-a="pinok">MASUK</button><button data-a="home">KEMBALI</button>'}
+  else if(s==='rooms'){
+    h='<h2>Daftar Room</h2><p><small>Halo, '+esc(S.name)+'</small></p>';
+    if(!S.rooms.length)h+='<small>Belum ada room. Buat room baru!</small>';
+    for(const r of S.rooms)h+='<div class="rm"><b>'+(r.locked?'🔒 ':'')+esc(r.name)+'</b><button data-a="join" data-id="'+esc(r.id)+'">GABUNG</button><small>Host '+esc(r.host)+' · '+DIFN[r.diff]+' · '+(MODN[r.mode]||r.mode)+' · '+r.players+'/'+r.maxp+'</small><span></span></div>'+(S.sel===r.id?'<div class="g2"><input id="hcd" inputmode="numeric" maxlength="6" placeholder="Kode room"><button data-a="joinok" data-id="'+esc(r.id)+'">MASUK</button></div>':'');
+    h+='<div class="msg">'+esc(S.msg)+'</div><div class="g2"><button data-a="ref">🔄 Muat ulang</button><button data-a="mk">+ BUAT ROOM</button></div><button data-a="home">KEMBALI</button>'}
+  else if(s==='create'){
+    const c=S.cfgNew;
+    h='<h2>Buat Room</h2><input id="hrn" maxlength="22" placeholder="Nama room" value="'+esc(c.name)+'"><h3>Tingkat kesulitan</h3><div class="g3">'+ctl([[0,'MUDAH'],[1,'NORMAL'],[2,'SUSAH']],c.diff,'cd')+'</div>'+
+    '<h3>Peran pemain</h3><div class="g3">'+ctl([['free','Bebas'],['allmc','Semua MC'],['onemc','1 MC + agen']],c.mode,'cm')+'</div><small>'+MODD[c.mode]+'</small>'+
+    '<h3>Rekan/agen yang boleh dibawa per pemain</h3><div class="g3">'+ctl([[1,'1'],[2,'2'],[3,'3']],c.maxAg,'cg')+'</div>'+
+    '<h3>Maksimal pemain</h3><div class="g3">'+ctl([[2,'2'],[3,'3'],[4,'4']],c.maxp,'cp')+'</div>'+
+    '<h3>Koin</h3><div class="g2">'+ctl([['team','Bersama tim'],['own','Pribadi']],c.coin,'cc')+'</div>'+
+    '<h3>Akses</h3><div class="g2">'+ctl([[0,'🔒 Pakai kode'],[1,'Terbuka']],c.open?1:0,'co')+'</div>'+
+    '<div class="msg">'+esc(S.msg)+'</div><button data-a="mkok">BUAT</button><button data-a="rooms">BATAL</button>'}
+  else if(s==='lobby'){
+    const l=S.lob,c=l.cfg,me=l.pl[S.me.pid],ids=Object.keys(l.pl),mine=me.ag||[];
+    h='<h2>'+esc(c.name)+'</h2>'+(S.code?'<div class="code">'+S.code+'</div><small>Kode join · bagikan ke temanmu</small>':'<small>Room terbuka (tanpa kode)</small>')+
+    '<small>'+DIFN[c.diff]+' · '+MODN[c.mode]+' · maks '+c.maxAg+' rekan/pemain · koin '+(c.coin==='team'?'bersama':'pribadi')+' · '+ids.length+'/'+c.maxp+' pemain</small>';
+    for(const id of ids){const q=l.pl[id];h+='<div class="pl"><b>'+(q.host?'👑':q.rd?'✅':'⌛')+'</b><span>'+esc(q.n)+' <i>· '+(q.role==='mc'?'MC':'Agen')+(q.ag.length?' · '+q.ag.map(k=>TT[k].n).join(', '):'')+'</i></span>'+(S.host&&!q.host?'<button class="chip x" data-a="kick" data-id="'+id+'">✕</button>':'<span></span>')+'</div>'}
+    if(S.host){
+      h+='<h3>Pengaturan host</h3><div class="g3">'+ctl([[0,'MUDAH'],[1,'NORMAL'],[2,'SUSAH']],c.diff,'ld')+'</div><div class="g3">'+ctl([['free','Bebas'],['allmc','Semua MC'],['onemc','1 MC + agen']],c.mode,'lm')+'</div>'+
+      '<div class="g3">'+ctl([[1,'Rekan 1'],[2,'Rekan 2'],[3,'Rekan 3']],c.maxAg,'lg')+'</div><div class="g2">'+ctl([['team','Koin bersama'],['own','Koin pribadi']],c.coin,'lc')+'</div>'+
+      '<small>Agen dilarang (ketuk untuk larang/izinkan):</small><div class="g4 ag">'+AGL().map(k=>'<button data-a="ban" data-k="'+k+'" class="'+(c.ban.includes(k)?'on':'')+'" style="'+(c.ban.includes(k)?'background:#7a2a2a':'')+'">'+TT[k].n+'</button>').join('')+'</div>'}
+    h+='<h3>Pilihanmu</h3>';
+    if(c.mode==='free')h+='<div class="g2">'+ctl([['mc','Jadi MC'],['ag','Jadi Agen']],me.role,'mr')+'</div>';
+    else h+='<small>Peran: '+(me.role==='mc'?'MC':'Agen pendamping')+(c.mode==='onemc'&&me.role==='ag'?' (tekan "Jadi MC" bila slot MC kosong)':'')+'</small>'+(c.mode==='onemc'?'<div class="g2">'+ctl([['mc','Jadi MC'],['ag','Jadi Agen']],me.role,'mr')+'</div>':'');
+    const cap=me.role==='mc'?Math.min(3,c.maxAg):1,taken=new Set();for(const id of ids)if(id!==S.me.pid)l.pl[id].ag.forEach(k=>taken.add(k));
+    h+='<small>'+(me.role==='mc'?'Rekan AI yang kamu bawa ('+mine.length+'/'+cap+')':'Agen yang kamu mainkan ('+mine.length+'/1)')+'</small><div class="g4 ag">'+AGL().map(k=>{const on=mine.includes(k),dis=!on&&(c.ban.includes(k)||taken.has(k)||mine.length>=cap);return '<button data-a="pick" data-k="'+k+'" class="'+(on?'on':'')+'"'+(dis?' disabled':'')+'>'+TT[k].n+'</button>'}).join('')+'</div>';
+    if(!S.host)h+='<button data-a="rd" class="'+(me.rd?'on':'')+'">'+(me.rd?'✅ SIAP (ketuk untuk batal)':'⌛ TANDAI SIAP')+'</button>';
+    h+='<div class="chat">'+chatHtml()+'</div><div class="g2" style="grid-template-columns:1fr auto"><input id="hch" maxlength="120" placeholder="Obrolan"><button data-a="say">Kirim</button></div>';
+    const need=S.host?readyCheck(l):[];
+    if(S.host)h+='<small>'+(need.length?esc(need[0]):'Semua siap')+'</small><button data-a="start"'+(need.length?' disabled':'')+'>MULAI PERMAINAN</button>';else h+='<small>Menunggu host memulai…</small>';
+    h+='<div class="msg">'+esc(S.msg)+'</div><button data-a="leave">KELUAR ROOM</button>'}
+  const kf=H.querySelector('#hch'),kv=kf?kf.value:'',kfoc=kf&&document.activeElement===kf,hcd=H.querySelector('#hcd'),hv=hcd?hcd.value:'',hfoc=hcd&&document.activeElement===hcd,hrn=H.querySelector('#hrn'),rv=hrn?hrn.value:'',rf=hrn&&document.activeElement===hrn;
+  H.innerHTML=h;
+  const k2=H.querySelector('#hch');if(k2&&kv){k2.value=kv;if(kfoc)k2.focus()}const h2=H.querySelector('#hcd');if(h2&&hv){h2.value=hv;if(hfoc)h2.focus()}const r2=H.querySelector('#hrn');if(r2&&rv&&s==='create'){r2.value=rv;if(rf)r2.focus()}
+  const cb=H.querySelector('.chat');if(cb)cb.scrollTop=1e9}
+async function refresh(){try{S.rooms=await N().list(S.pin);if(S.scr==='rooms')render()}catch(e){setMsg(e.message)}}
+H.addEventListener('keydown',e=>{if(e.key==='Enter'){const t=e.target.id;if(t==='hch')act('say',{});else if(t==='hpn')act('pinok',{});else if(t==='hcd')act('joinok',{id:S.sel})}});
+H.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.cd!==undefined){S.cfgNew.diff=+d.cd;render()}else if(d.cm){S.cfgNew.mode=d.cm;render()}else if(d.cg){S.cfgNew.maxAg=+d.cg;render()}else if(d.cp){S.cfgNew.maxp=+d.cp;render()}else if(d.cc){S.cfgNew.coin=d.cc;render()}else if(d.co!==undefined){S.cfgNew.open=+d.co===1;render()}
+  else if(d.ld!==undefined){S.lob.cfg.diff=+d.ld;hostPush()}else if(d.lm){S.lob.cfg.mode=d.lm;hostPush()}else if(d.lg){S.lob.cfg.maxAg=+d.lg;hostPush()}else if(d.lc){S.lob.cfg.coin=d.lc;hostPush()}
+  else if(d.mr){sendMe({role:d.mr,ag:[]})}
+  else if(d.a)act(d.a,d)});
+async function act(a,d){
+  if(busy)return;
+  if(a==='off'){hub.hidden=true;return}
+  if(a==='on'){go('pin');return}
+  if(a==='home'){go('home');return}
+  if(a==='pinok'){const nm=(H.querySelector('#hnm').value||'').trim(),pn=(H.querySelector('#hpn').value||'').trim();
+    if(nm.length<2){setMsg('Nama minimal 2 huruf');return}if(!pn){setMsg('Masukkan PIN');return}
+    busy=true;setMsg('Memeriksa…');try{if(await N().pin(pn)){S.pin=pn;S.name=nm;ssS('sa_pin',pn);lsS('sa_name',nm);busy=false;await refresh();go('rooms');S.tm.push(setInterval(()=>{if(S.scr==='rooms')refresh()},5000))}else setMsg('PIN salah')}catch(e){setMsg(e.message)}busy=false;return}
+  if(a==='ref'){setMsg('Memuat…');await refresh();setMsg('');return}
+  if(a==='rooms'){stopT();S.tm.push(setInterval(()=>{if(S.scr==='rooms')refresh()},5000));await refresh();go('rooms');return}
+  if(a==='mk'){S.cfgNew={name:S.name+' room',diff:1,mode:'free',maxAg:3,maxp:4,coin:'team',open:false};go('create');return}
+  if(a==='mkok'){const c=Object.assign({},S.cfgNew);c.name=(H.querySelector('#hrn').value||'').trim()||(S.name+' room');c.ban=[];
+    busy=true;setMsg('Membuat room…');stopT();try{await createRoom(c)}catch(e){setMsg(e.message)}busy=false;return}
+  if(a==='join'){const r=S.rooms.find(x=>x.id===d.id);if(!r)return;
+    if(r.locked){S.sel=r.id;render();const i=H.querySelector('#hcd');if(i)i.focus()}else await doJoin(r,'');return}
+  if(a==='joinok'){const r=S.rooms.find(x=>x.id===d.id);const cd=((H.querySelector('#hcd')||{}).value||'').trim();if(!r)return;if(!cd){setMsg('Masukkan kode room');return}await doJoin(r,cd);return}
+  if(!S.lob)return;
+  if(a==='kick'){S.ch.send({t:'kick',pid:d.id});delete S.lob.pl[d.id];hostPush();return}
+  if(a==='ban'){const c=S.lob.cfg,i=c.ban.indexOf(d.k);if(i>=0)c.ban.splice(i,1);else c.ban.push(d.k);hostPush();return}
+  if(a==='pick'){const m=S.lob.pl[S.me.pid],cap=m.role==='mc'?Math.min(3,S.lob.cfg.maxAg):1,ag=m.ag.slice(),i=ag.indexOf(d.k);
+    if(i>=0)ag.splice(i,1);else{if(cap===1)ag.length=0;ag.push(d.k)}sendMe({ag});return}
+  if(a==='rd'){const m=S.lob.pl[S.me.pid];sendMe({rd:m.rd?0:1});return}
+  if(a==='say'){const i=H.querySelector('#hch'),x=(i.value||'').trim();if(!x)return;i.value='';const m={t:'chat',n:S.me.n,x};S.ch.send(m);addChat(m);return}
+  if(a==='start'){if(readyCheck(S.lob).length)return;normalize(S.lob);S.ch.send({t:'start',lob:S.lob});const l=S.lob;S.ch.send({t:'st',lob:l});launch(l);return}
+  if(a==='leave'){leaveRoom(true);await refresh();stopT();S.tm.push(setInterval(()=>{if(S.scr==='rooms')refresh()},5000));go('rooms');return}
+}
+async function doJoin(r,code){busy=true;setMsg('Menghubungkan…');S.denied=null;stopT();try{await joinRoom(r,code)}catch(e){leaveRoom(false);S.sel=null;await refresh();S.tm.push(setInterval(()=>{if(S.scr==='rooms')refresh()},5000));go('rooms');setMsg(e.message)}busy=false}
+window.hubOnline={S,render,act,leaveRoom};
+render();
+})();
 
 </script>
 </body>

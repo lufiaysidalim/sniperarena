@@ -295,6 +295,18 @@ Peringkat ini penilaian saya dari angka di kode dan hasil simulasi: kontribusi d
 | 29 | LUNA | Kucing kecil: 3 damage per 3 dtk (tiap kena damage naik 5% dan gerak 3% berlipat, maks 50 tumpukan), gerak 60%, darah 50%. Pasif Tanda Pemburu: musuh yang ditandai menerima +25% damage dari semua sumber (unik). | 20, jika sering kena beruntun | Tetap 29 | Mudah |
 | 30 | CABBAGE | Tank penahan: kubis kecil 3 damage per 3 dtk (20 m, darah 40). Saat mati berubah jadi kobis raksasa 30 dtk (6 damage per 1,5 dtk, 38 m, darah 160); waktu habis = kembali kecil seketika, gugur sungguhan hanya jika darah raksasa habis. Darah dasar kecil turun 10% tiap mati. | 21, jika sering jadi raksasa | Tetap 30 | Sedang |
 
+## Online (tahap 1: lobi dan room)
+Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan **ONLINE**.
+
+- **Masuk online:** isi nama pemain dan **PIN**. PIN disimpan di database Supabase milikmu dan diperiksa oleh server, bukan di kode game. Ganti PIN dengan `update app_cfg set v = '654321' where k = 'pin';` di SQL Editor Supabase.
+- **Daftar room:** menampilkan nama room, host, kesulitan, aturan peran, dan jumlah pemain. Ikon gembok berarti room pakai kode.
+- **Kode join:** tiap room baru mendapat kode 6 angka yang hanya diketahui host dan orang yang diberi tahu. Kode salah berarti tidak bisa masuk. Host bisa memilih room terbuka tanpa kode.
+- **Buat room (pengaturan host):** tingkat kesulitan, aturan peran (Bebas, Semua MC, atau 1 MC + agen pendamping), jumlah rekan/agen per pemain (1–3), maksimal pemain (2–4), koin bersama atau pribadi, serta daftar agen yang dilarang. Pengaturan bisa diubah host selama di lobi.
+- **Lobi:** daftar pemain dengan peran dan agen pilihannya, tanda siap, obrolan teks, dan tombol keluarkan pemain untuk host. Satu agen hanya boleh dipilih satu pemain dalam satu room. Pemain peran agen memainkan satu agen; pemain MC membawa rekan AI sebanyak batas room.
+- **Mulai:** host bisa memulai bila semua siap dan aturan terpenuhi (mode 1 MC + agen butuh tepat 1 MC).
+- **Batas tahap 1:** setelah mulai, tiap pemain menjalankan dunianya sendiri dengan aturan room. Dunia, musuh, dan tembakan belum tersinkron antar pemain; itu tahap berikutnya.
+- **Pengaturan server:** jalankan `supabase_setup.sql` di Supabase, lalu isi `SB_URL` dan `SB_KEY` di kode game.
+
 ## Daftar Agen AI (lengkap)
 
 Ada 30 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUSTANG, AURIX, BUNGLO, GAJARA, WEBRA, SPIKO, MYKRO) hanya boleh satu, dan tombol kemampuannya dipakai bersama (kiri granat ledak, atau tombol B).

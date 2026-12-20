@@ -332,6 +332,27 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 - **Belum ada:** migrasi host (host keluar = permainan berakhir) dan masuk kembali ke permainan yang sedang berjalan setelah halaman dimuat ulang.
 - **Pengaturan server:** jalankan `supabase_setup.sql` di Supabase, lalu isi `SB_URL` dan `SB_KEY` di kode game.
 
+## Bangunan Lebih Lega dan Gerak Anti-Macet
+
+- **Bangunan:** tinggi tiap lantai 4,6 m (langit-langit bersih 4,3 m), pintu standar 3,4 m lebar x 4,1 m tinggi, tangga 2,6 m lebar dengan 10 anak tangga. Gudang dan lumbung punya pintu lebih lebar lagi. Lubang plafon di atas tangga diperpanjang di sisi bawah supaya agen tinggi tidak membentur plafon. Agen besar seperti Brutus (monster) dan Matengga bisa masuk lewat pintu dan naik tangga di semua bangunan.
+- **Bos dan musuh raksasa** (misalnya Oars, Gendboss) tetap terlalu besar untuk masuk bangunan, itu disengaja.
+- **Gerak anti-macet:** hewan liar, musuh, bos, dan agen pendamping sekarang mendeteksi hambatan di depan (dinding, pohon, tong, batu, silo), memutar mencari arah yang bebas, mengikuti sisi dinding, dan keluar sendiri bila terjebak atau tidak maju. Musuh berukuran sedang memakai pintu dan tangga bangunan lewat titik rute.
+
+## Tampilan Terbaru
+
+- **Angka damage** di menu Info (senjata, musuh, bos) dibulatkan ke bilangan bulat, tanpa koma.
+- **Peta online:** pemain lain ditandai segitiga pink muda di radar dan peta penuh (hanya pemainnya, agen pendampingnya tidak).
+- **Menu pilih agen** (offline maupun online): semua tombol berwarna putih di latar gelap dengan ikon peran (🛡 tank, ✚ penyembuh, ⚔ penyerang, ✦ dukungan). Pembeda hewan dan agen aktif saat kritis dibaca di menu Info; batas pilihan tetap berlaku.
+- **Tombol ← Kembali** di menu awal (kesulitan, mode, pilih agen): kembali ke pilihan peran (Karakter Utama / Agen Pendamping / Buka Permainan) supaya bisa memilih ulang.
+- **Mulai dari awal / Permainan baru** (tombol kotak merah dan menu Jeda): setelah memilih Ya, halaman dimuat ulang bersih. Posisi, peta, tampilan, sisa HUD online (Ping, nama rekan), dan sambungan room semuanya kembali ke awal.
+- **HP mendatar:** tombol POV, Getar, Hemat baterai, Suara, dan Efek suara diperkecil 50%.
+- **Dunia online dipakai bersama:** senjata, peluru, perlengkapan, medkit, granat, barang jatuhan musuh, misi, tong merah, hewan jinak, hewan liar, musuh, dan bos sama untuk semua pemain. Apa yang dilihat dan diambil satu pemain juga hilang di layar pemain lain (boleh saling berebut). Host yang mengatur dunianya.
+- **Agen dan rekan AI pemain lain terlihat** di layar semua pemain, dengan nama pemilik di atasnya. Di radar dan peta penuh, pemain lain ditandai segitiga pink muda dan agen mereka segitiga kuning muda.
+- **Misi online:** satu misi bersama (generator, jimat, tong, hantu/mesin, tower). Progresnya dihitung dari semua pemain dan hadiahnya untuk semua. Misi yang butuh senjata atau perlengkapan tertentu tidak muncul online.
+- **Buaya, truk, dan peluru musuh (online):** buaya di rawa terlihat dan bisa dilawan bersama (nyawanya satu untuk semua). Truk yang dikemudikan satu pemain bergerak di layar semua orang, dan pemain lain tidak bisa masuk saat truk sedang dipakai. Peluru, bola api, dan batu dari musuh juga tampil di layar semua pemain (hanya visual; kerusakan tetap dihitung oleh host).
+- **Bencana online:** tornado satu dan sama untuk semua pemain (mengejar pemain terdekat), arah banjir sama, kebakaran di titik yang sama. Efeknya dihitung per pemain: yang berlindung di bangunan tidak ikut terhempas.
+- **HUD tim online** (nama, darah, jarak, kirim koin, Ping, sinyal) kini sangat kecil, di kanan bawah ikon perlengkapan.
+
 ## Daftar Agen AI (lengkap)
 
 Ada 30 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUSTANG, AURIX, BUNGLO, GAJARA, WEBRA, SPIKO, MYKRO) hanya boleh satu, dan tombol kemampuannya dipakai bersama (kiri granat ledak, atau tombol B).

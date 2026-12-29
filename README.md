@@ -38,7 +38,7 @@ Pada peran ini kamu memegang satu agen (garis merah di menu; rekan AI lain teris
 
 ### Serangan khusus agen yang kamu mainkan
 
-BRUTUS, MEDIKA, KAGE, AXEL, dan VITO memakai serangan khusus yang sama saat kamu memainkannya: tiap jeda selesai, serangan pertama dengan tombol serang biasa otomatis menjadi serangan khusus (bidik musuh dalam jangkauan). Jedanya: BRUTUS lempar batu 15 dtk (damage 4, 18 m), MEDIKA suntikan 25 dtk (3,2, 16 m), KAGE shuriken 30 dtk (6, 18 m), AXEL kapak 40 dtk (6, 14 m), VITO tusuk belati 60 dtk (8, jarak 3 m). Sisa waktu jeda tampil di keterangan senjata.
+BRUTUS, MEDIKA, HANZO, AXEL, dan VITO memakai serangan khusus yang sama saat kamu memainkannya: tiap jeda selesai, serangan pertama dengan tombol serang biasa otomatis menjadi serangan khusus (bidik musuh dalam jangkauan). Jedanya: BRUTUS lempar batu 15 dtk (damage 4, 18 m), MEDIKA suntikan 25 dtk (3,2, 16 m), HANZO shuriken 30 dtk (6, 18 m), AXEL kapak 40 dtk (6, 14 m), VITO tusuk belati 60 dtk (8, jarak 3 m). Sisa waktu jeda tampil di keterangan senjata.
 
 ## Fitur
 
@@ -61,11 +61,11 @@ BRUTUS, MEDIKA, KAGE, AXEL, dan VITO memakai serangan khusus yang sama saat kamu
 - **Tamat:** setelah adegan kematian Raja Kiamat (bos gelombang 50) dan tulisan tumbang, muncul ucapan selamat mewah selama 3 detik, lalu popup dengan dua pilihan: **MULAI DARI AWAL** atau **PERTARUNGAN TANPA AKHIR**. Jika memilih pertarungan tanpa akhir, muncul pilihan rekan AI (tim bertambah 1 rekan seperti bos gelombang 10, 20, 30, 40, atau ganti formasi dengan biaya) sebelum pertarungan dimulai.
 - **Hewan (ekosistem):** hewan jinak (rusa, kelinci, bebek, burung, gagak) tidak menyerang. Hewan liar hidup di peta dan tampil di radar sebagai lingkaran kuning (siang: harimau, singa, beruang, ular, elang; malam: serigala, hyena, manusia serigala, kelelawar). Mereka tidak menyerang kecuali diserang, tetapi 25% bersifat agresif dan menyerang duluan. Siang: harimau, singa, beruang, ular, elang. Malam (nokturnal): serigala, hyena, manusia serigala, kelelawar. Buaya menjaga danau. Hewan mutasi di Babak 2 adalah musuh gelombang tersendiri.
 - **Sungai:** sungai kini terlihat jelas (sebelumnya permukaannya menghadap ke bawah sehingga tak tampak dari atas), dengan tepi berbusa dan arus bergaris. Ada 6 bebek dan 2 buaya yang tinggal di sungai (lebih jarang dari danau); buaya sungai tetap berada di alur sungai.
-- **Penanda lingkaran merah saat memainkan agen:** muncul hanya pada sasaran yang memang bisa diserang agen itu. Contoh: AXEL, BRUTUS, KAGE, MEDIKA, MR-WO, AUTO tidak menandai musuh terbang; CAPING hanya menandai musuh terbang; MYRIL hanya menandai musuh berdarah darat; hantu bisa ditandai oleh agen yang bisa menyerangnya, termasuk yang berada di balik tembok.
+- **Penanda lingkaran merah saat memainkan agen:** muncul hanya pada sasaran yang memang bisa diserang agen itu. Contoh: AXEL, BRUTUS, HANZO, MEDIKA, MR-WO, AUTO tidak menandai musuh terbang; CAPING hanya menandai musuh terbang; MYRIL hanya menandai musuh berdarah darat; hantu bisa ditandai oleh agen yang bisa menyerangnya, termasuk yang berada di balik tembok.
 - **Simbol peta (radar dan peta penuh):** kamu segitiga putih, rekan AI segitiga kuning. Hewan jinak lingkaran abu-abu, hewan buas lingkaran kuning, musuh lingkaran oranye, bos lingkaran merah. Senjata kotak penuh (sniper biru, pistol kuning, shotgun merah, machine gun hijau, rifle pink, jarak dekat abu-abu) dan peluru kotak kecil tepian saja dengan warna yang sama. Medkit tanda + merah, granat (ledak dan asap) tanda + kuning, perlengkapan tanda + oranye. Bencana lingkaran merah terang tepian saja, misi lingkaran ungu berkedip. Danau dan sungai area biru muda transparan, hutan area hijau terang transparan, bangunan kotak coklat muda transparan seukuran denahnya (makin tinggi makin pekat), tower kotak yang sama dengan huruf T coklat gelap, toko ikon rumah merah.
 - **Efek suara:** hewan jinak, hewan buas, musuh, bos, tembakan musuh, rekan AI, serangan yang mengenai pemain, dan bencana punya suara berbeda yang pendek dan pelan (tanpa dengung terus-menerus, dibatasi 5 suara sekaligus dan ada jeda per jenis). Tombol "Efek suara" di bawah tombol Suara menyalakan atau mematikannya (tersimpan).
 - **Menu dan simpan:** tombol jeda membuka Menu: Lanjutkan, Permainan baru, Simpan permainan (3 slot), Buka permainan, Pengaturan (Suara, Efek suara, Getar, Kualitas grafis), dan Informasi. Tombol ✕ di kanan atas menutup menu dan kembali ke game. "Buka permainan" juga ada di menu awal. Simpanan berisi gelombang, skor, koin, senjata, peluru, perlengkapan, tim, posisi, dan peta (peta dibuat dari benih, jadi sama persis saat dibuka; jika berbeda halaman dimuat ulang otomatis). Musuh dan barang di tanah dibuat ulang saat dibuka. Disimpan di penyimpanan browser perangkat ini.
-- **Rekan AI lebih cerdas:** di semua tingkat kesulitan, rekan AI memilih sasaran yang tepat (musuh yang mudah dihabisi dan yang sesuai jangkauan senjatanya lebih dulu), menghindari lingkaran api, api hutan, dan topan, berlindung di balik bangunan atau benda saat menembak dari jauh, mundur saat darahnya rendah, dan penembak berdarah kecil mundur sebentar setelah menyerang. Yang berdarah besar maju menarik serangan musuh, KAGE menyerang lalu lari, dan AURIX mengincar musuh utama lebih dulu. Penembak menjaga jarak di belakang tank, KAGE memakai skill saat musuh berkumpul, dan rekan berdarah rendah berlari ke MEDIKA. Rekan juga mencari, mengambil, dan memakai Medkit saat darahnya di bawah 50%. Saat terlalu jauh, rekan berlari kembali ke arahmu lewat pohon dan semak, tidak lagi menghilang lalu muncul di dekatmu.
+- **Rekan AI lebih cerdas:** di semua tingkat kesulitan, rekan AI memilih sasaran yang tepat (musuh yang mudah dihabisi dan yang sesuai jangkauan senjatanya lebih dulu), menghindari lingkaran api, api hutan, dan topan, berlindung di balik bangunan atau benda saat menembak dari jauh, mundur saat darahnya rendah, dan penembak berdarah kecil mundur sebentar setelah menyerang. Yang berdarah besar maju menarik serangan musuh, HANZO menyerang lalu lari, dan AURIX mengincar musuh utama lebih dulu. Penembak menjaga jarak di belakang tank, HANZO memakai skill saat musuh berkumpul, dan rekan berdarah rendah berlari ke MEDIKA. Rekan juga mencari, mengambil, dan memakai Medkit saat darahnya di bawah 50%. Saat terlalu jauh, rekan berlari kembali ke arahmu lewat pohon dan semak, tidak lagi menghilang lalu muncul di dekatmu.
 - **Suara senjata:** tiap senjata api punya letusan sendiri. Sniper keras dengan gema panjang (AWP paling berat, Kar98k tajam, M24 tipis), 50 Cow dan HMG M2 paling dalam, Desert Eagle berat, Glock dan USP kecil, shotgun lebar dan berat (Remington dan SPAS-12 ada bunyi pompa), rifle dibedakan nada (AK dalam, M4A1 sedang, FAMAS tinggi), MP5 pendek dan ringan.
 - **Truk:** ada 1 truk (ikon mobil di peta) di dekat titik awal, dan jalan cokelat transparan yang landai (tidak banyak berkelok) melintasi peta. Dekati truk: tombol lompat jadi ⬆ naik, di dalam jadi ⬇ turun; di dalam truk senjata tidak bisa dipakai, serang lewat tabrakan. Pemain dan rekan AI (maks 4, bukan hewan) bisa naik. Kecepatan 120% kecepatan lari. Pemain tidak bisa memakai senjata di truk; hanya rekan jarak menengah-jauh (HA-YHA, SENA, RUMI, JAGRA, TWIN) yang menembak dengan akurasi -60%. Darah truk 80, hanya musuh jarak jauh yang melukai truk. Di POV Mata truk memakai bingkai besi di tepian layar (tanpa kaca yang menutupi) plus spion atas kecil yang menampilkan area belakang, dan menabrak tong merah meledakkannya (truk terkena damage tabrakan + ledakan). Truk juga bisa ditembak dari luar (dari jauh sekalipun) untuk meledakkannya dekat bos. Menabrak musuh atau hewan memberi damage 0 sampai 12 sesuai kecepatan dan truk ikut terluka sebesar itu; menabrak pohon atau bangunan hanya melukai truk. Saat darah truk 0, hitung mundur 5, 4, 3, 2, 1, 0 untuk turun dan menjauh sebelum meledak (damage 50 ke siapa pun dalam radius 10 m: pemain, rekan AI, hewan, musuh, dan bos, jadi bisa dipakai sebagai bom melawan bos); truk lalu muncul lagi 120 detik kemudian.
 - **Misi sampingan:** generator, jimat, tong meledak, buru hantu, dan buru mesin. Lokasinya ditandai di peta radar.
@@ -87,7 +87,7 @@ BRUTUS, MEDIKA, KAGE, AXEL, dan VITO memakai serangan khusus yang sama saat kamu
 | HA-YHA | Sniper berpakaian hitam, 50 Cow, bersembunyi di semak saat musuh mendekat | Sangat akurat di jarak jauh | Reload lama, tidak bisa jarak dekat, darah 80% |
 | SENTRA | Robot anti bencana | Perahu banjir, pagar anti tornado, shield badai, anti petir, parasut otomatis; damage bencana berkurang 60% | Tidak bisa melawan musuh, darah 120% |
 | BRAVO | Tentara, Remington 870 dan pentungan | Ahli jarak dekat sampai menengah, darah 150% | Lemah di jarak jauh, paling diincar musuh |
-| KAGE | Pendekar pedang berpakaian merah | Tim menghilang 5 detik (cooldown 120 detik, berkurang oleh Helm) | Pedang juga menyerang musuh bersenjata jarak jauh, tetapi harus mendekat dulu dan berisiko terkena tembakan lebih dulu; darah 80% |
+| HANZO | Pendekar pedang berpakaian merah | Tim menghilang 5 detik (cooldown 120 detik, berkurang oleh Helm) | Pedang juga menyerang musuh bersenjata jarak jauh, tetapi harus mendekat dulu dan berisiko terkena tembakan lebih dulu; darah 80% |
 | AXEL | Pegulat berkapak besar | Damage tim +15% (ke hantu −15%), damage diterima tim −10% | Serangan lambat, diincar setelah Bravo, darah 125% |
 | AUTO | Robot humanoid, darah 150% | Menyatu menjadi armor 15 detik saat nyawamu di bawah 20%: musuh melukai Auto, kamu pulih 1 HP per detik dan damage +50% | Kecepatan 75%, tidak bisa lari, cooldown 100 detik |
 | PEBBLE | Awan abu-abu di atas kepala | Saat nyawamu di bawah 20%, tim dalam 12 m berlindung 15 detik; serangan musuh dipantulkan 100% di detik 1, turun ke 0% di detik 10, lalu hanya melindungi | Tim tidak bisa menyerang atau disembuhkan di dalam, cooldown 90 detik |
@@ -214,7 +214,7 @@ Belum ditentukan. Tambahkan berkas `LICENSE` jika ingin membagikannya secara ter
 | HA-YHA | 18 (hanya bersembunyi di semak dalam 20 m darinya dan dalam batas jaraknya; tanpa semak tidak bisa bersembunyi) |
 | SENTRA | 8 |
 | BRAVO | 14 |
-| KAGE | 18 |
+| HANZO | 18 |
 | AXEL | 12 |
 | AURIX | Elang emas | Tombol kemampuan (bersama BUNGLO): pusaran angin 10 detik radius 13 m, musuh terdorong keluar dan yang mencoba masuk kehilangan 5% dari darahnya yang tersisa per detik. Cooldown 120 detik (berkurang Helm) | Darah 80%, hanya diserang musuh jarak jauh dan terbang |
 | TWIN | 26 (hanya mengerjakan misi yang targetnya dalam jarak ini dari pemain) |
@@ -273,7 +273,7 @@ Peringkat ini penilaian saya dari angka di kode dan hasil simulasi: kontribusi d
 | 7 | SENTRA | Damage semua bencana berkurang 60% (25% kemungkinan berkurang 80%), perahu, pagar, shield petir, parasut. Tidak melawan musuh; tak tergantikan di gelombang bencana. | 3, di gelombang penuh bencana | 20, di gelombang bos tanpa bencana | Mudah |
 | 8 | PEBBLE | Tidak bisa mati; saat nyawamu <20%, tim berlindung 15 dtk dan serangan dipantulkan (100% turun ke 0%). Penyelamat terakhir. | 3, di tingkat sulit | 14, di tingkat mudah (jarang terpakai) | Mudah |
 | 9 | SENA | Sniper tanpa reload, 13 damage per 2 dtk, akurasi 85%, mengincar bos lebih dulu. Stabil di 25–80 m. | 6, di gelombang bos | 15, jika musuh sering menempel | Mudah |
-| 10 | KAGE | Pedang cepat (sekitar 6,9 damage/dtk) kini juga ke penembak jarak jauh; tim menghilang 5 dtk dan +20% gerak. | 6, di gelombang musuh dekat yang ramai | 16, melawan banyak penembak (harus mendekat dan terkena tembakan) | Mudah |
+| 10 | HANZO | Pedang cepat (sekitar 6,9 damage/dtk) kini juga ke penembak jarak jauh; tim menghilang 5 dtk dan +20% gerak. | 6, di gelombang musuh dekat yang ramai | 16, melawan banyak penembak (harus mendekat dan terkena tembakan) | Mudah |
 | 11 | FELOUR | Sayap penyembuh: 5 HP/dtk tim 8 dtk, dan mengangkut karakter utama kabur saat nyawa <15%. Satu-satunya penyelamat MC dari dekat kematian. | 6, di peran Agen Pendamping (MC sering sekarat) | 19, jika MC jarang terluka | Mudah |
 | 12 | TWIN | Menyelesaikan misi, koin misi +50%, peluang 40% senjata mahal. Penghasil ekonomi terbaik. | 5, di gelombang awal sampai tengah | 18, di gelombang akhir saat misi sudah sedikit | Mudah |
 | 13 | MYRIL | Sedot darah 4 damage/dtk dari musuh berdarah (bos maksimal 20 dtk), 50% hisapan menyembuhkan seluruh tim. Penyembuh sekaligus penyerang. | 8, di gelombang bos atau musuh besar | 20, jika tidak ada musuh berdarah darat | Mudah |
@@ -340,6 +340,8 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 
 ## Tampilan Terbaru
 
+- **Agen humanoid bergaya baru:** 13 agen humanoid (BRUTUS, HA-YHA, BRAVO, KAGE, AXEL, MEDIKA, MBAHAKA, AUTO, MR-WO, VITO, SENA, RUMI, JAGRA) serta penjual di toko kini memakai resep tubuh yang sama dengan MC: kepala bola polos plus rambut atau topi, sendi bola, kaki 60%, dan pakaian dari bentuk bertebal. Ciri khas tiap agen dipertahankan (topi fedora VITO, caping MBAHAKA, ikat kepala BRAVO, salib MEDIKA, pedang KAGE, kapak AXEL). Kemampuan dan ukuran sasaran tidak berubah. Siku dan lutut juga menekuk saat bergerak.
+- **10 pilihan Karakter Utama (MC):** RAIN, HANZO, BRAWN, CIPHER, ORION, FROST, LYRA, VESPER, JADE, dan NOVA. Pilih lewat tombol **Karakter utama (MC)** di menu awal, tombol **Ganti karakter (MC)** di menu Jeda (hanya offline), atau tombol **MC saya** di lobi online. Saat nama dipilih, tampil pratinjau 3D yang berputar; tekan PILIH untuk memakainya. Pilihan tersimpan di perangkat. Semua MC hanya beda tampilan (damage, darah, dan ukuran sasaran sama), jadi adil di mode online. TWIN memakai tampilan yang sama dengan MC-mu, sedangkan TWIN musuh memakai desain lain. Di online, pemain lain terlihat dengan desain pilihannya dan namanya muncul di atas kepala. Tubuh dibuat dari bola (kepala, sendi, tangan), tabung (lengan dan kaki), kotak, dan bentuk 2D yang diberi ketebalan (jaket, poni, tudung). Siku dan lutut menekuk saat berlari, berayun, dan duduk.
 - **Angka damage** di menu Info (senjata, musuh, bos) dibulatkan ke bilangan bulat, tanpa koma.
 - **Peta online:** pemain lain ditandai segitiga pink muda di radar dan peta penuh (hanya pemainnya, agen pendampingnya tidak).
 - **Menu pilih agen** (offline maupun online): semua tombol berwarna putih di latar gelap dengan ikon peran (🛡 tank, ✚ penyembuh, ⚔ penyerang, ✦ dukungan). Pembeda hewan dan agen aktif saat kritis dibaca di menu Info; batas pilihan tetap berlaku.
@@ -385,7 +387,7 @@ Ada 30 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 | GAJARA | 150% | 3,15 (70%) | Getaran Tanah; damage hewan ke tim berkurang 40% | Manual + pasif | 8 s (pukulan 2x lebih cepat) | 90 s | 12 m |
 | MBAHAKA | 100% | 4,4 (98%) | Batalkan bencana 25% | Otomatis | Tiap bencana | - | 14 m |
 | LUMIO | 50% | Mengikuti kamu | Lampu malam, lukai hantu | Otomatis | Malam | - | 3 m (di atasmu) |
-| KAGE | 80% | 7,4 (164%) | Tim menghilang, seluruh tim +20% gerak | Otomatis | 5 s | 120 s | 18 m |
+| HANZO | 80% | 7,4 (164%) | Tim menghilang, seluruh tim +20% gerak | Otomatis | 5 s | 120 s | 18 m |
 | MEDIKA | 60% | 5,0 (111%) | Menyembuhkan 0,5% (bertarung) / 3% rekan, 1,5% kamu (diam) per detik | Otomatis | Selalu | - | 8 m |
 | MYKRO | 5 (kelinci), 100% musuh asal, 500% saat boost | 5,5 (122%) | Merasuki musuh | Manual | 11 s (boost), lalu permanen | 100 s | 12 m |
 | SPIKO | 120% | 4,5 (100%) | Duri 1,5/dtk, Duri Badai | Manual | 6 s | 120 s | 9 m |
@@ -476,7 +478,7 @@ Ada 30 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - Saat kamu memainkan LUNA, AURIX, atau FELOUR dan dekat karakter utama, tombol lompat jadi ⬆ (menyatu: LUNA/AURIX di bahu, FELOUR di punggung); lepas dengan klik ganda (AURIX/FELOUR langsung terbang, LUNA turun ke tanah).
 
 #### Warna peran di pemilihan agen
-- Hijau: penyembuh (MEDIKA, MYRIL, FELOUR). Biru: penahan (BRUTUS, AXEL, GAJARA, BRAVO, MR-WO, CABBAGE). Merah: penyerang (HA-YHA, SENA, JAGRA, RUMI, BOUNCE, AURIX, KAGE, SPIKO, MYKRO, BUNGLO). Oranye: pendukung (SENTRA, MBAHAKA, MUSTANG, VITO, AUTO, PEBBLE, LUMIO, CAPING, LUNA, TWIN, WEBRA). BUNGLO dan WEBRA kini ikut dipertimbangkan saat rekan AI diisi otomatis menurut peran; TWIN dan MYKRO tidak diisi otomatis.
+- Hijau: penyembuh (MEDIKA, MYRIL, FELOUR). Biru: penahan (BRUTUS, AXEL, GAJARA, BRAVO, MR-WO, CABBAGE). Merah: penyerang (HA-YHA, SENA, JAGRA, RUMI, BOUNCE, AURIX, HANZO, SPIKO, MYKRO, BUNGLO). Oranye: pendukung (SENTRA, MBAHAKA, MUSTANG, VITO, AUTO, PEBBLE, LUMIO, CAPING, LUNA, TWIN, WEBRA). BUNGLO dan WEBRA kini ikut dipertimbangkan saat rekan AI diisi otomatis menurut peran; TWIN dan MYKRO tidak diisi otomatis.
 
 #### Tombol Buka Permainan
 - Tombol **📂 Buka Permainan** ada di paling bawah pop-up pilihan peran, pop-up "Kamu kalah", pop-up kemenangan, serta pop-up "Karakter utama tumbang" dan pemilihan formasi agen. Tombol ini membuka daftar slot simpanan; pilih **Buka** pada slot yang diinginkan (🗑 menghapus slot).
@@ -522,7 +524,7 @@ Ada 30 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - **Serangan otomatis:** laser, jeda 1,4 s, jangkauan 32 m. Siang damage 1,4 (1 per detik), malam damage 2,8 (2 per detik). Hanya musuh terbang.
 - **Kekurangan:** siang hari lampu mati, tidak bisa menyerang musuh darat.
 
-#### KAGE (berpakaian merah)
+#### HANZO (berpakaian merah)
 - **Lemparan shuriken:** melempar shuriken ke musuh penembak sejauh 3 sampai 18 m, damage 6, cooldown 30 s.
 - **Darah:** 80%. **Gerak:** 7,4 m/s (tercepat).
 - **Serangan:** pedang, damage 4,5, jeda 0,65 s (6,9 per detik), jarak 1,9 m. Musuh darat yang tidak menembak (jarak jauh dilewati), dalam 26 m.
@@ -582,7 +584,7 @@ Ada 30 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 
 **Adegan kematian bos (gelombang 5, 10, sampai 50):** begitu darah bos terakhir di gelombang itu habis, permainan masuk slow motion sekitar 10 detik dengan kecepatan 25% (ada tombol **LANJUT** di bawah layar untuk melewatinya). Bos yang berdarah menyemburkan darah dari luka, yang bertubuh mesin atau energi menyemburkan percikan api dan asap yang makin lama makin padam. Bos goyah, lalu jatuh tersungkur dan menghantam tanah dengan guncangan layar (bos terbang jatuh menukik ke tanah). Pasukan gelombang itu ikut mati perlahan satu per satu: sebagian roboh, sebagian terbakar dan menyusut seperti hantu. Musuh gelombang berikutnya yang sudah muncul lebih awal tidak ikut mati. Menjelang akhir slow motion muncul tulisan **BOS (nama) TELAH TUMBANG** selama 2 detik dengan latar masih slow motion. Lalu muncul pilihan rekan AI: tambah 1 rekan gratis pada bos gelombang 10, 20, 30, 40, atau ganti formasi dengan biaya (50 koin x gelombang per rekan baru). Pada bos gelombang 50, setelah tulisan itu muncul ucapan selamat dulu (lihat bagian Tamat).
 
-**Animasi serangan fisik rekan AI:** agen yang menyerang dengan senjata dekat atau tubuhnya kini bergerak saat menyerang. AXEL dan BRAVO menebas dari atas, BRUTUS menghantam dengan dua tangan, KAGE menebas menyamping, MEDIKA, VITO, TWIN, dan BUNGLO (wujud kamu) menusuk, AUTO meninju, GAJARA membanting, AURIX menukik, dan BUNGLO biasa menerjang. Badan agen maju ke arah musuh saat mengenai, lalu kembali ke tempatnya. LUNA melompat menerkam dan CAPING terbang menyambar, lalu keduanya kembali ke posisi awal. Di mode coba agen, gerakan yang sama muncul saat kamu menyerang.
+**Animasi serangan fisik rekan AI:** agen yang menyerang dengan senjata dekat atau tubuhnya kini bergerak saat menyerang. AXEL dan BRAVO menebas dari atas, BRUTUS menghantam dengan dua tangan, HANZO menebas menyamping, MEDIKA, VITO, TWIN, dan BUNGLO (wujud kamu) menusuk, AUTO meninju, GAJARA membanting, AURIX menukik, dan BUNGLO biasa menerjang. Badan agen maju ke arah musuh saat mengenai, lalu kembali ke tempatnya. LUNA melompat menerkam dan CAPING terbang menyambar, lalu keduanya kembali ke posisi awal. Di mode coba agen, gerakan yang sama muncul saat kamu menyerang.
 
 #### CAPING (topi caping merah terbang)
 - **Darah:** 70%. **Gerak:** 7,0 m/s. Terbang di dekatmu dan tidak bisa dipukul musuh darat jarak dekat.
@@ -629,7 +631,7 @@ Ada 30 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 ### Catatan perbandingan cepat
 
 - **Penjaga tim:** BRUTUS, GAJARA, BRAVO (diincar duluan). Agen yang paling aman: BUNGLO biasa, MYKRO kelinci, WEBRA.
-- **Tertinggi damage per detik:** KAGE 6,9, AXEL 6,0, BRAVO 5,5 sampai 9,4, HA-YHA 5,1 sampai 12, tetapi tiap agen punya syarat musuh (lihat Bisa menyerang).
+- **Tertinggi damage per detik:** HANZO 6,9, AXEL 6,0, BRAVO 5,5 sampai 9,4, HA-YHA 5,1 sampai 12, tetapi tiap agen punya syarat musuh (lihat Bisa menyerang).
 - **Khusus hantu:** MBAHAKA dan LUMIO. **Khusus hewan:** AURIX dan GAJARA. **Khusus musuh terbang:** LUMIO.
 
 ## Daftar Musuh (lengkap, dari yang paling mudah sampai bos terkuat)
@@ -1253,13 +1255,13 @@ Catatan umum:
 
 #### HA-YHA (sniper, darah 80%)
 - **Kekuatan:** 50 Cow damage 18 per tembakan dari jarak sampai 100 m, bersembunyi di semak, sangat baik melawan bos dan musuh jauh.
-- **Combo:** BRUTUS + AXEL + HA-YHA, AXEL + HA-YHA + WEBRA, KAGE + HA-YHA.
+- **Combo:** BRUTUS + AXEL + HA-YHA, AXEL + HA-YHA + WEBRA, HANZO + HA-YHA.
 - **Kelemahan:** reload 10 detik, lemah jarak dekat, jika tidak ada semak damage turun.
 - **Counter:** musuh cepat dan terkam (Minotaur, Singa, Harimau), serta musuh terbang. Tutup dengan tameng dan WEBRA.
 
 #### SENA (sniper presisi, darah 90%)
 - **Kekuatan:** tembakan 13 tiap 2 detik sampai 90 m tanpa reload dan tanpa semak. Mengincar bos dan musuh terkuat.
-- **Combo:** BRUTUS + AXEL + SENA, SENA + MEDIKA, SENA + KAGE.
+- **Combo:** BRUTUS + AXEL + SENA, SENA + MEDIKA, SENA + HANZO.
 - **Kelemahan:** tidak menembak musuh di bawah 12 m dan harus sibuk mundur; damage per detik rendah (6,5).
 - **Counter:** gelombang gerombolan dan musuh cepat. Tutup dengan RUMI atau BRAVO.
 
@@ -1294,9 +1296,9 @@ Catatan umum:
 - **Kelemahan:** siang hari lampu mati, tidak menyerang darat, hanya terluka serangan udara.
 - **Counter:** siang hari dan musuh darat. Tutup dengan BRAVO atau AXEL.
 
-#### KAGE (pedang, darah 80%)
+#### HANZO (pedang, darah 80%)
 - **Kekuatan:** gerak 7,4 m/s (tercepat), pedang 6,9 DPS, tim menghilang 5 detik (cooldown 120 s) yang membuat musuh kehilangan sasaran, dan seluruh tim +20% gerak selama itu.
-- **Combo:** AXEL + BRAVO + KAGE. KAGE + HA-YHA: tim menghilang saat HA-YHA menembak.
+- **Combo:** AXEL + BRAVO + HANZO. HANZO + HA-YHA: tim menghilang saat HA-YHA menembak.
 - **Kelemahan:** tidak menyerang penembak jauh dan musuh terbang, rapuh.
 - **Counter:** semua musuh jarak jauh dan terbang, serta bos mesin (Mecha Drone, UFO). Tutup dengan HA-YHA, LUMIO, atau AURIX.
 
@@ -1320,13 +1322,13 @@ Catatan umum:
 
 #### BRAVO (tentara, darah 150%)
 - **Kekuatan:** shotgun sampai 9,4 DPS di jarak 11 m, pentungan 5,5 DPS, darah besar, diincar kedua setelah BRUTUS dan GAJARA. Peluru tidak habis.
-- **Combo:** AXEL + BRAVO + KAGE (damage tim tertinggi), AXEL + BRAVO + MUSTANG, BRUTUS + BRAVO + MEDIKA (paling tahan lama), AXEL + BRAVO + AURIX (cocok untuk bos).
+- **Combo:** AXEL + BRAVO + HANZO (damage tim tertinggi), AXEL + BRAVO + MUSTANG, BRUTUS + BRAVO + MEDIKA (paling tahan lama), AXEL + BRAVO + AURIX (cocok untuk bos).
 - **Kelemahan:** lemah di jarak jauh (efektif penuh sampai 11 m, turun sampai 20% di 23 m), reload 2,4 s, tidak bisa melawan musuh terbang tinggi.
 - **Counter:** Drone, Elang, UFO, Mecha Drone (terbang), penembak jauh (Mecha Robot, Laser Robot, Alien). Tutup dengan HA-YHA atau LUMIO dan pilih lokasi dengan banyak penghalang.
 
 #### MUSTANG (kuda, tidak bisa mati)
 - **Kekuatan:** +20% gerak dan jeda serang −10% untuk semua rekan, slot senjata 10, peluru x4, tidak diserang. Saat kamu kalah, MUSTANG kabur ke tempat paling aman dan kamu muncul di dekatnya jika memilih LANJUTKAN.
-- **Combo:** AXEL + BRAVO + MUSTANG, MUSTANG + HA-YHA + KAGE.
+- **Combo:** AXEL + BRAVO + MUSTANG, MUSTANG + HA-YHA + HANZO.
 - **Kelemahan:** tidak bertarung dan memakai satu slot hewan.
 - **Counter:** tidak ada yang melawannya langsung. Kelemahan: kalau tidak banyak rekan petarung, bonusnya kecil.
 
@@ -1344,13 +1346,13 @@ Catatan umum:
 
 #### AXEL (pegulat, darah 125%)
 - **Kekuatan:** damage seluruh tim +15% (ke hantu −15%), damage diterima tim −10%, kapak 6 DPS.
-- **Combo:** dengan hampir semua agen. Terbaik dengan BRAVO + KAGE, BRAVO + MUSTANG, dan HA-YHA + WEBRA.
+- **Combo:** dengan hampir semua agen. Terbaik dengan BRAVO + HANZO, BRAVO + MUSTANG, dan HA-YHA + WEBRA.
 - **Kelemahan:** serangan lambat, tidak bisa menyerang musuh terbang. Bila gugur, bonus hilang 30 detik.
 - **Counter:** bos berserk dan terkam besar (Minotaur, Gendruwo) menghabiskan darahnya. Lindungi dengan BRUTUS sebagai tameng atau jaring WEBRA.
 
 #### WEBRA (laba-laba, darah 70%)
 - **Kekuatan:** jaring otomatis 3 detik per 4 detik, jaring massal 8 detik (bos 3 detik) radius 20 m, cooldown 120 s. Pengendali kerumunan terbaik.
-- **Combo:** AXEL + HA-YHA + WEBRA, WEBRA + BRAVO + KAGE (musuh diam, tim menghabisi).
+- **Combo:** AXEL + HA-YHA + WEBRA, WEBRA + BRAVO + HANZO (musuh diam, tim menghabisi).
 - **Kelemahan:** tidak berdamage, tidak menjerat musuh terbang dan hantu.
 - **Counter:** gelombang terbang dan hantu (Drone, Elang, Kelelawar, Banaspati). Tutup dengan LUMIO atau MBAHAKA.
 
@@ -1366,7 +1368,7 @@ Catatan umum:
 |---|---|
 | Tank utama | BRUTUS, GAJARA, BRAVO |
 | Penambah damage tim | AXEL, MUSTANG |
-| Damage tertinggi | KAGE, BRAVO, HA-YHA |
+| Damage tertinggi | HANZO, BRAVO, HA-YHA |
 | Anti bos | AURIX, WEBRA, HA-YHA |
 | Anti hantu | MBAHAKA, LUMIO |
 | Anti terbang | LUMIO, AURIX |

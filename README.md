@@ -43,19 +43,19 @@ BRUTUS, MEDIKA, HANZO, AXEL, dan VITO memakai serangan khusus yang sama saat kam
 ## Fitur
 
 - **Dunia:** pohon, semak, danau, genangan, dan bangunan yang bisa dimasuki (2–3 lantai, tangga, pintu, jendela, pagar bergerbang, serta menara 10 lantai).
-- **Model senjata 3D:** 23 senjata (sniper, pistol, shotgun, rifle, senjata mesin, jarak dekat, granat, busur) memakai bentuk dari paket `SniperArena_Weapon_3D_Pack`, sudah dikonversi ke dalam kode game (tanpa file tambahan).
+- **Model senjata 3D:** 23 senjata (sniper, pistol, shotgun, rifle, senjata mesin, jarak dekat, granat, busur) bergaya mainan gemuk, dibuat langsung oleh kode game (tanpa file tambahan).
 - **Cuaca dan waktu:** siang-malam, hujan, badai petir, salju, kabut, dan malam Jumat (bulan merah, kabut tebal). **Tiap gelombang = 1 hari 24 jam (2 menit)**: gel. 1 sampai 30 mulai 06.00, gel. 31 sampai 50 mulai 18.00; gelombang 0 adalah hari persiapan tanpa musuh. Pada gelombang bos jam mengikuti darah bos, dan ada gelombang penenang setelah bos gel. 10, 20, 30, 40. Cuaca khusus: gel. 17 hujan, gel. 18 gerhana, gel. 28 dan 30 mendung, gel. 31 sampai 40 hujan-kabut siang, babak 5 langit merah. Waktu dan cuaca terkunci selama permainan.
 - **Bencana:** tornado, kebakaran hutan, banjir bandang, badai, dan badai salju abadi (paling banyak sekali per gelombang, berlangsung 20 sampai 35 detik; pada badai salju kecepatan gerak dan serangan semua turun 50% dan di luar bangunan kamu kehilangan 3 nyawa per detik). Ada peringatan 10 detik sebelumnya dan notifikasi saat akan berhenti. Berlindunglah di dalam bangunan.
 - **Damage jatuh (semua makhluk: karakter utama, agen, hewan, musuh, bos):** damage total jatuh = 100 × (1,03^tinggi − 1) × (darah dasar ÷ 100). Setiap meter menambah damage 3% secara majemuk; damage tunggal tiap meter = 3 × 1,03^(tinggi−1) × (darah dasar ÷ 100). Contoh jatuh 20 m: darah dasar 100 total 80,61 (tunggal 5,26); darah dasar 10 total 8,06; darah dasar 1.000 total 806,1. Karakter utama berdarah dasar 100, agen dan musuh memakai darah maksimalnya, hewan 40. Berlaku untuk jatuh karena sebab apa pun: dari gedung, atap, tebing, tower, atau terbawa tornado (tornado kini juga mengangkat musuh biasa, hewan, rekan AI, dan karakter utama AI di dekat corongnya; bos tidak terangkat). Jatuh sampai 2 m diabaikan (lompatan dan turun tangga), jatuh ke air dalam tidak melukai, hantu dan makhluk terbang tidak terkena. Pengecualian: selama SENTRA hidup di tim, pasifnya melindungi karakter utama dari damage jatuh dengan parasut (berlaku untuk karakter utama saja, rekan dan musuh tetap terkena).
 - **Dampak bencana:** semua bencana juga melukai musuh, bos, hewan liar, buaya, dan hewan lain (bukan hanya kamu dan rekan). Tornado mematikan yang terkena corongnya (bos hanya terluka 12 per 0,5 detik, tidak terdorong atau terbawa), kebakaran dan banjir melukai yang terkena, badai petir dan badai salju melukai pelan yang berada di luar bangunan. Rekan AI juga terkena badai petir dan badai salju di luar bangunan.
 - **Banjir bandang:** diawali hujan sangat deras (lebih lebat dari hujan biasa) mulai dari peringatan 10 detik; hujan deras ini bukan bencana, hanya tanda alam sebelum banjir, dan berlanjut selama banjir.
-- **Musuh:** 5 babak, tiap babak 10 gelombang dengan tema sendiri. Ada 56 jenis musuh biasa dan 11 bos dengan model baru mengikuti buku acuan Astra (Buku 3 sampai 7): tubuh berfaset, bola sendi, dan bagian bergerak terpisah.
+- **Musuh:** 5 babak, tiap babak 10 gelombang dengan tema sendiri. Ada 54 jenis musuh biasa dan 10 bos (satu bos tiap 5 gelombang). Semuanya bergaya chibi gemuk: kepala bundar besar, mata besar, badan dan kaki pendek.
   - **Level musuh:** tiap babak punya 7 tingkat level. Dua level terendah muncul dulu, lalu musuh satu level di atasnya masuk kira-kira tiap 2 gelombang. Makin tinggi level, darah dan damage makin besar. Menjelang akhir babak sebagian musuh naik lagi 1 sampai 2 level. Level tampil saat musuh dikalahkan dan di nama bos, dan sama untuk semua pemain online.
   - Babak 1 Wabah Zombie (Lv.3 sampai 9): kelinci, tikus, buncit (meninggalkan gas racun saat mati), separuh, laki-laki, perempuan, rusa, palu, buaya, kuat, gajah. Bos: Zombie Cerberus, Zombie Oars.
-  - Babak 2 Hutan Mutasi (Lv.4 sampai 10): kecoak, kelabang, hyena, ular, laki-laki bercapit, perempuan berlengan empat, orangutan, beruang, bunglon, bekicot, katak. Bos: Raja Katak Mutasi, Minotaur.
-  - Babak 3 Invasi Mesin (Lv.5 sampai 11): drone, robot laba-laba, alien batu, robot roda satu, Arcturian, robot anjing, drone UFO, reptilian, robot manusia, alien grey, android. Bos: Android Utama, UFO Raksasa.
-  - Babak 4 Kebangkitan Gaib (Lv.6 sampai 12): tuyul, gundul pringis, kuyang, jangkrung, kakek clurit, nenek palu, babi ngepet, kuntilanak, pocong, leak, banaspati. Bos: Leak Penguasa, Gendruwo.
-  - Babak 5 Kiamat (Lv.8 sampai 15): zombie tengkorak, zombie tangan tiga, zombie bersayap, cacing mutasi, manusia kelelawar, manusia serigala mutasi, Nordic, pesawat tempur, robot roda dua, banaspati biru, kuntilanak merah, Prajurit Belanda. Bos: Naga Hitam (gel. 45), Iblis Merah (gel. 48), Malaikat Putih (gel. 50). Semua jenis musuh Babak 1 sampai 4 juga berkeliaran di peta (pasif, 25% menyerang duluan).
+  - Babak 2 Hutan Mutasi (Lv.4 sampai 10): kecoak, kelabang, hyena, ular, laki-laki bercapit, perempuan berlengan empat, orangutan, beruang, bunglon, bekicot. Bos: Monster Katak Mutasi (gel. 15, Lv.9), Minotaur (gel. 20, Lv.10).
+  - Babak 3 Invasi Mesin (Lv.5 sampai 11): drone, robot laba-laba, alien batu, robot roda satu, Arcturian, robot anjing, drone UFO, reptilian, robot manusia, alien grey. Bos: Robot Android (gel. 25, Lv.10), UFO Raksasa (gel. 30, Lv.11).
+  - Babak 4 Kebangkitan Gaib (Lv.6 sampai 12): tuyul, gundul pringis, kuyang, jangkrung, kakek clurit, nenek palu, babi ngepet, kuntilanak, pocong, leak. Bos: Banaspati (gel. 35, Lv.11), Gendruwo (gel. 40, Lv.12).
+  - Babak 5 Kiamat (Lv.8 sampai 15): zombie tengkorak, zombie tangan tiga, zombie bersayap, cacing mutasi, manusia kelelawar, manusia serigala mutasi, Nordic, pesawat tempur, robot roda dua, banaspati biru, kuntilanak merah, Prajurit Belanda, Naga Hitam (musuh biasa Lv.12, mulai gel. 48, paling banyak 3 ekor per gelombang). Bos: Iblis Merah (gel. 45, Lv.13), Malaikat Putih (gel. 50, Lv.15). Semua jenis musuh Babak 1 sampai 4 juga berkeliaran di peta (pasif, 25% menyerang duluan).
   - Daftar lengkap tiap babak ada di menu Informasi (tombol i) dan di bagian Daftar Musuh di bawah.
 - **Tambah rekan AI:** di mode Tim AI, setelah bos gelombang 10, 20, 30, 40, dan 50 kalah, batas tim naik 1 dan muncul pilihan menambah 1 rekan gratis (maksimal 3 sampai 8).
 - **Rekan hewan kedua:** setelah bos gelombang 30 kalah, tim boleh berisi 2 rekan hewan. Skill hewan kedua punya tombol sendiri di kiri tombol skill hewan pertama (keyboard: B untuk pertama, K untuk kedua).
@@ -345,7 +345,7 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 - **Ringan:** host hanya mengirim musuh dalam radius 200 m dari pemain mana pun, dengan laju adaptif (5 / 3 / 2,5 kali per detik menurut jumlah musuh) dan angka dipadatkan. Salinan musuh jauh dianimasikan lebih jarang dan disembunyikan di atas 210 m. Pesan jaringan dikurangi agar aman di batas gratis Supabase. Panel tim menampilkan ping (📶 ms).
 - **Seru:** bonus koin tim tiap gelombang baru (15 + 2 × nomor gelombang), bonus tiap kelipatan 25 kill tim, +50 koin dan +100 skor untuk yang menghidupkan rekan, chat dalam game (tekan Enter, Esc untuk batal), dan 🏆 untuk pemain terbaik di papan skor.
 - **Nyawa tim bersama (opsional, dipilih host saat membuat room):** kuota tim = 2 + 2 × jumlah pemain, tiap tumbang memakai 1 kuota dan bangkit 15 detik. Saat kuota habis, pemain yang tumbang berikutnya menonton rekan. Kuota tampil di panel tim.
-- **Serangan area musuh** (sinar UFO, raungan Naga Hitam, bantingan bos) kini mengenai semua pemain dalam jangkauan; bencana alam berjalan di tiap pemain.
+- **Serangan area musuh** (sinar UFO, cincin api Banaspati, bantingan bos) kini mengenai semua pemain dalam jangkauan; bencana alam berjalan di tiap pemain.
 - **Host keluar atau terputus:** pemain lain mendapat layar "Permainan online berakhir" dengan skor dan gelombang terakhir, lalu bisa memulai permainan offline.
 - **Jaringan lambat:** ping dikirim ke host; bila ping pemain di atas 300 ms, host memperlambat kiriman musuh (×1,6, atau ×2,5 di atas 600 ms) dan pemain tersebut mengirim data lebih jarang. Batas putus koneksi dalam permainan dilonggarkan menjadi 30 detik, dengan peringatan "Koneksi ke host lemah" setelah 6 detik. Indikator ping berwarna hijau/kuning/merah.
 - **Info rekan:** banner saat rekan tumbang, gugur, atau bangkit; panel tim menampilkan jarak ke tiap rekan. Layar "Menyambung kembali" punya tombol BATAL dan MULAI TANPA YANG BELUM TERSAMBUNG.
@@ -360,10 +360,15 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 
 ## Tampilan Terbaru
 
-- **Bentuk semua karakter baru:** 10 MC, 30 agen, musuh, hewan, zombie, mutan, hantu, robot, dan bos kini berbentuk tubuh utuh yang menyatu, bukan lagi susunan bola dan balok. Proporsi badan, bahu, pinggul, dan sendi diperbaiki. Wajah punya hidung, bibir, telinga, kelopak, dan mata dengan iris dan pupil. Tangan punya lima jari. Pakaian punya ketebalan, jahitan, lipatan, dan kerah. Hewan punya mata, moncong, otot kaki, cakar atau kuku, serta pola bulu sesuai jenisnya.
+- **Semua karakter bergaya chibi gemuk:** 10 MC, 30 agen, penjaga toko, hewan jinak, hewan buas, zombie, mutan, alien, robot, hantu, dan bos kini punya kepala bundar jauh lebih besar dari badannya, dahi lebar, pipi penuh, dagu mungil, serta mata besar yang berbinar. Leher, badan, lengan, dan kaki dibuat pendek dan tebal. Warna, pakaian, rambut, dan ciri khas tiap karakter tetap. Yang tua tetap tampak tua: rambut dan janggut putih, alis, dan kerutan halus.
+- **Hewan dan makhluk:** kepala dibulatkan, moncong dan paruh dipendekkan, telapak digemukkan. Telinga, tanduk, surai, sisik, cangkang, sayap, ekor, dan pola warna dipertahankan, begitu juga jumlah kakinya. Cerberus tetap berkepala tiga dan tiap kepala punya mimik sendiri.
+- **Robot:** kepala sensor bulat dengan visor lengkung dan dua mata cahaya. Berlaku juga untuk drone, robot laba-laba, UFO, pesawat tempur, AUTO, SENTRA, LUMIO, dan CAPING.
+- **Zombie lebih ramah:** luka diganti lebam ungu dan tambalan berjahit.
+- **Bidang tembak kepala:** kepala besar tidak membuat tembakan kepala lebih mudah. Bonus kepala hanya berlaku di tengah wajah, seukuran kepala lama. Peluru yang mengenai tepi terluar kepala (rambut atau pipi paling luar) dianggap meleset. Ukuran tabrakan, darah, damage, dan kecepatan tidak berubah.
+- **Senjata, barang, dan perlengkapan:** 23 senjata dibuat pendek, tebal, dan bertepi tumpul seperti mainan, baik di tangan maupun di tanah (senjata di tanah kini sama bentuknya dengan yang dipegang). Helm, rompi, sepatu, kacamata, medkit, granat, dan kantong peluru juga gemuk membulat. Warna kantong peluru: sniper biru, pistol kuning, shotgun merah, rifle oranye, machine gun ungu.
 - **Bahan karakter dibedakan:** kulit, kain, kulit sepatu, logam, bulu, sisik, tulang, kaca, dan daging busuk memantulkan cahaya dengan cara berbeda.
-- **Tangan dan senjata:** dari sudut pandang mata, tangan dan lengan baju mengikuti MC yang dipilih dan senjata bertepi halus. Dari sudut pandang tubuh, badan menyerong seperti penembak sungguhan, kedua tangan menggenggam senjata, dan laras mengikuti arah bidikan. Teman online, MC yang dimainkan AI, dan TWIN juga terlihat memegang senjatanya.
-- **Truk kargo enam roda** dibentuk ulang: kabin, kaca, kisi depan, spion, bak dengan dinding samping, tangki, dan enam roda yang berputar (roda depan ikut berbelok).
+- **Tangan dan senjata:** dari sudut pandang mata, tangan gemuk dan lengan baju mengikuti MC yang dipilih. Dari sudut pandang tubuh, badan menyerong, kedua tangan menggenggam senjata, dan laras mengikuti arah bidikan. Teman online, MC yang dimainkan AI, dan TWIN juga terlihat memegang senjatanya.
+- **Truk kargo enam roda** kini membulat: atap kabin melengkung, lampu depan bulat besar, sudut tumpul, dan ban gemuk. Tetap tiga poros dan enam roda. Badan truk bergetar halus saat mesin hidup, berayun saat melaju, dan miring saat membelok.
 - **Persiapan model:** saat pertama dibuka, bentuk halus dibuat di latar belakang. Karakter yang belum selesai tampil dengan bentuk sederhana lalu berganti sendiri. Hasilnya disimpan di perangkat supaya pembukaan berikutnya lebih cepat. Tiap karakter punya tiga tingkat kerincian menurut jarak, dan versi HP lebih ringan.
 - **Alam baru:** tanah bercampur rumput, tanah kerikil, pasir di tepi air, dan tebing batu retak. Rumput tumbuh lebat di sekitar pemain, bergoyang ditiup angin, dan rebah saat diinjak. Pohon dan semak kini berdaun sungguhan (ek, maple, pinus, bambu, palem, dedalu, dan lain-lain), sebagian menguning seperti musim gugur.
 - **Bangunan baru:** plester yang mengelupas sampai batanya terlihat, papan kayu, genteng, noda lumut di dasar tembok.
@@ -374,8 +379,8 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 - **Sebelas efek cahaya dan bahan:** (1) batu, kayu, plester, dan daun bertekstur alami; (2) nat batu dan retakan menonjol; (3) tanah sebagian basah dan sebagian kering, cepat basah saat hujan lalu mengering pelan; (4) celah, sudut, dan kolong menggelap; (5) bangunan dan pohon punya bayangan yang memanjang saat sore; (6) daun dan rumput menyala saat matahari ada di belakangnya; (7) genangan, danau, sungai, banjir, dan jalan basah memantulkan bangunan, pohon, serta karakter; (8) tepi tubuh karakter menangkap cahaya, robot dan truk mengilap; (9) kabut tipis hangat di kejauhan; (10) lampu toko, lampu pintu, dan lampu truk benar-benar menyala dan menerangi sekitarnya saat malam; (11) satu warna film (ACES) untuk seluruh gambar. Efek nomor 4 dan pantulan benda pada nomor 7 hanya ada di grafis Tinggi.
 - **Jalan batu:** jalan tanah dan halaman bangunan kini berupa batu paving dengan nat berlumut dan daun gugur.
 - **Efek sinematik** (bisa dimatikan di menu Pengaturan atau panel info): cahaya berpendar, sinar matahari, dan warna sinematik. Blur gerak hanya tipis di tepi layar saat lari, naik truk, terbang, atau terkena ledakan. Musuh dan senjata tetap tajam, dan blur mati saat membidik. Di HP efek ini hanya nyala pada grafis Tinggi. Kalau perangkat tidak kuat, pantulan benda dan celah gelap mati lebih dulu, lalu efek sinematik.
-- **Gerak karakter baru:** langkah kaki mengikuti kecepatan asli jadi kaki tidak meluncur; lutut, siku, pinggul, dan bahu ikut bergerak; badan condong saat lari dan miring saat berbelok. Hewan berkaki empat berjalan, berderap, dan berlari melompat sesuai kecepatannya. Musuh menoleh ke sasarannya, punya ancang-ancang sebelum memukul, tersentak saat tertembak, dan roboh bertahap saat mati. Musuh juga tidak lagi saling menembus badan.
-- **Ukuran wajar:** MC, agen manusia, dan musuh manusia setinggi 1,6 sampai 1,9 m. Binatang zombie sebesar binatang biasa. Binatang mutasi paling besar 2 kali binatang biasa, kecuali kecoa dan kelabang mutasi yang dibuat besar supaya terlihat. Gundul Pringis dan BOUNCE sebesar bola sepak. Bos tetap raksasa, dan Naga Hitam kini sepanjang kira-kira 19 m.
+- **Gerak karakter:** langkah kecil yang memantul, badan memendek saat menapak lalu memanjang saat melayang, dan kepala mengangguk pelan. Langkah tetap mengikuti kecepatan asli supaya kaki tidak meluncur. Hewan berkaki empat berjalan, berderap, dan berlari melompat sesuai kecepatannya. Musuh menoleh ke sasarannya, punya ancang-ancang sebelum memukul, dan roboh bertahap saat mati.
+- **Ukuran wajar:** MC, agen manusia, dan musuh manusia setinggi 1,6 sampai 1,9 m. Binatang zombie sebesar binatang biasa. Binatang mutasi paling besar 2 kali binatang biasa, kecuali kecoa dan kelabang mutasi yang dibuat besar supaya terlihat. Gundul Pringis dan BOUNCE sebesar bola sepak. Bos tetap raksasa. Naga Hitam menjadi musuh biasa terbesar, tinggi sekitar 5 m.
 - **Tampilan agen** mengikuti ciri khas di Buku 9, 10, dan 11: visor oranye HA-YHA, selempang dan pedang merah KAGE, sabuk juara dan kapak ganda AXEL, topi perawat MEDIKA, kacamata taktis VITO, cincin dan sirip SENTRA, lampu segi delapan LUMIO, robot perisai dua roda AUTO, dan BOUNCE sebagai bola sepak. Kemampuan agen tidak berubah.
 - **Menu awal dirapikan dan pemilih MC/agen berupa popup kecil:** menu awal kini satu kolom di tengah (tombol Karakter utama, tombol Rekan AI, tingkat kesulitan, mode, kualitas grafis, MULAI). Menekan tombol MC atau Rekan AI membuka popup berukuran tetap (sama untuk semua karakter) berisi daftar nama, pratinjau 3D yang berputar, deskripsi, dan tombol PILIH/LEPAS. Di lobi online, agen dipilih lewat popup yang sama (agen yang dilarang, sudah diambil pemain lain, atau melebihi batas ditampilkan redup).
 - **10 pilihan Karakter Utama (MC):** RAIN, HANZO, BRAWN, CIPHER, ORION, FROST, LYRA, VESPER, JADE, dan NOVA. Pilih lewat tombol **Karakter utama (MC)** di menu awal, tombol **Ganti karakter (MC)** di menu Jeda (hanya offline), atau tombol **MC saya** di lobi online. Saat nama dipilih, tampil pratinjau 3D yang berputar; tekan PILIH untuk memakainya. Pilihan tersimpan di perangkat. Semua MC hanya beda tampilan (damage, darah, dan ukuran sasaran sama), jadi adil di mode online. TWIN memakai tampilan yang sama dengan MC-mu, sedangkan TWIN musuh memakai desain lain. Di online, pemain lain terlihat dengan desain pilihannya dan namanya muncul di atas kepala. Tubuh dibuat dari bola (kepala, sendi, tangan), tabung (lengan dan kaki), kotak, dan bentuk 2D yang diberi ketebalan (jaket, poni, tudung). Siku dan lutut menekuk saat berlari, berayun, dan duduk.
@@ -732,8 +737,7 @@ Semua angka untuk kesulitan **Normal**. Mudah: jumlah x0,75, darah x0,7, damage 
 | 7 | Beruang Mutasi | Pelat batu di punggung dan ekor reptil berduri | 38,4 | 3,9 m/s | Pukul/gigit 19 | 10 |
 | 7 | Monster Bunglon Mutasi | Duri besar di kepala dan punggung, ekor gulung berujung gada | 27 | 4,4 m/s | Lemparan 11, jarak 18 m | 10 |
 | 8 | Monster Bekicot Mutasi | Cangkang spiral berduri dengan sepasang lengan depan | 45,4 | 1,5 m/s | Tembakan 14 (ledakan), jarak 26 m | 12 |
-| 9 | Monster Katak Mutasi | Katak humanoid berotot dengan duri bahu dan kapak batu | 45,8 | 3,9 m/s | Pukul/gigit 21, terkam 33 | 14 |
-| **9** | **RAJA KATAK MUTASI** (bos gel. 15) | Katak humanoid raksasa berkapak batu. Hantamannya menggetarkan tanah (radius 12 m); memanggil 3 hewan mutasi tiap 14 detik | **770** | | lihat keterangan | 250 |
+| **9** | **MONSTER KATAK MUTASI** (bos gel. 15) | Katak mutasi raksasa berkapak batu. Hantamannya menggetarkan tanah (radius 12 m); memanggil 3 hewan mutasi tiap 14 detik | **770** | | lihat keterangan | 250 |
 | **10** | **MINOTAUR** (bos gel. 20) | Banteng humanoid raksasa. Melempar batu beruntun dari jauh, menyeruduk, dan menanduk; memanggil 2 hyena mutasi tiap 18 detik | **980** | | lihat keterangan | 300 |
 
 | Gel. | Level yang muncul | Jumlah (Mudah / Normal / Susah) | Jenis musuh | Bos |
@@ -742,12 +746,12 @@ Semua angka untuk kesulitan **Normal**. Mudah: jumlah x0,75, darah x0,7, damage 
 | 12 | 4, 5 | 30 / 40 / 52 | Kecoak Mutasi, Kelabang Mutasi, Hyena Mutasi, Ular Mutasi | - |
 | 13 | 4, 5, 6 | 33 / 44 / 57 | Kecoak Mutasi, Kelabang Mutasi, Hyena Mutasi, Ular Mutasi, Laki-laki Mutasi, Perempuan Mutasi, Orangutan Mutasi | - |
 | 14 | 4, 5, 6 | 36 / 48 / 62 | Kecoak Mutasi, Kelabang Mutasi, Hyena Mutasi, Ular Mutasi, Laki-laki Mutasi, Perempuan Mutasi, Orangutan Mutasi | - |
-| 15 | 4, 5, 6, 7 | 36 / 48 / 62 | Kecoak Mutasi, Kelabang Mutasi, Hyena Mutasi, Ular Mutasi, Laki-laki Mutasi, Perempuan Mutasi, Orangutan Mutasi, Beruang Mutasi, Monster Bunglon Mutasi | Raja Katak Mutasi Lv.9 |
+| 15 | 4, 5, 6, 7 | 36 / 48 / 62 | Kecoak Mutasi, Kelabang Mutasi, Hyena Mutasi, Ular Mutasi, Laki-laki Mutasi, Perempuan Mutasi, Orangutan Mutasi, Beruang Mutasi, Monster Bunglon Mutasi | Monster Katak Mutasi Lv.9 |
 | 16 | 4, 5, 6, 7 | 39 / 52 / 68 | Kecoak Mutasi, Kelabang Mutasi, Hyena Mutasi, Ular Mutasi, Laki-laki Mutasi, Perempuan Mutasi, Orangutan Mutasi, Beruang Mutasi, Monster Bunglon Mutasi | - |
-| 17 | 5, 6, 7, 8 | 42 / 56 / 73 | Hyena Mutasi, Ular Mutasi, Laki-laki Mutasi, Perempuan Mutasi, Orangutan Mutasi, Beruang Mutasi, Monster Bunglon Mutasi, Monster Bekicot Mutasi | - |
+| 17 | 4, 5, 6, 7 | 42 / 56 / 73 | Kecoak Mutasi, Kelabang Mutasi, Hyena Mutasi, Ular Mutasi, Laki-laki Mutasi, Perempuan Mutasi, Orangutan Mutasi, Beruang Mutasi, Monster Bunglon Mutasi | - |
 | 18 | 5, 6, 7, 8 | 45 / 60 / 78 | Hyena Mutasi, Ular Mutasi, Laki-laki Mutasi, Perempuan Mutasi, Orangutan Mutasi, Beruang Mutasi, Monster Bunglon Mutasi, Monster Bekicot Mutasi | - |
-| 19 | 6, 7, 8, 9 | 48 / 64 / 83 | Laki-laki Mutasi, Perempuan Mutasi, Orangutan Mutasi, Beruang Mutasi, Monster Bunglon Mutasi, Monster Bekicot Mutasi, Monster Katak Mutasi | - |
-| 20 | 4, 5, 6, 7, 8, 9 | 51 / 68 / 88 | Kecoak Mutasi, Kelabang Mutasi, Hyena Mutasi, Ular Mutasi, Laki-laki Mutasi, Perempuan Mutasi, Orangutan Mutasi, Beruang Mutasi, Monster Bunglon Mutasi, Monster Bekicot Mutasi, Monster Katak Mutasi | Minotaur Lv.10 |
+| 19 | 5, 6, 7, 8 | 48 / 64 / 83 | Hyena Mutasi, Ular Mutasi, Laki-laki Mutasi, Perempuan Mutasi, Orangutan Mutasi, Beruang Mutasi, Monster Bunglon Mutasi, Monster Bekicot Mutasi | - |
+| 20 | 4, 5, 6, 7, 8 | 51 / 68 / 88 | Kecoak Mutasi, Kelabang Mutasi, Hyena Mutasi, Ular Mutasi, Laki-laki Mutasi, Perempuan Mutasi, Orangutan Mutasi, Beruang Mutasi, Monster Bunglon Mutasi, Monster Bekicot Mutasi | Minotaur Lv.10 |
 
 ### Babak 3: Invasi Mesin (gelombang 21 sampai 30)
 
@@ -763,8 +767,7 @@ Semua angka untuk kesulitan **Normal**. Mudah: jumlah x0,75, darah x0,7, damage 
 | 8 | Alien Reptilian | Reptil hijau berdiri tegak bertali dada, ekor panjang bergerigi | 31,2 | 5,2 m/s | Pukul/gigit 15, terkam 23 | 12 |
 | 8 | Robot Manusia | Torso mekanis berlapis armor putih abu-abu dengan inti dada biru | 29,4 | 2,9 m/s | Tembakan 9 x3, jarak 26 m | 12 |
 | 9 | Alien Grey | Abu-abu ramping klasik dengan kepala membesar dan mata hitam | 26,2 | 2,5 m/s | Lingkaran api 12 per detik | 14 |
-| 10 | Robot Android | Android ramping berpelat emas dan merah tua dengan jambul sensor | 42,8 | 3,5 m/s | Tembakan 13 x3, jarak 34 m | 16 |
-| **10** | **ANDROID UTAMA** (bos gel. 25) | Android raksasa emas dan merah. Menembak 3 peluru beruntun; tiap 7 detik semburan 5 sinar area; memanggil robot dan drone tiap 14 detik | **1200** | | lihat keterangan | 350 |
+| **10** | **ROBOT ANDROID** (bos gel. 25) | Robot android raksasa emas dan merah. Menembak 3 peluru beruntun; tiap 7 detik semburan 5 sinar area; memanggil robot dan drone tiap 14 detik | **1200** | | lihat keterangan | 350 |
 | **11** | **UFO RAKSASA** (bos gel. 30) | Pesawat induk raksasa. Cahaya di bawahnya melukai, laser ledak radius 7 m; memanggil 3 drone tiap 14 detik | **1420** | | lihat keterangan | 45 |
 
 | Gel. | Level yang muncul | Jumlah (Mudah / Normal / Susah) | Jenis musuh | Bos |
@@ -773,12 +776,12 @@ Semua angka untuk kesulitan **Normal**. Mudah: jumlah x0,75, darah x0,7, damage 
 | 22 | 5, 6 | 42 / 56 / 73 | Drone, Robot Laba-laba, Alien Batu, Robot Roda Satu | - |
 | 23 | 5, 6, 7 | 45 / 60 / 78 | Drone, Robot Laba-laba, Alien Batu, Robot Roda Satu, Alien Biru Arcturian, Robot Anjing, Drone UFO | - |
 | 24 | 5, 6, 7 | 48 / 64 / 83 | Drone, Robot Laba-laba, Alien Batu, Robot Roda Satu, Alien Biru Arcturian, Robot Anjing, Drone UFO | - |
-| 25 | 5, 6, 7, 8 | 51 / 68 / 88 | Drone, Robot Laba-laba, Alien Batu, Robot Roda Satu, Alien Biru Arcturian, Robot Anjing, Drone UFO, Alien Reptilian, Robot Manusia | Android Utama Lv.10 |
+| 25 | 5, 6, 7, 8 | 51 / 68 / 88 | Drone, Robot Laba-laba, Alien Batu, Robot Roda Satu, Alien Biru Arcturian, Robot Anjing, Drone UFO, Alien Reptilian, Robot Manusia | Robot Android Lv.10 |
 | 26 | 5, 6, 7, 8 | 51 / 68 / 88 | Drone, Robot Laba-laba, Alien Batu, Robot Roda Satu, Alien Biru Arcturian, Robot Anjing, Drone UFO, Alien Reptilian, Robot Manusia | - |
-| 27 | 6, 7, 8, 9 | 54 / 72 / 94 | Alien Batu, Robot Roda Satu, Alien Biru Arcturian, Robot Anjing, Drone UFO, Alien Reptilian, Robot Manusia, Alien Grey | - |
+| 27 | 5, 6, 7, 8 | 54 / 72 / 94 | Drone, Robot Laba-laba, Alien Batu, Robot Roda Satu, Alien Biru Arcturian, Robot Anjing, Drone UFO, Alien Reptilian, Robot Manusia | - |
 | 28 | 6, 7, 8, 9 | 57 / 76 / 99 | Alien Batu, Robot Roda Satu, Alien Biru Arcturian, Robot Anjing, Drone UFO, Alien Reptilian, Robot Manusia, Alien Grey | - |
-| 29 | 7, 8, 9, 10 | 60 / 80 / 104 | Alien Biru Arcturian, Robot Anjing, Drone UFO, Alien Reptilian, Robot Manusia, Alien Grey, Robot Android | - |
-| 30 | 5, 6, 7, 8, 9, 10 | 60 / 80 / 104 | Drone, Robot Laba-laba, Alien Batu, Robot Roda Satu, Alien Biru Arcturian, Robot Anjing, Drone UFO, Alien Reptilian, Robot Manusia, Alien Grey, Robot Android | Ufo Raksasa Lv.11 |
+| 29 | 6, 7, 8, 9 | 60 / 80 / 104 | Alien Batu, Robot Roda Satu, Alien Biru Arcturian, Robot Anjing, Drone UFO, Alien Reptilian, Robot Manusia, Alien Grey | - |
+| 30 | 5, 6, 7, 8, 9 | 60 / 80 / 104 | Drone, Robot Laba-laba, Alien Batu, Robot Roda Satu, Alien Biru Arcturian, Robot Anjing, Drone UFO, Alien Reptilian, Robot Manusia, Alien Grey | Ufo Raksasa Lv.11 |
 
 ### Babak 4: Kebangkitan Gaib (gelombang 31 sampai 40)
 
@@ -794,8 +797,7 @@ Semua angka untuk kesulitan **Normal**. Mudah: jumlah x0,75, darah x0,7, damage 
 | 9 | Kuntilanak | Wanita pucat berambut panjang bergaun putih yang melayang | 26,2 | 2,6 m/s | Jeritan 19 | 14 |
 | 9 | Pocong | Terbungkus kain kafan putih dengan tiga ikatan tali; melompat | 29,4 | 4,4 m/s | Tubrukan 19 | 14 |
 | 10 | Leak | Makhluk merah bermahkota emas, bertaring, berlidah panjang | 59,2 | 3,5 m/s | Tembakan 17 (ledakan), jarak 24 m | 16 |
-| 11 | Banaspati | Ponco hitam melayang dengan kepala bola api | 35 | 3,8 m/s | Bola api 22 | 19 |
-| **10** | **LEAK PENGUASA** (bos gel. 35) | Leak raksasa bermahkota emas. Hentakan tanah radius 12 m dan lemparan batu; memanggil tuyul dan kuyang tiap 13 detik | **1600** | | lihat keterangan | 380 |
+| **11** | **BANASPATI** (bos gel. 35) | Roh api raksasa berjubah hitam. Melayang sambil melempar bola api besar, mengepung sasaran dengan cincin api dan hujan bola api kecil, serta membakar siapa pun yang tersentuh; memanggil tuyul dan kuyang tiap 13 detik. Senter tidak melukainya | **1640** | | lihat keterangan | 380 |
 | **12** | **GENDRUWO** (bos gel. 40) | Raksasa berbulu lebat. Bantingan radius 16 m; memanggil 3 hantu tiap 14 detik | **2100** | | lihat keterangan | 500 |
 
 | Gel. | Level yang muncul | Jumlah (Mudah / Normal / Susah) | Jenis musuh | Bos |
@@ -804,12 +806,12 @@ Semua angka untuk kesulitan **Normal**. Mudah: jumlah x0,75, darah x0,7, damage 
 | 32 | 6, 7 | 45 / 60 / 78 | Tuyul, Gundul Pringis, Kuyang, Jangkrung | - |
 | 33 | 6, 7, 8 | 48 / 64 / 83 | Tuyul, Gundul Pringis, Kuyang, Jangkrung, Kakek Clurit, Nenek Palu, Babi Ngepet | - |
 | 34 | 6, 7, 8 | 51 / 68 / 88 | Tuyul, Gundul Pringis, Kuyang, Jangkrung, Kakek Clurit, Nenek Palu, Babi Ngepet | - |
-| 35 | 6, 7, 8, 9 | 54 / 72 / 94 | Tuyul, Gundul Pringis, Kuyang, Jangkrung, Kakek Clurit, Nenek Palu, Babi Ngepet, Kuntilanak, Pocong | Leak Penguasa Lv.10 |
+| 35 | 6, 7, 8, 9 | 54 / 72 / 94 | Tuyul, Gundul Pringis, Kuyang, Jangkrung, Kakek Clurit, Nenek Palu, Babi Ngepet, Kuntilanak, Pocong | Banaspati Lv.11 |
 | 36 | 6, 7, 8, 9 | 54 / 72 / 94 | Tuyul, Gundul Pringis, Kuyang, Jangkrung, Kakek Clurit, Nenek Palu, Babi Ngepet, Kuntilanak, Pocong | - |
-| 37 | 7, 8, 9, 10 | 57 / 76 / 99 | Kuyang, Jangkrung, Kakek Clurit, Nenek Palu, Babi Ngepet, Kuntilanak, Pocong, Leak | - |
+| 37 | 6, 7, 8, 9 | 57 / 76 / 99 | Tuyul, Gundul Pringis, Kuyang, Jangkrung, Kakek Clurit, Nenek Palu, Babi Ngepet, Kuntilanak, Pocong | - |
 | 38 | 7, 8, 9, 10 | 60 / 80 / 104 | Kuyang, Jangkrung, Kakek Clurit, Nenek Palu, Babi Ngepet, Kuntilanak, Pocong, Leak | - |
-| 39 | 8, 9, 10, 11 | 63 / 84 / 109 | Kakek Clurit, Nenek Palu, Babi Ngepet, Kuntilanak, Pocong, Leak, Banaspati | - |
-| 40 | 6, 7, 8, 9, 10, 11 | 63 / 84 / 109 | Tuyul, Gundul Pringis, Kuyang, Jangkrung, Kakek Clurit, Nenek Palu, Babi Ngepet, Kuntilanak, Pocong, Leak, Banaspati | Gendruwo Lv.12 |
+| 39 | 7, 8, 9, 10 | 63 / 84 / 109 | Kuyang, Jangkrung, Kakek Clurit, Nenek Palu, Babi Ngepet, Kuntilanak, Pocong, Leak | - |
+| 40 | 6, 7, 8, 9, 10 | 63 / 84 / 109 | Tuyul, Gundul Pringis, Kuyang, Jangkrung, Kakek Clurit, Nenek Palu, Babi Ngepet, Kuntilanak, Pocong, Leak | Gendruwo Lv.12 |
 
 ### Babak 5: Kiamat Dan Penguasa Dunia (gelombang 41 sampai 50)
 
@@ -827,22 +829,22 @@ Semua angka untuk kesulitan **Normal**. Mudah: jumlah x0,75, darah x0,7, damage 
 | 11 | Banaspati Biru | Tengkorak api biru melayang dengan pusaran api di bawahnya | 42,2 | 4,2 m/s | Bola api 26 | 19 |
 | 11 | Kuntilanak Merah | Varian bergaun merah berlengan lebar; jeritannya jauh lebih sakit | 48 | 3,2 m/s | Jeritan 30 | 19 |
 | 11 | Prajurit Belanda | Tentara kolonial mayat hidup berseragam biru, menembak dengan senapan | 49,6 | 2,4 m/s | Tembakan 26, jarak 53 m | 19 |
-| **12** | **NAGA HITAM** (bos gel. 45) | Naga bersayap. Menukik menerkam, meraung, menyemburkan 5 bola api, dan menurunkan hujan api; memanggil makhluk bersayap tiap 13 detik | **2200** | | lihat keterangan | 520 |
-| **13** | **IBLIS MERAH** (bos gel. 48) | Iblis bertrisula. Lautan api, 3 bola api sekaligus, ledakan neraka, dan bantingan; memanggil Banaspati Biru dan manusia serigala | **2580** | | lihat keterangan | 250 |
+| 12 | Naga Hitam | Naga hitam bersayap, bertanduk, dan berekor duri. Berputar di udara, menukik menerkam, lalu menyemburkan tiga bola api | 96,8 | 6,8 m/s | Menukik 27, 3 semburan api 17 | 23 |
+| **13** | **IBLIS MERAH** (bos gel. 45) | Iblis bertrisula. Lautan api, 3 bola api sekaligus, ledakan neraka, dan bantingan; memanggil Banaspati Biru, manusia serigala, dan manusia kelelawar | **2500** | | lihat keterangan | 250 |
 | **15** | **MALAIKAT PUTIH** (bos gel. 50) | Bos akhir. Terbang, petir dan lautan api putih, dentuman, ledakan, 3 fase, mengubah hewan menjadi musuh, dan memanggil semua jenis musuh | **4500** | | lihat keterangan | 300 |
 
 | Gel. | Level yang muncul | Jumlah (Mudah / Normal / Susah) | Jenis musuh | Bos |
 |---|---|---|---|---|
 | 41 | 8, 9 | 54 / 72 / 94 | Zombie Tengkorak, Zombie Tangan Tiga, Zombie Bersayap, Monster Cacing Mutasi, Manusia Kelelawar, Manusia Serigala Mutasi | - |
 | 42 | 8, 9 | 57 / 76 / 99 | Zombie Tengkorak, Zombie Tangan Tiga, Zombie Bersayap, Monster Cacing Mutasi, Manusia Kelelawar, Manusia Serigala Mutasi | - |
-| 43 | 8, 9 | 60 / 80 / 104 | Zombie Tengkorak, Zombie Tangan Tiga, Zombie Bersayap, Monster Cacing Mutasi, Manusia Kelelawar, Manusia Serigala Mutasi | - |
+| 43 | 8, 9, 10 | 60 / 80 / 104 | Zombie Tengkorak, Zombie Tangan Tiga, Zombie Bersayap, Monster Cacing Mutasi, Manusia Kelelawar, Manusia Serigala Mutasi, Alien Manusia Nordic, Drone Pesawat Tempur, Robot Roda Dua | - |
 | 44 | 8, 9, 10 | 63 / 84 / 109 | Zombie Tengkorak, Zombie Tangan Tiga, Zombie Bersayap, Monster Cacing Mutasi, Manusia Kelelawar, Manusia Serigala Mutasi, Alien Manusia Nordic, Drone Pesawat Tempur, Robot Roda Dua | - |
-| 45 | 8, 9, 10 | 66 / 88 / 114 | Zombie Tengkorak, Zombie Tangan Tiga, Zombie Bersayap, Monster Cacing Mutasi, Manusia Kelelawar, Manusia Serigala Mutasi, Alien Manusia Nordic, Drone Pesawat Tempur, Robot Roda Dua | Naga Hitam Lv.12 |
-| 46 | 8, 9, 10 | 63 / 84 / 109 | Zombie Tengkorak, Zombie Tangan Tiga, Zombie Bersayap, Monster Cacing Mutasi, Manusia Kelelawar, Manusia Serigala Mutasi, Alien Manusia Nordic, Drone Pesawat Tempur, Robot Roda Dua | - |
+| 45 | 8, 9, 10, 11 | 66 / 88 / 114 | Zombie Tengkorak, Zombie Tangan Tiga, Zombie Bersayap, Monster Cacing Mutasi, Manusia Kelelawar, Manusia Serigala Mutasi, Alien Manusia Nordic, Drone Pesawat Tempur, Robot Roda Dua, Banaspati Biru, Kuntilanak Merah, Prajurit Belanda | Iblis Merah Lv.13 |
+| 46 | 8, 9, 10, 11 | 63 / 84 / 109 | Zombie Tengkorak, Zombie Tangan Tiga, Zombie Bersayap, Monster Cacing Mutasi, Manusia Kelelawar, Manusia Serigala Mutasi, Alien Manusia Nordic, Drone Pesawat Tempur, Robot Roda Dua, Banaspati Biru, Kuntilanak Merah, Prajurit Belanda | - |
 | 47 | 8, 9, 10, 11 | 66 / 88 / 114 | Zombie Tengkorak, Zombie Tangan Tiga, Zombie Bersayap, Monster Cacing Mutasi, Manusia Kelelawar, Manusia Serigala Mutasi, Alien Manusia Nordic, Drone Pesawat Tempur, Robot Roda Dua, Banaspati Biru, Kuntilanak Merah, Prajurit Belanda | - |
-| 48 | 8, 9, 10, 11 | 69 / 92 / 120 | Zombie Tengkorak, Zombie Tangan Tiga, Zombie Bersayap, Monster Cacing Mutasi, Manusia Kelelawar, Manusia Serigala Mutasi, Alien Manusia Nordic, Drone Pesawat Tempur, Robot Roda Dua, Banaspati Biru, Kuntilanak Merah, Prajurit Belanda | Iblis Merah Lv.13 |
-| 49 | 8, 9, 10, 11 | 72 / 96 / 125 | Zombie Tengkorak, Zombie Tangan Tiga, Zombie Bersayap, Monster Cacing Mutasi, Manusia Kelelawar, Manusia Serigala Mutasi, Alien Manusia Nordic, Drone Pesawat Tempur, Robot Roda Dua, Banaspati Biru, Kuntilanak Merah, Prajurit Belanda | - |
-| 50 | 8, 9, 10, 11 | 75 / 100 / 130 | Zombie Tengkorak, Zombie Tangan Tiga, Zombie Bersayap, Monster Cacing Mutasi, Manusia Kelelawar, Manusia Serigala Mutasi, Alien Manusia Nordic, Drone Pesawat Tempur, Robot Roda Dua, Banaspati Biru, Kuntilanak Merah, Prajurit Belanda | Malaikat Putih Lv.15 |
+| 48 | 9, 10, 11, 12 | 69 / 92 / 120 | Monster Cacing Mutasi, Manusia Kelelawar, Manusia Serigala Mutasi, Alien Manusia Nordic, Drone Pesawat Tempur, Robot Roda Dua, Banaspati Biru, Kuntilanak Merah, Prajurit Belanda, Naga Hitam | - |
+| 49 | 9, 10, 11, 12 | 72 / 96 / 125 | Monster Cacing Mutasi, Manusia Kelelawar, Manusia Serigala Mutasi, Alien Manusia Nordic, Drone Pesawat Tempur, Robot Roda Dua, Banaspati Biru, Kuntilanak Merah, Prajurit Belanda, Naga Hitam | - |
+| 50 | 8, 9, 10, 11, 12 | 75 / 100 / 130 | Zombie Tengkorak, Zombie Tangan Tiga, Zombie Bersayap, Monster Cacing Mutasi, Manusia Kelelawar, Manusia Serigala Mutasi, Alien Manusia Nordic, Drone Pesawat Tempur, Robot Roda Dua, Banaspati Biru, Kuntilanak Merah, Prajurit Belanda, Naga Hitam | Malaikat Putih Lv.15 |
 
 Gelombang 51 ke atas mengulang pola 1 sampai 50 dengan darah +50% dan damage +30% tiap putaran.
 
@@ -865,7 +867,7 @@ Tiap hewan punya level dasar jenisnya; 22% muncul +1 level dan 8% +2 level.
 | 3 | Burung Dara | 30 | 2,5 |
 | 3 | Gagak | 8 | 2,5 |
 | 3 | Trenggiling | 5 | 2,5 |
-| 4 | Sapi | 7 | 4 |
+| 4 | Sapi | 6 | 4 |
 | 4 | Rusa | 18 | 4 |
 
 ### Hewan liar (ekosistem)

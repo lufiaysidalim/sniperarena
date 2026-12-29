@@ -45,7 +45,7 @@ BRUTUS, MEDIKA, HANZO, AXEL, dan VITO memakai serangan khusus yang sama saat kam
 - **Dunia:** pohon, semak, danau, genangan, dan bangunan yang bisa dimasuki (2–3 lantai, tangga, pintu, jendela, pagar bergerbang, serta menara 10 lantai).
 - **Model senjata 3D:** 23 senjata (sniper, pistol, shotgun, rifle, senjata mesin, jarak dekat, granat, busur) bergaya mainan gemuk, dibuat langsung oleh kode game (tanpa file tambahan).
 - **Cuaca dan waktu:** siang-malam, hujan, badai petir, salju, kabut, dan malam Jumat (bulan merah, kabut tebal). **Tiap gelombang = 1 hari 24 jam (2 menit)**: gel. 1 sampai 30 mulai 06.00, gel. 31 sampai 50 mulai 18.00; gelombang 0 adalah hari persiapan tanpa musuh. Pada gelombang bos jam mengikuti darah bos, dan ada gelombang penenang setelah bos gel. 10, 20, 30, 40. Cuaca khusus: gel. 17 hujan, gel. 18 gerhana, gel. 28 dan 30 mendung, gel. 31 sampai 40 hujan-kabut siang, babak 5 langit merah. Waktu dan cuaca terkunci selama permainan.
-- **Bencana:** tornado, kebakaran hutan, banjir bandang, badai, dan badai salju abadi (paling banyak sekali per gelombang, berlangsung 20 sampai 35 detik; pada badai salju kecepatan gerak dan serangan semua turun 50% dan di luar bangunan kamu kehilangan 3 nyawa per detik). Ada peringatan 10 detik sebelumnya dan notifikasi saat akan berhenti. Berlindunglah di dalam bangunan.
+- **Bencana:** tornado, kebakaran hutan, banjir bandang, badai, dan badai salju abadi (paling banyak sekali per gelombang, berlangsung 20 sampai 35 detik; pada badai salju kecepatan gerak dan serangan semua turun 50% dan di luar bangunan kamu kehilangan 3 nyawa per detik). Badai salju makin lama makin tebal: tanah lapang bisa tertutup sampai sekitar 0,5 meter, kaki terbenam, langkah melambat, dan benda rendah tertimbun. Ada peringatan 10 detik sebelumnya dan notifikasi saat akan berhenti. Berlindunglah di dalam bangunan.
 - **Damage jatuh (semua makhluk: karakter utama, agen, hewan, musuh, bos):** damage total jatuh = 100 × (1,03^tinggi − 1) × (darah dasar ÷ 100). Setiap meter menambah damage 3% secara majemuk; damage tunggal tiap meter = 3 × 1,03^(tinggi−1) × (darah dasar ÷ 100). Hasilnya dibulatkan ke bilangan bulat (paling kecil 1). Contoh jatuh 20 m: darah dasar 100 total 81, darah dasar 1.000 total 806. Karakter utama berdarah dasar 100, agen dan musuh memakai darah maksimalnya, hewan 40. Berlaku untuk jatuh karena sebab apa pun: dari gedung, atap, tebing, tower, atau terlempar tornado (saat terlempar tornado damagenya dibatasi: kamu paling banyak 35, rekan AI 40%, musuh biasa 85% darah maksimal). Jatuh sampai 2 m diabaikan (lompatan dan turun tangga), jatuh ke air dalam tidak melukai, hantu dan makhluk terbang tidak terkena. Pengecualian: selama SENTRA hidup di tim, pasifnya melindungi karakter utama dari damage jatuh dengan parasut (berlaku untuk karakter utama saja, rekan dan musuh tetap terkena).
 - **Dampak bencana:** semua bencana juga melukai musuh, bos, hewan liar, buaya, dan hewan lain (bukan hanya kamu dan rekan). Tornado menyedot, menerbangkan, dan melempar semua yang terkena putarannya, termasuk musuh terbang dan hantu (bos hanya terluka 12 per 0,5 detik, tidak terdorong atau terbawa). Yang berada di dalam bangunan aman, dan pusaran mengitari bangunan tempat kamu berlindung, kebakaran dan banjir melukai yang terkena, badai petir dan badai salju melukai pelan yang berada di luar bangunan. Rekan AI juga terkena badai petir dan badai salju di luar bangunan.
 - **Banjir bandang:** diawali hujan sangat deras (lebih lebat dari hujan biasa) mulai dari peringatan 10 detik; hujan deras ini bukan bencana, hanya tanda alam sebelum banjir, dan berlanjut selama banjir.
@@ -61,9 +61,12 @@ BRUTUS, MEDIKA, HANZO, AXEL, dan VITO memakai serangan khusus yang sama saat kam
 - **Rekan hewan kedua:** setelah bos gelombang 30 kalah, tim boleh berisi 2 rekan hewan. Skill hewan kedua punya tombol sendiri di kiri tombol skill hewan pertama (keyboard: B untuk pertama, K untuk kedua).
 - **Tamat:** setelah adegan kematian Malaikat Putih (bos gelombang 50) dan tulisan tumbang, muncul ucapan selamat mewah selama 3 detik, lalu popup dengan dua pilihan: **MULAI DARI AWAL** atau **PERTARUNGAN TANPA AKHIR**. Jika memilih pertarungan tanpa akhir, muncul pilihan rekan AI (tim bertambah 1 rekan seperti bos gelombang 10, 20, 30, 40, atau ganti formasi dengan biaya) sebelum pertarungan dimulai.
 - **Hewan jinak (model baru dan habitat):** 13 jenis dengan model sendi bertulang: ikan (danau dan sungai), katak (tepi danau), kadal (tanah kering terbuka), bekicot (dekat semak), kelinci, bebek, tikus (di samping bangunan), kura-kura (tepi danau), burung dara, gagak, trenggiling (dekat pohon), sapi (kawanan 3 ekor di padang rumput), dan rusa. Tiap hewan punya level: level dasar jenisnya (Lv.1 ikan, katak, kadal, bekicot; Lv.2 kelinci, bebek, tikus, kura-kura; Lv.3 burung dara, gagak, trenggiling; Lv.4 sapi, rusa) ditambah bonus acak 0 (70%), +1 (22%), atau +2 (8%). Darah menurut level: Lv.1 0,8; Lv.2 1,5; Lv.3 2,5; Lv.4 4; Lv.5 6,5; Lv.6 10. Level juga menambah kecepatan lari (5% per level) dan ukuran tubuh. Hewan yang ditembak kini kehilangan darah (tidak langsung mati) dan menampilkan nama serta level. Di mode online hewan dan levelnya sama di semua pemain; tembakan klien dikirim ke host.
-- **Hewan buas (model baru dan level):** semua hewan buas memakai model baru. Level dasar: kelelawar dan elang Lv.3, ular sanca dan hyena Lv.4, buaya, serigala, harimau, singa, manusia serigala Lv.5, beruang Lv.6; tiap bonus level menambah darah x1,3, damage x1,15, kecepatan x1,03 dan ukuran +4%. Level tampil di pesan saat hewan menyerang. Orang Utan (Lv.5, hewan siang, darah 21 pada Normal) berkeliaran di hutan bersama beruang dan harimau. Hiu (Lv.6, penjaga danau terbesar, darah 1,7x buaya, gigitan 16) berenang di danau terbesar seperti buaya, dan ikut terlihat oleh semua pemain online.
-- **Hewan (ekosistem):** hewan jinak tidak menyerang. Hewan liar hidup di peta dan tampil di radar sebagai lingkaran kuning (siang: harimau, singa, beruang, orang utan, ular, elang; malam: serigala, hyena, manusia serigala, kelelawar). Mereka tidak menyerang kecuali diserang, tetapi 25% bersifat agresif dan menyerang duluan. Siang: harimau, singa, beruang, ular, elang. Malam (nokturnal): serigala, hyena, manusia serigala, kelelawar. Buaya menjaga danau. Hewan mutasi di Babak 2 adalah musuh gelombang tersendiri.
-- **Sungai:** sungai kini terlihat jelas (sebelumnya permukaannya menghadap ke bawah sehingga tak tampak dari atas), dengan tepi berbusa dan arus bergaris. Ada 6 bebek dan 2 buaya yang tinggal di sungai (lebih jarang dari danau); buaya sungai tetap berada di alur sungai.
+- **Hewan buas (model baru dan level):** semua hewan buas memakai model baru. Level dasar: kelelawar dan elang Lv.3, ular sanca dan hyena Lv.4, buaya, serigala, harimau, singa Lv.5, beruang Lv.6; tiap bonus level menambah darah x1,3, damage x1,15, kecepatan x1,03 dan ukuran +4%. Level tampil di pesan saat hewan menyerang. Orang Utan (Lv.5, hewan siang, darah 21 pada Normal) berkeliaran di hutan bersama beruang dan harimau. Hiu (Lv.6, penjaga danau terbesar, darah 1,7x buaya, gigitan 16) berenang di danau terbesar seperti buaya, dan ikut terlihat oleh semua pemain online.
+- **Hewan (ekosistem):** hewan jinak tidak menyerang. Hewan liar hidup di peta dan tampil di radar sebagai lingkaran kuning (siang: harimau, singa, beruang, orang utan, ular, elang; malam: serigala, hyena, kelelawar). Mereka tidak menyerang kecuali diserang, tetapi 25% bersifat agresif dan menyerang duluan. Di luar jam aktifnya satwa **tidak menghilang**: harimau, singa, beruang, dan orang utan tidur di bawah pohon, ular melingkar di semak, elang dan merpati bertengger, serigala dan hyena bersembunyi di semak lebat, kelelawar bergantung terbalik di dahan. Bila kamu terlalu dekat mereka terbangun. Saat hujan lebat, badai, banjir, atau kebakaran, satwa mencari tempat berlindung sendiri. Buaya menjaga danau, hiu menjaga laut.
+- **Hantu dan matahari:** hantu yang berkeliaran di peta (bukan hantu gelombang) terbakar bila terkena sinar matahari langsung. Hantu gelombang tidak mati, tetapi melemah selama tersinari: langkah, kecepatan serang, dan damage turun sekitar 25%. Atap, tajuk pohon, dan bayangan bangunan melindungi mereka.
+- Hewan mutasi di Babak 2 adalah musuh gelombang tersendiri.
+- **Sungai:** mengalir dari kolam air terjun ke danau berpulau di tenggara, lalu diteruskan lewat dua danau di selatan sampai bermuara di laut. Lebarnya berubah-ubah, punya kolam dalam, bagian dangkal, gosong kerikil di sisi dalam tikungan, batu besar berlumut, batu setengah terendam, alang-alang, pakis, akar pohon, kayu hanyut, dan teratai. Pertemuan sungai dan danau melebar pelan tanpa garis pemisah. Ada 6 bebek dan 2 buaya yang tinggal di sungai.
+- **Laut (pojok kiri bawah peta):** teluk luas dengan pasir putih, pohon kelapa, kerangka paus, fosil amonit, bintang laut, kerang, dan karang. Dasarnya makin dalam ke tengah. Kamu bisa berenang, tetapi **4 hiu penjaga** mengejar siapa pun yang masuk ke air dalam (gigit 22). Ada peringatan di layar saat kamu mulai terlalu jauh dari pantai.
 - **Penanda lingkaran merah saat memainkan agen:** muncul hanya pada sasaran yang memang bisa diserang agen itu. Contoh: AXEL, BRUTUS, HANZO, MEDIKA, MR-WO, AUTO tidak menandai musuh terbang; CAPING hanya menandai musuh terbang; MYRIL hanya menandai musuh berdarah darat; hantu bisa ditandai oleh agen yang bisa menyerangnya, termasuk yang berada di balik tembok.
 - **Simbol peta (radar dan peta penuh):** kamu segitiga putih, rekan AI segitiga kuning. Hewan jinak lingkaran abu-abu, hewan buas lingkaran kuning, musuh lingkaran oranye, bos lingkaran merah. Senjata kotak penuh (sniper biru, pistol kuning, shotgun merah, machine gun hijau, rifle pink, jarak dekat abu-abu) dan peluru kotak kecil tepian saja dengan warna yang sama. Medkit tanda + merah, granat (ledak dan asap) tanda + kuning, perlengkapan tanda + oranye. Bencana lingkaran merah terang tepian saja, misi lingkaran ungu berkedip. Danau dan sungai area biru muda transparan, hutan area hijau terang transparan, bangunan kotak coklat muda transparan seukuran denahnya (makin tinggi makin pekat), tower kotak yang sama dengan huruf T coklat gelap, toko ikon rumah merah.
 - **Efek suara:** hewan jinak, hewan buas, musuh, bos, tembakan musuh, rekan AI, serangan yang mengenai pemain, dan bencana punya suara berbeda yang pendek dan pelan (tanpa dengung terus-menerus, dibatasi 5 suara sekaligus dan ada jeda per jenis). Tombol "Efek suara" di bawah tombol Suara menyalakan atau mematikannya (tersimpan).
@@ -266,7 +269,7 @@ Jarak maks dari pemain: BUNGLO 10 m, VITO 16 m, MYRIL 12 m, MR-WO 10 m.
 **Slide Kontrol & Tampilan** pada tombol (i) kini berupa gambar mini layar bernomor dengan keterangan di bawahnya.
 
 ## Peta Dunia
-Peta seluas 480 × 480 m. Bukit tinggi bertebing jurang di barat laut punya danau di puncaknya; air terjun mengalir ke danau di kaki bukit, lalu sungai panjang membawanya ke danau berpulau di tenggara. Jalur landai bukit ada di sisi seberang tebing. Vegetasi beragam (akasia, baobab, willow, cemara tinggi, bambu, maple, pakis, semak bunga, alang-alang, jamur) dan bangunan baru (zigurat, menara kayu, kincir angin, gereja, lumbung, benteng, lingkaran batu, obelisk, perkemahan, jembatan).
+Peta seluas 480 × 480 m. Bukit tinggi bertebing jurang di barat laut punya danau di puncaknya; air terjun mengalir ke danau di kaki bukit, lalu sungai panjang membawanya ke danau berpulau di tenggara dan terus ke laut di barat daya (pojok kiri bawah peta). Di cakrawala barat daya tampak laut lepas dengan pulau berkabut dan kapal layar; di cakrawala timur laut (pojok kanan atas) berdiri pegunungan bersalju. Keduanya hanya pemandangan. Jalur landai bukit ada di sisi seberang tebing. Vegetasi beragam (akasia, baobab, willow, cemara tinggi, bambu, maple, pakis, semak bunga, alang-alang, jamur) dan bangunan baru (zigurat, menara kayu, kincir angin, gereja, lumbung, benteng, lingkaran batu, obelisk, perkemahan, jembatan).
 
 **Toko:** ada 4 bangunan toko, masing-masing di tengah satu dari 4 persegi sama besar pembagi peta (tidak di pinggir). Tombol toko hanya aktif di dalamnya.
 
@@ -377,7 +380,13 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 - **Persiapan model:** saat pertama dibuka, bentuk halus dibuat di latar belakang. Karakter yang belum selesai tampil dengan bentuk sederhana lalu berganti sendiri. Hasilnya disimpan di perangkat supaya pembukaan berikutnya lebih cepat. Tiap karakter punya tiga tingkat kerincian menurut jarak, dan versi HP lebih ringan.
 - **Alam baru:** tanah bercampur rumput, tanah kerikil, pasir di tepi air, dan tebing batu retak. Rumput tumbuh lebat di sekitar pemain, bergoyang ditiup angin, dan rebah saat diinjak. Pohon dan semak kini berdaun sungguhan (ek, maple, pinus, bambu, palem, dedalu, dan lain-lain), sebagian menguning seperti musim gugur.
 - **Bangunan baru:** plester yang mengelupas sampai batanya terlihat, papan kayu, genteng, noda lumut di dasar tembok.
-- **Air:** gelombang, pantulan langit dan matahari, warna menurut kedalaman, buih di tepi, dan air terjun berserat.
+- **Air:** gelombang, pantulan langit dan matahari, warna menurut kedalaman, buih tipis di tepi, dan air terjun berserat. Permukaan air **beriak lembut** setiap ada yang bergerak di dalamnya: langkah kaki, hewan, musuh, truk, dan benda yang jatuh. Riaknya menyebar, saling bertemu, dan memantul di tepi.
+- **Laut:** ombak datang ke pantai, meninggi di air dangkal, pecah, lalu menjilat pasir. Pasir putih halus terangkat saat diinjak dan melayang tipis terbawa angin.
+- **Cuaca menyatu dengan dunia:** satu arah angin menggerakkan hujan, salju, asap, api, pohon, dan rumput. Hujan dan salju tertahan atap; di dalam bangunan tetap kering. Salju menumpuk di tempat terbuka, tipis di bawah pohon, lalu mencair bertahap. Tanah menjadi lumpur setelah hujan, dan langkah meninggalkan jejak.
+- **Banjir** datang sebagai gelombang dari sungai dan danau, merambat lewat tanah rendah, lalu surut meninggalkan lumpur. **Kebakaran** menjalar petak demi petak mengikuti angin, lebih sulit di tanah basah atau bersalju, dan meninggalkan arang serta abu.
+- **Langit:** fase bulan, awan rendah saat mendung dan badai, bayangan awan yang bergerak di tanah, dan pelangi setelah hujan bila matahari muncul.
+- **Animasi mati menurut tubuhnya:** manusia roboh sesuai arah tembakan, hewan berkaki empat tertekuk lalu rebah, burung kehilangan daya angkat dan berputar turun, serangga terbalik dengan kaki melipat, ular dan cacing merosot melingkar, ikan dan hiu terbalik lalu tenggelam, robot dan drone jatuh dengan percikan dan asap. Agen yang gugur juga roboh dulu.
+- **Hantu yang kalah** terbungkus api putih-biru lalu memudar menjadi butir cahaya. Banaspati pecah menjadi lidah api.
 - **Langit:** awan bergumpal yang terkena cahaya matahari, langit senja kemerahan, kabut tipis di kejauhan, dan barisan gunung bersalju di cakrawala.
 - **Api dan ledakan:** lidah api, bola api, asap hitam, serpihan, percikan, dan bara dihitung di kartu grafis. Berlaku untuk kebakaran hutan, tong meledak, granat, lingkaran api, bola api musuh, Banaspati, Iblis Merah, dan Naga Hitam. Api yang terlalu dekat dengan mata dibuat tembus pandang supaya tidak menutup layar.
 - **Tembakan:** kilat moncong, asap tipis, selongsong peluru, jejak peluru musuh, dan cipratan darah.
@@ -386,9 +395,9 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 - **Lantai dalam bangunan** (lantai dasar, lantai atas, dan anak tangga): acian semen abu-abu dengan belang, noda, retak rambut, dan bagian acak yang terkelupas sampai beton kasarnya terlihat.
 - **Tornado:** corong dari partikel uap putih kecil yang lembut dan tembus pandang, berputar memilin dari kaki yang sempit ke puncak yang lebar, dengan debu di kakinya serta daun dan ranting yang ikut terbang. Seluruhnya dihitung kartu grafis dan jumlah partikelnya mengikuti kualitas grafis.
 - **Hantu agak tembus pandang:** semua musuh Babak 4, ditambah Banaspati Biru, Kuntilanak Merah, dan Prajurit Belanda di Babak 5.
-- **Kepala Banaspati dan Banaspati Biru** terbungkus lidah api sungguhan (jingga dan biru) yang menjulur ke atas, dengan percikan bunga api. Banaspati Biru kini juga memakai ponco hitam yang melayang di bawah kepalanya, sama seperti Banaspati.
+- **Kepala Banaspati dan Banaspati Biru** terbungkus lidah api tiga dimensi (jingga dan biru) yang tetap berbentuk dari depan, samping, dan belakang, dengan percikan bunga api. Banaspati Biru kini juga memakai ponco hitam yang melayang di bawah kepalanya, sama seperti Banaspati.
 - **Kebakaran hutan** memercikkan bunga api kecil yang terbang meliuk tinggi dan letupan kayu sesekali.
-- **Nomor versi** (sekarang ver A.0.01) tampil sangat kecil di sudut kiri bawah dan selalu terlihat, di menu maupun saat bermain. Saat dibuka, game memeriksa apakah ada berkas yang lebih baru di server, lalu memuat ulang sendiri satu kali bila ada.
+- **Nomor versi** (sekarang ver A.0.02) tampil sangat kecil di sudut kiri bawah dan selalu terlihat, di menu maupun saat bermain. Saat dibuka, game memeriksa apakah ada berkas yang lebih baru di server, lalu memuat ulang sendiri satu kali bila ada.
 - **Efek sinematik** (bisa dimatikan di menu Pengaturan atau panel info): cahaya berpendar, sinar matahari, dan warna sinematik. Blur gerak hanya tipis di tepi layar saat lari, naik truk, terbang, atau terkena ledakan. Musuh dan senjata tetap tajam, dan blur mati saat membidik. Di HP efek ini hanya nyala pada grafis Tinggi. Kalau perangkat tidak kuat, pantulan benda dan celah gelap mati lebih dulu, lalu efek sinematik.
 - **Gerak karakter:** langkah kecil yang memantul, badan memendek saat menapak lalu memanjang saat melayang, dan kepala mengangguk pelan. Langkah tetap mengikuti kecepatan asli supaya kaki tidak meluncur. Hewan berkaki empat berjalan, berderap, dan berlari melompat sesuai kecepatannya. Musuh menoleh ke sasarannya, punya ancang-ancang sebelum memukul, dan roboh bertahap saat mati.
 - **Ukuran wajar:** MC, agen manusia, dan musuh manusia setinggi 1,6 sampai 1,9 m. Binatang zombie sebesar binatang biasa. Binatang mutasi paling besar 2 kali binatang biasa, kecuali kecoa dan kelabang mutasi yang dibuat besar supaya terlihat. Gundul Pringis dan BOUNCE sebesar bola sepak. Bos tetap raksasa. Naga Hitam menjadi musuh biasa terbesar, tinggi sekitar 5 m.
@@ -837,7 +846,7 @@ Semua angka untuk kesulitan **Normal**. Mudah: jumlah x0,75, darah x0,7, damage 
 | 10 | Alien Manusia Nordic | Berambut pirang, mata biru terang, armor putih bergaris energi | 39,2 | 3,4 m/s | Tembakan 14 x2, jarak 37 m | 16 |
 | 10 | Drone Pesawat Tempur | Badan jet bersayap delta, pilon senjata, dua nosel pendorong | 35,4 | 9 m/s | Tembakan 20 (ledakan), jarak 51 m | 16 |
 | 10 | Robot Roda Dua | Torso robot bervisor biru dan antena dengan dua roda besar | 53 | 5,2 m/s | Tembakan 10 x4, jarak 26 m | 16 |
-| 11 | Banaspati Biru | Tengkorak api biru melayang dengan pusaran api di bawahnya | 42,2 | 4,2 m/s | Bola api 26 | 19 |
+| 11 | Banaspati Biru | Kepala api biru dengan ponco hitam yang melayang di bawahnya | 42,2 | 4,2 m/s | Bola api 26 | 19 |
 | 11 | Kuntilanak Merah | Varian bergaun merah berlengan lebar; jeritannya jauh lebih sakit | 48 | 3,2 m/s | Jeritan 30 | 19 |
 | 11 | Prajurit Belanda | Tentara kolonial mayat hidup berseragam biru, menembak dengan senapan | 49,6 | 2,4 m/s | Tembakan 26, jarak 53 m | 19 |
 | 12 | Naga Hitam | Naga hitam bersayap, bertanduk, dan berekor duri. Berputar di udara, menukik menerkam, lalu menyemburkan tiga bola api | 96,8 | 6,8 m/s | Menukik 27, 3 semburan api 17 | 23 |
@@ -878,7 +887,7 @@ Tiap hewan punya level dasar jenisnya; 22% muncul +1 level dan 8% +2 level.
 | 3 | Burung Dara | 30 | 2,5 |
 | 3 | Gagak | 8 | 2,5 |
 | 3 | Trenggiling | 5 | 2,5 |
-| 4 | Sapi | 6 | 4 |
+| 4 | Sapi | 7 | 4 |
 | 4 | Rusa | 18 | 4 |
 
 ### Hewan liar (ekosistem)
@@ -886,7 +895,7 @@ Tiap hewan punya level dasar jenisnya; 22% muncul +1 level dan 8% +2 level.
 - Berkeliaran dan tidak menyerang selama tidak diganggu; menyerang jika ditembak, ditikam, atau terkena ledakan. Serigala, singa, dan kelelawar membawa kawanannya (dalam 25 m).
 - 25% agresif: menyerang duluan jika kamu mendekat dalam sekitar 26 m (30 m untuk yang terbang, 7 m jika kamu bersembunyi di semak).
 - Tenang kembali setelah 10 detik jika kamu lebih dari 44 m darinya.
-- Tidak dihitung dalam gelombang. Buaya dan hiu selalu menjaga danau.
+- Tidak dihitung dalam gelombang. Buaya selalu menjaga danau dan sungai, hiu menjaga laut di pojok kiri bawah peta.
 
 Tiap bonus level: darah x1,3, damage x1,15, kecepatan x1,03.
 
@@ -899,11 +908,10 @@ Tiap bonus level: darah x1,3, damage x1,15, kecepatan x1,03.
 | 5 | Buaya | 16 | 2,4 m/s | 18 | danau dan sungai |
 | 5 | Orang Utan | 21 | 3,6 m/s | 2 | siang |
 | 5 | Serigala | 8 | 6,2 m/s | 5 | malam |
-| 5 | Manusia Serigala | 14 | 5,2 m/s | 3 | malam |
 | 5 | Harimau | 10 | 6 m/s | 3 | siang |
 | 5 | Singa | 12 | 6,4 m/s | 2 | siang |
 | 6 | Beruang | 28 | 3,6 m/s | 3 | siang |
-| 6 | Hiu | 13,6 | 3,2 m/s | 1 | danau terbesar |
+| 6 | Hiu | 27,2 | 7,4 m/s | 4 | laut (kiri bawah peta) |
 
 ## MYKRO (kelinci berjamur)
 
@@ -911,7 +919,7 @@ MYKRO bisa merasuki **musuh** (termasuk hewan mutasi dan zombie hewan), **buaya*
 
 ## Catatan perilaku hewan liar
 
-Bagian ini hanya catatan perilaku. Hewan liar hidup di peta sebagai ekosistem (pasif, kecuali diserang atau 25% agresif). Versi mutasinya adalah musuh gelombang Babak 2. Buaya adalah penunggu danau, dan Manusia Serigala hanya penampakan malam. Angka damage dan darah memakai tabel di atas.
+Bagian ini hanya catatan perilaku. Hewan liar hidup di peta sebagai ekosistem (pasif, kecuali diserang atau 25% agresif). Versi mutasinya adalah musuh gelombang Babak 2. Buaya adalah penunggu danau dan hiu penunggu laut. Manusia Serigala bukan satwa liar, melainkan musuh mutasi. Angka damage dan darah memakai tabel di atas.
 
 ### Kelelawar (malam)
 - **Darah:** 5. **Gerak:** 7 m/s, terbang rendah (4,5 m), mengitari sasaran radius 9 m.
@@ -940,9 +948,9 @@ Bagian ini hanya catatan perilaku. Hewan liar hidup di peta sebagai ekosistem (p
 - **Darah:** 8. **Gerak:** 6,2 m/s. Terkam 9 (damage dasar). Mirip serigala tetapi lebih kecil, berbulu cokelat keabuan, dan sedikit lebih lambat.
 - **Counter:** sama seperti serigala; jangan biarkan berkelompok.
 
-### Manusia Serigala (malam)
-- **Darah:** 14. **Gerak:** 5,2 m/s. Gigit 13, terkam 19 (damage dasar).
-- **Counter:** MBAHAKA dan GAJARA tidak khusus; gunakan senapan, tameng BRAVO/BRUTUS.
+### Hiu penjaga (selalu, di laut)
+- **Darah:** 27,2. **Gerak:** 7,4 m/s saat mengejar. Gigit damage dasar 22, lalu berputar 2 sampai 3 detik sebelum menggigit lagi. Hanya menyerang yang berenang di air dalam.
+- **Counter:** tetap di air dangkal atau di pasir, tembak saat siripnya terlihat.
 
 ### Harimau (siang)
 - **Darah:** 10. **Gerak:** 6 m/s. Gigit 16, terkam 22 (damage dasar).

@@ -408,10 +408,32 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 
 ## Tampilan Terbaru
 
+- **Hujan dan salju:** hujan kini berupa garis air tipis dengan jarak dan panjang yang berbeda, lebih rapat saat badai. Tiap tetes membuat cincin riak di genangan, sungai, dan danau. Butir salju beragam ukuran dan bentuknya.
+- **Air:** warna sungai kehijauan di tempat dangkal dan gelap di tempat dalam, cahaya matahari menari di dasar air dangkal, buih ombak di tepi laut lebih jelas, dan pasir basah tampak gelap mengilap.
+- **Kabut lembah:** kabut tipis mengalir di dataran rendah dan di atas air saat fajar, terbawa angin, lalu hilang setelah matahari naik.
+- **Api dan asap:** asap diterangi warna api di dekatnya, dan tepi asap, debu, dan cahaya melebur halus ke tanah.
+- **Karakter:** rambut berkilau mengikuti arah helainya, kulit dan baju tampak basah saat hujan, dan malam hari ada cahaya bulan di tepi badan supaya karakter tetap terlihat.
+- **Bangunan:** tanaman rambat, puing, dan rumput liar tumbuh di kaki tembok yang tidak terawat. Toko, jendela, pintu, dan grafiti tetap bersih.
+- **Tumbuhan:** batang bambu beruas, bunga gelagah bulat, warna daun tiap pohon sedikit berbeda, dan padang rumput punya petak tua, muda, dan kering.
+- **Tepi sungai dan danau:** lubang gelap berbentuk kotak yang kadang terlihat di tanah dekat sungai sudah ditutup.
+- **Langit malam:** bintang berbeda terang dan berkelip, dengan sabuk bintang yang samar.
+- **Mutu sedang, rendah, dan HP** kini juga mendapat gradasi warna. Malamnya lebih terang sehingga musuh dan jalan lebih mudah dilihat.
 - **Popup dan tombol bergaya mainan karet:** semua popup memakai panel biru berbingkai krem dengan judul kuning, dan semua tombol berwarna, mengilap, melesak saat ditekan, lalu memantul dengan bunyi kecil. Tombol di layar permainan kini bergambar. Ukuran dan letak tombol tidak berubah.
 - **Susunan menu mengikuti layar:** di HP tegak semua popup satu kolom dengan tombol tinggi yang mudah ditekan jempol; di HP mendatar dan PC isinya disusun menyamping (dua sampai empat kolom) supaya muat tanpa banyak menggulir. Ukurannya dihitung dari lebar dan tinggi layar, dari HP kecil sampai monitor besar. Tombol yang setara selalu sama besar walau tulisannya berbeda panjang.
 - **Layar Menyiapkan sistem:** saat halaman dibuka, popup "Menyiapkan sistem, Mohon ditunggu" menutup seluruh layar sampai game siap, jadi tidak ada tombol yang tertekan sebelum waktunya.
 - **Menu awal:** langit cerah, bukit, dan beberapa tokoh yang melompat-lompat. Tombol informasi (i) bisa dibuka sejak pilihan Offline dan Online, dan popupnya selalu paling depan.
+- **Kolom PIN online:** ikon mata ada di dalam kolomnya. Tekan untuk melihat PIN; ikonnya tercoret selama PIN terlihat. Kolom nama dan PIN selalu kosong saat dibuka, tanpa saran isian dari sebelumnya.
+- **Pratinjau 3D MC dan agen** selalu berbentuk wajar di layar ukuran apa pun, tidak lagi gepeng di PC, dan ukurannya menyesuaikan begitu modelnya selesai dimuat.
+- **Popup Cuaca dan Waktu:** tiap pilihan bergambar pemandangan kecil dan semua ubinnya sama besar. Saat cuaca atau waktu terkunci, keterangannya tertulis di dalam popup, pilihan yang tidak bisa dipakai diredupkan, dan keadaan sekarang menyala hijau. Pesan besar permainan kini tampil di atas popup, tidak lagi tertutup.
+- **Dinding kayu beragam:** tiap bangunan kayu punya lebar papan, arah papan (tegak atau mendatar), dan ronanya sendiri. Ada papan bermata kayu, papan kelabu kena cuaca, papan pengganti yang masih muda, cat merah yang mengelupas di lumbung, dan sebagian papan lapuk: menghitam, retak, berjamur, sampai bolong di ujungnya.
+- **Toko terawat:** tembok, lantai, dan kayunya bersih dan utuh, dengan sangat sedikit lumut. Bangunan lain tetap kotor dan berlumut secara acak.
+- **Granat asap** mengeluarkan asap putih pekat, siang maupun malam. Di dalamnya pandanganmu ikut memutih.
+- **Barang di tanah** (senjata, peluru, medkit, perlengkapan, granat) tidak lagi memakai tabung cahaya ke langit, sama seperti barang yang jatuh dari musuh. Tandanya di radar dan peta tetap ada. Hanya titik misi yang masih punya cahaya pendek dan tipis, yang memudar ke atas dan menghilang saat kamu dekat.
+- **Tombol isi peluru** kini tetap di atas tombol lompat dengan jarak yang lega. Dulu susunannya bisa berubah sendiri dan kedua tombol saling menempel.
+- **Pohon beringin** menggantikan pohon berbatang gemuk yang lama: beberapa batang menyatu, dahan melebar, akar gantung, dan tajuk lebat seperti payung.
+- **Menara pengawas kayu:** ujung tangganya kini langsung ke bordes dan pintu masuk berkusen, tidak lagi tertutup pagar.
+- **Genangan hujan dan kubangan** beriak lembut saat dilewati siapa pun: langkah kaki, hewan, dan keempat roda truk.
+- **LUNA dan AURIX di pundak:** saat aman, LUNA duduk di pundak kanan karakter utama dan AURIX bertengger di pundak kiri dengan sayap terlipat. Keduanya turun atau terbang begitu ada musuh. Pemain lain di room online juga melihatnya.
 - **Bangunan kotor dan berlumut:** tiap bangunan punya kadar lumut dan kotoran sendiri secara acak. Lumut tumbuh di kaki tembok, sisi utara, bercak di dinding, lantai, dan atap; bangunan dekat air lebih berlumut. Sebagian bangunan tetap bersih.
 - **Grafiti cat semprot:** sebelas tulisan (HELL HOUND, ROTTEN COLOSSUS, TOXIC SWAMP, BLOODHORN BEAST, STEEL REAPER, ALIEN OVERLORD, INFERNAL FLAME, FOREST NIGHTMARE, CRIMSON DESTROYER, FALLEN ANGEL, ECLIPSE WEREWOLF) ada di sebelas bangunan berbeda. FALLEN ANGEL di tower tengah; ECLIPSE WEREWOLF menghadap pegunungan tempat Manusia Serigala Merah muncul. Catnya hanya menempel di plester: di tempat plester terkelupas dan batanya terlihat, hurufnya ikut terpotong mengikuti bentuk kelupasan. Letaknya berbeda di tiap dunia.
 - **Bulan** kini punya wajah seperti bulan asli: dataran terang, laut bulan yang gelap, dan beberapa kawah.
@@ -443,6 +465,8 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 - **Peluru musuh berbeda bentuk:** koin Tuyul, palu Nenek Palu, tulang, lendir, cangkang, batu, baut energi, dan bola api berputar serta pecah sesuai bahannya.
 - **Efek skill agen:** denyut hijau mengalir dari MEDIKA ke yang disembuhkan, lingkaran merah muda FELOUR, gelombang tanah GAJARA, ring duri SPIKO, bayangan memudar saat tim menghilang, dan perubahan bertahap BUNGLO. Musuh panggilan bos muncul lewat portal di tempat yang sah.
 - **Tanda dan zona bos saat online:** semua pemain melihat tanda, lingkaran api, dan kilat putih yang sama. Pemain yang berdiri di dalamnya ikut terluka, bukan hanya tuan rumah.
+- **Truk menyeberangi sungai:** truk bisa turun ke sungai dan danau. Makin dalam airnya makin berat dan lambat; di bagian yang dalam baknya sedikit terapung dan terseret arus. Laut yang terlalu dalam tetap tidak bisa dilewati.
+- **Arus sungai dan ombak laut:** semua yang berada di air ikut terbawa, yaitu kamu, rekan, musuh, bos, dan hewan. Diam berarti hanyut ke hilir, melawan arus terasa berat, dan searah arus lebih cepat. Makin dalam makin kuat, di tepi hampir tidak terasa. Di laut badan maju mundur bersama ombak dan pelan-pelan terdorong ke pantai. Badan besar lebih sulit hanyut; yang terbang dan hantu tidak terpengaruh. Banjir membuat arus sungai lebih deras.
 - **Truk di medan berat:** salju, lumpur, genangan banjir, dan angin dari depan membuat truk lebih lambat dan lebih lama mencapai laju penuh.
 - **Ikon menu Informasi:** satu keluarga gambar vektor yang diambil dari bentuk karakter, hewan, musuh, bos, senjata, dan barang di dalam game, dengan warna bingkai menurut kelompoknya. Halaman baru **Karakter Utama (MC)** memperkenalkan kesepuluh MC.
 - **Hantu yang kalah** terbungkus api putih-biru lalu memudar menjadi butir cahaya. Banaspati pecah menjadi lidah api.
@@ -455,8 +479,8 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 - **Tornado:** corong dari partikel uap putih kecil yang lembut dan tembus pandang, berputar memilin dari kaki yang sempit ke puncak yang lebar, dengan debu di kakinya serta daun dan ranting yang ikut terbang. Seluruhnya dihitung kartu grafis dan jumlah partikelnya mengikuti kualitas grafis.
 - **Hantu agak tembus pandang:** semua musuh Babak 4, ditambah Banaspati Biru, Kuntilanak Merah, dan Prajurit Belanda di Babak 5.
 - **Kepala Banaspati dan Banaspati Biru** terbungkus lidah api tiga dimensi (jingga dan biru) yang tetap berbentuk dari depan, samping, dan belakang, dengan percikan bunga api. Banaspati Biru kini juga memakai ponco hitam yang melayang di bawah kepalanya, sama seperti Banaspati.
-- **Kebakaran hutan** memercikkan bunga api kecil yang terbang meliuk tinggi dan letupan kayu sesekali.
-- **Nomor versi** (sekarang ver A.0.05) tampil sangat kecil di sudut kiri bawah dan selalu terlihat, di menu maupun saat bermain. Saat dibuka, game memeriksa apakah ada berkas yang lebih baru di server, lalu memuat ulang sendiri satu kali bila ada.
+- **Kebakaran hutan** memercikkan bunga api kecil yang terbang meliuk tinggi dan letupan kayu sesekali. Suaranya mulai pelan dari api yang menyala (tanpa ledakan), lalu gemuruh api dan kretek-kretek bara yang makin jelas saat kamu mendekat.
+- **Nomor versi** (sekarang ver A.0.08) tampil sangat kecil di sudut kiri bawah dan selalu terlihat, di menu maupun saat bermain. Saat dibuka, game memeriksa apakah ada berkas yang lebih baru di server, lalu memuat ulang sendiri satu kali bila ada.
 - **Efek sinematik** (bisa dimatikan di menu Pengaturan atau panel info): cahaya berpendar, sinar matahari, dan warna sinematik. Blur gerak hanya tipis di tepi layar saat lari, naik truk, terbang, atau terkena ledakan. Musuh dan senjata tetap tajam, dan blur mati saat membidik. Di HP efek ini hanya nyala pada grafis Tinggi. Kalau perangkat tidak kuat, pantulan benda dan celah gelap mati lebih dulu, lalu efek sinematik.
 - **Gerak karakter:** langkah kecil yang memantul, badan memendek saat menapak lalu memanjang saat melayang, dan kepala mengangguk pelan. Langkah tetap mengikuti kecepatan asli supaya kaki tidak meluncur. Hewan berkaki empat berjalan, berderap, dan berlari melompat sesuai kecepatannya. Musuh menoleh ke sasarannya, punya ancang-ancang sebelum memukul, dan roboh bertahap saat mati.
 - **Ukuran wajar:** MC, agen manusia, dan musuh manusia setinggi 1,6 sampai 1,9 m. Binatang zombie sebesar binatang biasa. Binatang mutasi paling besar 2 kali binatang biasa, kecuali kecoa dan kelabang mutasi yang dibuat besar supaya terlihat. Gundul Pringis dan BOUNCE sebesar bola sepak. Bos tetap raksasa. Naga Hitam menjadi musuh biasa terbesar, tinggi sekitar 5 m.
@@ -526,7 +550,7 @@ Ada 30 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 ### Detail per agen
 
 #### AURIX (elang emas, hewan)
-- **Darah:** 80%. **Gerak:** 8 m/s, terbang (2x saat mengikuti, 2,6x saat mengejar). Saat tidak bertarung ia terbang melingkar di sekitarmu pada ketinggian berubah-ubah (sekitar 3 sampai 11 m). Saat mengejar musuh ia naik tinggi lalu menukik menyambar. Diincar hanya oleh musuh jarak jauh dan terbang.
+- **Darah:** 80%. **Gerak:** 8 m/s, terbang (2x saat mengikuti, 2,6x saat mengejar). Saat aman (tidak ada musuh dalam 30 m) ia bertengger di pundak kirimu dengan sayap terlipat. Selebihnya ia terbang melingkar di sekitarmu pada ketinggian berubah-ubah (sekitar 3 sampai 11 m). Saat mengejar musuh ia naik tinggi lalu menukik menyambar. Diincar hanya oleh musuh jarak jauh dan terbang.
 - **Serangan otomatis:** cakar, damage 2 sekali serang, jeda 1,5 s (1,33 per detik), jarak 2,6 m. Hanya melawan **hewan**: Serigala, Harimau, Beruang, Elang, Buaya, Ular, Singa, Kelelawar, Manusia Serigala, dalam 14 m darimu.
 - **Skill manual (tombol hewan / B):** Pusaran Angin, 10 detik, cooldown 120 s, radius 13 m. Musuh terdorong keluar (16 m/s). Musuh yang menyentuh pusaran kehilangan **5% dari darah tersisa per detik** (50 darah menjadi 47,5 dalam 1 detik). Kuat melawan musuh berdarah besar dan bos.
 - **Kekurangan:** tidak melawan hantu, robot, dan manusia. Rapuh.
@@ -597,7 +621,7 @@ Ada 30 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - **FELOUR** (🛡️, darah 75%): sepasang sayap pink muda berbulu. Tenang: menyatu menutup di punggung karakter utama. Saat perang: terbang mengitari dan menyerang (damage 4, jeda 2 detik). Darah karakter utama <50%: lingkaran penyembuh 8 detik (5/detik untuk karakter utama dan tim dalam 12 m, 2/detik untuk musuh sekitar; cooldown 90 detik; manual dengan tombol B saat kamu memainkannya). Darah <15%: menyatu ke punggung dan membawa karakter utama terbang kabur 10 detik (jika kamu yang memainkan FELOUR: terbang menjemput dulu, lalu kamu mengarahkan terbangnya 10 detik). Dengan FELOUR hidup di tim, karakter utama bisa terbang sendiri (klik ganda lompat).
 - **Kontrol terbang** (AURIX, FELOUR, karakter utama berFELOUR): klik ganda tombol lompat untuk terbang atau hinggap/lepas landas. Saat terbang, klik ganda lagi: terbang otomatis ke tempat mendarat terdekat, tombol berubah ⬇; tekan ⬇ sekali untuk langsung mendarat di bawah (di atas 8 m ada luka jatuh).
 - Yang terbang hanya bisa diserang musuh terbang atau musuh berserangan jarak jauh.
-- Saat kamu memainkan LUNA, AURIX, atau FELOUR dan dekat karakter utama, tombol lompat jadi ⬆ (menyatu: LUNA/AURIX di bahu, FELOUR di punggung); lepas dengan klik ganda (AURIX/FELOUR langsung terbang, LUNA turun ke tanah).
+- Saat kamu memainkan LUNA, AURIX, atau FELOUR dan dekat karakter utama, tombol lompat jadi ⬆ (menyatu: LUNA di pundak kanan, AURIX di pundak kiri, FELOUR di punggung); lepas dengan klik ganda (AURIX/FELOUR langsung terbang, LUNA turun ke tanah).
 
 #### Warna peran di pemilihan agen
 - Hijau: penyembuh (MEDIKA, MYRIL, FELOUR). Biru: penahan (BRUTUS, AXEL, GAJARA, BRAVO, MR-WO, CABBAGE). Merah: penyerang (HA-YHA, SENA, JAGRA, RUMI, BOUNCE, AURIX, KAGE, SPIKO, MYKRO, BUNGLO). Oranye: pendukung (SENTRA, MBAHAKA, MUSTANG, VITO, AUTO, PEBBLE, LUMIO, CAPING, LUNA, TWIN, WEBRA). BUNGLO dan WEBRA kini ikut dipertimbangkan saat rekan AI diisi otomatis menurut peran; TWIN dan MYKRO tidak diisi otomatis.
@@ -718,7 +742,7 @@ Ada 30 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - **Darah:** 50%. **Gerak awal:** 2,7 m/s (60% gerak pemain). Diincar musuh paling akhir.
 - **Serangan:** menyerang musuh yang menyerangmu dan sasaran yang kamu tandai dengan lingkaran merah (dalam 22 m darimu): mengejar, menerkam, lalu kembali. Damage 3, jeda 3 detik.
 - **Tumpukan:** tiap serangan yang kena menambah damage 5% dan kecepatan gerak 3% secara eksponensial (berlipat, maks 50 tumpukan). Jika LUNA gugur, tumpukan berkurang 20.
-- **Saat aman:** LUNA naik dan duduk di bahu kananmu (terlihat di POV tubuh), lalu turun begitu ada musuh.
+- **Saat aman:** LUNA naik dan duduk di pundak kananmu (terlihat di POV Tubuh), lalu turun begitu ada musuh. Sejak ver A.0.06 ukurannya 2,5 kali lebih besar.
 
 #### CABBAGE (kubis, penahan)
 - **Wujud kecil:** kubis sebesar kelinci, hijau muda memutih ke atas, berkaki sepasang, pelontar kobis kecil di atasnya. Menyerang musuh dan hewan di darat maupun udara sejauh **20 m**, damage **3 tiap 3 dtk**. Darah **40** (40%). Gerak 4,0 m/s. Prioritas diincar 24.

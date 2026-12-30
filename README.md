@@ -271,7 +271,7 @@ Jarak maks dari pemain: BUNGLO 10 m, VITO 16 m, MYRIL 12 m, MR-WO 10 m.
 
 ## Kelebihan 10 MC
 <!--MC-->
-Senjata, barang, dan ukuran sasaran semua MC sama. Yang berbeda adalah kelebihannya, dan tidak ada dua MC yang sama. Kekuatannya diimbangi: yang kuat di satu sisi mendapat kelemahan atau syarat. Kelebihan berlaku offline dan online. Pada peran Agen Pendamping, MC yang dimainkan AI memakai versi ringkasnya. Di tengah permainan offline, MC bisa diganti sekali tiap gelombang.
+Senjata, barang, dan ukuran sasaran semua MC sama (tinggi badannya di layar boleh berbeda). Yang berbeda adalah kelebihannya, dan tidak ada dua MC yang sama. Kekuatannya diimbangi: yang kuat di satu sisi mendapat kelemahan atau syarat. Kelebihan berlaku offline dan online. Pada peran Agen Pendamping, MC yang dimainkan AI memakai versi ringkasnya. Di tengah permainan offline, MC bisa diganti sekali tiap gelombang.
 
 | MC | Kelebihan | Rincian |
 |---|---|---|
@@ -408,6 +408,9 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 
 ## Tampilan Terbaru
 
+- **Lebih lancar:** musuh gelombang keluar bertahap, tidak sekaligus dalam satu saat. Model karakter disiapkan sedikit demi sedikit, hewan dan tanaman yang jauh digambar lebih ringan, dan riak air dihitung seperlunya.
+- **Penjaga kelancaran:** bila gambar tersendat, ketajaman layar diturunkan sedikit demi sedikit (paling rendah 66%) lalu dikembalikan sendiri saat sudah lancar. Mutu grafis pilihanmu tidak diubah.
+- **Kolong tangga dan sela sempit:** karakter tidak lagi terdorong sendiri ke tempat lain saat terjepit.
 - **Hujan dan salju:** hujan kini berupa garis air tipis dengan jarak dan panjang yang berbeda, lebih rapat saat badai. Tiap tetes membuat cincin riak di genangan, sungai, dan danau. Butir salju beragam ukuran dan bentuknya.
 - **Air:** warna sungai kehijauan di tempat dangkal dan gelap di tempat dalam, cahaya matahari menari di dasar air dangkal, buih ombak di tepi laut lebih jelas, dan pasir basah tampak gelap mengilap.
 - **Kabut lembah:** kabut tipis mengalir di dataran rendah dan di atas air saat fajar, terbawa angin, lalu hilang setelah matahari naik.
@@ -480,10 +483,10 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 - **Hantu agak tembus pandang:** semua musuh Babak 4, ditambah Banaspati Biru, Kuntilanak Merah, dan Prajurit Belanda di Babak 5.
 - **Kepala Banaspati dan Banaspati Biru** terbungkus lidah api tiga dimensi (jingga dan biru) yang tetap berbentuk dari depan, samping, dan belakang, dengan percikan bunga api. Banaspati Biru kini juga memakai ponco hitam yang melayang di bawah kepalanya, sama seperti Banaspati.
 - **Kebakaran hutan** memercikkan bunga api kecil yang terbang meliuk tinggi dan letupan kayu sesekali. Suaranya mulai pelan dari api yang menyala (tanpa ledakan), lalu gemuruh api dan kretek-kretek bara yang makin jelas saat kamu mendekat.
-- **Nomor versi** (sekarang ver A.0.08) tampil sangat kecil di sudut kiri bawah dan selalu terlihat, di menu maupun saat bermain. Saat dibuka, game memeriksa apakah ada berkas yang lebih baru di server, lalu memuat ulang sendiri satu kali bila ada.
+- **Nomor versi** (sekarang ver A.0.09) tampil sangat kecil di sudut kiri bawah dan selalu terlihat, di menu maupun saat bermain. Saat dibuka, game memeriksa apakah ada berkas yang lebih baru di server, lalu memuat ulang sendiri satu kali bila ada.
 - **Efek sinematik** (bisa dimatikan di menu Pengaturan atau panel info): cahaya berpendar, sinar matahari, dan warna sinematik. Blur gerak hanya tipis di tepi layar saat lari, naik truk, terbang, atau terkena ledakan. Musuh dan senjata tetap tajam, dan blur mati saat membidik. Di HP efek ini hanya nyala pada grafis Tinggi. Kalau perangkat tidak kuat, pantulan benda dan celah gelap mati lebih dulu, lalu efek sinematik.
 - **Gerak karakter:** langkah kecil yang memantul, badan memendek saat menapak lalu memanjang saat melayang, dan kepala mengangguk pelan. Langkah tetap mengikuti kecepatan asli supaya kaki tidak meluncur. Hewan berkaki empat berjalan, berderap, dan berlari melompat sesuai kecepatannya. Musuh menoleh ke sasarannya, punya ancang-ancang sebelum memukul, dan roboh bertahap saat mati.
-- **Ukuran wajar:** MC, agen manusia, dan musuh manusia setinggi 1,6 sampai 1,9 m. Binatang zombie sebesar binatang biasa. Binatang mutasi paling besar 2 kali binatang biasa, kecuali kecoa dan kelabang mutasi yang dibuat besar supaya terlihat. Gundul Pringis dan BOUNCE sebesar bola sepak. Bos tetap raksasa. Naga Hitam menjadi musuh biasa terbesar, tinggi sekitar 5 m.
+- **Ukuran karakter** mengikuti tabel ukuran terbaru. MC punya tinggi berbeda: LYRA dan NOVA paling pendek (sekitar 1,65 m), CIPHER 1,71 m, HANZO 1,80 m, RAIN 1,85 m, BRAWN 2,06 m, dan FROST paling tinggi (2,23 m). Bos kini lebih kecil dari dulu: Gendruwo 8,4 m, Iblis Merah 7,3 m, Oars 5,4 m, Minotaur 4,9 m, Malaikat Putih 4,6 m, Katak Mutasi 4 m, Robot Android 2,9 m, dan Banaspati 1,9 m. Naga Hitam tetap musuh biasa terbesar dan kini lebih besar lagi: tinggi 6,9 m dengan sayap selebar 13 m. Badan tabrak, jangkauan pukul, dan letak nama ikut menyesuaikan.
 - **Tampilan agen** mengikuti ciri khas di Buku 9, 10, dan 11: visor oranye HA-YHA, selempang dan pedang merah KAGE, sabuk juara dan kapak ganda AXEL, topi perawat MEDIKA, kacamata taktis VITO, cincin dan sirip SENTRA, lampu segi delapan LUMIO, robot perisai dua roda AUTO, dan BOUNCE sebagai bola sepak. Kemampuan agen tidak berubah.
 - **Menu awal dirapikan dan pemilih MC/agen berupa popup kecil:** menu awal kini satu kolom di tengah (tombol Karakter utama, tombol Rekan AI, tingkat kesulitan, mode, kualitas grafis, MULAI). Menekan tombol MC atau Rekan AI membuka popup berukuran tetap (sama untuk semua karakter) berisi daftar nama, pratinjau 3D yang berputar, deskripsi, dan tombol PILIH/LEPAS. Di lobi online, agen dipilih lewat popup yang sama (agen yang dilarang, sudah diambil pemain lain, atau melebihi batas ditampilkan redup).
 - **10 pilihan Karakter Utama (MC):** RAIN, HANZO, BRAWN, CIPHER, ORION, FROST, LYRA, VESPER, JADE, dan NOVA. Pilih lewat tombol **Karakter utama (MC)** di menu awal, tombol **Ganti karakter (MC)** di menu Jeda (hanya offline), atau tombol **MC saya** di lobi online. Saat nama dipilih, tampil pratinjau 3D yang berputar; tekan PILIH untuk memakainya. Pilihan tersimpan di perangkat. Sejak ver A.0.04 tiap MC punya kelebihan sendiri (lihat **Kelebihan 10 MC**). Senjata, barang, dan ukuran sasarannya tetap sama. TWIN memakai tampilan yang sama dengan MC-mu, sedangkan TWIN musuh memakai desain lain. Di online, pemain lain terlihat dengan desain pilihannya dan namanya muncul di atas kepala. Tubuh dibuat dari bola (kepala, sendi, tangan), tabung (lengan dan kaki), kotak, dan bentuk 2D yang diberi ketebalan (jaket, poni, tudung). Siku dan lutut menekuk saat berlari, berayun, dan duduk.
@@ -742,7 +745,7 @@ Ada 30 agen. Maksimal 3 dipilih per permainan, tiap agen sekali. Agen hewan (MUS
 - **Darah:** 50%. **Gerak awal:** 2,7 m/s (60% gerak pemain). Diincar musuh paling akhir.
 - **Serangan:** menyerang musuh yang menyerangmu dan sasaran yang kamu tandai dengan lingkaran merah (dalam 22 m darimu): mengejar, menerkam, lalu kembali. Damage 3, jeda 3 detik.
 - **Tumpukan:** tiap serangan yang kena menambah damage 5% dan kecepatan gerak 3% secara eksponensial (berlipat, maks 50 tumpukan). Jika LUNA gugur, tumpukan berkurang 20.
-- **Saat aman:** LUNA naik dan duduk di pundak kananmu (terlihat di POV Tubuh), lalu turun begitu ada musuh. Sejak ver A.0.06 ukurannya 2,5 kali lebih besar.
+- **Saat aman:** LUNA naik dan duduk di pundak kananmu (terlihat di POV Tubuh), lalu turun begitu ada musuh. Tingginya sekitar 0,7 m.
 
 #### CABBAGE (kubis, penahan)
 - **Wujud kecil:** kubis sebesar kelinci, hijau muda memutih ke atas, berkaki sepasang, pelontar kobis kecil di atasnya. Menyerang musuh dan hewan di darat maupun udara sejauh **20 m**, damage **3 tiap 3 dtk**. Darah **40** (40%). Gerak 4,0 m/s. Prioritas diincar 24.

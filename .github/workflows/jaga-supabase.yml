@@ -1,0 +1,39 @@
+name: Jaga Supabase tetap aktif
+
+# Memanggil database Sniper Arena tiga kali sehari supaya proyek Supabase gratis tidak dijeda.
+# Jam di bawah memakai UTC. WIB = UTC + 7, jadi jalan sekitar 06.17, 14.17, dan 22.17 WIB.
+on:
+  schedule:
+    - cron: '17 7,15,23 * * *'
+  workflow_dispatch: # tombol "Run workflow" untuk mencoba kapan saja
+
+permissions: {}
+
+jobs:
+  panggil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Alamat dan kunci publik yang sama dengan yang sudah ada di index.html (bukan kunci rahasia)
+      SB_URL: https://eficdnenuhdbvjuecvtf.supabase.co
+      SB_KEY: sb_publishable_v3d54ow_H3Xj8m3jd7B3IA_c_aXsmtk
+    steps:
+      - name: Panggil database
+        run: |
+          berhasil=0
+          for i in 1 2 3; do
+            # Menjalankan fungsi check_pin dengan teks yang bukan PIN: database bekerja, jawabannya "false"
+            kode=$(curl -sS -m 30 --retry 3 --retry-delay 10 --retry-all-errors \
+              -o jawaban.txt -w '%{http_code}' \
+              -X POST "$SB_URL/rest/v1/rpc/check_pin" \
+              -H "apikey: $SB_KEY" -H 'Content-Type: application/json' \
+              -d '{"p":"jaga-tetap-aktif"}') || kode=000
+            echo "Panggilan $i: HTTP $kode"
+            if [ "$kode" = 200 ]; then berhasil=$((berhasil+1)); else head -c 300 jawaban.txt 2>/dev/null || true; echo; fi
+            [ "$i" = 3 ] || sleep "${JEDA:-15}"
+          done
+          echo "Berhasil $berhasil dari 3 panggilan"
+          if [ "$berhasil" = 0 ]; then
+            echo "::error::Supabase tidak menjawab. Buka dashboard Supabase dan cek apakah proyeknya dijeda."
+            exit 1
+          fi

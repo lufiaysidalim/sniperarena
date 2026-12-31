@@ -374,6 +374,8 @@ html:root:root body:has(.pn:not([hidden])) #bn{top:max(5px,env(safe-area-inset-t
 
 #fml .dua{gap:4px}#fml .dua i{margin-left:0}#fml .dua i:not(:first-child){margin-left:6px}
 @media (orientation:landscape) and (max-height:520px){#fml{gap:3px!important;font-size:11px!important;width:200px!important}#fml b{font-size:15px!important}}
+
+.mitosm{display:contents}.mitosm .imi g{filter:sepia(1) saturate(7) hue-rotate(-42deg) brightness(1.15)}
 /* ================= TATA LETAK POPUP: HP tegak (html.sp), HP mendatar dan PC (html.lb) =================
    --z skala popup dihitung di setScale menurut lebar dan tinggi layar; semua ukuran di bawah dalam satuan sebelum skala */
 :root{--z:1;--pw:calc(100vw/var(--z));--ph:calc(100vh/var(--z))}
@@ -4970,7 +4972,7 @@ const burstG=new THREE.SphereGeometry(1,8,6);
 const ringG=new THREE.RingGeometry(.35,.5,20);
 function ripple(x,y,z,s){if((y<WL+.2||riakSel(x,z)===2)&&RK.on&&FXU.uRc.value.w>=0&&qLv<3&&Math.abs(x-RK.x)<RKN*RKC*.46&&Math.abs(z-RK.z)<RKN*RKC*.46){riak(x,z,.22+.25*s,-.035*s);return}if(ripples.length>40)return;const m=new THREE.Mesh(ringG,new THREE.MeshBasicMaterial({color:0xd8eef5,transparent:true,opacity:.6,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.scale.setScalar(s);S.add(m);ripples.push({m,t:0,s})}
 function tracer(a,b,life,c){const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),new THREE.LineBasicMaterial({color:c||0xfff2a0}));S.add(ln);fx.push({o:ln,t:life})}
-const DFS=[{n:'Mudah',hp:1.4,dm:.7,cnt:.75,drop:1.6,rg:1.6},{n:'Normal',hp:2,dm:1,cnt:1,drop:1,rg:1},{n:'Susah',hp:3,dm:1.3,cnt:1.3,drop:.65,rg:.6}];let diff=1,lastSrc='',lastVoc=-9;const DF=()=>DFS[diff],ENVX=['Terbakar api','Jatuh dari ketinggian','Ledakan'],edm=src=>1;
+const DFS=[{n:'Mudah',hp:1.4,dm:.7,cnt:.75,drop:1.6,rg:1.6},{n:'Normal',hp:2,dm:1,cnt:1,drop:1,rg:1},{n:'Susah',hp:3,dm:1.3,cnt:1.5,drop:.65,rg:.6}];let diff=1,lastSrc='',lastVoc=-9;const DF=()=>DFS[diff],ENVX=['Terbakar api','Jatuh dari ketinggian','Ledakan'],edm=src=>1;
 /* angka damage di layar selalu bilangan bulat; hitungan aslinya tetap memakai pecahan */
 const dmgT=n=>Math.max(1,Math.round(+n||0));
 function dlog(src,n){const b=$('dl');if(!src)return;const l=b.lastChild;if(l&&l.dataset.s===src&&T-(+l.dataset.t)<1.3){l.dataset.n=+l.dataset.n+n;l.dataset.t=T;l.textContent='-'+dmgT(+l.dataset.n)+'  '+src;return}
@@ -5171,12 +5173,12 @@ function spawnTok(tok,xel){
 const SPQ=[];
 function spTick(aw){const t=performance.now(),_sw=!aw&&cmn&&co?coSw():null;evenSp=true;do{const n=SPQ.shift();if(n===undefined)break;if(enemies.length>=(window.netHost&&netHost()?230:MOB?100:150)){SPQ.length=0;break}const xe=n.endsWith('+'),tk=xe?n.slice(0,-1):n;spawnTok(tk,xe&&eliteAlive()<10)}while(performance.now()-t<3);evenSp=false;if(_sw)coRs(_sw)}
 const NOCT=['wolf','bat','were','mwolf','mbat'],DIUR=['tiger','lion','bear','snake','eagle','mtiger','mlion','mbear','msnake','meagle'];
+/* susunan gelombang dihitung dari pola tingkat level (jme.js): jumlah tiap level tepat, jenisnya dibagi rata lalu diacak */
 function waveComp(w){
-  const cw=cwv(w),toks=WC[cw].split(' '),n=Math.round(WCNT[cw]*DF().cnt*2*olCnt()),L=[];let mechs=0;
-  for(let i=0;i<n;i++){let tk=pick(toks);if(tk==='mech'){if(mechs>=6){const o=toks.filter(q=>q!=='mech');tk=o.length?pick(o):'robot'}else mechs++}L.push(tk)}
-  let ec=L.filter(q=>(VAR[q]||[0,{}])[1].el).length,tries=0;const want=cw<4?0:ELN[Math.floor((cw-1)/5)];
-  while(ec<want&&tries<300){tries++;const i=Math.floor(Math.random()*L.length);if((VAR[L[i]]||[0,{}])[1].el||L[i].endsWith('+'))continue;L[i]+='+';ec++}
-  /* Naga Hitam paling banyak 3 ekor per gelombang */{const o=toks.filter(q=>q!=='naga');let n=0;if(o.length)for(let i=0;i<L.length;i++)if(L[i].startsWith('naga')&&++n>3)L[i]=pick(o)}
+  const cw=cwv(w),a=actOf(cw),J=jmlGel(cw),L=[];let naga=0;
+  J.forEach((n,i)=>{let P=ACTK[a].filter(t=>ET[t].lv===ACTL[a][i]);for(let k=P.length-1;k>0;k--){const r=Math.random()*(k+1)|0;[P[k],P[r]]=[P[r],P[k]]}
+    for(let j=0;j<n;j++){let t=P[j%P.length];/* Naga Hitam paling banyak 3 ekor per gelombang, sisanya musuh satu tingkat di bawahnya */if(t==='naga'&&++naga>3){const Q=ACTK[a].filter(q=>ET[q].lv===ACTL[a][i-1]);t=Q[j%Q.length]}L.push(t)}});
+  for(let k=L.length-1;k>0;k--){const r=Math.random()*(k+1)|0;[L[k],L[r]]=[L[r],L[k]]}
   if(BOSSW[cw])L.push('B:'+BOSSW[cw].t);return L;
 }
 function mkBossE(def,w,frac,sub){
@@ -5192,7 +5194,7 @@ function killE(e){
   if(e.nid&&window.netHost&&netHost())netKill(e);
   const _c0=coins,_s0=score;
   const cine=!!(e.boss&&started&&!over&&!enemies.some(q=>q.boss&&q!==e&&!q.dead));
-  e.dead=1;if(e.fa)foeDied(e);{const t0=ET[e.type],c0=CF[t0.mt||e.type];vx(t0.ghost?'k_desah':(c0&&c0.rob)||t0.fix||e.type==='drone'||e.type==='ldrone'||e.type==='ufo'||e.type==='mech'?'k_logam':'k_daging',e.x,e.z)}
+  e.dead=1;if(e.mitos){const r=celKini();if(r)r.mr=2}if(e.fa)foeDied(e);{const t0=ET[e.type],c0=CF[t0.mt||e.type];vx(t0.ghost?'k_desah':(c0&&c0.rob)||t0.fix||e.type==='drone'||e.type==='ldrone'||e.type==='ufo'||e.type==='mech'?'k_logam':'k_daging',e.x,e.z)}
   let i=enemies.indexOf(e);if(i>=0)enemies.splice(i,1);i=crocs.indexOf(e);if(i>=0)crocs.splice(i,1);
   if(ET[e.type].gas&&!e.nrep)mkZone({x:e.x,z:e.z},{r:3.6,t:4,dmg:Math.round(5*(e.dmx||1)),src:'Gas busuk '+EN[e.type],gas:1});
   const t=ET[e.type];coins+=Math.round(t.coin*(1+.15*Math.max(0,(e.lv||0)-(t.lv||e.lv||0)))*coinM()*mcCo());dying.push({e,t:0,vy:0,boss:cine,burn:!!e.burnD});if(!cine&&!e.burnD)gore(e);if(typeof misKill==='function')misKill(e.type);
@@ -5636,10 +5638,10 @@ VAR.zfast=['zwanita',{}];
 
 /* badan tabrak dan jangkauan mengikuti tabel UKB (jukur.js) */
 {const u=(k,f)=>{const t=ET[k];if(!t)return;t.uk=f;t.h=Math.max(.12,t.h*f);t.r=ukR(t.r,f);if(t.rkh)t.rkh*=f;if(f<1)for(const q of['reach','lr'])if(t[q])t[q]=Math.max(1.3,t[q]*(.4+.6*f))};for(const g of['en','wl','bs'])for(const k in UKB[g])u(k,UKB[g][k])}
-/* ---------- level tiap musuh: bonus +1/+2 makin sering di akhir babak; darah x1,2, damage x1,12, badan +4% per bonus ---------- */
+/* ---------- level tiap musuh. Bonus level (dipakai hewan liar dan makhluk khusus): darah x1,2, damage x1,12, badan +4% per bonus ---------- */
 function lvSet(e,lv){const b=ET[e.type].lv||WLB[e.tok||e.type]||lv,x=Math.max(0,lv-b);e.lv=lv;e.g.scale.multiplyScalar((1+.04*x)/(1+.04*(e.lvx||0)));e.lvx=x;return x}
 function lvApply(e){
-  const t=ET[e.type],k=kOf(cwv(wave||1)),u=Math.random(),x=k>=8?(u<.12?2:u<.42?1:0):k>=6?(u<.04?2:u<.25?1:0):k>=4?(u<.12?1:0):0;
+  const t=ET[e.type],k=kOf(cwv(wave||1)),x=0/* level musuh gelombang tepat sesuai daftar, tanpa bonus acak */;
   lvSet(e,t.lv+(e.nrep?0:x));
   e.hp*=Math.pow(1.2,x)*(1+.018*k)*(1+.5*cycN());e.hpMax=e.hp;
   e.dmx=(t.dmk||1)*Math.pow(1.12,x)*(1+.014*k)*(1+.3*cycN());e.spm=(e.spm||1)*(1+.02*x);
@@ -5647,12 +5649,11 @@ function lvApply(e){
 
 /* ---------- susunan gelombang: 2 level di awal babak, tiap 2 gelombang masuk satu level lebih tinggi ---------- */
 const BKH=new Set(['mkatak','xandro','banaspati'])/* khusus bos, tidak lagi muncul sebagai musuh biasa */,ACTL=[[3,4,5,6,7],[4,5,6,7,8],[5,6,7,8,9],[6,7,8,9,10],[8,9,10,11,12]],ACTK=[0,1,2,3,4].map(a=>{const st=['zkelinci','kecoak','xdrone','tuyul','ztengkorak','~'],i0=EB.findIndex(q=>q[0]===st[a]),i1=st[a+1]==='~'?EB.length:EB.findIndex(q=>q[0]===st[a+1]);return EB.slice(i0,i1).map(q=>q[0]).filter(k=>!BKH.has(k))});
-const ACTIN=[[0,0,2,4,6],[0,0,2,4,7],[0,0,2,4,7],[0,0,2,4,7],[0,0,2,4,7]];
-function wavePlan(w){
-  const a=actOf(w),k=kOf(w),L=ACTL[a],inn=ACTIN[a],o=[];let top=0;for(let i=0;i<L.length;i++)if(inn[i]<=k)top=i;
-  for(let i=0;i<=top;i++){const age=top-i,n=age===0?(k===inn[i]&&i>1?2:3):age===1?3:age===2?2:1;if(age>=4&&k<9)continue;for(const t of ACTK[a])if(ET[t].lv===L[i])for(let j=0;j<n;j++)o.push(t)}
-  return o}
-for(let w=1;w<=50;w++)WC[w]=wavePlan(w).join(' ');
+/* pola 10 gelombang per babak: jumlah musuh untuk tingkat 1 sampai 5 (tingkat 6 dan 7 = dua bos babak itu) */
+const POLA=[[6,2,0,0,0],[4,4,0,0,0],[2,4,2,0,0],[0,4,4,0,0],[4,4,4,0,0],[0,0,6,2,0],[0,0,4,4,0],[0,0,2,4,2],[0,0,0,4,4],[4,4,4,4,4]],KBAB=[1,1.25,1.5,1.75,2];
+/* jumlah = pola x babak x kesulitan (Mudah 0,75, Normal 1, Susah 1,5) x pemain online (1, 1,5, 2, 2,5) */
+function jmlGel(w,cnt,ol){const cw=cwv(w),k=KBAB[actOf(cw)]*(cnt===undefined?DF().cnt:cnt)*(ol===undefined?olCnt():ol);return POLA[kOf(cw)].map(n=>n?Math.max(1,Math.round(n*k+1e-6)):0)}
+for(let w=1;w<=50;w++){const a=actOf(w);WC[w]=ACTL[a].map((l,i)=>POLA[kOf(w)][i]?ACTK[a].filter(t=>ET[t].lv===l).join(' '):'').filter(Boolean).join(' ')}
 const lvlOf=w=>{const s=[...new Set(WC[cwv(w)].split(' ').map(t=>ET[t].lv))].sort((x,y)=>x-y);return s};
 
 for(const k in BOSSW)delete BOSSW[k];
@@ -5669,11 +5670,11 @@ Object.assign(BOSSW,{
  50:{t:'kiamat',n:'MALAIKAT PUTIH',sc:1,hp:2250,tm:'Malam',tf:.05,sum:'fase',k:4,per:12}});
 for(const w in BOSSW)BOSSW[w].sc*=UKB.bs[BOSSW[w].t]||1;
 BOSSES.length=0;for(const w in BOSSW)BOSSES.push(Object.assign({w:+w},BOSSW[w]));
-Object.assign(THEMES[0],{txt:'Level 3 sampai 9. Mulai dari kelinci dan tikus zombie (Lv.3) serta zombie buncit dan separuh (Lv.4), lalu zombie laki-laki, perempuan, dan rusa (Lv.5, gel. 3), zombie palu dan buaya (Lv.6, gel. 5), zombie kuat dan gajah (Lv.7, gel. 7).',bos:'Gel. 5 Zombie Cerberus Lv.8 · Gel. 10 Zombie Oars Lv.9'});
-Object.assign(THEMES[1],{txt:'Level 4 sampai 10. Kecoak dan kelabang mutasi (Lv.4), hyena dan ular mutasi (Lv.5), manusia dan orangutan mutasi (Lv.6, gel. 13), beruang dan bunglon mutasi (Lv.7, gel. 15), bekicot mutasi (Lv.8, gel. 18).',bos:'Gel. 15 Monster Katak Mutasi Lv.9 · Gel. 20 Minotaur Lv.10'});
-Object.assign(THEMES[2],{txt:'Level 5 sampai 11. Drone dan robot laba-laba (Lv.5), alien batu dan robot roda satu (Lv.6), Arcturian, robot anjing, dan drone UFO (Lv.7, gel. 23), reptilian dan robot manusia (Lv.8, gel. 25), alien grey (Lv.9, gel. 28).',bos:'Gel. 25 Robot Android Lv.10 · Gel. 30 UFO Raksasa Lv.11'});
-Object.assign(THEMES[3],{txt:'Level 6 sampai 12. Tuyul dan gundul pringis (Lv.6), kuyang dan jangkrung (Lv.7), kakek clurit, nenek palu, dan babi ngepet (Lv.8, gel. 33), kuntilanak dan pocong (Lv.9, gel. 35), leak (Lv.10, gel. 38).',bos:'Gel. 35 Banaspati Lv.11 · Gel. 40 Gendruwo Lv.12'});
-Object.assign(THEMES[4],{txt:'Level 8 sampai 15. Zombie tengkorak, tangan tiga, dan bersayap (Lv.8), cacing, manusia kelelawar, dan manusia serigala (Lv.9), Nordic, pesawat tempur, dan robot roda dua (Lv.10, gel. 43), banaspati biru, kuntilanak merah, dan Prajurit Belanda (Lv.11, gel. 45), Naga Hitam (Lv.12, gel. 48). Makhluk Babak 1 sampai 4 juga berkeliaran (pasif, 25% menyerang lebih dulu).',bos:'Gel. 45 Iblis Merah Lv.13 · Gel. 50 Malaikat Putih Lv.15'});
+Object.assign(THEMES[0],{txt:'Level 3 sampai 9. Kelinci dan tikus zombie (Lv.3), buncit dan separuh (Lv.4), laki-laki, perempuan, dan rusa (Lv.5, gel. 3), palu dan buaya (Lv.6, gel. 6), kuat dan gajah (Lv.7, gel. 8).',bos:'Gel. 5 Zombie Cerberus Lv.8 · Gel. 10 Zombie Oars Lv.9'});
+Object.assign(THEMES[1],{txt:'Level 4 sampai 10. Kecoak dan kelabang (Lv.4), hyena dan ular (Lv.5), manusia dan orangutan mutasi (Lv.6, gel. 13), beruang dan bunglon (Lv.7, gel. 16), bekicot (Lv.8, gel. 18).',bos:'Gel. 15 Monster Katak Mutasi Lv.9 · Gel. 20 Minotaur Lv.10'});
+Object.assign(THEMES[2],{txt:'Level 5 sampai 11. Drone dan robot laba-laba (Lv.5), alien batu dan robot roda satu (Lv.6), Arcturian, robot anjing, dan drone UFO (Lv.7, gel. 23), reptilian dan robot manusia (Lv.8, gel. 26), alien grey (Lv.9, gel. 28).',bos:'Gel. 25 Robot Android Lv.10 · Gel. 30 UFO Raksasa Lv.11'});
+Object.assign(THEMES[3],{txt:'Level 6 sampai 12. Tuyul dan gundul pringis (Lv.6), kuyang dan jangkrung (Lv.7), kakek clurit, nenek palu, dan babi ngepet (Lv.8, gel. 33), kuntilanak dan pocong (Lv.9, gel. 36), leak (Lv.10, gel. 38).',bos:'Gel. 35 Banaspati Lv.11 · Gel. 40 Gendruwo Lv.12'});
+Object.assign(THEMES[4],{txt:'Level 8 sampai 15. Zombie tengkorak, tangan tiga, dan bersayap (Lv.8), cacing, manusia kelelawar, dan manusia serigala (Lv.9), Nordic, pesawat tempur, dan robot roda dua (Lv.10, gel. 43), banaspati biru, kuntilanak merah, dan Prajurit Belanda (Lv.11, gel. 46), Naga Hitam (Lv.12, gel. 48). Makhluk Babak 1 sampai 4 juga berkeliaran (pasif, 25% menyerang lebih dulu).',bos:'Gel. 45 Iblis Merah Lv.13 · Gel. 50 Malaikat Putih Lv.15'});
 
 /* Naga Hitam (musuh biasa Lv.12): tiga semburan api dari udara di sela terkaman */
 function nagaAI(e,dt,pd){
@@ -9110,7 +9111,7 @@ const ALSUP={
  salju:(B,o)=>{const p=almS(B.p),h=almF('bandpass',3800,.5);almR(p,h,o);return{S:[p]}}
 };
 /* tiap lapisan bernapas sendiri: naik turun acak 3 sampai 9 detik, sesekali hampir hilang, supaya tidak menjadi dengung rata */
-const ALNP={hujan:.10,angin:.6,lolong:.5,salju:.45,topan:.45,banjir:.4,sungai:.35,terjun:.3,laut:.2,api:.45},ALNK={hujan:1.36,angin:.75,lolong:.55,salju:.8,topan:.7,banjir:.7,sungai:.70,terjun:.55,laut:.75,api:.75},ALNN={};
+const ALNP={hujan:.10,angin:.6,lolong:.5,salju:.45,topan:.45,banjir:.4,sungai:.12,terjun:.3,laut:.2,api:.45},ALNK={hujan:1.04,angin:.75,lolong:.55,salju:.8,topan:.7,banjir:.7,sungai:.90,terjun:.55,laut:.75,api:.75},ALNN={};
 function almNapas(n){const q=ALNN[n]||(ALNN[n]={v:.8,a:.8,t:0});q.t-=.1;if(q.t<=0){q.t=rq(3,9)*.5;q.a=Math.pow(ORND(),.7)}q.v+=(q.a-q.v)*.045;return(ALNK[n]||1)*(1-(ALNP[n]||0)*(1-q.v))}
 function almSet(n,v,pan,dl){
   v*=almNapas(n);const C=AC,t=C.currentTime;let l=ALSU.L[n];
@@ -9472,12 +9473,19 @@ const CLG={
  18:{k:'matahari',fase:'total',jenis:['mhyena'],min:9,sapa:'Hyena Mutasi, hewan malam, keluar di siang hari',cad:['ulang','lepas']},
  33:{k:'darah',fase:'aktif',jenis:['kuyang','pringis'],min:12,sapa:'Kuyang dan Gundul Pringis bangkit',cad:['ulang','lepas']},
  37:{k:'matahari',fase:'total',jenis:['kunti','pocong'],min:12,sapa:'Kuntilanak dan Pocong berani keluar di siang hari',cad:['ulang','lepas']},
- 42:{k:'bulan',fase:'total',jenis:['serigm'],ganti:{serigm:'serigmerah'},min:12,sapa:'Manusia Serigala Merah berburu',cad:['ulang','lepas']},
+ 42:{k:'bulan',fase:'total',jenis:[],min:0,sapa:'Manusia Serigala Merah menampakkan diri di bukit kanan atas',cad:['ulang','lepas']},
  47:{k:'darah',fase:'aktif',jenis:['kuntim','bnbiru'],min:12,sapa:'Kuntilanak Merah dan Banaspati Biru bangkit',cad:['ulang','lepas']}};
 VAR.serigmerah=['serigm',{tn:[1.9,.40,.32]}];VN.serigmerah='Manusia Serigala Merah';
-/* pegunungan kanan atas: tempat Manusia Serigala Merah muncul saat totalitas gerhana bulan (sepertiganya; sisanya di sekitar pemain) */
-const CELBK={x:200,z:-200};
-function celBukit(e){for(let i=0;i<24;i++){const a=rnd(0,6.283),r=rnd(6,52),x=cl(CELBK.x+Math.cos(a)*r,-MH+8,MH-8),z=cl(CELBK.z+Math.sin(a)*r,-MH+8,MH-8),y=terrH(x,z);if(y<9||Math.hypot(terrH(x+1,z)-terrH(x-1,z),terrH(x,z+1)-terrH(x,z-1))>1.3||solidAt(x,y+.6,z)||solidAt(x,y+1.5,z))continue;e.x=x;e.z=z;e.y=y;e.lx=undefined;e.fpk=undefined;e.g.position.set(x,y,z);return}}
+/* pegunungan kanan atas: tempat Manusia Serigala Merah muncul saat totalitas gerhana bulan  */
+const CELBK={x:225,z:-226};/* dataran puncak, 32 m */
+/* Manusia Serigala Merah: makhluk mitologi Lv.10, hanya satu, hanya saat gerhana bulan sempurna, menjaga bukit paling atas (kanan atas peta).
+   Tidak dihitung sebagai musuh gelombang; menghilang begitu totalitas berakhir. r.mr=2: sudah dikalahkan pada gerhana ini */
+const mitosAda=()=>wild.find(e=>e.mitos&&!e.dead)||enemies.find(e=>e.mitos&&!e.dead);
+function celMitos(on,r){
+  const a=mitosAda();if(on){if(a&&!a.prov&&Math.hypot(a.x-CELBK.x,a.z-CELBK.z)>9){a.wx=CELBK.x+rnd(-3,3);a.wz=CELBK.z+rnd(-3,3);a.wt=3}if(a||r.mr===2)return;const e=spawnWild('serigm','serigmerah');if(!e)return;e.k5=0;e.mitos=1;e.agg=true;celBukit(e);lvSet(e,10);e.hp*=1.2;e.hpMax=e.hp;e.dmx=(e.dmx||1)*1.12;e.rmx=e.x;e.rmz=e.z;try{portal(e)}catch(x){}sndAt('howl',e.x,e.z);kabarMitos();return}
+  if(a){a.dead=1;if(a.nid&&window.netRem)netRem(a.nid);for(const L of[enemies,wild]){const i=L.indexOf(a);if(i>=0)L.splice(i,1)}dying.push({e:a,t:0,vy:0});sbanner('Gerhana berakhir. Manusia Serigala Merah menghilang')}}
+function kabarMitos(){sbanner('Manusia Serigala Merah Lv.10 menampakkan diri di bukit kanan atas peta')}
+function celBukit(e){for(let i=0;i<40;i++){const a=rnd(0,6.283),r=rnd(0,5),x=CELBK.x+Math.cos(a)*r,z=CELBK.z+Math.sin(a)*r,y=terrH(x,z);if(i<39&&(y<31||solidAt(x,y+.6,z)||solidAt(x,y+1.5,z)))continue;e.x=x;e.z=z;e.y=y;e.lx=undefined;e.fpk=undefined;e.wt=2;e.wx=x;e.wz=z;e.g.position.set(x,y,z);return}}
 /* peluang alami, satu undian per periode: malam 0-0,20 Bulan Darah, 0,20-0,30 Gerhana Bulan; siang 0-0,05 Gerhana Matahari */
 const CLP={darah:.20,bulan:.10,matahari:.05};
 var CEL=celBaru();
@@ -9522,12 +9530,13 @@ function celCuaca(){const r=celKini();if(!r||r.st==='selesai'||!started||over)re
 function celTahan(L,w){
   const mal=clkS(w)===18;CEL.pw=CEL.n===null||CEL.n===mal?CEL.pn:CEL.pn+1;CEL.q=[];CEL.tg=null;const rq=CLG[cwv(w)];if(!rq)return L;
   const o=[],t=rq.jenis,g=n=>rq.ganti&&rq.ganti[n]||n;for(const n of L){const b=n.replace(/\+$/,'');if(t.includes(b))CEL.q.push(g(b));else o.push(n)}
-  while(CEL.q.length<rq.min){const i=o.findIndex(n=>n[0]!=='B');if(i<0)break;o.splice(i,1);CEL.q.push(g(t[CEL.q.length%t.length]))}
+  const mn=Math.min(rq.min,Math.ceil(L.length/2));/* paling banyak separuh gelombang diganti musuh fenomena */while(CEL.q.length<mn){const i=o.findIndex(n=>n[0]!=='B');if(i<0)break;o.splice(i,1);CEL.q.push(g(t[CEL.q.length%t.length]))}
   CEL.tg={w,t:0,coba:0,lepas:0};
   if(!!CLK[rq.k].m===mal&&CEL.und[CEL.pw]==='-'&&!CEL.ev[CEL.pw]){delete CEL.und[CEL.pw];CEL.tun=1}
   return o}
 /* fenomena alami: rombongan kecil sesuai tingkat gelombang, tidak ada di gelombang tenang, persiapan, dan bos */
 function celAlami(k){
+  if(k==='bulan')return[];/* gerhana bulan: hanya satu Manusia Serigala Merah, lihat celMitos */
   const cw=cwv(Math.max(1,wave));if(calm||wave<1||BOSSW[cw])return[];const a=actOf(cw),top=Math.max(...lvlOf(cw)),o=[],
    hantu=ACTK[3].concat('kuntim','bnbiru').filter(t=>(ET[t].ghost||ET[t].gaib)&&ET[t].lv<=top+1),P=k==='bulan'?['serigmerah']:(hantu.length?hantu:['tuyul','pringis']).concat(k==='matahari'&&a>=1?['mhyena','mhyena']:[]),
    n=Math.min(14,Math.max(1,Math.round((k==='bulan'?2+Math.ceil(a/2):3+a)*DF().cnt*olCnt()))),lv=k==='bulan'?cl(top+1,5,9):Math.max(4,top+1);
@@ -9535,7 +9544,7 @@ function celAlami(k){
 function celLv(e,L){const b=ET[e.type].lv;if(!b||L>=b)return;const f=b-L;e.hp/=Math.pow(LVH,f);e.hpMax=e.hp;e.dmx=(e.dmx||1)/Math.pow(LVD,f);lvSet(e,L)}
 function celKeluar(q){
   const tok=Array.isArray(q)?q[0]:q,sv=cmn&&co?coSw():null;evenSp=++CEL.qc%2===0;let e=null;try{e=spawnTok(tok,false)}finally{evenSp=false}if(sv)coRs(sv);if(!e)return;
-  if(Array.isArray(q))celLv(e,q[1]);const r=celKini();e.cel=r?r.id:'';if(tok==='serigmerah'&&CEL.qc%3===0)celBukit(e);try{portal(e)}catch(x){}}
+  if(Array.isArray(q))celLv(e,q[1]);const r=celKini();e.cel=r?r.id:'';try{portal(e)}catch(x){}}
 const celBatas=()=>window.netHost&&netHost()?230:MOB?100:150;
 function celSpawn(dt){
   const T0=CEL.tg;if(T0)T0.t+=dt;if(!CEL.q.length)return;if(T0&&T0.w!==wave&&T0.w!==0){CEL.q=[];CEL.tg=null;return}
@@ -9589,7 +9598,9 @@ function celNilai(r,h){
   jumOn=d>.02;SKU.uE1.value.set(CEL.sa,CEL.so,CEL.tot,CEL.dia);SKU.uE2.value.set(CEL.ma,CEL.mo,CEL.mt,CEL.ub)}
 /* perilaku: Bulan Darah membuat hantu lebih cepat dan lebih awas; totalitas gerhana bulan membuat manusia serigala lebih cepat */
 function celLaku(dt){CEL.lt-=dt;if(CEL.lt>0)return;CEL.lt=.5;const r=celKini(),a=celAktif(r)&&CEL.fs===CLK[r.k].inti?r.k:'';
-  for(const e of enemies){if(e.dead||e.boss||e.nrep)continue;const t=ET[e.type],y=a==='darah'?t.ghost||t.gaib:a==='bulan'?e.type==='serigm'||e.type==='were':0;if(y&&!e.cb){e.cb=1.12;e.spm=(e.spm||1)*e.cb}else if(!y&&e.cb){e.spm/=e.cb;e.cb=0}}}
+  /* yang sedang bertarung dengan pemain tidak langsung lenyap: ia bertahan sampai gerhananya benar-benar berakhir (04.30) */
+  {const m=mitosAda();if(!(m&&m.prov&&a!=='bulan'&&r&&r.k==='bulan'&&r.st==='aktif'))celMitos(a==='bulan',r)}
+  for(const e of enemies){if(e.dead||e.boss||e.nrep||e.mitos)continue;const t=ET[e.type],y=a==='darah'?t.ghost||t.gaib:a==='bulan'?e.type==='serigm'||e.type==='were':0;if(y&&!e.cb){e.cb=1.12;e.spm=(e.spm||1)*e.cb}else if(!y&&e.cb){e.spm/=e.cb;e.cb=0}}}
 /* ---------- simpan, muat, dan mode online ---------- */
 function celSimpan(){const o={};for(const k of['pn','pw','und','ev','log','q','tg','fs','fid'])o[k]=CEL[k];return JSON.parse(JSON.stringify(o))}
 function celMuat(s,ulang){
@@ -11664,7 +11675,7 @@ function coMcAI(dt){
 
 /* ===== peran awal: karakter utama / agen pendamping ===== */
 /* tulisan versi kecil di bawah menu */
-const VERSI='A.0.16',VERWK='31-12-2026 21:24';/* tulisan versi sangat kecil di sudut, selalu terlihat di semua layar */
+const VERSI='A.0.17',VERWK='31-12-2026 21:48';/* tulisan versi sangat kecil di sudut, selalu terlihat di semua layar */
 {const e=document.createElement('div');e.id='ver';e.textContent='ver '+VERSI;e.style.cssText='position:fixed;left:calc(env(safe-area-inset-left,0px) + 3px);bottom:calc(env(safe-area-inset-bottom,0px) + 1px);z-index:9999;pointer-events:none;font:600 8px/1.1 system-ui,sans-serif;letter-spacing:.2px;color:#fff;opacity:.62;text-shadow:0 0 2px #000,0 0 2px #000;white-space:nowrap';document.body.appendChild(e)}
 function verTeks(){const e=document.createElement('div');e.className='sver';e.style.cssText='font-size:10px;opacity:.5;margin-top:6px;text-align:center;line-height:1.2';e.textContent='ver '+VERSI+' · '+VERWK;return e}
 let rpEl=null;window.noRP=0;
@@ -12612,7 +12623,7 @@ function wrow(s,v){
   else if(s===7)d=w.cal+' · Damage '+fd(w.d)+' · Jarak efektif '+w.er+' m (maks '+w.rg+' m) · Tarik busur 1,5 dtk · Tidak ada reload';
   else{const md=(w.fm||'').split('').map(c=>MODE[c]).filter(Boolean).join('/');
     d=w.cal+' · Damage '+fd(w.d)+(w.pl?' ×'+w.pl+' peluru':'')+' · Magasin '+w.mag+' · Reload '+w.rt+' dtk · Jarak efektif '+w.er+' m (maks '+w.rg+' m) · '+w.dc+(md?' · Mode '+md:'')}
-  const gw=WUNL[s+','+v]||1;d+=' · <b>Terbuka gelombang '+gw+'</b>'+(PW[s]&&PW[s][v]!==undefined?' · '+PW[s][v]+' koin':'');
+  const gw=WUNL[s+','+v]||1;d+=' · Terbuka gelombang '+gw+''+(PW[s]&&PW[s][v]!==undefined?' · '+PW[s][v]+' koin':'');
   return rw('w:'+s+':'+v,em,w.n,d);
 }
 const wsl=(L,intro)=>()=>tx(intro)+L.map(s=>'<h3>'+SLN[s]+'</h3>'+WV[s].map((w,v)=>wrow(s,v)).join('')).join('');
@@ -12673,7 +12684,7 @@ function actSlide(a){
   seen.sort((x,y)=>(ET[x]&&ET[x].lv||0)-(ET[y]&&ET[y].lv||0)||vstat(x).pw-vstat(y).pw);
   return tx(q.r+' · siang '+q.day+'% / malam '+(100-q.day)+'%. '+q.txt)+
    (a===4?tx('Semua musuh Babak 1–4 juga berkeliaran di peta sebagai makhluk liar berlumur darah (±'+KT+', hantu hanya malam). Pasif: menyerang jika diserang lebih dulu, 25% menyerang duluan. Radar: hijau muda (kuning saat menyerang).'):'')+
-   tx('Babak ini punya 7 tingkat level. Dua level terendah muncul lebih dulu, lalu musuh satu level di atasnya masuk kira-kira tiap 2 gelombang. Makin tinggi level, darah dan damage makin besar. Mulai pertengahan babak sebagian musuh naik 1 sampai 2 level (lebih tebal, lebih sakit, badannya sedikit lebih besar, koinnya lebih banyak).<br><b>Lv.7 ke atas</b> mengamuk saat darahnya tinggal 40% (berasap merah, lebih cepat, lebih sering menyerang). <b>Lv.9 ke atas</b> menghindar saat dibidik. <b>Lv.11 ke atas</b> berkulit baja: tembakan ke badan berkurang 15%, jadi incar kepalanya.')+'<h3>Musuh, dari level terendah</h3>'+seen.map(t=>vrow(t,a)).join('')+
+   tx('Babak ini punya 7 tingkat level: 5 tingkat musuh biasa dan 2 bos. Tingkat terendah keluar lebih dulu, lalu diganti tingkat di atasnya. Makin tinggi level, darah dan damage makin besar.<br><b>Lv.7 ke atas</b> mengamuk saat darahnya tinggal 40% (berasap merah, lebih cepat, lebih sering menyerang). <b>Lv.9 ke atas</b> menghindar saat dibidik. <b>Lv.11 ke atas</b> berkulit baja: tembakan ke badan berkurang 15%, jadi incar kepalanya.')+'<h3>Jumlah tiap gelombang ('+DF().n+(olCnt()>1?', online '+olN()+' orang':'')+')</h3><p class="ipn">'+[1,2,3,4,5,6,7,8,9,10].map(k=>{const w=a*10+k,b=BOSSES.find(q=>q.w===w);return '<b>Gel. '+w+':</b> '+jmlGel(w).map((n,i)=>n?'Lv.'+ACTL[a][i]+' ('+n+')':'').filter(Boolean).join(', ')+(b?' + bos Lv.'+ET[b.t].lv+(k===10?' dan bos Lv.'+ET[BOSSES.find(q=>q.w===w-5).t].lv:''):'')}).join('<br>')+'</p>'+'<h3>Musuh, dari level terendah</h3>'+seen.map(t=>vrow(t,a)).join('')+
    '<h3>Bos babak ini</h3>'+BOSSES.filter(b=>b.w>a*10&&b.w<=a*10+10).map(bossRow).join('');
 }
 function erow(t){
@@ -12760,12 +12771,13 @@ const SLIDES=[
  {t:'Karakter Utama (MC)',f:()=>tx('Pilih satu dari 10 karakter utama di menu awal. Senjata dan barangnya sama, tetapi tiap MC punya kelebihan yang tidak dimiliki MC lain. Kekuatannya diimbangi, jadi pilih yang cocok dengan cara mainmu. Di tengah permainan MC bisa diganti sekali tiap gelombang.')+MCD.map((m,i)=>rw('mc:'+i,'🙂',m.n+' · '+m.t,'<b class="mck">'+MCK[i].k+'</b>'+MCK[i].l.map(q=>'<span class="mcl">'+q+'</span>').join('')+'<i>'+m.d+'</i>')).join('')},
  {t:'Tim AI',f:()=>tx('Pilih "REKAN AI" di menu awal: maks 3 rekan, tiap tipe sekali. Rekan gugur kembali dalam 40–60 detik.')+
   TTK.map(t=>rw('a:'+t,'🙂',TT[t].n+tagIc(TT[t]),TT[t].desc.replace(/\s*\(rekan hewan[^)]*\)/,'')+'<br><i>'+(TT[t].lsh>3?'Jarak maks dari kamu: '+TT[t].lsh+' m':'Selalu di atasmu')+'</i>')).join('')+tx('🐾 = agen hewan (hanya bisa memilih 1, menjadi 2 setelah mengalahkan bos gelombang 30)')+tx('🛡️ = agen pertahanan yang skillnya aktif saat karakter utama sekarat (hanya bisa memilih 1)')+tx('🖥️ = agen yang hanya bisa dimainkan oleh AI (tidak bisa kita pilih saat permainan sebagai agen pendamping)')},
- {t:'Babak & Gelombang',f:()=>tx('5 babak × 10 gelombang, tiap babak punya tema musuh. Tiap gelombang = 1 hari (24 jam) selama 2 menit; gelombang berikut masuk tiap 2 menit walau musuh belum habis. Tiap babak punya 7 tingkat level musuh yang masuk bertahap, sehingga darah dan damage terus naik. Gel. 0 = satu hari tanpa musuh. Gel. 1–30 mulai 06.00, gel. 31–50 mulai 18.00. Setelah bos gel. 30 dan 40 kalah ada gelombang tenang.')+
+ {t:'Babak & Gelombang',f:()=>tx('5 babak × 10 gelombang, tiap babak punya tema musuh. Tiap gelombang = 1 hari (24 jam) selama 2 menit; gelombang berikut masuk tiap 2 menit walau musuh belum habis. Tiap babak punya 7 tingkat level: 5 tingkat musuh biasa dan 2 bos. Tingkat terendah keluar lebih dulu. Jumlah musuh: Mudah ×0,75, Normal ×1, Susah ×1,5; online 2, 3, dan 4 orang ×1,5, ×2, dan ×2,5; babak 2 sampai 5 ×1,25, ×1,5, ×1,75, dan ×2. Gel. 0 = satu hari tanpa musuh. Gel. 1–30 mulai 06.00, gel. 31–50 mulai 18.00. Setelah bos gel. 30 dan 40 kalah ada gelombang tenang.')+
   tx('Tim AI: tiap bos gel. 10, 20, 30, 40, 50 kalah, batas tim +1 (maks 8) dan kamu pilih 1 rekan gratis. Bos gel. 30 kalah: rekan hewan boleh 2 (tombol K untuk skill kedua). Bos gel. 50 kalah: game selesai.')+
   tx('Cuaca khusus: gel. 17 hujan, gel. 18 dan 37 gerhana matahari, gel. 33 dan 47 Bulan Darah, gel. 42 gerhana bulan, gel. 28 dan 30 mendung, gel. 31–40 hujan, kabut, mendung di siang hari, tiap babak punya warna alam sendiri. Bencana: maks sekali per gelombang, 20–35 detik.')+
   THEMES.map((q,i)=>rw('',['🧟','🧬','🤖','👻','🩸'][i],'Babak '+(i+1)+': '+q.n,q.r+' · siang '+q.day+'% / malam '+(100-q.day)+'%<br>'+q.txt+'<br><i>Bos: '+q.bos+'</i>')).join('')},
  {t:'Hewan Jinak',f:()=>tx('Tidak pernah menyerang. Membunuhnya: skor −20. Tiap hewan punya level (level dasar jenisnya, kadang +1 atau +2): makin tinggi level, darahnya makin besar dan larinya makin cepat.')+
   [['fish','di danau dan sungai'],['frog','di tepi danau, melompat'],['lizard','di tanah kering terbuka'],['snail','di dekat semak'],['rabbit','di padang rumput, melompat dan lari jika didekati'],['duck','berenang di danau dan sungai'],['mouse','di samping bangunan'],['tortoise','di tepi danau'],['bird','terbang berputar di siang hari'],['crow','terbang berputar di malam hari'],['pangolin','di dekat pohon'],['cow','berkawanan di padang rumput'],['deer','di padang rumput, lari jika didekati']].map(q=>{const mk=({bird:'dove'})[q[0]]||q[0];return rw('z:'+mk,'🐾','Lv.'+LVN[q[0]]+' · '+AN[q[0]],'Hidup '+q[1]+'. Darah mulai '+f1(AHPL[LVN[q[0]]-1])+'.')}).join('')},
+ {t:'Makhluk Mitologi',f:()=>tx('Bukan musuh gelombang dan bukan hewan biasa. Hanya muncul saat kejadian langit tertentu, dan hanya satu ekor.')+'<div class="mitosm">'+rw('v:serigmerah','🐺','Lv.10 · Manusia Serigala Merah','Manusia serigala berbulu merah. Muncul satu ekor di bukit paling atas (kanan atas peta), hanya saat gerhana bulan sempurna, pukul 22.30 sampai 01.30. Pasti di gelombang 42; di malam lain peluang gerhana bulan 10%. Menyerang jika kamu masuk 26 m atau menyerangnya. Menghilang saat gerhana sempurna berakhir, kecuali sedang bertarung denganmu (bertahan sampai 04.30). Gerhana diumumkan pukul 12.00, jadi mulailah mendaki sebelum malam.<br>Darah '+f1(ET.serigm.hp*2*1.2)+' (Normal) · Kecepatan '+f1(ET.serigm.spd)+' · Hadiah '+Math.round(ET.serigm.coin*1.15)+' koin')+'</div>'},
  {t:'Hewan Liar',f:()=>tx('Titik kuning di radar. Tidak menyerang kecuali diganggu (ditembak, ditikam, terkena ledakan); kawanan ikut menyerang. Sekitar 25% agresif dan menyerang jika kamu dalam 26 m. Tenang lagi jika kamu menjauh lebih dari 44 m selama 10 detik. Siang: harimau, singa, beruang, orang utan, ular, elang. Malam: serigala, hyena, kelelawar. Di luar jam aktifnya mereka tidak menghilang, tetapi tidur di bawah pohon, bersembunyi di semak, bertengger, atau bergantung terbalik. Saat hujan lebat, badai, banjir, dan kebakaran mereka mencari tempat berlindung. Buaya selalu menjaga danau, hiu menjaga laut.')+
   '<h3>Hewan liar</h3>'+['bat','eagle','snake','hyena','croc','ape','wolf','tiger','lion','bear','shark'].map(t=>{if(t==='shark'){const a=WA.shark;return rw('z:shark','🦈','Lv.6 · Hiu',a[0]+'<br>Hidup di: '+a[1]+' · Darah '+f1(ET.croc.hp*1.7*2)+' · Kecepatan 7,4 · '+a[2]+' · '+ET.croc.coin+' koin')}const V0=VAR[t],e=V0?Object.assign({},ET[V0[0]],{hp:ET[V0[0]].hp*(V0[1].hp||1)}):ET[t],a=WA[t]||['Kera besar berbulu oranye, berlengan panjang dan sangat kuat.','ekosistem siang (2 ekor)','Pukul 18'];return rw((V0?'v:':'e:')+t,'🐾','Lv.'+(t==='croc'?5:WLB[t]||5)+' · '+EN[t],a[0]+'<br>Hidup di: '+a[1]+' · Darah '+f1(e.hp*2)+' · Kecepatan '+f1(e.spd)+' · '+a[2]+' · '+e.coin+' koin')}).join('')},
  {t:'Babak 1: Wabah Zombie',f:()=>actSlide(0)},
@@ -13409,7 +13421,7 @@ window.netOn=()=>!!(window.NET&&window.NET.started);
 window.netCli=()=>netOn()&&!window.NET.host;
 window.netHost=()=>netOn()&&!!window.NET.host;
 window.olN=()=>netOn()?Math.max(1,Math.min(window.NET.n||1,window.NET.alive||window.NET.n||1)):1;
-window.olCnt=()=>{const n=olN();return n>=4?3:n===3?1.75:n===2?1.5:1};
+window.olCnt=()=>{const n=olN();return n>=4?2.5:n===3?2:n===2?1.5:1};
 window.olBoss=()=>{const n=olN();return n>=4?2:n===3?1.5:n===2?1.25:1};
 const RTT={};const snapMul=()=>{let mr=0;for(const k in RTT)mr=Math.max(mr,RTT[k]);return mr>600?2.5:mr>300?1.6:1};
 const teamLives=()=>!!(S.lob&&S.lob.cfg&&S.lob.cfg.lives==='team');
@@ -13446,7 +13458,7 @@ window.repUpd=repUpd;
 function mkRep(a){
   let [id,tk,x,y,z,w,hr,b,bw,sub,el,lv]=a;let e=null;
   try{if(b){e=mkBossE(BOSSW[cwv(bw)],bw,1,sub?1:0)}else e=spawnTok(tk,!!el&&!((VAR[tk]||[0,{}])[1].el))}catch(er){e=null}
-  if(!e)return null;if(lv&&!b)lvSet(e,lv);
+  if(!e)return null;if(lv&&!b)lvSet(e,lv);if(tk==='serigmerah')kabarMitos();
   x/=10;y/=10;z/=10;w/=100;e.nrep=1;e.nid=id;e.x=x;e.y=y;e.z=z;e.tx=x;e.ty=y;e.tz=z;e.tw=w;e.hpf=hr/1000;e.g.position.set(x,y,z);e.g.rotation.y=w;e.rs=Date.now();e.aw=0;REP.set(id,e);return e}
 function onSnap(m){
   for(const a of m.L){let e=REP.get(a[0]);if(!e){e=mkRep(a);if(!e)continue}

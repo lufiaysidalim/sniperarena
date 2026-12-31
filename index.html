@@ -5651,8 +5651,16 @@ function lvApply(e){
 const BKH=new Set(['mkatak','xandro','banaspati'])/* khusus bos, tidak lagi muncul sebagai musuh biasa */,ACTL=[[3,4,5,6,7],[4,5,6,7,8],[5,6,7,8,9],[6,7,8,9,10],[8,9,10,11,12]],ACTK=[0,1,2,3,4].map(a=>{const st=['zkelinci','kecoak','xdrone','tuyul','ztengkorak','~'],i0=EB.findIndex(q=>q[0]===st[a]),i1=st[a+1]==='~'?EB.length:EB.findIndex(q=>q[0]===st[a+1]);return EB.slice(i0,i1).map(q=>q[0]).filter(k=>!BKH.has(k))});
 /* pola 10 gelombang per babak: jumlah musuh untuk tingkat 1 sampai 5 (tingkat 6 dan 7 = dua bos babak itu) */
 const POLA=[[6,2,0,0,0],[4,4,0,0,0],[2,4,2,0,0],[0,4,4,0,0],[4,4,4,0,0],[0,0,6,2,0],[0,0,4,4,0],[0,0,2,4,2],[0,0,0,4,4],[4,4,4,4,4]],KBAB=[1,1.25,1.5,1.75,2],KJML=2/* pengali jumlah untuk semua gelombang */;
-/* jumlah = pola x KJML x babak x kesulitan (Mudah 0,75, Normal 1, Susah 1,5) x pemain online (1, 1,5, 2, 2,5) */
-function jmlGel(w,cnt,ol){const cw=cwv(w),k=KJML*KBAB[actOf(cw)]*(cnt===undefined?DF().cnt:cnt)*(ol===undefined?olCnt():ol);return POLA[kOf(cw)].map(n=>n?Math.max(1,Math.round(n*k+1e-6)):0)}
+/* jumlah = pola x KJML x babak x kesulitan (Mudah 0,75, Normal 1, Susah 1,5) x pemain online (1, 1,5, 2, 2,5)
+   Hasil pecahan dibagi dengan cara sisa terbesar: tiap level dibulatkan ke bawah dulu, lalu sisa jatah
+   diberikan satu per satu ke level yang pecahannya paling besar. Jadi jumlah seluruhnya tepat, tanpa bias ke atas. */
+function jmlGel(w,cnt,ol){
+  const cw=cwv(w),k=KJML*KBAB[actOf(cw)]*(cnt===undefined?DF().cnt:cnt)*(ol===undefined?olCnt():ol),
+   X=POLA[kOf(cw)].map(n=>n*k),O=X.map(x=>x?Math.max(1,Math.floor(x+1e-6)):0);
+  let sisa=Math.round(X.reduce((a,b)=>a+b,0)+1e-6)-O.reduce((a,b)=>a+b,0);
+  const U=X.map((x,i)=>[i,x-Math.floor(x+1e-6)]).filter(q=>X[q[0]]>0).sort((a,b)=>b[1]-a[1]||X[b[0]]-X[a[0]]);
+  for(let j=0;sisa>0&&U.length;j++,sisa--)O[U[j%U.length][0]]++;
+  return O}
 for(let w=1;w<=50;w++){const a=actOf(w);WC[w]=ACTL[a].map((l,i)=>POLA[kOf(w)][i]?ACTK[a].filter(t=>ET[t].lv===l).join(' '):'').filter(Boolean).join(' ')}
 const lvlOf=w=>{const s=[...new Set(WC[cwv(w)].split(' ').map(t=>ET[t].lv))].sort((x,y)=>x-y);return s};
 
@@ -11675,7 +11683,7 @@ function coMcAI(dt){
 
 /* ===== peran awal: karakter utama / agen pendamping ===== */
 /* tulisan versi kecil di bawah menu */
-const VERSI='A.0.18',VERWK='31-12-2026 22:02';/* tulisan versi sangat kecil di sudut, selalu terlihat di semua layar */
+const VERSI='A.0.19',VERWK='31-12-2026 22:19';/* tulisan versi sangat kecil di sudut, selalu terlihat di semua layar */
 {const e=document.createElement('div');e.id='ver';e.textContent='ver '+VERSI;e.style.cssText='position:fixed;left:calc(env(safe-area-inset-left,0px) + 3px);bottom:calc(env(safe-area-inset-bottom,0px) + 1px);z-index:9999;pointer-events:none;font:600 8px/1.1 system-ui,sans-serif;letter-spacing:.2px;color:#fff;opacity:.62;text-shadow:0 0 2px #000,0 0 2px #000;white-space:nowrap';document.body.appendChild(e)}
 function verTeks(){const e=document.createElement('div');e.className='sver';e.style.cssText='font-size:10px;opacity:.5;margin-top:6px;text-align:center;line-height:1.2';e.textContent='ver '+VERSI+' · '+VERWK;return e}
 let rpEl=null;window.noRP=0;

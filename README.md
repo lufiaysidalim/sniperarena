@@ -408,6 +408,7 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 
 ## Tampilan Terbaru
 
+- **Jumlah musuh dua kali lipat** di semua gelombang, kesulitan, dan mode online. Urutan levelnya tetap.
 - **Gelombang ditata ulang:** jumlah tiap level sekarang tetap menurut pola 10 gelombang per babak, dari tingkat terendah ke tertinggi, lalu disesuaikan dengan kesulitan, babak, dan jumlah pemain online. Bonus level acak dihapus. Rinciannya ada di halaman tiap babak pada menu Informasi.
 - **Manusia Serigala Merah jadi makhluk mitologi:** satu ekor, Lv.10, hanya saat gerhana bulan sempurna, di bukit paling atas (kanan atas peta).
 - **Waktu barang (1 jam permainan = 5 detik):** barang yang tidak diambil hilang, lalu muncul lagi di tempat acak lain. Senjata api 24 jam, perlengkapan 18–24 jam, peluru, granat, medkit, dan senjata jarak dekat 12–20 jam. Senjata api dan perlengkapan terbaru terus berpindah sampai diambil; barang lain berhenti sesudah 3 hari supaya peta tidak penuh. Barang tidak hilang saat ada pemain di dekatnya. Sisa jam senjata api tertulis di peta. Barang di peta kini ikut tersimpan.
@@ -520,7 +521,7 @@ Saat game dibuka muncul pilihan **OFFLINE** (bermain sendiri seperti biasa) dan 
 - **Hantu agak tembus pandang:** semua musuh Babak 4, ditambah Banaspati Biru, Kuntilanak Merah, dan Prajurit Belanda di Babak 5.
 - **Kepala Banaspati dan Banaspati Biru** terbungkus lidah api tiga dimensi (jingga dan biru) yang tetap berbentuk dari depan, samping, dan belakang, dengan percikan bunga api. Banaspati Biru kini juga memakai ponco hitam yang melayang di bawah kepalanya, sama seperti Banaspati.
 - **Kebakaran hutan** memercikkan bunga api kecil yang terbang meliuk tinggi dan letupan kayu sesekali. Suaranya mulai pelan dari api yang menyala (tanpa ledakan), lalu gemuruh api dan kretek-kretek bara yang makin jelas saat kamu mendekat.
-- **Nomor versi** (sekarang ver A.0.17) tampil sangat kecil di sudut kiri bawah dan selalu terlihat, di menu maupun saat bermain. Saat dibuka, game memeriksa apakah ada berkas yang lebih baru di server, lalu memuat ulang sendiri satu kali bila ada.
+- **Nomor versi** (sekarang ver A.0.18) tampil sangat kecil di sudut kiri bawah dan selalu terlihat, di menu maupun saat bermain. Saat dibuka, game memeriksa apakah ada berkas yang lebih baru di server, lalu memuat ulang sendiri satu kali bila ada.
 - **Efek sinematik** (bisa dimatikan di menu Pengaturan atau panel info): cahaya berpendar, sinar matahari, dan warna sinematik. Blur gerak hanya tipis di tepi layar saat lari, naik truk, terbang, atau terkena ledakan. Musuh dan senjata tetap tajam, dan blur mati saat membidik. Di HP efek ini hanya nyala pada grafis Tinggi. Kalau perangkat tidak kuat, pantulan benda dan celah gelap mati lebih dulu, lalu efek sinematik.
 - **Gerak karakter:** langkah kecil yang memantul, badan memendek saat menapak lalu memanjang saat melayang, dan kepala mengangguk pelan. Langkah tetap mengikuti kecepatan asli supaya kaki tidak meluncur. Hewan berkaki empat berjalan, berderap, dan berlari melompat sesuai kecepatannya. Musuh menoleh ke sasarannya, punya ancang-ancang sebelum memukul, dan roboh bertahap saat mati.
 - **Ukuran karakter** mengikuti tabel ukuran terbaru. MC punya tinggi berbeda: LYRA dan NOVA paling pendek (sekitar 1,65 m), CIPHER 1,71 m, HANZO 1,80 m, RAIN 1,85 m, BRAWN 2,06 m, dan FROST paling tinggi (2,23 m). Bos kini lebih kecil dari dulu: Gendruwo 8,4 m, Iblis Merah 7,3 m, Oars 5,4 m, Minotaur 4,9 m, Malaikat Putih 4,6 m, Katak Mutasi 4 m, Robot Android 2,9 m, dan Banaspati 1,9 m. Naga Hitam tetap musuh biasa terbesar dan kini lebih besar lagi: tinggi 6,9 m dengan sayap selebar 13 m. Badan tabrak, jangkauan pukul, dan letak nama ikut menyesuaikan.
@@ -856,16 +857,16 @@ Semua angka untuk kesulitan **Normal**. Mudah: jumlah x0,75, darah x0,7, damage 
 
 | Gel. | Mudah | Normal | Susah | Bos |
 |---|---|---|---|---|
-| 1 | Lv.3 (5), Lv.4 (2) | Lv.3 (6), Lv.4 (2) | Lv.3 (9), Lv.4 (3) | - |
-| 2 | Lv.3 (3), Lv.4 (3) | Lv.3 (4), Lv.4 (4) | Lv.3 (6), Lv.4 (6) | - |
-| 3 | Lv.3 (2), Lv.4 (3), Lv.5 (2) | Lv.3 (2), Lv.4 (4), Lv.5 (2) | Lv.3 (3), Lv.4 (6), Lv.5 (3) | - |
-| 4 | Lv.4 (3), Lv.5 (3) | Lv.4 (4), Lv.5 (4) | Lv.4 (6), Lv.5 (6) | - |
-| 5 | Lv.3 (3), Lv.4 (3), Lv.5 (3) | Lv.3 (4), Lv.4 (4), Lv.5 (4) | Lv.3 (6), Lv.4 (6), Lv.5 (6) | Zombie Cerberus Lv.8 |
-| 6 | Lv.5 (5), Lv.6 (2) | Lv.5 (6), Lv.6 (2) | Lv.5 (9), Lv.6 (3) | - |
-| 7 | Lv.5 (3), Lv.6 (3) | Lv.5 (4), Lv.6 (4) | Lv.5 (6), Lv.6 (6) | - |
-| 8 | Lv.5 (2), Lv.6 (3), Lv.7 (2) | Lv.5 (2), Lv.6 (4), Lv.7 (2) | Lv.5 (3), Lv.6 (6), Lv.7 (3) | - |
-| 9 | Lv.6 (3), Lv.7 (3) | Lv.6 (4), Lv.7 (4) | Lv.6 (6), Lv.7 (6) | - |
-| 10 | Lv.3 (3), Lv.4 (3), Lv.5 (3), Lv.6 (3), Lv.7 (3) | Lv.3 (4), Lv.4 (4), Lv.5 (4), Lv.6 (4), Lv.7 (4) | Lv.3 (6), Lv.4 (6), Lv.5 (6), Lv.6 (6), Lv.7 (6) | Zombie Oars Lv.9 |
+| 1 | Lv.3 (9), Lv.4 (3) | Lv.3 (12), Lv.4 (4) | Lv.3 (18), Lv.4 (6) | - |
+| 2 | Lv.3 (6), Lv.4 (6) | Lv.3 (8), Lv.4 (8) | Lv.3 (12), Lv.4 (12) | - |
+| 3 | Lv.3 (3), Lv.4 (6), Lv.5 (3) | Lv.3 (4), Lv.4 (8), Lv.5 (4) | Lv.3 (6), Lv.4 (12), Lv.5 (6) | - |
+| 4 | Lv.4 (6), Lv.5 (6) | Lv.4 (8), Lv.5 (8) | Lv.4 (12), Lv.5 (12) | - |
+| 5 | Lv.3 (6), Lv.4 (6), Lv.5 (6) | Lv.3 (8), Lv.4 (8), Lv.5 (8) | Lv.3 (12), Lv.4 (12), Lv.5 (12) | Zombie Cerberus Lv.8 |
+| 6 | Lv.5 (9), Lv.6 (3) | Lv.5 (12), Lv.6 (4) | Lv.5 (18), Lv.6 (6) | - |
+| 7 | Lv.5 (6), Lv.6 (6) | Lv.5 (8), Lv.6 (8) | Lv.5 (12), Lv.6 (12) | - |
+| 8 | Lv.5 (3), Lv.6 (6), Lv.7 (3) | Lv.5 (4), Lv.6 (8), Lv.7 (4) | Lv.5 (6), Lv.6 (12), Lv.7 (6) | - |
+| 9 | Lv.6 (6), Lv.7 (6) | Lv.6 (8), Lv.7 (8) | Lv.6 (12), Lv.7 (12) | - |
+| 10 | Lv.3 (6), Lv.4 (6), Lv.5 (6), Lv.6 (6), Lv.7 (6) | Lv.3 (8), Lv.4 (8), Lv.5 (8), Lv.6 (8), Lv.7 (8) | Lv.3 (12), Lv.4 (12), Lv.5 (12), Lv.6 (12), Lv.7 (12) | Zombie Oars Lv.9 |
 
 ### Babak 2: Hutan Mutasi (gelombang 11 sampai 20)
 
@@ -886,16 +887,16 @@ Semua angka untuk kesulitan **Normal**. Mudah: jumlah x0,75, darah x0,7, damage 
 
 | Gel. | Mudah | Normal | Susah | Bos |
 |---|---|---|---|---|
-| 11 | Lv.4 (6), Lv.5 (2) | Lv.4 (8), Lv.5 (3) | Lv.4 (11), Lv.5 (4) | - |
-| 12 | Lv.4 (4), Lv.5 (4) | Lv.4 (5), Lv.5 (5) | Lv.4 (8), Lv.5 (8) | - |
-| 13 | Lv.4 (2), Lv.5 (4), Lv.6 (2) | Lv.4 (3), Lv.5 (5), Lv.6 (3) | Lv.4 (4), Lv.5 (8), Lv.6 (4) | - |
-| 14 | Lv.5 (4), Lv.6 (4) | Lv.5 (5), Lv.6 (5) | Lv.5 (8), Lv.6 (8) | - |
-| 15 | Lv.4 (4), Lv.5 (4), Lv.6 (4) | Lv.4 (5), Lv.5 (5), Lv.6 (5) | Lv.4 (8), Lv.5 (8), Lv.6 (8) | Monster Katak Mutasi Lv.9 |
-| 16 | Lv.6 (6), Lv.7 (2) | Lv.6 (8), Lv.7 (3) | Lv.6 (11), Lv.7 (4) | - |
-| 17 | Lv.6 (4), Lv.7 (4) | Lv.6 (5), Lv.7 (5) | Lv.6 (8), Lv.7 (8) | - |
-| 18 | Lv.6 (2), Lv.7 (4), Lv.8 (2) | Lv.6 (3), Lv.7 (5), Lv.8 (3) | Lv.6 (4), Lv.7 (8), Lv.8 (4) | - |
-| 19 | Lv.7 (4), Lv.8 (4) | Lv.7 (5), Lv.8 (5) | Lv.7 (8), Lv.8 (8) | - |
-| 20 | Lv.4 (4), Lv.5 (4), Lv.6 (4), Lv.7 (4), Lv.8 (4) | Lv.4 (5), Lv.5 (5), Lv.6 (5), Lv.7 (5), Lv.8 (5) | Lv.4 (8), Lv.5 (8), Lv.6 (8), Lv.7 (8), Lv.8 (8) | Minotaur Lv.10 |
+| 11 | Lv.4 (11), Lv.5 (4) | Lv.4 (15), Lv.5 (5) | Lv.4 (23), Lv.5 (8) | - |
+| 12 | Lv.4 (8), Lv.5 (8) | Lv.4 (10), Lv.5 (10) | Lv.4 (15), Lv.5 (15) | - |
+| 13 | Lv.4 (4), Lv.5 (8), Lv.6 (4) | Lv.4 (5), Lv.5 (10), Lv.6 (5) | Lv.4 (8), Lv.5 (15), Lv.6 (8) | - |
+| 14 | Lv.5 (8), Lv.6 (8) | Lv.5 (10), Lv.6 (10) | Lv.5 (15), Lv.6 (15) | - |
+| 15 | Lv.4 (8), Lv.5 (8), Lv.6 (8) | Lv.4 (10), Lv.5 (10), Lv.6 (10) | Lv.4 (15), Lv.5 (15), Lv.6 (15) | Monster Katak Mutasi Lv.9 |
+| 16 | Lv.6 (11), Lv.7 (4) | Lv.6 (15), Lv.7 (5) | Lv.6 (23), Lv.7 (8) | - |
+| 17 | Lv.6 (8), Lv.7 (8) | Lv.6 (10), Lv.7 (10) | Lv.6 (15), Lv.7 (15) | - |
+| 18 | Lv.6 (4), Lv.7 (8), Lv.8 (4) | Lv.6 (5), Lv.7 (10), Lv.8 (5) | Lv.6 (8), Lv.7 (15), Lv.8 (8) | - |
+| 19 | Lv.7 (8), Lv.8 (8) | Lv.7 (10), Lv.8 (10) | Lv.7 (15), Lv.8 (15) | - |
+| 20 | Lv.4 (8), Lv.5 (8), Lv.6 (8), Lv.7 (8), Lv.8 (8) | Lv.4 (10), Lv.5 (10), Lv.6 (10), Lv.7 (10), Lv.8 (10) | Lv.4 (15), Lv.5 (15), Lv.6 (15), Lv.7 (15), Lv.8 (15) | Minotaur Lv.10 |
 
 ### Babak 3: Invasi Mesin (gelombang 21 sampai 30)
 
@@ -916,16 +917,16 @@ Semua angka untuk kesulitan **Normal**. Mudah: jumlah x0,75, darah x0,7, damage 
 
 | Gel. | Mudah | Normal | Susah | Bos |
 |---|---|---|---|---|
-| 21 | Lv.5 (7), Lv.6 (2) | Lv.5 (9), Lv.6 (3) | Lv.5 (14), Lv.6 (5) | - |
-| 22 | Lv.5 (5), Lv.6 (5) | Lv.5 (6), Lv.6 (6) | Lv.5 (9), Lv.6 (9) | - |
-| 23 | Lv.5 (2), Lv.6 (5), Lv.7 (2) | Lv.5 (3), Lv.6 (6), Lv.7 (3) | Lv.5 (5), Lv.6 (9), Lv.7 (5) | - |
-| 24 | Lv.6 (5), Lv.7 (5) | Lv.6 (6), Lv.7 (6) | Lv.6 (9), Lv.7 (9) | - |
-| 25 | Lv.5 (5), Lv.6 (5), Lv.7 (5) | Lv.5 (6), Lv.6 (6), Lv.7 (6) | Lv.5 (9), Lv.6 (9), Lv.7 (9) | Robot Android Lv.10 |
-| 26 | Lv.7 (7), Lv.8 (2) | Lv.7 (9), Lv.8 (3) | Lv.7 (14), Lv.8 (5) | - |
-| 27 | Lv.7 (5), Lv.8 (5) | Lv.7 (6), Lv.8 (6) | Lv.7 (9), Lv.8 (9) | - |
-| 28 | Lv.7 (2), Lv.8 (5), Lv.9 (2) | Lv.7 (3), Lv.8 (6), Lv.9 (3) | Lv.7 (5), Lv.8 (9), Lv.9 (5) | - |
-| 29 | Lv.8 (5), Lv.9 (5) | Lv.8 (6), Lv.9 (6) | Lv.8 (9), Lv.9 (9) | - |
-| 30 | Lv.5 (5), Lv.6 (5), Lv.7 (5), Lv.8 (5), Lv.9 (5) | Lv.5 (6), Lv.6 (6), Lv.7 (6), Lv.8 (6), Lv.9 (6) | Lv.5 (9), Lv.6 (9), Lv.7 (9), Lv.8 (9), Lv.9 (9) | Ufo Raksasa Lv.11 |
+| 21 | Lv.5 (14), Lv.6 (5) | Lv.5 (18), Lv.6 (6) | Lv.5 (27), Lv.6 (9) | - |
+| 22 | Lv.5 (9), Lv.6 (9) | Lv.5 (12), Lv.6 (12) | Lv.5 (18), Lv.6 (18) | - |
+| 23 | Lv.5 (5), Lv.6 (9), Lv.7 (5) | Lv.5 (6), Lv.6 (12), Lv.7 (6) | Lv.5 (9), Lv.6 (18), Lv.7 (9) | - |
+| 24 | Lv.6 (9), Lv.7 (9) | Lv.6 (12), Lv.7 (12) | Lv.6 (18), Lv.7 (18) | - |
+| 25 | Lv.5 (9), Lv.6 (9), Lv.7 (9) | Lv.5 (12), Lv.6 (12), Lv.7 (12) | Lv.5 (18), Lv.6 (18), Lv.7 (18) | Robot Android Lv.10 |
+| 26 | Lv.7 (14), Lv.8 (5) | Lv.7 (18), Lv.8 (6) | Lv.7 (27), Lv.8 (9) | - |
+| 27 | Lv.7 (9), Lv.8 (9) | Lv.7 (12), Lv.8 (12) | Lv.7 (18), Lv.8 (18) | - |
+| 28 | Lv.7 (5), Lv.8 (9), Lv.9 (5) | Lv.7 (6), Lv.8 (12), Lv.9 (6) | Lv.7 (9), Lv.8 (18), Lv.9 (9) | - |
+| 29 | Lv.8 (9), Lv.9 (9) | Lv.8 (12), Lv.9 (12) | Lv.8 (18), Lv.9 (18) | - |
+| 30 | Lv.5 (9), Lv.6 (9), Lv.7 (9), Lv.8 (9), Lv.9 (9) | Lv.5 (12), Lv.6 (12), Lv.7 (12), Lv.8 (12), Lv.9 (12) | Lv.5 (18), Lv.6 (18), Lv.7 (18), Lv.8 (18), Lv.9 (18) | Ufo Raksasa Lv.11 |
 
 ### Babak 4: Kebangkitan Gaib (gelombang 31 sampai 40)
 
@@ -946,16 +947,16 @@ Semua angka untuk kesulitan **Normal**. Mudah: jumlah x0,75, darah x0,7, damage 
 
 | Gel. | Mudah | Normal | Susah | Bos |
 |---|---|---|---|---|
-| 31 | Lv.6 (8), Lv.7 (3) | Lv.6 (11), Lv.7 (4) | Lv.6 (16), Lv.7 (5) | - |
-| 32 | Lv.6 (5), Lv.7 (5) | Lv.6 (7), Lv.7 (7) | Lv.6 (11), Lv.7 (11) | - |
-| 33 | Lv.6 (3), Lv.7 (5), Lv.8 (3) | Lv.6 (4), Lv.7 (7), Lv.8 (4) | Lv.6 (5), Lv.7 (11), Lv.8 (5) | - |
-| 34 | Lv.7 (5), Lv.8 (5) | Lv.7 (7), Lv.8 (7) | Lv.7 (11), Lv.8 (11) | - |
-| 35 | Lv.6 (5), Lv.7 (5), Lv.8 (5) | Lv.6 (7), Lv.7 (7), Lv.8 (7) | Lv.6 (11), Lv.7 (11), Lv.8 (11) | Banaspati Lv.11 |
-| 36 | Lv.8 (8), Lv.9 (3) | Lv.8 (11), Lv.9 (4) | Lv.8 (16), Lv.9 (5) | - |
-| 37 | Lv.8 (5), Lv.9 (5) | Lv.8 (7), Lv.9 (7) | Lv.8 (11), Lv.9 (11) | - |
-| 38 | Lv.8 (3), Lv.9 (5), Lv.10 (3) | Lv.8 (4), Lv.9 (7), Lv.10 (4) | Lv.8 (5), Lv.9 (11), Lv.10 (5) | - |
-| 39 | Lv.9 (5), Lv.10 (5) | Lv.9 (7), Lv.10 (7) | Lv.9 (11), Lv.10 (11) | - |
-| 40 | Lv.6 (5), Lv.7 (5), Lv.8 (5), Lv.9 (5), Lv.10 (5) | Lv.6 (7), Lv.7 (7), Lv.8 (7), Lv.9 (7), Lv.10 (7) | Lv.6 (11), Lv.7 (11), Lv.8 (11), Lv.9 (11), Lv.10 (11) | Gendruwo Lv.12 |
+| 31 | Lv.6 (16), Lv.7 (5) | Lv.6 (21), Lv.7 (7) | Lv.6 (32), Lv.7 (11) | - |
+| 32 | Lv.6 (11), Lv.7 (11) | Lv.6 (14), Lv.7 (14) | Lv.6 (21), Lv.7 (21) | - |
+| 33 | Lv.6 (5), Lv.7 (11), Lv.8 (5) | Lv.6 (7), Lv.7 (14), Lv.8 (7) | Lv.6 (11), Lv.7 (21), Lv.8 (11) | - |
+| 34 | Lv.7 (11), Lv.8 (11) | Lv.7 (14), Lv.8 (14) | Lv.7 (21), Lv.8 (21) | - |
+| 35 | Lv.6 (11), Lv.7 (11), Lv.8 (11) | Lv.6 (14), Lv.7 (14), Lv.8 (14) | Lv.6 (21), Lv.7 (21), Lv.8 (21) | Banaspati Lv.11 |
+| 36 | Lv.8 (16), Lv.9 (5) | Lv.8 (21), Lv.9 (7) | Lv.8 (32), Lv.9 (11) | - |
+| 37 | Lv.8 (11), Lv.9 (11) | Lv.8 (14), Lv.9 (14) | Lv.8 (21), Lv.9 (21) | - |
+| 38 | Lv.8 (5), Lv.9 (11), Lv.10 (5) | Lv.8 (7), Lv.9 (14), Lv.10 (7) | Lv.8 (11), Lv.9 (21), Lv.10 (11) | - |
+| 39 | Lv.9 (11), Lv.10 (11) | Lv.9 (14), Lv.10 (14) | Lv.9 (21), Lv.10 (21) | - |
+| 40 | Lv.6 (11), Lv.7 (11), Lv.8 (11), Lv.9 (11), Lv.10 (11) | Lv.6 (14), Lv.7 (14), Lv.8 (14), Lv.9 (14), Lv.10 (14) | Lv.6 (21), Lv.7 (21), Lv.8 (21), Lv.9 (21), Lv.10 (21) | Gendruwo Lv.12 |
 
 ### Babak 5: Kiamat Dan Penguasa Dunia (gelombang 41 sampai 50)
 
@@ -979,16 +980,16 @@ Semua angka untuk kesulitan **Normal**. Mudah: jumlah x0,75, darah x0,7, damage 
 
 | Gel. | Mudah | Normal | Susah | Bos |
 |---|---|---|---|---|
-| 41 | Lv.8 (9), Lv.9 (3) | Lv.8 (12), Lv.9 (4) | Lv.8 (18), Lv.9 (6) | - |
-| 42 | Lv.8 (6), Lv.9 (6) | Lv.8 (8), Lv.9 (8) | Lv.8 (12), Lv.9 (12) | - |
-| 43 | Lv.8 (3), Lv.9 (6), Lv.10 (3) | Lv.8 (4), Lv.9 (8), Lv.10 (4) | Lv.8 (6), Lv.9 (12), Lv.10 (6) | - |
-| 44 | Lv.9 (6), Lv.10 (6) | Lv.9 (8), Lv.10 (8) | Lv.9 (12), Lv.10 (12) | - |
-| 45 | Lv.8 (6), Lv.9 (6), Lv.10 (6) | Lv.8 (8), Lv.9 (8), Lv.10 (8) | Lv.8 (12), Lv.9 (12), Lv.10 (12) | Iblis Merah Lv.13 |
-| 46 | Lv.10 (9), Lv.11 (3) | Lv.10 (12), Lv.11 (4) | Lv.10 (18), Lv.11 (6) | - |
-| 47 | Lv.10 (6), Lv.11 (6) | Lv.10 (8), Lv.11 (8) | Lv.10 (12), Lv.11 (12) | - |
-| 48 | Lv.10 (3), Lv.11 (6), Lv.12 (3) | Lv.10 (4), Lv.11 (8), Lv.12 (4) | Lv.10 (6), Lv.11 (12), Lv.12 (6) | - |
-| 49 | Lv.11 (6), Lv.12 (6) | Lv.11 (8), Lv.12 (8) | Lv.11 (12), Lv.12 (12) | - |
-| 50 | Lv.8 (6), Lv.9 (6), Lv.10 (6), Lv.11 (6), Lv.12 (6) | Lv.8 (8), Lv.9 (8), Lv.10 (8), Lv.11 (8), Lv.12 (8) | Lv.8 (12), Lv.9 (12), Lv.10 (12), Lv.11 (12), Lv.12 (12) | Malaikat Putih Lv.15 |
+| 41 | Lv.8 (18), Lv.9 (6) | Lv.8 (24), Lv.9 (8) | Lv.8 (36), Lv.9 (12) | - |
+| 42 | Lv.8 (12), Lv.9 (12) | Lv.8 (16), Lv.9 (16) | Lv.8 (24), Lv.9 (24) | - |
+| 43 | Lv.8 (6), Lv.9 (12), Lv.10 (6) | Lv.8 (8), Lv.9 (16), Lv.10 (8) | Lv.8 (12), Lv.9 (24), Lv.10 (12) | - |
+| 44 | Lv.9 (12), Lv.10 (12) | Lv.9 (16), Lv.10 (16) | Lv.9 (24), Lv.10 (24) | - |
+| 45 | Lv.8 (12), Lv.9 (12), Lv.10 (12) | Lv.8 (16), Lv.9 (16), Lv.10 (16) | Lv.8 (24), Lv.9 (24), Lv.10 (24) | Iblis Merah Lv.13 |
+| 46 | Lv.10 (18), Lv.11 (6) | Lv.10 (24), Lv.11 (8) | Lv.10 (36), Lv.11 (12) | - |
+| 47 | Lv.10 (12), Lv.11 (12) | Lv.10 (16), Lv.11 (16) | Lv.10 (24), Lv.11 (24) | - |
+| 48 | Lv.10 (6), Lv.11 (12), Lv.12 (6) | Lv.10 (8), Lv.11 (16), Lv.12 (8) | Lv.10 (12), Lv.11 (24), Lv.12 (12) | - |
+| 49 | Lv.11 (12), Lv.12 (12) | Lv.11 (16), Lv.12 (16) | Lv.11 (24), Lv.12 (24) | - |
+| 50 | Lv.8 (12), Lv.9 (12), Lv.10 (12), Lv.11 (12), Lv.12 (12) | Lv.8 (16), Lv.9 (16), Lv.10 (16), Lv.11 (16), Lv.12 (16) | Lv.8 (24), Lv.9 (24), Lv.10 (24), Lv.11 (24), Lv.12 (24) | Malaikat Putih Lv.15 |
 
 Gelombang 51 ke atas mengulang pola 1 sampai 50 dengan darah +50% dan damage +30% tiap putaran.
 
@@ -1019,7 +1020,7 @@ Tiap hewan punya level dasar jenisnya; 22% muncul +1 level dan 8% +2 level.
 | 3 | Burung Dara | 30 | 2,5 |
 | 3 | Gagak | 8 | 2,5 |
 | 3 | Trenggiling | 5 | 2,5 |
-| 4 | Sapi | 9 | 4 |
+| 4 | Sapi | 8 | 4 |
 | 4 | Rusa | 18 | 4 |
 
 ### Hewan liar (ekosistem)
